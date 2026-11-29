@@ -45,8 +45,15 @@ XChload vout vss sky130_fd_pr__cap_mim_m3_1 W=50 L=50
 
 
 * ============================================================
-* STAGE 2: Low-Pass Filter (~25Hz)
+* STAGE 2: Low-Pass Filter (~19Hz)
 * ============================================================
+* OTA tail L=4 W=0.84 → ~800pA → gm ≈ 23.5nS
+* C = 200pF (W=316 L=316)
+* fc = 23.5nS / (2pi * 200pF) ≈ 18.7Hz
+*
+* Lowered from ~37Hz to ~19Hz to attenuate pacemaker artifact
+* ringing before the differentiator stage.  First-order at
+* 500Hz: 19/37 → 51% extra attenuation vs prior design.
 
 .subckt lpf_15hz vin vout vdd vss vbias
 
@@ -56,7 +63,7 @@ XMl3 ln1 ln1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
 XMl4 vout ln1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
 XMl5 ltail vbias vss vss sky130_fd_pr__nfet_01v8 L=4 W=0.84 nf=1
 
-XClout vout vss sky130_fd_pr__cap_mim_m3_1 W=224 L=224
+XClout vout vss sky130_fd_pr__cap_mim_m3_1 W=316 L=316
 
 .ends lpf_15hz
 
@@ -163,16 +170,16 @@ XCavg vout vss sky130_fd_pr__cap_mim_m3_1 W=224 L=224
 * STAGE 6: Noise Gate (mwi > slow_avg + offset)
 * ============================================================
 * Comparator with W-mismatch offset.
-* offset = nVt * ln(W_diode/W_mirror) = 34 * ln(2.3/2.0) = 4.7mV
+* offset = nVt * ln(W_diode/W_mirror) = 34 * ln(2.2/2.0) = 3.24mV
 *
-* With Gilbert squarer (I_tail=50pA):
-*   QRS MWI peaks: 6-36mV above baseline
-*   Noise peaks:   3-4mV above baseline
-*   4.7mV offset separates signal from noise with margin.
+* With LPF at 19Hz + Gilbert squarer:
+*   QRS MWI-SA peaks: 4.2-14.5mV (record-dependent)
+*   Pacemaker noise peaks: <=2.87mV (record 108)
+*   3.24mV offset: 0.37mV noise margin, 0.94mV signal margin.
 
 .subckt noise_gate_v5 mwi_out slow_avg gate_out vdd vss vbias
 
-XMng1 ng_n1 slow_avg ng_tail vss sky130_fd_pr__nfet_01v8 L=4 W=2.3 nf=1
+XMng1 ng_n1 slow_avg ng_tail vss sky130_fd_pr__nfet_01v8 L=4 W=2.2 nf=1
 XMng2 ng_out mwi_out ng_tail vss sky130_fd_pr__nfet_01v8 L=4 W=2 nf=1
 XMng3 ng_n1 ng_n1 vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
 XMng4 ng_out ng_n1 vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
