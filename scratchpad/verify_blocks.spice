@@ -1,0 +1,151 @@
+* ============================================================================
+* Block-Level Verification Testbench for R-Peak Detector v5
+* ============================================================================
+* Runs .op + .ac on each subcircuit to verify DC operating points
+* and transfer functions against design targets.
+* ============================================================================
+
+.lib C:/Users/kadhi/OneDrive/Desktop/amux/verilogLearning/Leaky-Integrate-Fire---SNN-model-on-FPGA/experiments/frontend_optimization/ngspice_frontend/sky130_minimal.lib.spice tt
+.option scale=1.0u method=gear reltol=0.01 gmin=1e-15
+
+.include ../experiments/frontend_optimization/complete_frontend_v9b/rpeak_detector_v5.spice
+
+* --- Supplies ---
+Vdd vdd 0 0.9
+Vss vss 0 0.0
+Vbias vbias 0 0.40
+
+* === TEST 1: HPF — DC op point + AC transfer ===
+Vhpf_in hpf_in 0 DC 0.40 AC 1
+Xhpf_test hpf_in hpf_out vdd vss vbias hpf_5hz
+
+* === TEST 2: LPF — DC op point + AC transfer ===
+Vlpf_in lpf_in 0 DC 0.40 AC 1
+Xlpf_test lpf_in lpf_out vdd vss vbias lpf_15hz
+
+* === TEST 3: Differentiator — DC op point + AC transfer ===
+Vdiff_in diff_in 0 DC 0.40 AC 1
+Xdiff_test diff_in diff_out_test vdd vss vbias differentiator
+
+* === TEST 4: Gilbert Squarer + MWI — DC op point ===
+* (AC not meaningful for nonlinear block — verify with transient)
+Vsq_in sq_in 0 DC 0.40
+Xsq_test sq_in mwi_test vdd vss vbias gilbert_sq_mwi
+
+* === TEST 5: Slow Average — DC op point + AC transfer ===
+Vsa_in sa_in 0 DC 0.40 AC 1
+Xsa_test sa_in sa_out vdd vss vbias slow_avg_v5
+
+* --- Analysis ---
+
+* DC operating point
+.op
+
+* AC sweep: 0.1Hz to 10kHz
+.ac dec 100 0.1 10000
+
+* --- Measurements ---
+* HPF: expect fc ≈ 3.8Hz (high-pass corner)
+* LPF: expect fc ≈ 19Hz (low-pass corner)
+* Differentiator: expect fc ≈ 1.8Hz (the FLAW — should be ≥100Hz)
+* Slow Average: expect fc ≈ 0.1Hz (very slow tracking)
+
+.control
+run
+
+echo "============================================"
+echo "=== DC OPERATING POINT VERIFICATION ==="
+echo "============================================"
+
+echo ""
+echo "--- Supplies ---"
+print vdd vss vbias
+
+echo ""
+echo "--- HPF (Stage 1) ---"
+print v(hpf_out)
+print @xhpf_test.xmh5[id]
+
+echo ""
+echo "--- LPF (Stage 2) ---"
+print v(lpf_out)
+print @xlpf_test.xml5[id]
+
+echo ""
+echo "--- Differentiator (Stage 3) ---"
+print v(diff_out_test)
+print @xdiff_test.xmd5[id]
+
+echo ""
+echo "--- Gilbert Squarer + MWI (Stage 4) ---"
+print v(mwi_test)
+print @xsq_test.xmt_tail[id]
+
+echo ""
+echo "--- Slow Average (Stage 5) ---"
+print v(sa_out)
+print @xsa_test.xma5[id]
+
+echo ""
+echo "============================================"
+echo "=== AC TRANSFER FUNCTIONS ==="
+echo "============================================"
+
+* Write AC data for analysis
+wrdata _verify_ac_hpf.txt v(hpf_out)
+wrdata _verify_ac_lpf.txt v(lpf_out)
+wrdata _verify_ac_diff.txt v(diff_out_test)
+wrdata _verify_ac_savg.txt v(sa_out)
+
+* Measure -3dB points
+let hpf_mag = vm(hpf_out)
+let lpf_mag = vm(lpf_out)
+let diff_mag = vm(diff_out_test)
+let savg_mag = vm(sa_out)
+
+* HPF: find passband gain and -3dB point
+let hpf_max = vecmax(hpf_mag)
+let hpf_3db = hpf_max / sqrt(2)
+echo "HPF passband gain (max):"
+print hpf_max
+echo "HPF -3dB level:"
+print hpf_3db
+
+* LPF: find DC gain and -3dB point
+echo "LPF DC region gain:"
+meas ac lpf_dc_gain find vm(lpf_out) at=1
+echo "LPF -3dB frequency:"
+let lpf_3db_level = lpf_dc_gain / sqrt(2)
+meas ac lpf_f3db when vm(lpf_out)=lpf_3db_level fall=1
+
+* Differentiator: find passband gain and corner
+echo "Differentiator gain at 1Hz:"
+meas ac diff_1hz find vm(diff_out_test) at=1
+echo "Differentiator gain at 10Hz:"
+meas ac diff_10hz find vm(diff_out_test) at=10
+echo "Differentiator gain at 100Hz:"
+meas ac diff_100hz find vm(diff_out_test) at=100
+echo "Differentiator passband gain (max):"
+let diff_max = vecmax(diff_mag)
+print diff_max
+echo "Differentiator -3dB frequency:"
+let diff_3db_level = diff_max / sqrt(2)
+meas ac diff_f3db when vm(diff_out_test)=diff_3db_level rise=1
+
+echo ""
+echo "============================================"
+echo "=== KEY RATIOS (Differentiator slope) ==="
+echo "============================================"
+echo "If truly differentiating, gain@10Hz/gain@1Hz should be ~10 (20dB/dec)"
+echo "If flat (HPF above corner), ratio should be ~1"
+let diff_ratio_10_1 = diff_10hz / diff_1hz
+let diff_ratio_100_10 = diff_100hz / diff_10hz
+echo "Ratio 10Hz/1Hz:"
+print diff_ratio_10_1
+echo "Ratio 100Hz/10Hz:"
+print diff_ratio_100_10
+
+quit
+.endc
+
+.end

@@ -1,0 +1,14 @@
+* Minimal ngspice test
+V1 n1 0 1.0
+R1 n1 0 1k
+
+.op
+
+.control
+run
+echo "NGSPICE WORKS"
+print v(n1)
+quit
+.endc
+
+.end

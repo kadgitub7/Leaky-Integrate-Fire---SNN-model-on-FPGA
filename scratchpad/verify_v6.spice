@@ -1,0 +1,33 @@
+* Block-Level Verification for v6
+
+.lib C:/Users/kadhi/OneDrive/Desktop/amux/verilogLearning/Leaky-Integrate-Fire---SNN-model-on-FPGA/experiments/frontend_optimization/ngspice_frontend/sky130_minimal.lib.spice tt
+.option scale=1.0u method=gear reltol=0.01 gmin=1e-15
+
+.include ../experiments/frontend_optimization/complete_frontend_v9b/rpeak_detector_v6.spice
+
+Vdd vdd 0 0.9
+Vss vss 0 0.0
+Vbias vbias 0 0.40
+
+Vecg ecg_in 0 DC 0.40 AC 1
+Xdet ecg_in rpeak_out vdd vss vbias v_hpf v_bpf diff_out mwi_out slow_avg ng_out rpeak_detector_v6
+
+.op
+.ac dec 200 0.1 10000
+
+.control
+run
+
+setplot op1
+echo "=== V6 DC Operating Points ==="
+print v(v_hpf) v(v_bpf) v(diff_out) v(mwi_out) v(slow_avg) v(ng_out) v(rpeak_out)
+
+setplot ac1
+wrdata _v6_ac_hpf.txt v(v_hpf)
+wrdata _v6_ac_bpf.txt v(v_bpf)
+wrdata _v6_ac_diff.txt v(diff_out)
+
+quit
+.endc
+
+.end

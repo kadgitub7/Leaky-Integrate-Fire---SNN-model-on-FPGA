@@ -1,0 +1,1657 @@
+=== PAGE 1 ===
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) < 
+ 
+1
+  
+Abstract—An 
+energy-efficient 
+electrocardiogram 
+(ECG) 
+processor for real-time QRS detection is presented. The proposed 
+algorithm is based on the Pan-Tompkins algorithm and it is 
+implemented in the analog domain leveraging ultra-low power 
+analog 
+electronics 
+biased 
+in 
+subthreshold. 
+Operational 
+transconductance amplifiers with ~100 mV linear range are used 
+in almost all of the processing blocks, while squaring is performed 
+on current signals. Additionally, instead of adaptive thresholding, 
+a fixed-level thresholding is performed, thereby eliminating the 
+need for additional blocks such as memory and threshold update. 
+The processor is designed in 65 nm TSMC CMOS technology and 
+has a footprint of 0.078 mm2. When supplied by a 1 V supply, the 
+processor consumes 1.2 nW. Using the recordings in the MIT-BIH 
+database, the processor achieves an average QRS detection 
+sensitivity of 99.63% and positive predictivity of 99.47%. 
+ 
+Index Terms—physical computation, R-wave, real-time signal 
+processing, energy-efficient IC processor 
+ 
+I. REAL-TIME HEART-RATE MONITORING 
+LECTROCARDIOGRAM (ECG) is an important biopotential 
+carrying heart rate information, based on which 
+fundamental assessment of cardiovascular and autonomic 
+nervous system health can be made [1]. For instance, a problem 
+in heartbeat rhythm (i.e., arrhythmia) that can be an indicator of 
+changes in heart tissue and/or electrical signal flow across the 
+heart [2, 3] can be detected by monitoring ECG. Using ECG, 
+heart rate variability (HRV) can also be tracked. Abnormal 
+variations in HRV can be indicators of cardiac autonomic 
+dysfunction [4]. 
+ Performing 
+assessment 
+of 
+cardiovascular 
+health 
+or 
+autonomic regulation based on ECG collected over long periods 
+of time (e.g., hours [5]) could offer a more complete and 
+accurate assessment than those performed over limited time 
+periods: arrhythmia often occur as rare and short duration 
+events [1, 3, 6, 7], necessitating long-term monitoring over 
+ 
+This work is submitted on April 5, 2021. This work was supported in part 
+by the U.S. National Science Foundation under Grant 1916160 and in part by 
+the California State University Program for Education and Research in 
+Biotechnology. 
+C. B. Güngör is with the Department of Electrical and Computer 
+Engineering, University of California at San Diego, La Jolla, CA 92093 USA 
+and with the Department of Electrical and Computer Engineering, San Diego 
+State University, San Diego, CA, 92182 USA (e-mail: cgungor@ucsd.edu).  
+possibly days [5-8]. Furthermore, it is known that long-term 
+HRV monitoring could offer the depth of information for the 
+clinicians to better monitor the disease or titrate treatment [5-
+8]. 
+ Another important benefit of long-term heart rate monitoring 
+is that it can allow prediction of some devastating 
+cardiovascular disorders such as blood pressure disorder, 
+hypertension, coronary heart disease, and cardiomyopathy [9, 
+10]. In general, abnormalities in cardiac activity patterns have 
+been shown to enable such predictions to be made up to 3 hours 
+prior to the event [11-13]. To make such predictions, long term 
+ECG monitoring must be accompanied by real-time processing. 
+ The foremost step of extracting heart rate from ECG is 
+detecting the QRS wave, which is the most prominent feature 
+in ECG that represents the time frame during which large 
+ventricular muscles depolarize and the atrial muscles 
+repolarize. This time frame typically lasts between 80ms to 
+120ms [14]. 
+ Real time QRS detection in a form factor suited for long term 
+use in a small wearable/implantable device has several 
+algorithmic and system-level challenges: 
+ First, ECG suffers from several sources of artifacts including 
+from subject motion, poor electrode connections, and 50/60 Hz 
+interference [1, 8, 15, 16]. Several algorithms have been 
+proposed to accurately detect QRS features from noisy ECG in 
+real-time [10, 17, 18, 19]. Detection sensitivities up to 99.85% 
+were demonstrated using public datasets [10, 14, 18, 20]. 
+ Second, implementation of those real-time QRS detection 
+algorithms for long term and real-time heart rate monitoring 
+purposes can deteriorate the system power consumption. In 
+several approaches, ECG processing is outsourced to an 
+external processor. However, that approach increases the 
+system power through the communication block. Considering 
+an 10-bit acquisition at the Nyquist rate of 250 Hz bandlimited 
+ECG signal, data processing and/or communication blocks of 
+the system must convey the data at a rate of 512 kbps over hours 
+P. P. Mercier is with the Department of Electrical and Computer 
+Engineering, University of California at San Diego, La Jolla, CA 92093 USA 
+(e-mail: pmercier@ucsd.edu). 
+H. Töreyin is with the Electrical and Computer Engineering Department, 
+San Diego State University, San Diego, CA 92182 USA, (e-mail: 
+htoreyin@sdsu.edu). 
+A 1.2nW Analog Electrocardiogram Processor 
+Achieving a 99.63% QRS Complex Detection 
+Sensitivity 
+Cihan Berk Güngör, Student Member, IEEE, Patrick P. Mercier, Senior Member, IEEE,  
+and Hakan Töreyin, Member, IEEE 
+E
+
+
+=== PAGE 2 ===
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) < 
+ 
+2
+of operation, which would add an additional ~0.2 nJ/bit of 
+energy consumption [21], or an average power of 102.5 µW. In 
+a wearable ECG monitor, a total system power consumption in 
+the order of hundreds of µW is acceptable. On the other hand, 
+in an implantable ECG monitor, the available power to the 
+system is significantly smaller: The limited size of an 
+implantable ECG monitor reduces the available power to a few 
+hundreds of nW [22]. 
+The total power of an implantable monitor can be potentially 
+reduced by operating the radio to transmit only the 
+physiologically relevant information such as heartbeats, which 
+necessitates low-power on-chip QRS detection. It should be 
+noted that, in some long-term ECG monitoring systems, it is 
+critical to capture the full ECG waveform. Examples for such 
+systems include Reveal LINQ (Medtronic, Fridley, MN) [23] 
+or Confirm Rx (Abbott, Chicago, IL) [24]. Low-power QRS 
+detection capability can also improve the total power 
+consumption of those systems. A low-power QRS detection can 
+be integrated with a low-power arrhythmia detection block such 
+as in [37] to digitize and transmit the full ECG waveform only 
+during it is important to analyze the ECG features, such as 
+during arrhythmia events [25, 26]. An ECG sensor utilizing this 
+scheme of signal processing is illustrated in Fig. 1. With the 
+addition of low-power computation capability, the continuous 
+power consumption of the system can be reduced from (𝑃𝐴𝐹𝐸+
+𝑃𝐴𝐷𝐶+ 𝑃𝑅𝑎𝑑𝑖𝑜) to (𝑃𝐴𝐹𝐸+ 𝑃𝐿𝑃𝐶); where 𝑃𝐴𝐹𝐸, 𝑃𝐴𝐷𝐶, 𝑃𝑅𝑎𝑑𝑖𝑜, and 
+𝑃𝐿𝑃𝐶 are respectively the power consumption of the analog 
+front-end, ADC, radio, and low-power computation blocks. For 
+a 
+system-level 
+power 
+improvement, 𝑃𝐿𝑃𝐶 
+should 
+be 
+significantly smaller than 𝑃𝐴𝐷𝐶 and 𝑃𝑅𝑎𝑑𝑖𝑜. If 𝑃𝐿𝑃𝐶≪𝑃𝐴𝐹𝐸, the 
+system power consumption is limited by the power 
+consumption of the AFE. Example low-power AFEs for ECG 
+acquisition that consume nW-level power are presented in [22, 
+27, 28]. QRS detection power consumption is pushed down to 
+the order of nW in [14, 29]. It should be noted that, the 
+processing power in those studies exclude the digitization 
+power consumption, which could be as high as 5 μW [19, 30, 
+31, 32]. 
+A potential lightweight solution to the problem would be 
+processing ECG in the analog domain. For instance, in [33] and 
+[34], QRS detection is achieved by consuming 4.8 nW and 800 
+nW, respectively. In [37], a custom analog QRS detection 
+algorithm dissipating 126 nW was demonstrated on a field-
+programmable analog array (FPAA) [38]. Despite the 
+significant improvement in the power consumption, reported 
+QRS detection sensitivities in [33] (96.67%) and [38] (94.2%) 
+are low compared to digital algorithms, which can achieve 
+detection sensitivities as high as 99.8% [17]. This result can be 
+attributed to use of relatively simpler algorithms in analog [33, 
+34, 38] compared to digital algorithms [17, 35, 36]. 
+More recently, an analog QRS detection algorithm based on 
+the Pan-Tompkins (PT) algorithm was proposed [39]. Based on 
+circuit simulations, the proposed algorithm in [39] yields 
+98.98% of detection sensitivity and 0.5 nW of power 
+consumption. 
+In this paper, the analog algorithm in [39] is presented in 
+greater detail, along with the details and measurement results of 
+a new 65nm CMOS chip implementation. Unlike [39], where 
+results are obtained from simulations, actual measurements 
+from the chip implementation are presented for the first time in 
+this paper. Furthermore, the sub-block characterization of the 
+processor is presented in greater detail with measurements. 
+Additionally, the processor is integrated with a discrete ECG 
+amplifier 
+for 
+proof-of-concept 
+real-time 
+measurement 
+validation on a healthy human subject. 
+ The rest of the paper is organized as follows. In Section II, 
+an overview of the QRS detection algorithms and the original 
+Pan-Tompkins algorithm, which the proposed processor is 
+based on, are presented. In Section III, the algorithm is 
+presented with physical implementation details. Measurement 
+ 
+Fig. 1. Low-power computation introduced to a low power-budget ECG 
+sensor system can improve the total system power by providing gating to 
+power-hungry components of the system. 
+TABLE I 
+QRS DETECTION ALGORITHMS 
+Algorithm / 
+Domain 
+ 
+Type / 
+Technology 
+Performance 
+Power 
+Se 
+(%) 
+Pp 
+(%) 
+WT 
+Digital 
+ 
+[17] 
+[41] 
+[43] 
+[31] 
+[36] 
+[42] 
+ASIC / 180nm 
+ASIC / 180nm 
+ASIC / 65nm  
+ASIC / 350nm  
+ASIC / 180nm 
+ASIC / 40nm 
+99.8 
+99.6 
+99.72 
+99.31 
+99.29 
+99.37 
+99.86 
+99.77 
+99.49 
+99.7 
+N/A 
+99.86 
+29 μW 
+642 nW 
+N/A 
+830 nW 
+457 nW 
+1.98 μW  
+PT /  
+PT-based 
+Digital 
+ 
+[35] 
+  
+[10] 
+[20] 
+[30] 
+[45] 
+μProcessor 
+ASIC / 65nm 
+ASIC / 130nm 
+ASIC / 65nm  
+FPGA 
+99.56 
+99.83 
+99.85 
+99.82 
+99.54 
+99.76 
+98.65 
+99.93 
+99.71 
+99.73 
+N/A 
+2.78 μW 
+3.84 μW 
+1.5 μW  
+N/A 
+A-CLT 
+Digital 
+[14] 
+[29]  
+[47] 
+ASIC / 65nm  
+ASIC / 65nm 
+ASIC / 65nm 
+99.3 
+99.37 
+98.5  
+99.38 
+99.38 
+98.2  
+6.5 nW 
+75 nW 
+642 nW 
+Filter bank 
+Digital 
+[18] 
+ASIC / 65nm 
+N/A 
+N/A 
+0.4 μW 
+Band power 
+Digital 
+[19] 
+μProcessor 
+98.8 
+99.8 
+30 μW  
+Derivation 
+Digital 
+[40] 
+μProcessor 
+~98 
+~99 
+765 μW 
+LC-ADC 
+Digital 
+[46] 
+ASIC / 180nm 
+97 
+99.4 
+13.38 μW  
+Analog 
+[33] 
+180nm  
+N/A 
+N/A 
+4.8 nW 
+Analog + 
+Digital 
+[36] 
+ASIC / 180nm 
+N/A 
+N/A 
+800 nW 
+
+
+=== PAGE 3 ===
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) < 
+ 
+3
+results in Section IV are followed by a discussion on the 
+measurements and potential future improvements in Section V. 
+The paper is concluded in Section VI. 
+II. QRS DETECTION ALGORITHMS AND THE PAN-TOMPKINS 
+ALGORITHM 
+A QRS detection algorithm needs to be robust against noise 
+and interference. Most QRS detection algorithms improve SNR 
+by pre-processing to suppress noise and emphasize the distinct 
+QRS features. Lastly, different thresholding strategies that 
+maximize the detection accuracy are followed. 
+A summary of the performance of different processing 
+approaches are presented in Table I. In general, noise 
+suppression is performed by filtering. Several algorithms use 
+wavelet transform to enhance QRS features [17, 31, 32, 33, 36, 
+41, 42]. In [18], a filter bank is used to enhance QRS by 
+emphasizing its distinct features. Alternatively, band power 
+[19] and derivative-based [40] algorithms can be used for QRS 
+enhancement. In [14, 29, 47], pre-processing and QRS 
+enhancement are merged into a single step, namely curve length 
+transformation. 
+Another family of algorithms is based on the Pan-Tompkins 
+algorithm [35], where high frequency and short-duration 
+characteristics of QRS waves are enhanced through low-
+complexity algorithm steps such as differentiation, squaring, 
+and moving window integration. Because of its high QRS 
+detection performances with detection sensitivities as high as 
+99.85% [20] without potentially compromising algorithm 
+complexity, the proposed processor is designed based on the 
+original Pan-Tompkins (PT) algorithm. 
+In the original PT algorithm, noise suppression is performed 
+by a 2nd order band-pass-filter. The filtered signal is first 
+differentiated to emphasize the high slopes of the QRS features. 
+The output is squared to: (i) further enhance the signal 
+amplitude at the QRS regions relative to the other portions; and 
+(ii) convert the derivative into an all positive signal. Lastly, a 
+moving window integrator with a window length of ~150 ms 
+emphasizes the QRS features by leveraging their short duration 
+characteristics. The output is then fed to a thresholding stage, 
+where two adaptive thresholds are used to increase the detection 
+performance.  
+With the goals of minimizing power consumption and design 
+complexity without compromising real-time QRS detection 
+accuracy, several attributes of the original PT algorithm are 
+modified in the proposed processor, which are detailed in the 
+following section. 
+III. ANALOG IMPLEMENTATION OF A PT-BASED ECG 
+PROCESSOR 
+A functional block diagram of the proposed processor is 
+presented in Fig. 2. The primary functional difference of the 
+proposed algorithm from the PT algorithm is in terms of the 
+thresholding. Instead of dual- and adaptive-thresholding in the 
+PT algorithm, a hard threshold is used to eliminate the need for 
+memory and resources for supporting electronics to regularly 
+update the threshold. 
+For energy efficiency and minimized gate leakage in 65nm 
+CMOS; standard techniques of utilizing CMOS subthreshold 
+and high-Vt devices, are utilized, respectively. Measurements 
+of individual blocks were conducted using a B2912A 
+sourcemeter (Keysight Technologies, Santa Rosa, CA), an SRS 
+SR785 spectrum analyzer (Stanford Research Systems, 
+Sunnyvale, CA), and an MSOX3024T oscilloscope (Keysight 
+Technologies, Santa Rosa, CA). For precise current 
+measurements, the chip is connected to the sourcemeter using 
+N1294A-001 banana-triax adapters. All bias voltages were 
+supplied externally from a multi-function instrument, Analog 
+Discovery 2 (Digilent, Pullman, WA). 
+A. Operational transconductance amplifier (OTA) 
+ Operational transconductance amplifiers (OTAs) are used as 
+the transconductance (Gm) element in all blocks of the 
+processor except the squaring block. A 13-transistor PMOS-
+input and high output resistance OTA is designed, whose 
+schematic is shown in Fig. 3. For a bias current of 10 pA, input 
+ 
+Fig. 2. Functional block diagram of the proposed processor. 
+ 
+Fig. 3. A high output-impedance OTA is designed as the transconductance 
+element used in the processor. 
+
+
+=== PAGE 4 ===
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) < 
+ 
+4
+linear range and output resistances are measured as ~100 mV 
+and 5.6 𝑇Ω, respectively (Fig. 4). 
+B. Band-Pass-Filtering 
+ A band-pass filter (BPF) is designed to remove the baseline 
+drift and suppress high-frequency noise on the raw ECG signal. 
+Instead of implementing a high-order filter as employed in the 
+original PT algorithm, which would consume significant power 
+overhead, a second-order BPF is instead designed. The filter is 
+implemented as a continuous-time Gm-C element, power 
+consumption of which decreases with decreasing cut-off 
+frequency, and therefore is attractive for filtering the small 
+bandwidth ECG signals. The design is presented in Fig. 5, 
+where 𝐶1 = 𝐶2 = 10 𝑝𝐹. By adjusting the OTA bias currents, 
+the transconductances were set to give a passband of [1-110] 
+Hz (Fig. 5). It should be noted that, the processor specifically 
+targets battery-operated ECG sensor systems, which do not 
+suffer from high frequency line noise. Accordingly, the BPF is 
+designed to pass the full bandwidth of ECG. 
+C. Differentiator 
+The output of the band-pass filter is subsequently 
+differentiated to emphasize the QRS complex, as it tends to 
+have a large slope relative to the rest of the ECG’s morphology. 
+Unlike the original digital implementation where numerical 
+differentiation approximations are made, differentiation in the 
+proposed processor is achieved naturally by leveraging the I-V 
+relationship of a capacitor. Here, a 1st order high-pass filter with 
+a cut-off frequency of 152 Hz was designed (Fig. 6) to obtain 
+the time-derivative of the voltage input as the current output: 
+𝐼𝑑𝑖𝑓𝑓(𝑠)
+𝑉𝑖𝑛(𝑠) =
+𝑠𝐶3
+1 + 𝑠𝜏,                              (2) 
+where 𝜏=
+𝐶3
+𝐺𝑚3. Conversion of the signal into current is 
+particularly desired as the following stage performs squaring on 
+current signals. The output current, 𝐼𝑑𝑖𝑓𝑓, is collected by 
+copying the output current of the OTA using cascaded current 
+mirrors (Fig. 6). 
+D. Squaring 
+The differentiated signal, 𝐼𝑑𝑖𝑓𝑓, is squared to further enhance 
+the large amplitude QRS features with respect to shorter 
+features such as P and T waves and obtain a positive signal. 
+Two translinear loops are designed to square 𝐼𝑑𝑖𝑓𝑓. KVL over 
+the stacked devices in subthreshold region with exponential I-
+V relationships results in suppression of large-signal 
+nonlinearities, thereby allowing current squaring over a large 
+input dynamic range. Each loop is dedicated for squaring either 
+a positive or negative 𝐼𝑑𝑖𝑓𝑓. Current steering is performed by an 
+inverter-controlled class-B stage. The squaring circuit has the 
+following input-output relationship: 
+𝐼𝑜𝑢𝑡=
+{
+ 
+ 
+ 
+ 
+𝐼𝑖𝑛
+𝜅𝑛+1
+𝐼𝐷𝑁4
+𝜅𝑛
+−𝐼𝐷𝑠𝑢𝑏𝑠 , 𝐼𝑖𝑛< 0
+                      0 , 𝐼𝑖𝑛= 0
+𝐼𝑖𝑛
+𝜅𝑝+1
+𝐼𝑆𝑃4
+𝜅𝑝
+−𝐼𝐷𝑠𝑢𝑏𝑠 , 𝐼𝑖𝑛> 0
+, 
+               (2) 
+where 𝜅𝑖 is the capacitive ratio of depletion and oxide 
+ 
+Fig. 4. OTA measurements. (a) 5% error linear range is measured as ~100 
+mV. (b) The output resistance is measured as 5.6 TΩ. 
+ 
+Fig. 5. A second-order band-pass filter is implemented as a Gm-C filter. 
+(a) Schematics. (b) Transfer function. 
+ 
+Fig. 6. Differentiator (a) schematics and (b) measurements from a 2 Hz 
+square input. 
+
+
+=== PAGE 5 ===
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) < 
+ 
+5
+capacitances in subthreshold regime, 𝜅𝑖=
+𝐶𝑜𝑥,𝑖
+𝐶𝑜𝑥,𝑖+𝐶𝑑𝑒𝑝,𝑖, and 
+𝐼𝐷𝑠𝑢𝑏𝑠 is a subtracting current controlled by 𝑉𝑠𝑢𝑏𝑠 to remove dc 
+offset on the output current. The outputs for negative and 
+positive triangular currents are respectively presented in Fig. 
+7(b) and Fig. 7(c).  
+E. Moving window integration 
+The final QRS enhancement step of the processor leverages 
+the distinct width (~100 ms) of the QRS waveform. Notably, 
+QRS width shows fluctuations across recordings. In particular, 
+QRS of irregular heartbeats are observed to have shorter widths. 
+Therefore, the window averaging filter is designed to have a 
+window size of ~80 ms. The filter is implemented as a current-
+input voltage-output leaky Gm-C integrator (Fig. 8) with a 
+transfer function: 
+𝑉𝑖𝑛𝑡(𝑠)
+𝐼𝑖𝑛(𝑠) =
+1
+1 + 𝑠𝜏,                              (3) 
+where 𝜏= 𝐶4/𝐺𝑚4 and 𝐶4 = 0.6 𝑝𝐹. For a current pulse input 
+with a pulse width of 100 ms, the circuit output when 𝐺𝑚4 =
+32.8 𝑝𝑆 to obtain a window length of 80 ms and a digital 
+implementation are shown in Fig. 8. Tuning on window length 
+can be achieved by changing bias voltage of 𝐺𝑚4 and it can be 
+tuned over process variations. By varying the 𝐺𝑚4 between 
+32.8 𝑝𝑆 and 377 𝑝𝑆, the window length can be changed 
+between 80 ms and 100 ms (Fig. 8). 
+F. Thresholding 
+The enhanced QRS features are detected by a comparator 
+using a constant threshold value of 100 mV. The comparator is 
+implemented by using an OTA in open loop. 
+IV. PHYSICAL IMPLEMENTATION AND ECG MEASUREMENTS 
+The processor is implemented in TSMC 65nm CMOS 
+technology. The filter; the signal processing chain consisting of 
+the differentiator, squaring, and moving window integrator; and 
+thresholding are implemented as three blocks connected off-
+chip. The total area of the blocks is 0.078 mm2 (Fig. 9). The 
+chip operates with a 1 V single supply and consumes 1.2 nW. 
+A. Measurement setup 
+The processor is evaluated using the recordings in the MIT-
+BIH database [38] as well as real-time measurements from a 
+healthy subject with no known cardiovascular health problems. 
+The real-time measurement study was approved by the San 
+Diego State University Institutional Review Board (IRB). 
+The MIT-BIH database recordings are fed to the processor 
+using a multi-function instrument Analog Discovery 2 
+(Digilent, Pullman, WA). Specifically, one of the 14-bit 
+ 
+Fig. 7. Circuitry of the squaring stage and response of it to negative and 
+positive input currents. (a) Schematic of the squaring stage. (b) Response 
+of the squaring stage to negative input currents. 𝑖𝑛𝑝𝑢𝑡2 is calculated with 
+Matlab for illustration. (c) Response of the squaring stage to positive input 
+currents. 𝑖𝑛𝑝𝑢𝑡2 is calculated with Matlab for illustration. 
+ 
+Fig. 8. Moving window integrator. (a) Schematics. (b) Output for a square 
+input where the black line is the digital implementation of the moving 
+window integration in Matlab with the same window length as the circuit 
+has.v 
+ 
+ 
+Fig. 9. Die photo 
+
+
+=== PAGE 6 ===
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) < 
+ 
+6
+Arbitrary Waveform Generator (AWG) channels of the 
+instrument is used to provide the recordings. Additional Analog 
+Discovery 2 instruments are used to provide a total of eight 
+unique bias voltages to the processor. The same equipment 
+described in Section III are used for the measurements. The 
+outputs of the moving window integration and the thresholding 
+blocks are acquired to a PC at a rate of 2 kHz using an MP 160 
+data acquisition system (Biopac Systems Inc., Goleta, CA) and 
+replotted on MATLAB for visualization purposes. The 
+measurement setup is shown in Fig. 10.  
+For the real-time ECG measurements, the ECG signal is 
+captured using an AD8232 (Analog Devices, Cambridge, MA) 
+ECG analog front-end that utilizes an instrumentation amplifier 
+(IA) with a 40 dB gain and a typical common-mode rejection 
+ratio (CMRR) of CMRR=80 dB. ECG is captured via standard 
+lead 1 electrode configuration with ~30 cm distance between 
+the electrodes. The subject is actively driven-right-leg grounded 
+using the AD8232 on-chip common-mode amplifier having a 
+gain of 26 dB. The IA output is interfaced with the proposed 
+processor through a discrete signal conditioning stage 
+introducing a gain of 40 V/V, and an output dc level of 0 V. 
+Two signals; the IA output and the moving window integrator 
+output, 𝑉𝑖𝑛𝑡; are digitized using the MP160 data acquisition 
+instrument at a rate of 2 kHz for visualization purposes. The 
+block-level circuit schematics and the measurement setup photo 
+are presented in Fig. 11. First, a 30-minute ECG is captured 
+from the subject when standing still. Then, to investigate the 
+robustness of the processor against movement artifacts, 
+measurements were collected when the subject (i) performs sit-
+to-stand for one minute, (ii) performs side stretching for one 
+minute, (iii) steps forward/backward for two minutes, and (iv) 
+steps in place for two minutes. 
+B. Exemplary ECG waveforms from the signal processing 
+chain 
+Measurements along the processing chain corresponding to a 
+7 s portion of the recording 100 of MIT-BIH dataset are 
+presented in Fig. 12. Ten seconds of exemplary output 
+waveforms from the moving window integrator output for five 
+ECG recordings; 108, 114, 117, 201, 203; are presented in Fig. 
+13. The real-time recordings are presented in Fig. 14. Fig. 14 
+shows; the IA output, the QRS-enhanced signals, 𝑉𝑖𝑛𝑡, and the 
+detected QRS locations. 
+C. QRS detection performance 
+The QRS-detection performance of the processor is assessed 
+using sensitivity and positive predictivity metrics described as 
+below: 
+𝑆𝑒=
+𝑇𝑃
+𝑇𝑃+ 𝐹𝑁, 
+(4) 
++𝑃=
+𝑇𝑃
+𝑇𝑃+ 𝐹𝑃, 
+where TP, FN, and FP are respectively the numbers of true 
+positive, false negative, and false positive detections. The 
+ 
+Fig. 10. Measurement setup for measurements from the MIT-BIH 
+database. 
+ 
+Fig. 11. Measurements from one subject are performed to demonstrate 
+proof-of-concept real-time ECG acquisition and processing. (a) Real-time 
+measurement circuit block diagram. The output of the ECG sensor, 
+AD8232, is amplified and fed to the processor. (b) Real-time measurement 
+setup for real-time measurements shows the AD8232 sensor, amplifier, the 
+processor, and the systems used for external biasing and data acquisition. 
+The electrodes are configured to perform Lead 1 ECG monitoring. 
+ 
+Fig. 12. Waveforms from the processing chain corresponding to 7s portion 
+of the recording 100.  
+
+
+=== PAGE 7 ===
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) < 
+ 
+7
+results are presented in Table II. The average sensitivity and 
+positive prediction values for the database are Se= 99.63% and 
++P= 99.47%. For the real-time measurements, the ground truth 
+QRS locations are identified as the QRS-waves determined 
+from the digital implementation of the Pan-Tompkins 
+algorithm. For the 30-minutes measurement when the subject is 
+standing still, stepping forward/backward, and stepping in 
+place; the proposed processor achieved 100% for both Se and 
++P. During sit-to-stand, Se and +P values are 100% and 
+97.67%, respectively; and during side-stretching Se=99.13% 
+and +P=100%. 
+V. DISCUSSION AND FUTURE WORK 
+The proposed processor is compared with the state-of-the-art 
+low power QRS detectors in Table III. The proposed processor 
+achieves the best power performance with average Se and +P 
+values comparable to the digital PT-based implementations. 
+The proposed processor achieves Se=99.63%, as opposed to 
+Se=99.85% in [20]. Two common reasons for false negatives 
+are related to low-amplitude QRS waveforms (Fig. 15(a)) and 
+QRS waveforms in only negative direction (Fig. 15(b)). The 
+first can be associated with the use of single threshold. The 
+second can be associated with the inaccuracy in negative 
+squaring and can be potentially fixed by doing fine tuning on 
+the 𝑉𝑠𝑞,𝑏1. 
+To objectively investigate the consequence of not using an 
+adaptive thresholding on the performance, detection accuracies 
+obtained using the hard threshold of 0.1 V are compared with 
+those obtained when the threshold is adaptively changed based 
+on the threshold-update rule in the original Pan Tompkins 
+algorithm [48]. Briefly, it uses running average of noise and 
+QRS wave amplitudes to adaptively adjust the threshold level. 
+This comparison is performed digitally in MATLAB on 33 
+MIT-BIH recordings and all the real-time collected ECG 
+signals. Based on the results, the average sensitivity values of 
+adaptive threshold levels are obtained as 99.94 for 33 
+recordings in the database. For the same recordings, hard 
+thresholding results in an average Se of 99.89%.  For the real-
+time recordings, an average sensitivity of 99.82% is obtained 
+for both hard and adaptive threshold cases. Although using an 
+adaptive threshold slightly improves the average Se (0.05% for 
+the 33 recordings in the MIT-BIH dataset), the power 
+consumption added by the circuit to store the threshold value 
+and the adaptation circuitry would potentially be significantly 
+greater than the power consumption of the processor only. In 
+TABLE II 
+PERFORMANCE EVALUATION OF THE PROPOSED ECG PROCESSOR 
+ECG 
+record # 
+Total # 
+of Beats 
+Se (%) 
++P (%) 
+DER 
+Acc (%) 
+100 
+2273 
+100 
+100 
+0 
+100 
+101 
+1865 
+99.94 
+99.94 
+0.1 
+99.9 
+102 
+2187 
+100 
+100 
+0 
+100 
+103 
+2084 
+100 
+100 
+0 
+100 
+104 
+2229 
+100 
+100 
+0 
+100 
+105 
+2572 
+99.92 
+99.73 
+0.31 
+99.7 
+106 
+2027 
+99.55 
+97.62 
+2.8 
+97.2 
+107 
+2137 
+100 
+100 
+0 
+100 
+108 
+1774 
+99.4363 
+99.1568 
+1.41 
+98.6 
+109 
+2532 
+100 
+100 
+0 
+100 
+111 
+2124 
+99.95 
+100 
+0.047 
+99.952 
+112 
+2539 
+100 
+100 
+0 
+100 
+113 
+1795 
+100 
+99.94 
+0 
+100 
+114 
+1879 
+99.89 
+99.05 
+1.065 
+98.95 
+115 
+1953 
+100 
+100 
+0 
+100 
+116 
+2412 
+99.75 
+99.91 
+0.33 
+99.67 
+117 
+1535 
+99.22 
+99.6 
+1.18 
+98.83 
+118 
+2288 
+99.95 
+99.95 
+0.087 
+99.91 
+119 
+1987 
+99.04 
+97.86 
+3.098 
+96.995 
+121 
+1863 
+99.94 
+99.94 
+0.1 
+99.89 
+122 
+2476 
+100 
+100 
+0 
+100 
+123 
+1518 
+100 
+100 
+0 
+100 
+124 
+1619 
+99.63 
+99.69 
+0.68 
+99.32 
+200 
+2601 
+100 
+99.92 
+0.076 
+99.92 
+201 
+1963 
+96.89 
+95.14 
+8.3 
+92.33 
+202 
+2136 
+99.44 
+99.34 
+1.224 
+98.79 
+203 
+2980 
+99.79 
+99.83 
+0.369 
+99.63 
+205 
+2657 
+100 
+100 
+0 
+100 
+207 
+1860 
+94.4 
+93.95 
+12.357 
+89 
+208 
+2955 
+99.66 
+99.66 
+0.679 
+99.32 
+209 
+3005 
+100 
+100 
+0 
+100 
+210 
+2650 
+99.88 
+99.84 
+0.2644 
+99.74 
+212 
+2748 
+100 
+100 
+0 
+100 
+213 
+3251 
+100 
+100 
+0 
+100 
+214 
+2262 
+99.95 
+99.6 
+0.442 
+99.56 
+215 
+3363 
+99.82 
+99.85 
+0.327 
+99.67 
+217 
+2208 
+99.95 
+100 
+0.045 
+99.955 
+219 
+2154 
+98.84 
+98.43 
+2.77 
+97.3 
+220 
+2048 
+100 
+100 
+0 
+100 
+221 
+2427 
+99.54 
+99.42 
+1.034 
+98.975 
+222 
+2483 
+100 
+99.52 
+0.483 
+99.52 
+223 
+2605 
+99.77 
+99.8 
+0.423 
+99.58 
+228 
+2053 
+99.46 
+99.27 
+1.273 
+98.74 
+230 
+2256 
+100 
+100 
+0 
+100 
+231 
+1573 
+99.17 
+98.73 
+2.11 
+97.93 
+232 
+1780 
+100 
+99.88 
+0.112 
+99.88 
+233 
+3079 
+99.87 
+100 
+0.13 
+99.87 
+234 
+2753 
+100 
+100 
+0 
+100 
+Overall 
+109518 
+99.63 
+99.47 
+0.9 
+99.13 
+ 
+Fig. 13. Sample moving window integrator outputs from recordings 108, 
+114, 117, 201, and 203. 
+
+
+=== PAGE 8 ===
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) < 
+ 
+8
+fact, a low-power adaptive threshold update implementation for 
+QRS detection in [49], where a floating-gate MOS device is 
+used as a non-volatile analog memory element to store the 
+threshold, consumes more than an order of magnitude greater 
+power than the proposed processor. Investigation of further 
+adaptive thresholding circuitry with better power performance 
+is left as a future work. Additionally, real-time ECG monitoring 
+is demonstrated in select movements in this proof-of-concept 
+real-time ECG monitoring demonstration of the proposed 
+processor. It is anticipated that, intense activities such as 
+running and jumping would deteriorate the ECG more than the 
+activities presented in this paper. On the other hand, the 
+processor targets implantable/injectable ECG monitors, where 
+disturbance of motion artifact is less compared to wearable 
+ 
+Fig. 14. Real time recordings. (a) 30 minutes of recording when the subject is standing still. Short samples from the recordings during (b) sit-to-stand, (c) side-
+stretching, (d) stepping forward/backward, and (e) stepping in place. 
+
+
+=== PAGE 9 ===
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) < 
+ 
+9
+systems. We leave the assessment of the proposed processor on 
+larger populations performing a wide range of activities as a 
+future study. 
+The proposed processor achieves +P=99.47%, as opposed to 
++P=99.93% in [20]. Two common reason for false positives are 
+tall T waveforms (Fig. 16(a)) and ringing in the signal (Fig. 
+16(b)). It is anticipated that, widening the window size of the 
+MWA could potentially reduce the false positives. Moreover, 
+ringing in the signal (Fig. 16(b)) can be potentially filtered out 
+by a higher order BPF, which would reduce the false positives. 
+Notably, the proposed processor achieves those detection 
+performance values by dissipating less than three orders of 
+magnitude power than the digital PT implementation in [20]. In 
+fact, the proposed processor achieves the best power 
+performance compared to all low-power QRS detector 
+implementations in Table III. Notably, compared to [14, 36] 
+and [10, 14], the proposed processor achieves better average Se 
+and +P, respectively. 
+It is worth noting that the detection performance of the 
+proposed processor is expected to depend on the amplitude of 
+the ECG input and thus the gain of the analog front-end stage: 
+For small input signals, the moving window integrator output 
+will not create peaks that are sufficiently tall to be detected. On 
+the other hand, the noisy output from an ECG front-end 
+amplifier with poor CMRR would increase the number of FP. 
+The dependence is investigated on three recordings from the 
+MIT-BIH database; recording numbers 100, 221, and 207; 
+which respectively exemplify low-, average-, and high-noise 
+recordings. Specifically, the Se and +P when the amplitudes of 
+these recordings are varied between 50 mV and 1V at a step size 
+of 50 mV, are extracted (Fig. 17). Based on these results, 
+keeping the input signal amplitude, 𝑉𝑖𝑛,𝑝𝑝 greater than 200 mV 
+maximizes Se, which also maximizes the Se of the recordings 
+#100 and #221. However, in recording #207, 𝑉𝑖𝑛,𝑝𝑝>
+350 𝑚𝑉𝑝𝑝 increases the false positives and thus decreases the 
++P. Based on these results, an optimum input ECG amplitude 
+range for the processor is 200 𝑚𝑉𝑝𝑝< 𝑉𝑖𝑛,𝑝𝑝< 350 𝑚𝑉𝑝𝑝. In 
+the future, an automatic gain control block can be added before 
+the processor to ensure that the input dynamic range 
+requirement is satisfied. 
+The proposed processor demonstrates QRS detection with 
+negligible power consumption compared to analog front-end 
+electronics such as in [19, 30, 32]. Accordingly, the processor 
+could serve as an edge processing solution in cardiac monitor 
+nodes of the next-generation body-sensor networks. Notably, 
+several treatment systems such as pacemakers [50, 51] and 
+closed-loop vagus nerve stimulation (VNS) systems use cardiac 
+rhythm as feedback [52, 53, 54]. The proposed processor could 
+potentially extend the battery life of a pacemaker by reducing 
+the power consumption of the on-site heart rate detector. In a 
+closed-loop VNS, HR [52] and HRV [53] are among the 
+feedback parameters that control the stimulus. The close-loop 
+control of an implantable VNS [54] could be efficiently 
+performed by an ECG monitor utilizing the proposed processor. 
+In that scenario, the transmitter of the cardiac monitor could 
+wake up only every heartbeat to send a digital pulse directly to 
+ 
+Fig. 15. Example of false negatives. (a) Low amplitude QRS waveforms. 
+(b) QRS waveform in only negative direction. 
+ 
+Fig. 16. Example of false positives. (a) Tall T waveforms. (b) Ringing in 
+the ECG signal. 
+Fig. 17. Dependence of detection performance on input signal amplitude 
+for recording numbers 100, 221, and 207. (a) Sensitivity (Se) variation. (b) 
+Positive predictivity (+P) performance. 
+TABLE III 
+STATE-OF-THE-ART COMPARISON WITH ENERGY-EFFICIENT QRS 
+DETECTORS 
+ 
+Algorithm 
+/ 
+Domain 
+Type / 
+Technology 
+Performance 
+Power 
+Se 
+(%) 
+Pp 
+(%) 
+This 
+work 
+PT-based / 
+Analog 
+ASIC / 
+65nm 
+99.63 
+99.47 
+1.2 nW 
+[36] 
+QSWT 
+Digital 
+ASIC / 
+180nm 
+99.29 
+N/A 
+457 nW 
+[10] 
+PT-based 
+Digital 
+ASIC / 
+65nm 
+99.83 
+98.65 
+2.78 μW 
+[20] 
+PT-based 
+Digital 
+ASIC / 
+130nm 
+99.85 
+99.93 
+3.84 μW 
+[30] 
+PT-based 
+Digital 
+ASIC / 
+65nm  
+99.82 
+99.71 
+1.5 μW 
+(Including 
+SPI) 
+[18] 
+Filter bank 
+Digital 
+ASIC / 
+65nm 
+N/A 
+N/A 
+0.4 μW 
+[14] 
+A-CLT 
+Digital 
+ASIC / 
+65nm  
+99.3 
+99.38 
+6.5 nW 
+(Simulated) 
+[33] 
+Analog 
+180nm  
+N/A 
+N/A 
+4.8 nW* 
+[34] 
+Analog + 
+Digital 
+ASIC / 
+180nm 
+N/A 
+N/A 
+800 nW 
+(Excluding 
+digital) 
+* For a direct comparison, only the processor blocks of the system are 
+considered. 
+
+
+=== PAGE 10 ===
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) < 
+ 
+10 
+the VNS node.  
+It should be noted that, the total power consumption of 1.2 
+nW excludes that of bias generation circuitry. In a fully 
+functional ECG sensor node with analog front-end, signal 
+processing, and data transmission; usually a single reference 
+block provides the required bias currents/voltages to different 
+circuitry. However, to approach a more realistic total power 
+consumption value, a bias circuit is designed and simulated 
+(Fig. 18). The reference circuit is based on the principle of self-
+regulated push-pull voltage reference generator [55] and it 
+generates eight voltages ranging between 0.1 to 0.9V (𝑉𝑠𝑞,𝑏1 =
+150 𝑚𝑉, 
+𝑉𝑠𝑢𝑏𝑠= 𝑉𝑟𝑒𝑓= 250 𝑚𝑉, 
+𝑉𝑏,𝐺𝑚3 = 300 𝑚𝑉, 
+𝑉𝑐𝑎𝑠𝑐,𝑛= 425 𝑚𝑉, 𝑉𝑐𝑎𝑠𝑐,𝑝= 𝑉𝑏,𝐺𝑚1,2,4,5 = 700 𝑚𝑉, 𝑉𝑠𝑞,𝑏2 =
+900 𝑚𝑉). The sizing of each transistor in bias circuity are given 
+in Table IV. The simulated power consumption of the bias 
+circuit 10.6 pW. Including the simulated power consumption of 
+the bias circuit, the total power consumption of the proposed 
+processor is 1.21 nW.  
+The future works include integration of the proposed 
+processor with an on-chip bias, power management, and an 
+ECG front-end circuitry towards designing a fully-functional 
+ultra-low power ECG sensor node. Such a system could serve 
+as an alternative to battery operated digital systems such as 
+smartwatches and band-aids such as Zio patch [56] and Kardia 
+Band [57]; and demonstrate its potential in long-term 
+implantable cardiac monitoring applications. 
+VI. CONCLUSION 
+An ultra-low power QRS detection processor based on the 
+Pan-Tompkins (PT) algorithm is presented. The processor is 
+designed to implement the core QRS enhancement functions of 
+the PT algorithm by operating the devices in subthreshold 
+region and representing the signal as current and voltages in an 
+alternating fashion to achieve design simplicity and large 
+dynamic range processing. Implemented in a 65nm CMOS 
+technology, the processor achieves 1.2 nW of power 
+consumption when supplied by a 1V supply and outperforms 
+the state-of-the-art processor in power consumption. The 
+processor achieves QRS detection performance comparable to 
+other low-power PT implementations. 
+REFERENCES 
+ 
+[1] A. Burguera, "Fast QRS Detection and ECG Compression Based on 
+Signal Structural Analysis," in IEEE Journal of Biomedical and Health 
+Informatics, vol. 23, no. 1, pp. 123-131, Jan. 2019, doi: 
+10.1109/JBHI.2018.2792404. 
+[2] R. He et al., "Automatic detection of QRS complexes using dual channels 
+based on U-Net and bidirectional long short-term memory," in IEEE 
+Journal 
+of 
+Biomedical 
+and 
+Health 
+Informatics, 
+doi: 
+10.1109/JBHI.2020.3018563. 
+[3] K. -R. Lee et al., "A 1.02-μW STT-MRAM-Based DNN ECG Arrhythmia 
+Monitoring SoC With Leakage-Based Delay MAC Unit," in IEEE Solid-
+State 
+Circuits 
+Letters, 
+vol. 
+3, 
+pp. 
+390-393, 
+2020, 
+doi: 
+10.1109/LSSC.2020.3024622. 
+[4] M. V. Kamath et al., "Time-frequency analysis of heart rate variability 
+signals in patients with autonomic dysfunction," in Proceedings of Third 
+International Symposium on Time-Frequency and Time-Scale Analysis 
+(TFTS-96), 
+Paris, 
+France, 
+1996, 
+pp. 
+373-376, 
+doi: 
+10.1109/TFSA.1996.550070. 
+[5] A. Page, T. Soyata, J. -P. Couderc and M. Aktas, "An Open Source ECG 
+Clock Generator for Visualization of Long-Term Cardiac Monitoring 
+Data," in IEEE Access, vol. 3, pp. 2704-2714, 2015, doi: 
+10.1109/ACCESS.2015.2509426. 
+[6] N. Wang, J. Zhou, G. Dai, J. Huang and Y. Xie, "Energy-Efficient 
+Intelligent ECG Monitoring for Wearable Devices," in IEEE Transactions 
+on Biomedical Circuits and Systems, vol. 13, no. 5, pp. 1112-1121, Oct. 
+2019, doi: 10.1109/TBCAS.2019.2930215. 
+[7] J. M. Lillo-Castellano et al., "Symmetrical Compression Distance for 
+Arrhythmia Discrimination in Cloud-Based Big-Data Services," in IEEE 
+Journal of Biomedical and Health Informatics, vol. 19, no. 4, pp. 1253-
+1263, July 2015, doi: 10.1109/JBHI.2015.2412175. 
+[8] W. Sun, N. Zeng and Y. He, "Morphological Arrhythmia Automated 
+Diagnosis Method Using Gray-Level Co-Occurrence Matrix Enhanced 
+Convolutional Neural Network," in IEEE Access, vol. 7, pp. 67123-
+67129, 2019, doi: 10.1109/ACCESS.2019.2918361. 
+[9] Shabaan, M., Arshid, K., Yaqub, M. et al., “Survey: smartphone-based 
+assessment of cardiovascular diseases using ECG and PPG analysis,” in 
+BMC Med Inform Decis Mak, vol. 20, pp. 177, 2020, doi: 
+https://doi.org/10.1186/s12911-020-01199-7. 
+[10] N. Bayasi, T. Tekeste, H. Saleh, B. Mohammad, A. Khandoker and M. 
+Ismail, "Low-Power ECG-Based Processor for Predicting Ventricular 
+Arrhythmia," in IEEE Transactions on Very Large Scale Integration 
+(VLSI) Systems, vol. 24, no. 5, pp. 1962-1974, May 2016, doi: 
+10.1109/TVLSI.2015.2475119. 
+[11] Amezquita-Sanchez, J.P., Valtierra-Rodriguez, M., Adeli, H. et al., “A 
+Novel Wavelet Transform-Homogeneity Model for Sudden Cardiac 
+Death Prediction Using ECG Signals,” in J Med Syst, vol. 42, pp. 176, 
+2018, doi: https://doi.org/10.1007/s10916-018-1031-5. 
+ 
+Fig. 18. The simulated bias circuit. 
+TABLE IV 
+SIZING OF THE TRANSISTORS IN THE BIAS CIRCUITRY  
+Transistor Number 
+𝑾(𝝁𝒎)/𝑳(𝝁𝒎) 
+𝑴𝟏 
+1.625 64
+⁄
+ 
+𝑴𝟐, 𝑴𝟒,𝑴𝟔, 𝑴𝟖, 𝑴𝟏𝟎,𝑴𝟏𝟒 
+1.5 0.5
+⁄
+ 
+𝑴𝟑, 𝑴𝟕, 𝑴𝟏𝟑, 𝑴𝟏𝟓,𝑴𝟏𝟔, 𝑴𝟏𝟕, 𝑴𝟏𝟖, 𝑴𝟏𝟗 
+1.625 8
+⁄  
+𝑴𝟓 
+56.88 40
+⁄
+ 
+𝑴𝟗 
+2.44 8
+⁄  
+𝑴𝟏𝟏 
+0.8 24
+⁄
+ 
+𝑴𝟏𝟐 
+1.5 1
+⁄   
+𝑴𝟐𝟎 
+7.32 8
+⁄  
+𝑴𝟐𝟏, 𝑴𝟐𝟐,𝑴𝟐𝟑 
+1.625 80
+⁄
+ 
+
+
+=== PAGE 11 ===
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) < 
+ 
+11 
+[12] Mandala S, Cai Di T, Sunar MS, Adiwijaya, “ECG-based prediction 
+algorithm for imminent malignant ventricular arrhythmias using decision 
+tree,” 
+in 
+PLOS 
+ONE, 
+vol. 
+15, 
+pp. 
+5, 
+2020, 
+doi: 
+https://doi.org/10.1371/journal.pone.0231635. 
+[13] Suboh, M., Jaafar, R., Nayan, N. and Harun, N., “ECG-based Detection 
+and Prediction Models of Sudden Cardiac Death: Current Performances 
+and New Perspectives on Signal Processing Techniques,” in International 
+Journal of Online and Biomedical Engineering (iJOE), vol. 15, p.110, 
+2019, doi: https://doi.org/10.3991/ijoe.v15i15.11688 
+[14] T. Tekeste, H. Saleh, B. Mohammad and M. Ismail, "Ultra-Low Power 
+QRS Detection and ECG Compression Architecture for IoT Healthcare 
+Devices," in IEEE Transactions on Circuits and Systems I: Regular 
+Papers, 
+vol. 
+66, 
+no. 
+2, 
+pp. 
+669-679, 
+Feb. 
+2019, 
+doi: 
+10.1109/TCSI.2018.2867746. 
+[15] U. Satija, B. Ramkumar and M. S. Manikandan, "Automated ECG Noise 
+Detection and Classification System for Unsupervised Healthcare 
+Monitoring," in IEEE Journal of Biomedical and Health Informatics, vol. 
+22, no. 3, pp. 722-732, May 2018, doi: 10.1109/JBHI.2017.2686436. 
+[16] J. Lee, D. D. McManus, S. Merchant and K. H. Chon, "Automatic Motion 
+and Noise Artifact Detection in Holter ECG Data Using Empirical Mode 
+Decomposition and Statistical Approaches," in IEEE Transactions on 
+Biomedical Engineering, vol. 59, no. 6, pp. 1499-1506, June 2012, doi: 
+10.1109/TBME.2011.2175729. 
+[17] X. Liu, Y. Zheng, M. W. Phyu, B. Zhao, M. Je and X. Yuan, "Multiple 
+Functional ECG Signal is Processing for Wearable Applications of Long-
+Term Cardiac Monitoring," in IEEE Transactions on Biomedical 
+Engineering, vol. 58, no. 2, pp. 380-389, Feb. 2011, doi: 
+10.1109/TBME.2010.2061230. 
+[18] S. Yin et al., "A 1.06-μW Smart ECG Processor in 65-nm CMOS for Real-
+Time Biometric Authentication and Personal Cardiac Monitoring," in 
+IEEE Journal of Solid-State Circuits, vol. 54, no. 8, pp. 2316-2326, Aug. 
+2019, doi: 10.1109/JSSC.2019.2912304. 
+[19] R. F. Yazicioglu, S. Kim, T. Torfs, H. Kim and C. Van Hoof, "A 30 μW 
+Analog Signal Processor ASIC for Portable Biopotential Signal 
+Monitoring," in IEEE Journal of Solid-State Circuits, vol. 46, no. 1, pp. 
+209-223, Jan. 2011, doi: 10.1109/JSSC.2010.2085930. 
+[20] S. K. Jain and B. Bhaumik, "An Energy Efficient ECG Signal Processor 
+Detecting Cardiovascular 
+Diseases 
+on 
+Smartphone," 
+in 
+IEEE 
+Transactions on Biomedical Circuits and Systems, vol. 11, no. 2, pp. 314-
+323, April 2017, doi: 10.1109/TBCAS.2016.2592382. 
+[21] J. Rosenthal and M. S. Reynolds, "A 1.0-Mb/s 198-pJ/bit Bluetooth Low-
+Energy Compatible Single Sideband Backscatter Uplink for the 
+NeuroDisc Brain–Computer Interface," in IEEE Transactions on 
+Microwave Theory and Techniques, vol. 67, no. 10, pp. 4015-4022, Oct. 
+2019, doi: 10.1109/TMTT.2019.2938162. 
+[22] Y. -P. Chen et al., "An Injectable 64 nW ECG Mixed-Signal SoC in 65 
+nm for Arrhythmia Monitoring," in IEEE Journal of Solid-State Circuits, 
+vol. 50, no. 1, pp. 375-390, Jan. 2015, doi: 10.1109/JSSC.2014.2364036. 
+[23] Medtronic. Reveal LINQ. Accessed: May 26, 2021. [Online]. Available: 
+https://www.medtronic.com/us-en/healthcare-
+professionals/products/cardiac-rhythm/cardiac-monitors/reveal-linq-
+icm.html 
+[24] Abbott. Confirm Rx. Accessed: May 26, 2021. [Online]. Available: 
+https://confirmyourrhythm.com 
+[25] Maršánová, L., Němcová, A., Smíšek, R. et al. “Advanced P Wave 
+Detection in Ecg Signals During Pathology: Evaluation in Different 
+Arrhythmia 
+Contexts,” 
+Sci 
+Rep., 
+vol. 9, pp. 
+19053, 2019, 
+https://doi.org/10.1038/s41598-019-55323-3. 
+[26] Callaway, C. W., Menegazzi, J. J., “Waveform analysis of ventricular 
+fibrillation to predict defibrillation,” Current Opinion in Critical Care , 
+vol. 
+11, 
+no. 
+3, 
+pp. 
+192-199, 
+2005, 
+doi: 
+10.1097/01.ccx.0000161725.71211.42. 
+[27] S. Mondal and D. A. Hall, "A 13.9-nA ECG Amplifier Achieving 
+0.86/0.99 NEF/PEF Using AC-Coupled OTA-Stacking," in IEEE Journal 
+of Solid-State Circuits, vol. 55, no. 2, pp. 414-425, Feb. 2020, doi: 
+10.1109/JSSC.2019.2957193. 
+[28] P. Harpe, H. Gao, R. v. Dommele, E. Cantatore and A. H. M. van 
+Roermund, "A 0.20 mm2 3 nW Signal Acquisition IC for Miniature 
+Sensor Nodes in 65 nm CMOS," in IEEE Journal of Solid-State Circuits, 
+vol. 51, no. 1, pp. 240-248, Jan. 2016, doi: 10.1109/JSSC.2015.2487270. 
+[29] T. Tekeste, H. Saleh, B. Mohammad, A. Khandoker, H. Jelinek and M. 
+Ismail, "A Nanowatt Real-Time Cardiac Autonomic Neuropathy 
+Detector," in IEEE Transactions on Biomedical Circuits and Systems, vol. 
+12, no. 4, pp. 739-750, Aug. 2018, doi: 10.1109/TBCAS.2018.2833624. 
+[30] C. J. Deepu, X. Y. Xu, D. L. T. Wong, C. H. Heng and Y. Lian, "A 2.3  
+μW ECG-On-Chip for Wireless Wearable Sensors," in IEEE Transactions 
+on Circuits and Systems II: Express Briefs, vol. 65, no. 10, pp. 1385-1389, 
+Oct. 2018, doi: 10.1109/TCSII.2018.2861723. 
+[31] C. Ieong et al., "A 0.83-μW QRS Detection Processor Using Quadratic 
+Spline Wavelet Transform for Wireless ECG Acquisition in 0.35-μm 
+CMOS," in IEEE Transactions on Biomedical Circuits and Systems, vol. 
+6, no. 6, pp. 586-595, Dec. 2012, doi: 10.1109/TBCAS.2012.2188798. 
+[32] H. Kim et al., "A Configurable and Low-Power Mixed Signal SoC for 
+Portable ECG Monitoring Applications," in IEEE Transactions on 
+Biomedical Circuits and Systems, vol. 8, no. 2, pp. 257-267, April 2014, 
+doi: 10.1109/TBCAS.2013.2260159. 
+[33] D. Da He and C. G. Sodini, "A 58 nW ECG ASIC With Motion-Tolerant 
+Heartbeat Timing Extraction for Wearable Cardiovascular Monitoring," 
+in IEEE Transactions on Biomedical Circuits and Systems, vol. 9, no. 3, 
+pp. 370-376, June 2015, doi: 10.1109/TBCAS.2014.2346761. 
+[34] L. Yan et al., "A 13 μA Analog Signal Processing IC for Accurate 
+Recognition of Multiple Intra-Cardiac Signals," in IEEE Transactions on 
+Biomedical Circuits and Systems, vol. 7, no. 6, pp. 785-795, Dec. 2013, 
+doi: 10.1109/TBCAS.2013.2297353. 
+[35] J. Pan and W. J. Tompkins, “A Real-Time QRS Detection Algorithm,” in 
+IEEE Trans. Biomed. Eng., vol. BME-32, no. 3, pp. 230–236, 1985. 
+[36] X. Liu et al., "A 457 nW Near-Threshold Cognitive Multi-Functional 
+ECG Processor for Long-Term Cardiac Monitoring," in IEEE Journal of 
+Solid-State Circuits, vol. 49, no. 11, pp. 2422-2434, Nov. 2014, doi: 
+10.1109/JSSC.2014.2338870. 
+[37] S. Shah, H. Töreyin, C. B. Güngör and J. Hasler, "A Real-Time Vital-Sign 
+Monitoring in the Physical Domain on a Mixed-Signal Reconfigurable 
+Platform," in IEEE Transactions on Biomedical Circuits and Systems, vol. 
+13, no. 6, pp. 1690-1699, Dec. 2019, doi: 10.1109/TBCAS.2019.2949778. 
+[38] G. B. Moody and R. G. Mark, “The Impact of the MIT-BIH Arrhythmia 
+Database: History, Lessons Learned, and Its Influence on Current and 
+Future Databases,” in Ieee Eng. Med. Biol., no. June, pp. 45–50, 2001. 
+[39] C. B. Güngör and H. Töreyin, "A 0.5 nW Analog ECG Processor for Real 
+Time R-wave Detection Based on Pan-Tompkins Algorithm," 2019 IEEE 
+EMBS International Conference on Biomedical & Health Informatics 
+(BHI), Chicago, IL, USA, 2019, pp. 1-4, doi: 10.1109/BHI.2019.8834508. 
+[40] J. M. Bote, J. Recas, F. Rincón, D. Atienza and R. Hermida, "A Modular 
+Low-Complexity ECG Delineation Algorithm for Real-Time Embedded 
+Systems," in IEEE Journal of Biomedical and Health Informatics, vol. 22, 
+no. 2, pp. 429-441, March 2018, doi: 10.1109/JBHI.2017.2671443. 
+[41] P. Li et al., "A 410-nW Efficient QRS Processor for Mobile ECG 
+Monitoring in 0.18-μm CMOS," in IEEE Transactions on Biomedical 
+Circuits and Systems, vol. 11, no. 6, pp. 1356-1365, Dec. 2017, doi: 
+10.1109/TBCAS.2017.2731797. 
+[42] Z. Chen et al., "An Energy-Efficient ECG Processor With Weak-Strong 
+Hybrid Classifier for Arrhythmia Detection," in IEEE Transactions on 
+Circuits and Systems II: Express Briefs, vol. 65, no. 7, pp. 948-952, July 
+2018, doi: 10.1109/TCSII.2017.2747596. 
+[43] Y. Zou et al., "An Energy-Efficient Design for ECG Recording and R-
+Peak Detection Based on Wavelet Transform," in IEEE Transactions on 
+Circuits and Systems II: Express Briefs, vol. 62, no. 2, pp. 119-123, Feb. 
+2015, doi: 10.1109/TCSII.2014.2368619. 
+[44] H.-M. Wang et al., “A ±6ms-accuracy, 0.68mm2 and 2.21μW QRS 
+detection ASIC,” in Proceedings of 2010 IEEE International Symposium 
+on Circuits and Systems, 2010, pp. 1372–1375. 
+[45] R. Gutiérrez-Rivas, J. J. García, W. P. Marnane and Á. Hernández, "Novel 
+Real-Time Low-Complexity QRS Complex Detector Based on Adaptive 
+Thresholding," in IEEE Sensors Journal, vol. 15, no. 10, pp. 6036-6043, 
+Oct. 2015, doi: 10.1109/JSEN.2015.2450773. 
+[46] Y. Zhao, Z. Shang and Y. Lian, "A 13.34 μW Event-Driven Patient-
+Specific ANN Cardiac Arrhythmia Classifier for Wearable ECG 
+Sensors," in IEEE Transactions on Biomedical Circuits and Systems, vol. 
+14, no. 2, pp. 186-197, April 2020, doi: 10.1109/TBCAS.2019.2954479. 
+[47] T. Tekeste, H. Saleh, B. Mohammad, A. Khandoker and M. Ismail, "A 
+Nano-Watt ECG Feature Extraction Engine in 65-nm Technology," in 
+IEEE Transactions on Circuits and Systems II: Express Briefs, vol. 65, 
+no. 8, pp. 1099-1103, Aug. 2018, doi: 10.1109/TCSII.2017.2658670. 
+[48] H. Sedghamiz, “Complete Pan Tompkins Implementation ECG QRS 
+detector,”(https://www.mathworks.com/matlabcentral/fileexchange/4584
+0-complete-pan-tompkins-implementation-ecg-qrs-detector), MATLAB 
+Central File Exchange. Retrieved May 20, 2021. 
+[49] C. B. Güngör and H. Töreyin, "Using Floating-Gate MOS as a Non-
+Volatile Analog Memory for Energy-Efficient Adaptive Thresholding in 
+
+
+=== PAGE 12 ===
+> REPLACE THIS LINE WITH YOUR PAPER IDENTIFICATION NUMBER (DOUBLE-CLICK HERE TO EDIT) < 
+ 
+12 
+ECG Sensors," 2019 IEEE SENSORS, 2019, pp. 1-4, doi: 
+10.1109/SENSORS43011.2019.8956765. 
+[50] L. S. Y. Wong, S. Hossain, A. Ta, J. Edvinsson, D. H. Rivas and H. Naas, 
+"A very low-power CMOS mixed-signal IC for implantable pacemaker 
+applications," in IEEE Journal of Solid-State Circuits, vol. 39, no. 12, pp. 
+2446-2456, Dec. 2004, doi: 10.1109/JSSC.2004.837027. 
+[51] S. Lee et al., "A Programmable Implantable Microstimulator SoC With 
+Wireless Telemetry: Application in Closed-Loop Endocardial Stimulation 
+for Cardiac Pacemaker," in IEEE Transactions on Biomedical Circuits 
+and Systems, vol. 5, no. 6, pp. 511-522, Dec. 2011, doi: 
+10.1109/TBCAS.2011.2177661. 
+[52] H. M. Romero-Ugalde et al., "Closed-Loop Vagus Nerve Stimulation 
+Based on State Transition Models," in IEEE Transactions on Biomedical 
+Engineering, vol. 65, no. 7, pp. 1630-1638, July 2018, doi: 
+10.1109/TBME.2017.2759667. 
+[53] M. Keute, K. Machetanz, L. Berelidze, R. Guggenberger, and A. 
+Gharabaghi. "Neuro-cardiac coupling predicts transcutaneous auricular 
+vagus nerve stimulation effects," in Brain stimulation, vol. 14, no. 2, pp. 
+209-216, 2021, doi: 10.1016/j.brs.2021.01.001. 
+[54] S. M. Won, E. Song, J. T. Reeder, and J. A. Rogers. "Emerging modalities 
+and implantable technologies for neuromodulation," in Cell, vol. 181, no. 
+1, pp. 115-135, 2020, doi: 10.1016/j.cell.2020.02.054. 
+[55] H. Wang and P. P. Mercier, "A 14.5 pW, 31 ppm/°C resistor-less 5 pA 
+current reference employing a self-regulated push-pull voltage reference 
+generator," 2016 IEEE International Symposium on Circuits and Systems 
+(ISCAS), 2016, pp. 1290-1293, doi: 10.1109/ISCAS.2016.7527484. 
+[56] iRhythm. Zio XT Patch. Accessed: Apr. 5, 2021. [Online]. Available: 
+http://irhythmtech.com/zio-services.php 
+[57] AliveCor. KardiaBand. Accessed: Apr. 5, 2021. [Online]. Available: 
+https://store.alivecor.com/products/kardiamobile 
+ 
+ 
+ 
+Cihan Berk Güngör (S’18) received the B.Sc. degree 
+in electronics and communication engineering from the 
+Istanbul Technical University, Istanbul, Turkey, in 
+2018. He received the M.S. degree in electrical and 
+computer engineering from the University of California 
+at San Diego (UCSD), La Jolla, CA, USA in 2020, 
+where he is currently pursuing the Ph.D. degree in ECE.  
+ His research interests include analog/mixed-signal 
+integrated circuits with a particular focus on developing ultra-low-power signal 
+processing ICs for implantable/injectables. 
+ 
+ 
+Patrick P. Mercier (S’04–M’12–SM’17) received the 
+B.Sc. degree in electrical and computer engineering 
+from the University of Alberta, Edmonton, AB, Canada, 
+in 2006, and the S.M. and Ph.D. degrees in electrical 
+engineering 
+and 
+computer 
+science 
+from 
+the 
+Massachusetts 
+Institute 
+of 
+Technology 
+(MIT), 
+Cambridge, MA, USA, in 2008 and 2012, respectively. 
+ He is currently an Associate Professor in Electrical 
+and Computer Engineering at the University of 
+California San Diego (UCSD), where he is also the co-Director of the Center 
+for Wearable Sensors. His research interests include the design of energy-
+efficient microsystems, focusing on the design of RF circuits, power converters, 
+and sensor interfaces for miniaturized systems and biomedical applications. 
+ 
+Prof. Mercier received a Natural Sciences and Engineering Council of 
+Canada (NSERC) Julie Payette fellowship in 2006, NSERC Postgraduate 
+Scholarships in 2007 and 2009, an Intel Ph.D. Fellowship in 2009, the 2009 
+IEEE International Solid-State Circuits Conference (ISSCC) Jack Kilby Award 
+for Outstanding Student Paper at ISSCC 2010, a Graduate Teaching Award in 
+Electrical and Computer Engineering at UCSD in 2013, the Hellman 
+Fellowship Award in 2014, the Beckman Young Investigator Award in 2015, 
+the DARPA Young Faculty Award in 2015, the UC San Diego Academic 
+Senate Distinguished Teaching Award in 2016, the Biocom Catalyst Award in 
+2017, the NSF CAREER Award in 2018, a National Academy of Engineering 
+Frontiers of Engineering Lecture in 2019, and the San Diego County 
+Engineering Council Outstanding Engineer Award in 2020. He has served as 
+an Associate Editor of the IEEE Transactions on Very Large Scale Integration 
+(TVLSI) from 2015-2017. Since 2013, he has served as an Associated Editor of 
+the IEEE Transactions on Biomedical Circuits and Systems (TBioCAS), and is 
+currently a member of the ISSCC International Technical Program Committee, 
+the CICC Technical Program Committee, the VLSI Symposium Technical 
+Program Committee, and an Associate Editor of the IEEE Solid-State Circuits 
+Letters. Prof. Mercier was the co-editor of Ultra-Low-Power Short Range 
+Radios (Springer, 2015) Power Management Integrated Circuits (CRC Press, 
+2016), and High-Density Electrocortical Neural Interfaces (Academic Press, 
+2019). 
+ 
+ 
+Hakan Töreyin received the B.S. degree in electrical 
+and electronics engineering from the Middle East 
+Technical University, Ankara, Turkey in 2007; the 
+M.S. and Ph.D. degrees in electrical and computer 
+engineering from Georgia Institute of Technology, 
+Atlanta, GA in 2008 and 2014, respectively.  
+ Dr. Töreyin is an assistant professor in the department 
+of Electrical and Computer Engineering at the San 
+Diego State University. Dr. Töreyin was a Fulbright 
+Scholar during his M.S. studies. He received Chih 
+Foundation research award in 2012. He was the North America Geographic 
+Finalist and awarded the third price in the Student Paper Competition at the 
+International Conference of the IEEE Engineering in Medicine and Biology 
+Society (EMBC) in 2014. Dr. Töreyin is an associate editor of IEEE Journal of 
+Translational Engineering in Health and Medicine and IEEE Transactions on 
+Biomedical Circuits and Systems. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+

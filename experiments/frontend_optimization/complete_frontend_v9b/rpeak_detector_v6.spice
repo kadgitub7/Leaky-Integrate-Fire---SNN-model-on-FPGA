@@ -1,0 +1,223 @@
+* ============================================================================
+* R-PEAK DETECTOR V6 — Analog Pan-Tompkins (SKY130)
+* ============================================================================
+* Architecture follows the 1.2nW Pan-Tompkins paper:
+*   ECG → BPF(1-100Hz) → d/dt → Square → MWI → Threshold → Output
+*
+* Paper uses: fixed 100mV threshold, current-mode chain, no refractory
+* Our adaptation: fixed threshold (MWI > vbias) + refractory hold
+*   - MWI rests at ~0.395V (4.7mV below vbias=0.40V)
+*   - QRS peaks push MWI to 0.406-0.88V (above vbias)
+*   - Pacemaker artifacts stay at <0.398V (below vbias)
+*   - 8.4mV natural gap needs no offset
+*   - Refractory hold (10pF + slow OTA) prevents double-detection
+*
+* Technology: SKY130 130nm CMOS, VDD=0.9V, subthreshold
+* ============================================================================
+
+
+* ============================================================
+* STAGE 1: High-Pass Filter (~2Hz)
+* ============================================================
+* C_ac = 200pF (316x316 MIM), Tail L=100 W=0.42
+* Target: fc ≈ 2Hz (paper: 1Hz)
+* ============================================================
+
+.subckt hpf_2hz vin vout vdd vss vbias
+
+XCac vin vout sky130_fd_pr__cap_mim_m3_1 W=316 L=316
+
+XMh1 hn1 vbias htail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMh2 vout vout htail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMh3 hn1 hn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMh4 vout hn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMh5 htail vbias vss vss sky130_fd_pr__nfet_01v8 L=100 W=0.42 nf=1
+
+XChload vout vss sky130_fd_pr__cap_mim_m3_1 W=50 L=50
+
+.ends hpf_2hz
+
+
+* ============================================================
+* STAGE 2: Low-Pass Filter (~110Hz)
+* ============================================================
+* OTA tail L=4 W=0.84, C = 32pF (W=126 L=126)
+* fc ≈ 110Hz (matches paper: 110Hz)
+* ============================================================
+
+.subckt lpf_100hz vin vout vdd vss vbias
+
+XMl1 ln1 vin ltail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMl2 vout vout ltail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMl3 ln1 ln1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMl4 vout ln1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMl5 ltail vbias vss vss sky130_fd_pr__nfet_01v8 L=4 W=0.84 nf=1
+
+XClout vout vss sky130_fd_pr__cap_mim_m3_1 W=126 L=126
+
+.ends lpf_100hz
+
+
+* ============================================================
+* STAGE 3: Capacitive Differentiator (fc ≈ 34Hz)
+* ============================================================
+* C_diff = 50pF (158x158 MIM), C_load = 2pF (32x32 MIM)
+* OTA tail L=20 W=0.42 → gm ≈ 11nS → fc ≈ 34Hz
+* Differentiates below 34Hz (covers QRS energy 5-25Hz)
+* ============================================================
+
+.subckt differentiator_v6 vin diff_out vdd vss vbias
+
+XCdiff vin diff_out sky130_fd_pr__cap_mim_m3_1 W=158 L=158
+
+XMd1 dn1 vbias dtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMd2 diff_out diff_out dtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMd3 dn1 dn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMd4 diff_out dn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMd5 dtail vbias vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
+
+XCdload diff_out vss sky130_fd_pr__cap_mim_m3_1 W=32 L=32
+
+.ends differentiator_v6
+
+
+* ============================================================
+* STAGE 4: Gilbert Cell Voltage Squarer + MWI Integrator
+* ============================================================
+* Gilbert cell: I_net = I_tail * tanh²(V_diff / (2nVt))
+* MWI: C=10pF, discharge tau = C/gm ≈ 10pF/148pS ≈ 68ms
+* Effective integration window ≈ 3*tau ≈ 200ms
+*
+* Tau reduced from 135ms toward paper's 80ms effective window.
+* Paper: C=0.6pF, Gm=32.8pS → tau=18ms, effective window ~80ms
+* Our tau=68ms is a compromise: shorter than 135ms for better
+* temporal discrimination, but longer than 18ms because our
+* voltage-mode Gilbert cell produces smaller peak currents than
+* the paper's current-mode translinear squarer.
+* ============================================================
+
+.subckt gilbert_sq_mwi diff_in mwi_out vdd vss vbias
+
+* --- Lower differential pair ---
+XMt1 lp1 diff_in ltail vss sky130_fd_pr__nfet_01v8 L=4 W=2 nf=1
+XMt2 lp2 vbias ltail vss sky130_fd_pr__nfet_01v8 L=4 W=2 nf=1
+XMt_tail ltail vbias vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
+
+* --- Upper pair 1 (sources at lp1) ---
+XMu1 sq_n diff_in lp1 vss sky130_fd_pr__nfet_01v8 L=4 W=2 nf=1
+XMu2 mwi_out vbias lp1 vss sky130_fd_pr__nfet_01v8 L=4 W=2 nf=1
+
+* --- Upper pair 2 (sources at lp2) ---
+XMu3 mwi_out diff_in lp2 vss sky130_fd_pr__nfet_01v8 L=4 W=2 nf=1
+XMu4 sq_n vbias lp2 vss sky130_fd_pr__nfet_01v8 L=4 W=2 nf=1
+
+* --- PFET current mirror load ---
+XMp1 sq_n sq_n vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
+XMp2 mwi_out sq_n vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
+
+* --- MWI integration capacitor (10pF) ---
+XCmwi mwi_out vss sky130_fd_pr__cap_mim_m3_1 W=71 L=71
+
+* --- Discharge OTA: leaky integration toward vbias ---
+* tau = C/gm ≈ 10pF / 148pS ≈ 68ms (gm doubles when L halves)
+XMd1 dn1 vbias dtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMd2 mwi_out mwi_out dtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMd3 dn1 dn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMd4 mwi_out dn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMd5 dtail vbias vss vss sky130_fd_pr__nfet_01v8 L=50 W=0.42 nf=1
+
+.ends gilbert_sq_mwi
+
+
+* ============================================================
+* STAGE 5: Slow Average (tau ≈ 1.5s)
+* ============================================================
+* Tracks MWI baseline for adaptive threshold.
+* ============================================================
+
+.subckt slow_avg_v6 vin vout vdd vss vbias
+
+XMa1 an1 vin atail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMa2 vout vout atail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMa3 an1 an1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMa4 vout an1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMa5 atail vbias vss vss sky130_fd_pr__nfet_01v8 L=100 W=0.42 nf=1
+
+XCavg vout vss sky130_fd_pr__cap_mim_m3_1 W=224 L=224
+
+.ends slow_avg_v6
+
+
+* ============================================================
+* STAGE 6: Fixed Threshold (MWI > vbias)
+* ============================================================
+* Paper approach: fixed threshold, no adaptive tracking.
+* Comparator fires when MWI > vbias (0.40V).
+* Equal W = no offset (Vos = 0mV).
+*
+* MWI data (tau~68ms):
+*   MWI at rest: ~0.3953V (4.7mV below vbias)
+*   Weakest QRS (rec108 last beat): 0.4059V (+5.9mV above vbias)
+*   Pacemaker artifacts: < 0.3975V (-2.5mV below vbias)
+*   Natural gap: 8.4mV (no offset needed)
+* ============================================================
+
+.subckt noise_gate_v6 mwi_out slow_avg gate_out vdd vss vbias
+
+* Comparator: MWI vs vbias (fixed threshold, equal W = 0mV offset)
+XMng1 ng_n1 vbias ng_tail vss sky130_fd_pr__nfet_01v8 L=4 W=2 nf=1
+XMng2 ng_out mwi_out ng_tail vss sky130_fd_pr__nfet_01v8 L=4 W=2 nf=1
+XMng3 ng_n1 ng_n1 vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
+XMng4 ng_out ng_n1 vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
+XMng5 ng_tail vbias vss vss sky130_fd_pr__nfet_01v8 L=8 W=0.42 nf=1
+
+* Fast pull-up: when ng_out LOW (detection), gate_out → VDD
+XMng6 gate_out ng_out vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=4 nf=1
+
+* Refractory hold cap (10pF): holds gate_out HIGH after detection
+XCref gate_out vss sky130_fd_pr__cap_mim_m3_1 W=71 L=71
+
+* Slow discharge OTA: pulls gate_out toward vbias (~0.4V)
+* Measured slew ≈ 25V/s with 1pF → I_tail ≈ 25pA
+* With 10pF: slew ≈ 2.5V/s, refractory ≈ 450mV/2.5V/s ≈ 180ms
+XMr1 rn1 vbias rtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMr2 gate_out gate_out rtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMr3 rn1 rn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMr4 gate_out rn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMr5 rtail vbias vss vss sky130_fd_pr__nfet_01v8 L=100 W=0.42 nf=1
+
+.ends noise_gate_v6
+
+
+* ============================================================
+* TOP-LEVEL: rpeak_detector_v6
+* ============================================================
+* Architecture: ECG → HPF → LPF → d/dt → Sq+MWI → Noise Gate
+* No refractory (paper approach)
+* ============================================================
+
+.subckt rpeak_detector_v6 ecg_in rpeak_out vdd vss vbias
++ v_hpf v_bpf diff_out mwi_out slow_avg noise_gate_out
+
+* Stage 1: HPF at ~2Hz
+Xhpf ecg_in v_hpf vdd vss vbias hpf_2hz
+
+* Stage 2: LPF at ~100Hz
+Xlpf v_hpf v_bpf vdd vss vbias lpf_100hz
+
+* Stage 3: Differentiator (fc ≈ 34Hz)
+Xdiff v_bpf diff_out vdd vss vbias differentiator_v6
+
+* Stage 4: Gilbert cell squarer + MWI (tau ≈ 68ms)
+Xsqmwi diff_out mwi_out vdd vss vbias gilbert_sq_mwi
+
+* Stage 5: Slow average (tau ≈ 1.5s)
+Xsavg mwi_out slow_avg vdd vss vbias slow_avg_v6
+
+* Stage 6: Fixed threshold (MWI > vbias, no offset)
+Xngate mwi_out slow_avg noise_gate_out vdd vss vbias noise_gate_v6
+
+* Output directly from noise gate (no refractory — paper approach)
+Rout noise_gate_out rpeak_out 1
+
+.ends rpeak_detector_v6

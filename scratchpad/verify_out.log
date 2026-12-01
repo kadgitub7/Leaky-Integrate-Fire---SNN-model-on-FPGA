@@ -1,0 +1,97 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * ============================================================================
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 501
+
+No. of Data Rows : 1
+============================================
+=== DC OPERATING POINT VERIFICATION ===
+============================================
+
+--- Supplies ---
+vdd = 9.000000e-01
+vss = 0.000000e+00
+vbias = 4.000000e-01
+
+--- HPF (Stage 1) ---
+v(hpf_out) = 3.980338e-01
+Error: no such device or model name xhpf_test.xmh5
+Warning from checkvalid: vector @xhpf_test.xmh5[id] is not available or has zero length.
+
+--- LPF (Stage 2) ---
+v(lpf_out) = 3.976282e-01
+Error: no such device or model name xlpf_test.xml5
+Warning from checkvalid: vector @xlpf_test.xml5[id] is not available or has zero length.
+
+--- Differentiator (Stage 3) ---
+v(diff_out_test) = 3.980878e-01
+Error: no such device or model name xdiff_test.xmd5
+Warning from checkvalid: vector @xdiff_test.xmd5[id] is not available or has zero length.
+
+--- Gilbert Squarer + MWI (Stage 4) ---
+v(mwi_test) = 3.922852e-01
+Error: no such device or model name xsq_test.xmt_tail
+Warning from checkvalid: vector @xsq_test.xmt_tail[id] is not available or has zero length.
+
+--- Slow Average (Stage 5) ---
+v(sa_out) = 3.989353e-01
+Error: no such device or model name xsa_test.xma5
+Warning from checkvalid: vector @xsa_test.xma5[id] is not available or has zero length.
+
+============================================
+=== AC TRANSFER FUNCTIONS ===
+============================================
+HPF passband gain (max):
+hpf_max = 3.980338e-01
+HPF -3dB level:
+hpf_3db = 2.814524e-01
+LPF DC region gain:
+Error: measure limited to tran, dc, sp, or ac analysis
+ meas ac lpf_dc_gain find vm(lpf_out) at=1 failed!
+
+LPF -3dB frequency:
+Warning from checkvalid: vector lpf_dc_gain is not available or has zero length.
+Error: RHS "lpf_dc_gain / sqrt(2)" invalid
+Error: measure limited to tran, dc, sp, or ac analysis
+ meas ac lpf_f3db when vm(lpf_out)=lpf_3db_level fall=1 failed!
+
+Differentiator gain at 1Hz:
+Error: measure limited to tran, dc, sp, or ac analysis
+ meas ac diff_1hz find vm(diff_out_test) at=1 failed!
+
+Differentiator gain at 10Hz:
+Error: measure limited to tran, dc, sp, or ac analysis
+ meas ac diff_10hz find vm(diff_out_test) at=10 failed!
+
+Differentiator gain at 100Hz:
+Error: measure limited to tran, dc, sp, or ac analysis
+ meas ac diff_100hz find vm(diff_out_test) at=100 failed!
+
+Differentiator passband gain (max):
+diff_max = 3.980878e-01
+Differentiator -3dB frequency:
+Error: measure limited to tran, dc, sp, or ac analysis
+ meas ac diff_f3db when vm(diff_out_test)=2.814906e-01 rise=1 failed!
+
+
+============================================
+=== KEY RATIOS (Differentiator slope) ===
+============================================
+If truly differentiating, gain@10Hz/gain@1Hz should be ~10 (20dB/dec)
+If flat (HPF above corner), ratio should be ~1
+Warning from checkvalid: vector diff_10hz is not available or has zero length.
+Error: RHS "diff_10hz / diff_1hz" invalid
+Warning from checkvalid: vector diff_100hz is not available or has zero length.
+Error: RHS "diff_100hz / diff_10hz" invalid
+Ratio 10Hz/1Hz:
+Warning from checkvalid: vector diff_ratio_10_1 is not available or has zero length.
+Ratio 100Hz/10Hz:
+Warning from checkvalid: vector diff_ratio_100_10 is not available or has zero length.
+ngspice-43 done

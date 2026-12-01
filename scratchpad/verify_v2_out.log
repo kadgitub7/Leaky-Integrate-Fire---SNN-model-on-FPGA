@@ -1,0 +1,26 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * block-level verification v2 — dc op points with current probes
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+No. of Data Rows : 1001
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+No. of Data Rows : 1
+=== DC Operating Points ===
+v(v_hpf) = 3.980810e-01
+v(v_bpf) = 3.957444e-01
+v(diff_out) = 3.988518e-01
+v(mwi_out) = 3.923623e-01
+v(slow_avg) = 3.914066e-01
+v(ng_out) = 1.363382e-09
+v(rpeak_out) = 9.082699e-11
+ngspice-43 done
