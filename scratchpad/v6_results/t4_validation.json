@@ -1,0 +1,4954 @@
+{
+  "aggregate": {
+    "T4_v6_triggered": {
+      "n": 485,
+      "mean_ms": 1.15,
+      "std_ms": 10.14,
+      "p95_abs_ms": 22.22,
+      "within_5ms_pct": 76.7,
+      "within_10ms_pct": 90.5
+    },
+    "T4_annotation_centered": {
+      "n": 485,
+      "mean_ms": 0.17,
+      "std_ms": 5.31,
+      "p95_abs_ms": 11.11,
+      "within_5ms_pct": 79.0,
+      "within_10ms_pct": 93.8
+    },
+    "T4_backward_asym": {
+      "n": 485,
+      "mean_ms": -2.05,
+      "std_ms": 9.28,
+      "p95_abs_ms": 22.22,
+      "within_5ms_pct": 66.4,
+      "within_10ms_pct": 87.0
+    },
+    "T4_no_baseline": {
+      "n": 485,
+      "mean_ms": -0.66,
+      "std_ms": 11.42,
+      "p95_abs_ms": 33.33,
+      "within_5ms_pct": 73.0,
+      "within_10ms_pct": 84.9
+    },
+    "T4_local_baseline": {
+      "n": 485,
+      "mean_ms": -1.25,
+      "std_ms": 14.79,
+      "p95_abs_ms": 38.89,
+      "within_5ms_pct": 72.4,
+      "within_10ms_pct": 83.9
+    }
+  },
+  "per_morphology": {
+    "N": {
+      "n": 338,
+      "mean_ms": 0.88,
+      "std_ms": 4.32,
+      "within_5ms_pct": 87.9
+    },
+    "A": {
+      "n": 6,
+      "mean_ms": 3.24,
+      "std_ms": 1.04,
+      "within_5ms_pct": 83.3
+    },
+    "/": {
+      "n": 34,
+      "mean_ms": -10.29,
+      "std_ms": 7.9,
+      "within_5ms_pct": 26.5
+    },
+    "f": {
+      "n": 4,
+      "mean_ms": -11.02,
+      "std_ms": 12.94,
+      "within_5ms_pct": 50.0
+    },
+    "L": {
+      "n": 32,
+      "mean_ms": 6.38,
+      "std_ms": 21.61,
+      "within_5ms_pct": 34.4
+    },
+    "R": {
+      "n": 42,
+      "mean_ms": 2.17,
+      "std_ms": 4.64,
+      "within_5ms_pct": 81.0
+    },
+    "V": {
+      "n": 29,
+      "mean_ms": 11.74,
+      "std_ms": 23.25,
+      "within_5ms_pct": 48.3
+    }
+  },
+  "polarity": {
+    "positive": {
+      "n": 448,
+      "mean_ms": 1.74,
+      "std_ms": 9.91,
+      "within_5ms_pct": 78.6
+    },
+    "negative": {
+      "n": 37,
+      "mean_ms": -5.97,
+      "std_ms": 10.27,
+      "within_5ms_pct": 54.1
+    }
+  },
+  "per_beat": [
+    {
+      "record": "100",
+      "beat_type": "N",
+      "ann_time": 2.627778,
+      "v6_det_time": 2.621494,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 139.8,
+      "neg_dev_mV": 11.9
+    },
+    {
+      "record": "100",
+      "beat_type": "N",
+      "ann_time": 3.419444,
+      "v6_det_time": 3.413161,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 135.3,
+      "neg_dev_mV": 0.3
+    },
+    {
+      "record": "100",
+      "beat_type": "N",
+      "ann_time": 4.208333,
+      "v6_det_time": 4.20095,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 142.7,
+      "neg_dev_mV": 2.9
+    },
+    {
+      "record": "100",
+      "beat_type": "N",
+      "ann_time": 5.025,
+      "v6_det_time": 5.017517,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 149.6,
+      "neg_dev_mV": 14.3
+    },
+    {
+      "record": "100",
+      "beat_type": "A",
+      "ann_time": 5.677778,
+      "v6_det_time": 5.670294,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 141.6,
+      "neg_dev_mV": 9.6
+    },
+    {
+      "record": "100",
+      "beat_type": "N",
+      "ann_time": 6.672222,
+      "v6_det_time": 6.665239,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 142.7,
+      "neg_dev_mV": 21.2
+    },
+    {
+      "record": "100",
+      "beat_type": "N",
+      "ann_time": 7.516667,
+      "v6_det_time": 7.508106,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 143.3,
+      "neg_dev_mV": 3.0
+    },
+    {
+      "record": "100",
+      "beat_type": "N",
+      "ann_time": 8.327778,
+      "v6_det_time": 8.319217,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 147.3,
+      "neg_dev_mV": 9.4
+    },
+    {
+      "record": "100",
+      "beat_type": "N",
+      "ann_time": 9.116667,
+      "v6_det_time": 9.111561,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 140.4,
+      "neg_dev_mV": 15.8
+    },
+    {
+      "record": "100",
+      "beat_type": "N",
+      "ann_time": 9.888889,
+      "v6_det_time": 9.881106,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 137.0,
+      "neg_dev_mV": 1.5
+    },
+    {
+      "record": "101",
+      "beat_type": "N",
+      "ann_time": 2.866667,
+      "v6_det_time": 2.858496,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 145.5,
+      "neg_dev_mV": 35.3
+    },
+    {
+      "record": "101",
+      "beat_type": "N",
+      "ann_time": 3.8,
+      "v6_det_time": 3.792017,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 146.0,
+      "neg_dev_mV": 31.3
+    },
+    {
+      "record": "101",
+      "beat_type": "N",
+      "ann_time": 4.755556,
+      "v6_det_time": 4.746894,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 135.9,
+      "neg_dev_mV": 17.6
+    },
+    {
+      "record": "101",
+      "beat_type": "N",
+      "ann_time": 5.655556,
+      "v6_det_time": 5.646894,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 142.5,
+      "neg_dev_mV": 8.3
+    },
+    {
+      "record": "101",
+      "beat_type": "N",
+      "ann_time": 6.525,
+      "v6_det_time": 6.516339,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 174.0,
+      "neg_dev_mV": 35.2
+    },
+    {
+      "record": "101",
+      "beat_type": "N",
+      "ann_time": 7.394444,
+      "v6_det_time": 7.386181,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 168.9,
+      "neg_dev_mV": 34.5
+    },
+    {
+      "record": "101",
+      "beat_type": "N",
+      "ann_time": 8.255556,
+      "v6_det_time": 8.246394,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 158.3,
+      "neg_dev_mV": 26.3
+    },
+    {
+      "record": "101",
+      "beat_type": "N",
+      "ann_time": 9.169444,
+      "v6_det_time": 9.161361,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 150.6,
+      "neg_dev_mV": 34.0
+    },
+    {
+      "record": "102",
+      "beat_type": "/",
+      "ann_time": 2.747222,
+      "v6_det_time": 2.741239,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 142.6,
+      "neg_dev_mV": 20.9
+    },
+    {
+      "record": "102",
+      "beat_type": "/",
+      "ann_time": 3.625,
+      "v6_det_time": 3.619994,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 138.1,
+      "neg_dev_mV": 16.0
+    },
+    {
+      "record": "102",
+      "beat_type": "/",
+      "ann_time": 4.483333,
+      "v6_det_time": 4.47775,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 143.8,
+      "neg_dev_mV": 18.6
+    },
+    {
+      "record": "102",
+      "beat_type": "/",
+      "ann_time": 5.308333,
+      "v6_det_time": 5.30175,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 149.5,
+      "neg_dev_mV": 22.5
+    },
+    {
+      "record": "102",
+      "beat_type": "/",
+      "ann_time": 6.113889,
+      "v6_det_time": 6.109683,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 152.1,
+      "neg_dev_mV": 17.5
+    },
+    {
+      "record": "102",
+      "beat_type": "/",
+      "ann_time": 6.913889,
+      "v6_det_time": 6.908883,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 130.6,
+      "neg_dev_mV": 16.8
+    },
+    {
+      "record": "102",
+      "beat_type": "/",
+      "ann_time": 7.725,
+      "v6_det_time": 7.722252,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 135.6,
+      "neg_dev_mV": 11.6
+    },
+    {
+      "record": "102",
+      "beat_type": "/",
+      "ann_time": 8.533333,
+      "v6_det_time": 8.530128,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 150.2,
+      "neg_dev_mV": 16.2
+    },
+    {
+      "record": "102",
+      "beat_type": "/",
+      "ann_time": 9.369444,
+      "v6_det_time": 9.364939,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 127.4,
+      "neg_dev_mV": 8.7
+    },
+    {
+      "record": "103",
+      "beat_type": "N",
+      "ann_time": 2.433333,
+      "v6_det_time": 2.423572,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 159.8,
+      "neg_dev_mV": 30.1
+    },
+    {
+      "record": "103",
+      "beat_type": "N",
+      "ann_time": 3.277778,
+      "v6_det_time": 3.268717,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 169.3,
+      "neg_dev_mV": 33.2
+    },
+    {
+      "record": "103",
+      "beat_type": "N",
+      "ann_time": 4.116667,
+      "v6_det_time": 4.106793,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 169.7,
+      "neg_dev_mV": 39.8
+    },
+    {
+      "record": "103",
+      "beat_type": "N",
+      "ann_time": 4.986111,
+      "v6_det_time": 4.972872,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 173.7,
+      "neg_dev_mV": 37.8
+    },
+    {
+      "record": "103",
+      "beat_type": "N",
+      "ann_time": 5.908333,
+      "v6_det_time": 5.898472,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 165.3,
+      "neg_dev_mV": 44.3
+    },
+    {
+      "record": "103",
+      "beat_type": "N",
+      "ann_time": 6.788889,
+      "v6_det_time": 6.778028,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 169.7,
+      "neg_dev_mV": 21.8
+    },
+    {
+      "record": "103",
+      "beat_type": "N",
+      "ann_time": 7.622222,
+      "v6_det_time": 7.612961,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 172.1,
+      "neg_dev_mV": 38.6
+    },
+    {
+      "record": "103",
+      "beat_type": "N",
+      "ann_time": 8.455556,
+      "v6_det_time": 8.444474,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 170.9,
+      "neg_dev_mV": 33.3
+    },
+    {
+      "record": "103",
+      "beat_type": "N",
+      "ann_time": 9.297222,
+      "v6_det_time": 9.285283,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 167.3,
+      "neg_dev_mV": 41.0
+    },
+    {
+      "record": "104",
+      "beat_type": "/",
+      "ann_time": 2.502778,
+      "v6_det_time": 2.498572,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 79.4,
+      "neg_dev_mV": 6.6
+    },
+    {
+      "record": "104",
+      "beat_type": "/",
+      "ann_time": 3.3,
+      "v6_det_time": 3.294017,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 85.6,
+      "neg_dev_mV": 16.1
+    },
+    {
+      "record": "104",
+      "beat_type": "f",
+      "ann_time": 4.102778,
+      "v6_det_time": 4.070294,
+      "t4_v6_offset_ms": -33.33,
+      "polarity": "positive",
+      "pos_dev_mV": 127.4,
+      "neg_dev_mV": 58.2
+    },
+    {
+      "record": "104",
+      "beat_type": "f",
+      "ann_time": 4.858333,
+      "v6_det_time": 4.856506,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 87.9,
+      "neg_dev_mV": 7.5
+    },
+    {
+      "record": "104",
+      "beat_type": "/",
+      "ann_time": 5.727778,
+      "v6_det_time": 5.723472,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 86.0,
+      "neg_dev_mV": 11.2
+    },
+    {
+      "record": "104",
+      "beat_type": "/",
+      "ann_time": 6.558333,
+      "v6_det_time": 6.553028,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 81.4,
+      "neg_dev_mV": 12.3
+    },
+    {
+      "record": "104",
+      "beat_type": "/",
+      "ann_time": 7.363889,
+      "v6_det_time": 7.358883,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 85.6,
+      "neg_dev_mV": 7.6
+    },
+    {
+      "record": "104",
+      "beat_type": "/",
+      "ann_time": 8.172222,
+      "v6_det_time": 8.167117,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 76.8,
+      "neg_dev_mV": 8.0
+    },
+    {
+      "record": "104",
+      "beat_type": "/",
+      "ann_time": 8.977778,
+      "v6_det_time": 8.972372,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 85.2,
+      "neg_dev_mV": 10.3
+    },
+    {
+      "record": "104",
+      "beat_type": "f",
+      "ann_time": 9.783333,
+      "v6_det_time": 9.758583,
+      "t4_v6_offset_ms": -2.43,
+      "polarity": "positive",
+      "pos_dev_mV": 133.2,
+      "neg_dev_mV": 65.8
+    },
+    {
+      "record": "105",
+      "beat_type": "N",
+      "ann_time": 2.680556,
+      "v6_det_time": 2.663061,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 154.4,
+      "neg_dev_mV": 92.5
+    },
+    {
+      "record": "105",
+      "beat_type": "N",
+      "ann_time": 3.394444,
+      "v6_det_time": 3.378228,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 160.2,
+      "neg_dev_mV": 98.5
+    },
+    {
+      "record": "105",
+      "beat_type": "N",
+      "ann_time": 4.108333,
+      "v6_det_time": 4.091039,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 157.6,
+      "neg_dev_mV": 101.3
+    },
+    {
+      "record": "105",
+      "beat_type": "N",
+      "ann_time": 4.836111,
+      "v6_det_time": 4.81953,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 157.1,
+      "neg_dev_mV": 101.5
+    },
+    {
+      "record": "105",
+      "beat_type": "N",
+      "ann_time": 5.597222,
+      "v6_det_time": 5.580028,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 157.1,
+      "neg_dev_mV": 104.2
+    },
+    {
+      "record": "105",
+      "beat_type": "N",
+      "ann_time": 6.352778,
+      "v6_det_time": 6.335183,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 164.9,
+      "neg_dev_mV": 98.3
+    },
+    {
+      "record": "105",
+      "beat_type": "N",
+      "ann_time": 7.083333,
+      "v6_det_time": 7.066639,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 158.6,
+      "neg_dev_mV": 103.6
+    },
+    {
+      "record": "105",
+      "beat_type": "N",
+      "ann_time": 7.786111,
+      "v6_det_time": 7.769117,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 161.8,
+      "neg_dev_mV": 92.6
+    },
+    {
+      "record": "105",
+      "beat_type": "N",
+      "ann_time": 8.477778,
+      "v6_det_time": 8.461261,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 169.1,
+      "neg_dev_mV": 108.1
+    },
+    {
+      "record": "105",
+      "beat_type": "N",
+      "ann_time": 9.175,
+      "v6_det_time": 9.159183,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 162.8,
+      "neg_dev_mV": 85.8
+    },
+    {
+      "record": "105",
+      "beat_type": "N",
+      "ann_time": 9.897222,
+      "v6_det_time": 9.879928,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 161.2,
+      "neg_dev_mV": 101.8
+    },
+    {
+      "record": "106",
+      "beat_type": "N",
+      "ann_time": 2.011111,
+      "v6_det_time": 2.00255,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 149.2,
+      "neg_dev_mV": 42.4
+    },
+    {
+      "record": "106",
+      "beat_type": "N",
+      "ann_time": 3.016667,
+      "v6_det_time": 3.007006,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 149.2,
+      "neg_dev_mV": 46.9
+    },
+    {
+      "record": "106",
+      "beat_type": "N",
+      "ann_time": 4.022222,
+      "v6_det_time": 4.012561,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 147.9,
+      "neg_dev_mV": 46.9
+    },
+    {
+      "record": "106",
+      "beat_type": "N",
+      "ann_time": 5.080556,
+      "v6_det_time": 5.071294,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 144.4,
+      "neg_dev_mV": 40.6
+    },
+    {
+      "record": "106",
+      "beat_type": "N",
+      "ann_time": 6.102778,
+      "v6_det_time": 6.093817,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 145.0,
+      "neg_dev_mV": 41.7
+    },
+    {
+      "record": "106",
+      "beat_type": "N",
+      "ann_time": 7.141667,
+      "v6_det_time": 7.132306,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 152.0,
+      "neg_dev_mV": 60.7
+    },
+    {
+      "record": "106",
+      "beat_type": "N",
+      "ann_time": 8.105556,
+      "v6_det_time": 8.096994,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 140.8,
+      "neg_dev_mV": 29.9
+    },
+    {
+      "record": "106",
+      "beat_type": "N",
+      "ann_time": 8.983333,
+      "v6_det_time": 8.972672,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 141.8,
+      "neg_dev_mV": 31.5
+    },
+    {
+      "record": "106",
+      "beat_type": "N",
+      "ann_time": 9.919444,
+      "v6_det_time": 9.908983,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 138.9,
+      "neg_dev_mV": 50.3
+    },
+    {
+      "record": "107",
+      "beat_type": "/",
+      "ann_time": 2.455556,
+      "v6_det_time": 2.445894,
+      "t4_v6_offset_ms": -8.33,
+      "polarity": "positive",
+      "pos_dev_mV": 81.9,
+      "neg_dev_mV": 56.1
+    },
+    {
+      "record": "107",
+      "beat_type": "/",
+      "ann_time": 3.35,
+      "v6_det_time": 3.336861,
+      "t4_v6_offset_ms": -11.11,
+      "polarity": "positive",
+      "pos_dev_mV": 83.7,
+      "neg_dev_mV": 51.7
+    },
+    {
+      "record": "107",
+      "beat_type": "/",
+      "ann_time": 4.219444,
+      "v6_det_time": 4.208006,
+      "t4_v6_offset_ms": -11.11,
+      "polarity": "positive",
+      "pos_dev_mV": 79.3,
+      "neg_dev_mV": 44.5
+    },
+    {
+      "record": "107",
+      "beat_type": "/",
+      "ann_time": 5.055556,
+      "v6_det_time": 5.042617,
+      "t4_v6_offset_ms": -11.11,
+      "polarity": "positive",
+      "pos_dev_mV": 73.9,
+      "neg_dev_mV": 42.2
+    },
+    {
+      "record": "107",
+      "beat_type": "/",
+      "ann_time": 5.883333,
+      "v6_det_time": 5.873272,
+      "t4_v6_offset_ms": -11.11,
+      "polarity": "positive",
+      "pos_dev_mV": 77.3,
+      "neg_dev_mV": 36.0
+    },
+    {
+      "record": "107",
+      "beat_type": "/",
+      "ann_time": 6.705556,
+      "v6_det_time": 6.695394,
+      "t4_v6_offset_ms": -8.33,
+      "polarity": "positive",
+      "pos_dev_mV": 74.5,
+      "neg_dev_mV": 39.8
+    },
+    {
+      "record": "107",
+      "beat_type": "/",
+      "ann_time": 7.558333,
+      "v6_det_time": 7.546494,
+      "t4_v6_offset_ms": -11.11,
+      "polarity": "positive",
+      "pos_dev_mV": 75.1,
+      "neg_dev_mV": 41.0
+    },
+    {
+      "record": "107",
+      "beat_type": "/",
+      "ann_time": 8.425,
+      "v6_det_time": 8.413919,
+      "t4_v6_offset_ms": -11.11,
+      "polarity": "positive",
+      "pos_dev_mV": 72.1,
+      "neg_dev_mV": 38.5
+    },
+    {
+      "record": "107",
+      "beat_type": "/",
+      "ann_time": 9.297222,
+      "v6_det_time": 9.285883,
+      "t4_v6_offset_ms": -11.11,
+      "polarity": "positive",
+      "pos_dev_mV": 75.1,
+      "neg_dev_mV": 39.8
+    },
+    {
+      "record": "108",
+      "beat_type": "N",
+      "ann_time": 2.191667,
+      "v6_det_time": 2.183783,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "negative",
+      "pos_dev_mV": -75.9,
+      "neg_dev_mV": 115.7
+    },
+    {
+      "record": "108",
+      "beat_type": "N",
+      "ann_time": 3.208333,
+      "v6_det_time": 3.196394,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "negative",
+      "pos_dev_mV": -88.0,
+      "neg_dev_mV": 119.4
+    },
+    {
+      "record": "108",
+      "beat_type": "N",
+      "ann_time": 4.147222,
+      "v6_det_time": 4.135983,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "negative",
+      "pos_dev_mV": -86.2,
+      "neg_dev_mV": 114.8
+    },
+    {
+      "record": "108",
+      "beat_type": "N",
+      "ann_time": 5.058333,
+      "v6_det_time": 5.057706,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "negative",
+      "pos_dev_mV": -75.1,
+      "neg_dev_mV": 121.3
+    },
+    {
+      "record": "108",
+      "beat_type": "N",
+      "ann_time": 5.991667,
+      "v6_det_time": 5.97695,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "negative",
+      "pos_dev_mV": -94.7,
+      "neg_dev_mV": 129.6
+    },
+    {
+      "record": "108",
+      "beat_type": "N",
+      "ann_time": 6.991667,
+      "v6_det_time": 6.990639,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "negative",
+      "pos_dev_mV": -93.4,
+      "neg_dev_mV": 125.0
+    },
+    {
+      "record": "108",
+      "beat_type": "N",
+      "ann_time": 8.025,
+      "v6_det_time": 8.011761,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "negative",
+      "pos_dev_mV": -103.3,
+      "neg_dev_mV": 133.3
+    },
+    {
+      "record": "108",
+      "beat_type": "N",
+      "ann_time": 8.994444,
+      "v6_det_time": 8.979728,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "negative",
+      "pos_dev_mV": -111.3,
+      "neg_dev_mV": 142.5
+    },
+    {
+      "record": "108",
+      "beat_type": "N",
+      "ann_time": 9.980556,
+      "v6_det_time": 9.969794,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "negative",
+      "pos_dev_mV": -102.9,
+      "neg_dev_mV": 126.8
+    },
+    {
+      "record": "109",
+      "beat_type": "L",
+      "ann_time": 2.241667,
+      "v6_det_time": 2.279528,
+      "t4_v6_offset_ms": 60.18,
+      "polarity": "positive",
+      "pos_dev_mV": 49.6,
+      "neg_dev_mV": 27.0
+    },
+    {
+      "record": "109",
+      "beat_type": "L",
+      "ann_time": 2.911111,
+      "v6_det_time": 2.947372,
+      "t4_v6_offset_ms": 58.33,
+      "polarity": "positive",
+      "pos_dev_mV": 44.5,
+      "neg_dev_mV": 23.7
+    },
+    {
+      "record": "109",
+      "beat_type": "L",
+      "ann_time": 3.575,
+      "v6_det_time": 3.608106,
+      "t4_v6_offset_ms": 52.78,
+      "polarity": "positive",
+      "pos_dev_mV": 62.9,
+      "neg_dev_mV": 38.8
+    },
+    {
+      "record": "109",
+      "beat_type": "L",
+      "ann_time": 4.230556,
+      "v6_det_time": 4.259483,
+      "t4_v6_offset_ms": 6.51,
+      "polarity": "positive",
+      "pos_dev_mV": 70.7,
+      "neg_dev_mV": 41.4
+    },
+    {
+      "record": "109",
+      "beat_type": "L",
+      "ann_time": 4.902778,
+      "v6_det_time": 4.934683,
+      "t4_v6_offset_ms": 9.48,
+      "polarity": "positive",
+      "pos_dev_mV": 90.2,
+      "neg_dev_mV": 61.8
+    },
+    {
+      "record": "109",
+      "beat_type": "L",
+      "ann_time": 5.538889,
+      "v6_det_time": 5.578828,
+      "t4_v6_offset_ms": 52.78,
+      "polarity": "positive",
+      "pos_dev_mV": 67.2,
+      "neg_dev_mV": 51.3
+    },
+    {
+      "record": "109",
+      "beat_type": "L",
+      "ann_time": 6.163889,
+      "v6_det_time": 6.198472,
+      "t4_v6_offset_ms": 12.16,
+      "polarity": "positive",
+      "pos_dev_mV": 67.2,
+      "neg_dev_mV": 46.4
+    },
+    {
+      "record": "109",
+      "beat_type": "L",
+      "ann_time": 6.763889,
+      "v6_det_time": 6.758483,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 81.2,
+      "neg_dev_mV": 57.1
+    },
+    {
+      "record": "109",
+      "beat_type": "L",
+      "ann_time": 6.763889,
+      "v6_det_time": 6.795794,
+      "t4_v6_offset_ms": 9.48,
+      "polarity": "positive",
+      "pos_dev_mV": 81.2,
+      "neg_dev_mV": 57.1
+    },
+    {
+      "record": "109",
+      "beat_type": "L",
+      "ann_time": 7.391667,
+      "v6_det_time": 7.422672,
+      "t4_v6_offset_ms": 8.78,
+      "polarity": "positive",
+      "pos_dev_mV": 87.9,
+      "neg_dev_mV": 60.1
+    },
+    {
+      "record": "109",
+      "beat_type": "L",
+      "ann_time": 8.008333,
+      "v6_det_time": 8.040239,
+      "t4_v6_offset_ms": 9.48,
+      "polarity": "positive",
+      "pos_dev_mV": 96.1,
+      "neg_dev_mV": 67.3
+    },
+    {
+      "record": "109",
+      "beat_type": "L",
+      "ann_time": 8.655556,
+      "v6_det_time": 8.640939,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 109.8,
+      "neg_dev_mV": 81.0
+    },
+    {
+      "record": "109",
+      "beat_type": "L",
+      "ann_time": 9.311111,
+      "v6_det_time": 9.30275,
+      "t4_v6_offset_ms": -8.33,
+      "polarity": "positive",
+      "pos_dev_mV": 97.3,
+      "neg_dev_mV": 62.9
+    },
+    {
+      "record": "109",
+      "beat_type": "L",
+      "ann_time": 9.311111,
+      "v6_det_time": 9.341439,
+      "t4_v6_offset_ms": 7.91,
+      "polarity": "positive",
+      "pos_dev_mV": 97.3,
+      "neg_dev_mV": 62.9
+    },
+    {
+      "record": "109",
+      "beat_type": "L",
+      "ann_time": 9.961111,
+      "v6_det_time": 9.995994,
+      "t4_v6_offset_ms": 12.46,
+      "polarity": "positive",
+      "pos_dev_mV": 79.7,
+      "neg_dev_mV": 57.5
+    },
+    {
+      "record": "111",
+      "beat_type": "L",
+      "ann_time": 2.233333,
+      "v6_det_time": 2.223672,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 122.5,
+      "neg_dev_mV": 54.1
+    },
+    {
+      "record": "111",
+      "beat_type": "L",
+      "ann_time": 3.130556,
+      "v6_det_time": 3.123372,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 114.7,
+      "neg_dev_mV": 55.1
+    },
+    {
+      "record": "111",
+      "beat_type": "L",
+      "ann_time": 3.972222,
+      "v6_det_time": 3.923772,
+      "t4_v6_offset_ms": -44.44,
+      "polarity": "positive",
+      "pos_dev_mV": 123.1,
+      "neg_dev_mV": 71.3
+    },
+    {
+      "record": "111",
+      "beat_type": "L",
+      "ann_time": 4.830556,
+      "v6_det_time": 4.790539,
+      "t4_v6_offset_ms": -17.69,
+      "polarity": "positive",
+      "pos_dev_mV": 149.2,
+      "neg_dev_mV": 83.5
+    },
+    {
+      "record": "111",
+      "beat_type": "L",
+      "ann_time": 5.666667,
+      "v6_det_time": 5.658483,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 137.5,
+      "neg_dev_mV": 68.6
+    },
+    {
+      "record": "111",
+      "beat_type": "L",
+      "ann_time": 6.511111,
+      "v6_det_time": 6.471694,
+      "t4_v6_offset_ms": -17.29,
+      "polarity": "positive",
+      "pos_dev_mV": 121.2,
+      "neg_dev_mV": 44.4
+    },
+    {
+      "record": "111",
+      "beat_type": "L",
+      "ann_time": 7.336111,
+      "v6_det_time": 7.32695,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 127.7,
+      "neg_dev_mV": 62.9
+    },
+    {
+      "record": "111",
+      "beat_type": "L",
+      "ann_time": 8.225,
+      "v6_det_time": 8.216039,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 135.5,
+      "neg_dev_mV": 77.3
+    },
+    {
+      "record": "111",
+      "beat_type": "L",
+      "ann_time": 9.105556,
+      "v6_det_time": 9.098272,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 116.6,
+      "neg_dev_mV": 50.9
+    },
+    {
+      "record": "111",
+      "beat_type": "L",
+      "ann_time": 9.941667,
+      "v6_det_time": 9.934383,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 104.9,
+      "neg_dev_mV": 45.0
+    },
+    {
+      "record": "112",
+      "beat_type": "N",
+      "ann_time": 2.477778,
+      "v6_det_time": 2.472222,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 105.7,
+      "neg_dev_mV": 32.6
+    },
+    {
+      "record": "112",
+      "beat_type": "N",
+      "ann_time": 3.191667,
+      "v6_det_time": 3.185983,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 96.3,
+      "neg_dev_mV": 23.0
+    },
+    {
+      "record": "112",
+      "beat_type": "N",
+      "ann_time": 3.869444,
+      "v6_det_time": 3.861861,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 108.4,
+      "neg_dev_mV": 37.2
+    },
+    {
+      "record": "112",
+      "beat_type": "N",
+      "ann_time": 4.577778,
+      "v6_det_time": 4.570994,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 113.1,
+      "neg_dev_mV": 37.5
+    },
+    {
+      "record": "112",
+      "beat_type": "N",
+      "ann_time": 5.252778,
+      "v6_det_time": 5.245694,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 105.0,
+      "neg_dev_mV": 32.8
+    },
+    {
+      "record": "112",
+      "beat_type": "N",
+      "ann_time": 5.963889,
+      "v6_det_time": 5.956006,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 88.9,
+      "neg_dev_mV": 21.5
+    },
+    {
+      "record": "112",
+      "beat_type": "N",
+      "ann_time": 6.644444,
+      "v6_det_time": 6.639039,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 95.0,
+      "neg_dev_mV": 21.4
+    },
+    {
+      "record": "112",
+      "beat_type": "N",
+      "ann_time": 7.305556,
+      "v6_det_time": 7.298172,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 103.0,
+      "neg_dev_mV": 39.4
+    },
+    {
+      "record": "112",
+      "beat_type": "N",
+      "ann_time": 8.0,
+      "v6_det_time": 7.992617,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 115.1,
+      "neg_dev_mV": 45.5
+    },
+    {
+      "record": "112",
+      "beat_type": "N",
+      "ann_time": 8.688889,
+      "v6_det_time": 8.682506,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 133.9,
+      "neg_dev_mV": 45.8
+    },
+    {
+      "record": "112",
+      "beat_type": "N",
+      "ann_time": 9.380556,
+      "v6_det_time": 9.374572,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 147.3,
+      "neg_dev_mV": 66.8
+    },
+    {
+      "record": "113",
+      "beat_type": "N",
+      "ann_time": 2.683333,
+      "v6_det_time": 2.678028,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 149.8,
+      "neg_dev_mV": 25.2
+    },
+    {
+      "record": "113",
+      "beat_type": "N",
+      "ann_time": 3.683333,
+      "v6_det_time": 3.67715,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 140.1,
+      "neg_dev_mV": 17.4
+    },
+    {
+      "record": "113",
+      "beat_type": "N",
+      "ann_time": 4.733333,
+      "v6_det_time": 4.72635,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 131.0,
+      "neg_dev_mV": 3.5
+    },
+    {
+      "record": "113",
+      "beat_type": "N",
+      "ann_time": 5.816667,
+      "v6_det_time": 5.807406,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 145.3,
+      "neg_dev_mV": 16.0
+    },
+    {
+      "record": "113",
+      "beat_type": "N",
+      "ann_time": 6.975,
+      "v6_det_time": 6.966639,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 147.7,
+      "neg_dev_mV": 14.5
+    },
+    {
+      "record": "113",
+      "beat_type": "N",
+      "ann_time": 7.977778,
+      "v6_det_time": 7.972094,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 157.4,
+      "neg_dev_mV": 22.1
+    },
+    {
+      "record": "113",
+      "beat_type": "N",
+      "ann_time": 9.030556,
+      "v6_det_time": 9.023272,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 143.7,
+      "neg_dev_mV": 22.1
+    },
+    {
+      "record": "114",
+      "beat_type": "N",
+      "ann_time": 2.016667,
+      "v6_det_time": 2.011961,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "negative",
+      "pos_dev_mV": 47.1,
+      "neg_dev_mV": 65.4
+    },
+    {
+      "record": "114",
+      "beat_type": "N",
+      "ann_time": 3.175,
+      "v6_det_time": 3.168917,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "negative",
+      "pos_dev_mV": 35.5,
+      "neg_dev_mV": 84.9
+    },
+    {
+      "record": "114",
+      "beat_type": "N",
+      "ann_time": 4.313889,
+      "v6_det_time": 4.309483,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "negative",
+      "pos_dev_mV": 47.0,
+      "neg_dev_mV": 64.3
+    },
+    {
+      "record": "114",
+      "beat_type": "N",
+      "ann_time": 5.458333,
+      "v6_det_time": 5.454528,
+      "t4_v6_offset_ms": 13.89,
+      "polarity": "positive",
+      "pos_dev_mV": 57.1,
+      "neg_dev_mV": 54.6
+    },
+    {
+      "record": "114",
+      "beat_type": "N",
+      "ann_time": 6.55,
+      "v6_det_time": 6.545694,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "negative",
+      "pos_dev_mV": 47.0,
+      "neg_dev_mV": 64.3
+    },
+    {
+      "record": "114",
+      "beat_type": "N",
+      "ann_time": 7.616667,
+      "v6_det_time": 7.606906,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "negative",
+      "pos_dev_mV": 28.5,
+      "neg_dev_mV": 94.6
+    },
+    {
+      "record": "114",
+      "beat_type": "N",
+      "ann_time": 8.794444,
+      "v6_det_time": 8.783483,
+      "t4_v6_offset_ms": -8.33,
+      "polarity": "negative",
+      "pos_dev_mV": 49.2,
+      "neg_dev_mV": 75.2
+    },
+    {
+      "record": "114",
+      "beat_type": "N",
+      "ann_time": 9.911111,
+      "v6_det_time": 9.905906,
+      "t4_v6_offset_ms": 13.89,
+      "polarity": "positive",
+      "pos_dev_mV": 63.0,
+      "neg_dev_mV": 58.9
+    },
+    {
+      "record": "115",
+      "beat_type": "N",
+      "ann_time": 2.361111,
+      "v6_det_time": 2.353728,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 139.0,
+      "neg_dev_mV": 39.7
+    },
+    {
+      "record": "115",
+      "beat_type": "N",
+      "ann_time": 3.363889,
+      "v6_det_time": 3.358106,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 141.2,
+      "neg_dev_mV": 32.0
+    },
+    {
+      "record": "115",
+      "beat_type": "N",
+      "ann_time": 4.525,
+      "v6_det_time": 4.522194,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 130.9,
+      "neg_dev_mV": 21.4
+    },
+    {
+      "record": "115",
+      "beat_type": "N",
+      "ann_time": 5.491667,
+      "v6_det_time": 5.484983,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 136.5,
+      "neg_dev_mV": 32.6
+    },
+    {
+      "record": "115",
+      "beat_type": "N",
+      "ann_time": 6.463889,
+      "v6_det_time": 6.458333,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 138.4,
+      "neg_dev_mV": 27.3
+    },
+    {
+      "record": "115",
+      "beat_type": "N",
+      "ann_time": 7.497222,
+      "v6_det_time": 7.493017,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 142.4,
+      "neg_dev_mV": 30.6
+    },
+    {
+      "record": "115",
+      "beat_type": "N",
+      "ann_time": 8.513889,
+      "v6_det_time": 8.509883,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 144.6,
+      "neg_dev_mV": 32.2
+    },
+    {
+      "record": "115",
+      "beat_type": "N",
+      "ann_time": 9.461111,
+      "v6_det_time": 9.456106,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 139.0,
+      "neg_dev_mV": 28.9
+    },
+    {
+      "record": "116",
+      "beat_type": "N",
+      "ann_time": 2.325,
+      "v6_det_time": 2.310983,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 157.8,
+      "neg_dev_mV": 83.4
+    },
+    {
+      "record": "116",
+      "beat_type": "N",
+      "ann_time": 3.066667,
+      "v6_det_time": 3.057206,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 150.6,
+      "neg_dev_mV": 47.9
+    },
+    {
+      "record": "116",
+      "beat_type": "N",
+      "ann_time": 3.802778,
+      "v6_det_time": 3.792617,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 144.3,
+      "neg_dev_mV": 51.8
+    },
+    {
+      "record": "116",
+      "beat_type": "N",
+      "ann_time": 4.552778,
+      "v6_det_time": 4.540639,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 149.7,
+      "neg_dev_mV": 65.3
+    },
+    {
+      "record": "116",
+      "beat_type": "N",
+      "ann_time": 5.302778,
+      "v6_det_time": 5.292417,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 142.6,
+      "neg_dev_mV": 54.7
+    },
+    {
+      "record": "116",
+      "beat_type": "N",
+      "ann_time": 6.055556,
+      "v6_det_time": 6.042017,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 140.4,
+      "neg_dev_mV": 62.7
+    },
+    {
+      "record": "116",
+      "beat_type": "N",
+      "ann_time": 6.797222,
+      "v6_det_time": 6.785983,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 153.2,
+      "neg_dev_mV": 61.6
+    },
+    {
+      "record": "116",
+      "beat_type": "N",
+      "ann_time": 7.55,
+      "v6_det_time": 7.540139,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 129.5,
+      "neg_dev_mV": 54.6
+    },
+    {
+      "record": "116",
+      "beat_type": "N",
+      "ann_time": 8.297222,
+      "v6_det_time": 8.285883,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 155.2,
+      "neg_dev_mV": 72.0
+    },
+    {
+      "record": "116",
+      "beat_type": "N",
+      "ann_time": 9.041667,
+      "v6_det_time": 9.033483,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 156.9,
+      "neg_dev_mV": 49.5
+    },
+    {
+      "record": "116",
+      "beat_type": "N",
+      "ann_time": 9.802778,
+      "v6_det_time": 9.790139,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 158.4,
+      "neg_dev_mV": 77.3
+    },
+    {
+      "record": "117",
+      "beat_type": "N",
+      "ann_time": 2.794444,
+      "v6_det_time": 2.762661,
+      "t4_v6_offset_ms": -9.67,
+      "polarity": "negative",
+      "pos_dev_mV": -51.4,
+      "neg_dev_mV": 104.2
+    },
+    {
+      "record": "117",
+      "beat_type": "N",
+      "ann_time": 3.911111,
+      "v6_det_time": 3.885983,
+      "t4_v6_offset_ms": -19.44,
+      "polarity": "negative",
+      "pos_dev_mV": 69.7,
+      "neg_dev_mV": 77.1
+    },
+    {
+      "record": "117",
+      "beat_type": "N",
+      "ann_time": 5.094444,
+      "v6_det_time": 5.067917,
+      "t4_v6_offset_ms": -22.22,
+      "polarity": "negative",
+      "pos_dev_mV": 36.3,
+      "neg_dev_mV": 82.2
+    },
+    {
+      "record": "117",
+      "beat_type": "N",
+      "ann_time": 6.247222,
+      "v6_det_time": 6.215539,
+      "t4_v6_offset_ms": -27.78,
+      "polarity": "negative",
+      "pos_dev_mV": -31.0,
+      "neg_dev_mV": 103.7
+    },
+    {
+      "record": "117",
+      "beat_type": "N",
+      "ann_time": 7.436111,
+      "v6_det_time": 7.408583,
+      "t4_v6_offset_ms": -25.0,
+      "polarity": "negative",
+      "pos_dev_mV": 24.1,
+      "neg_dev_mV": 82.7
+    },
+    {
+      "record": "117",
+      "beat_type": "N",
+      "ann_time": 8.625,
+      "v6_det_time": 8.595694,
+      "t4_v6_offset_ms": -25.0,
+      "polarity": "negative",
+      "pos_dev_mV": -4.5,
+      "neg_dev_mV": 87.3
+    },
+    {
+      "record": "117",
+      "beat_type": "N",
+      "ann_time": 9.802778,
+      "v6_det_time": 9.77615,
+      "t4_v6_offset_ms": -22.22,
+      "polarity": "negative",
+      "pos_dev_mV": 49.9,
+      "neg_dev_mV": 80.7
+    },
+    {
+      "record": "118",
+      "beat_type": "R",
+      "ann_time": 2.722222,
+      "v6_det_time": 2.729915,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 93.3,
+      "neg_dev_mV": 34.9
+    },
+    {
+      "record": "118",
+      "beat_type": "R",
+      "ann_time": 2.722222,
+      "v6_det_time": 2.740439,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 93.3,
+      "neg_dev_mV": 34.9
+    },
+    {
+      "record": "118",
+      "beat_type": "R",
+      "ann_time": 3.566667,
+      "v6_det_time": 3.548072,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 92.2,
+      "neg_dev_mV": 40.0
+    },
+    {
+      "record": "118",
+      "beat_type": "R",
+      "ann_time": 4.408333,
+      "v6_det_time": 4.428528,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 97.0,
+      "neg_dev_mV": 51.8
+    },
+    {
+      "record": "118",
+      "beat_type": "R",
+      "ann_time": 5.219444,
+      "v6_det_time": 5.228428,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 101.5,
+      "neg_dev_mV": 59.5
+    },
+    {
+      "record": "118",
+      "beat_type": "R",
+      "ann_time": 6.041667,
+      "v6_det_time": 6.047292,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 102.2,
+      "neg_dev_mV": 57.3
+    },
+    {
+      "record": "118",
+      "beat_type": "R",
+      "ann_time": 6.875,
+      "v6_det_time": 6.882206,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 101.1,
+      "neg_dev_mV": 45.1
+    },
+    {
+      "record": "118",
+      "beat_type": "R",
+      "ann_time": 7.683333,
+      "v6_det_time": 7.703028,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 95.1,
+      "neg_dev_mV": 46.0
+    },
+    {
+      "record": "118",
+      "beat_type": "R",
+      "ann_time": 8.483333,
+      "v6_det_time": 8.483783,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 88.5,
+      "neg_dev_mV": 28.0
+    },
+    {
+      "record": "118",
+      "beat_type": "R",
+      "ann_time": 9.344444,
+      "v6_det_time": 9.349272,
+      "t4_v6_offset_ms": 27.15,
+      "polarity": "positive",
+      "pos_dev_mV": 75.1,
+      "neg_dev_mV": 20.5
+    },
+    {
+      "record": "119",
+      "beat_type": "N",
+      "ann_time": 2.713889,
+      "v6_det_time": 2.708006,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 95.8,
+      "neg_dev_mV": 31.7
+    },
+    {
+      "record": "119",
+      "beat_type": "N",
+      "ann_time": 3.652778,
+      "v6_det_time": 3.644894,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 96.9,
+      "neg_dev_mV": 48.2
+    },
+    {
+      "record": "119",
+      "beat_type": "N",
+      "ann_time": 4.586111,
+      "v6_det_time": 4.578828,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 94.2,
+      "neg_dev_mV": 33.4
+    },
+    {
+      "record": "119",
+      "beat_type": "N",
+      "ann_time": 5.475,
+      "v6_det_time": 5.468117,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 96.7,
+      "neg_dev_mV": 23.1
+    },
+    {
+      "record": "119",
+      "beat_type": "N",
+      "ann_time": 6.372222,
+      "v6_det_time": 6.365339,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 98.6,
+      "neg_dev_mV": 37.6
+    },
+    {
+      "record": "119",
+      "beat_type": "V",
+      "ann_time": 6.911111,
+      "v6_det_time": 6.889939,
+      "t4_v6_offset_ms": 1.15,
+      "polarity": "positive",
+      "pos_dev_mV": 132.8,
+      "neg_dev_mV": 108.1
+    },
+    {
+      "record": "119",
+      "beat_type": "N",
+      "ann_time": 8.211111,
+      "v6_det_time": 8.203428,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 105.0,
+      "neg_dev_mV": 47.5
+    },
+    {
+      "record": "119",
+      "beat_type": "N",
+      "ann_time": 9.155556,
+      "v6_det_time": 9.149672,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 102.5,
+      "neg_dev_mV": 35.6
+    },
+    {
+      "record": "121",
+      "beat_type": "N",
+      "ann_time": 2.427778,
+      "v6_det_time": 2.407606,
+      "t4_v6_offset_ms": 2.15,
+      "polarity": "positive",
+      "pos_dev_mV": 97.3,
+      "neg_dev_mV": 62.3
+    },
+    {
+      "record": "121",
+      "beat_type": "N",
+      "ann_time": 3.380556,
+      "v6_det_time": 3.360783,
+      "t4_v6_offset_ms": 2.55,
+      "polarity": "positive",
+      "pos_dev_mV": 129.6,
+      "neg_dev_mV": 104.0
+    },
+    {
+      "record": "121",
+      "beat_type": "N",
+      "ann_time": 4.358333,
+      "v6_det_time": 4.338261,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 163.9,
+      "neg_dev_mV": 134.7
+    },
+    {
+      "record": "121",
+      "beat_type": "N",
+      "ann_time": 5.344444,
+      "v6_det_time": 5.322972,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 138.9,
+      "neg_dev_mV": 117.7
+    },
+    {
+      "record": "121",
+      "beat_type": "N",
+      "ann_time": 6.341667,
+      "v6_det_time": 6.320594,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 160.6,
+      "neg_dev_mV": 135.5
+    },
+    {
+      "record": "121",
+      "beat_type": "N",
+      "ann_time": 7.338889,
+      "v6_det_time": 7.322472,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 162.6,
+      "neg_dev_mV": 122.9
+    },
+    {
+      "record": "121",
+      "beat_type": "N",
+      "ann_time": 8.366667,
+      "v6_det_time": 8.348372,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 134.2,
+      "neg_dev_mV": 101.5
+    },
+    {
+      "record": "121",
+      "beat_type": "N",
+      "ann_time": 9.388889,
+      "v6_det_time": 9.368117,
+      "t4_v6_offset_ms": 1.55,
+      "polarity": "positive",
+      "pos_dev_mV": 119.1,
+      "neg_dev_mV": 90.6
+    },
+    {
+      "record": "122",
+      "beat_type": "N",
+      "ann_time": 2.216667,
+      "v6_det_time": 2.195094,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 155.3,
+      "neg_dev_mV": 109.4
+    },
+    {
+      "record": "122",
+      "beat_type": "N",
+      "ann_time": 2.825,
+      "v6_det_time": 2.805806,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 154.8,
+      "neg_dev_mV": 99.0
+    },
+    {
+      "record": "122",
+      "beat_type": "N",
+      "ann_time": 3.480556,
+      "v6_det_time": 3.458883,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 148.6,
+      "neg_dev_mV": 110.8
+    },
+    {
+      "record": "122",
+      "beat_type": "N",
+      "ann_time": 4.133333,
+      "v6_det_time": 4.112661,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 153.8,
+      "neg_dev_mV": 109.6
+    },
+    {
+      "record": "122",
+      "beat_type": "N",
+      "ann_time": 4.805556,
+      "v6_det_time": 4.786461,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 157.7,
+      "neg_dev_mV": 109.0
+    },
+    {
+      "record": "122",
+      "beat_type": "N",
+      "ann_time": 5.463889,
+      "v6_det_time": 5.442917,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 162.0,
+      "neg_dev_mV": 117.4
+    },
+    {
+      "record": "122",
+      "beat_type": "N",
+      "ann_time": 6.133333,
+      "v6_det_time": 6.111961,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 158.7,
+      "neg_dev_mV": 109.3
+    },
+    {
+      "record": "122",
+      "beat_type": "N",
+      "ann_time": 6.8,
+      "v6_det_time": 6.780228,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 164.4,
+      "neg_dev_mV": 117.7
+    },
+    {
+      "record": "122",
+      "beat_type": "N",
+      "ann_time": 7.477778,
+      "v6_det_time": 7.455906,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 161.1,
+      "neg_dev_mV": 119.7
+    },
+    {
+      "record": "122",
+      "beat_type": "N",
+      "ann_time": 8.152778,
+      "v6_det_time": 8.133206,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 161.1,
+      "neg_dev_mV": 110.3
+    },
+    {
+      "record": "122",
+      "beat_type": "N",
+      "ann_time": 8.844444,
+      "v6_det_time": 8.82605,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 158.2,
+      "neg_dev_mV": 105.1
+    },
+    {
+      "record": "122",
+      "beat_type": "N",
+      "ann_time": 9.541667,
+      "v6_det_time": 9.521794,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 154.8,
+      "neg_dev_mV": 103.4
+    },
+    {
+      "record": "123",
+      "beat_type": "N",
+      "ann_time": 2.836111,
+      "v6_det_time": 2.82665,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 140.0,
+      "neg_dev_mV": 46.5
+    },
+    {
+      "record": "123",
+      "beat_type": "N",
+      "ann_time": 4.161111,
+      "v6_det_time": 4.154628,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 139.7,
+      "neg_dev_mV": 39.3
+    },
+    {
+      "record": "123",
+      "beat_type": "N",
+      "ann_time": 5.347222,
+      "v6_det_time": 5.339439,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 139.3,
+      "neg_dev_mV": 36.5
+    },
+    {
+      "record": "123",
+      "beat_type": "N",
+      "ann_time": 6.5,
+      "v6_det_time": 6.489639,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 145.0,
+      "neg_dev_mV": 57.1
+    },
+    {
+      "record": "123",
+      "beat_type": "N",
+      "ann_time": 7.836111,
+      "v6_det_time": 7.829728,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 142.5,
+      "neg_dev_mV": 34.5
+    },
+    {
+      "record": "123",
+      "beat_type": "N",
+      "ann_time": 9.052778,
+      "v6_det_time": 9.043417,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 139.7,
+      "neg_dev_mV": 53.4
+    },
+    {
+      "record": "124",
+      "beat_type": "R",
+      "ann_time": 3.108333,
+      "v6_det_time": 3.090839,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 139.2,
+      "neg_dev_mV": 98.6
+    },
+    {
+      "record": "124",
+      "beat_type": "R",
+      "ann_time": 4.311111,
+      "v6_det_time": 4.292117,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 168.6,
+      "neg_dev_mV": 129.1
+    },
+    {
+      "record": "124",
+      "beat_type": "R",
+      "ann_time": 5.525,
+      "v6_det_time": 5.509183,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 146.1,
+      "neg_dev_mV": 108.2
+    },
+    {
+      "record": "124",
+      "beat_type": "R",
+      "ann_time": 6.788889,
+      "v6_det_time": 6.771194,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 157.0,
+      "neg_dev_mV": 98.2
+    },
+    {
+      "record": "124",
+      "beat_type": "R",
+      "ann_time": 8.013889,
+      "v6_det_time": 7.996294,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 127.6,
+      "neg_dev_mV": 92.8
+    },
+    {
+      "record": "124",
+      "beat_type": "R",
+      "ann_time": 9.186111,
+      "v6_det_time": 9.168817,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 144.4,
+      "neg_dev_mV": 96.3
+    },
+    {
+      "record": "200",
+      "beat_type": "N",
+      "ann_time": 2.677778,
+      "v6_det_time": 2.70205,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 70.0,
+      "neg_dev_mV": 36.2
+    },
+    {
+      "record": "200",
+      "beat_type": "V",
+      "ann_time": 3.186111,
+      "v6_det_time": 3.170594,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "negative",
+      "pos_dev_mV": -91.0,
+      "neg_dev_mV": 111.9
+    },
+    {
+      "record": "200",
+      "beat_type": "N",
+      "ann_time": 3.980556,
+      "v6_det_time": 3.982606,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 75.3,
+      "neg_dev_mV": 33.8
+    },
+    {
+      "record": "200",
+      "beat_type": "V",
+      "ann_time": 4.472222,
+      "v6_det_time": 4.455906,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "negative",
+      "pos_dev_mV": -90.8,
+      "neg_dev_mV": 115.1
+    },
+    {
+      "record": "200",
+      "beat_type": "N",
+      "ann_time": 5.227778,
+      "v6_det_time": 5.254128,
+      "t4_v6_offset_ms": 3.93,
+      "polarity": "positive",
+      "pos_dev_mV": 65.3,
+      "neg_dev_mV": 31.6
+    },
+    {
+      "record": "200",
+      "beat_type": "V",
+      "ann_time": 5.755556,
+      "v6_det_time": 5.741239,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "negative",
+      "pos_dev_mV": -76.0,
+      "neg_dev_mV": 102.2
+    },
+    {
+      "record": "200",
+      "beat_type": "N",
+      "ann_time": 6.475,
+      "v6_det_time": 6.47695,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 77.6,
+      "neg_dev_mV": 36.8
+    },
+    {
+      "record": "200",
+      "beat_type": "V",
+      "ann_time": 6.961111,
+      "v6_det_time": 6.946594,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "negative",
+      "pos_dev_mV": -87.4,
+      "neg_dev_mV": 117.4
+    },
+    {
+      "record": "200",
+      "beat_type": "N",
+      "ann_time": 7.733333,
+      "v6_det_time": 7.761461,
+      "t4_v6_offset_ms": 5.71,
+      "polarity": "positive",
+      "pos_dev_mV": 60.0,
+      "neg_dev_mV": 26.0
+    },
+    {
+      "record": "200",
+      "beat_type": "V",
+      "ann_time": 8.302778,
+      "v6_det_time": 8.284983,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "negative",
+      "pos_dev_mV": -93.4,
+      "neg_dev_mV": 105.1
+    },
+    {
+      "record": "200",
+      "beat_type": "N",
+      "ann_time": 9.166667,
+      "v6_det_time": 9.190539,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 70.3,
+      "neg_dev_mV": 31.3
+    },
+    {
+      "record": "200",
+      "beat_type": "V",
+      "ann_time": 9.677778,
+      "v6_det_time": 9.659783,
+      "t4_v6_offset_ms": -8.33,
+      "polarity": "negative",
+      "pos_dev_mV": -102.7,
+      "neg_dev_mV": 122.4
+    },
+    {
+      "record": "201",
+      "beat_type": "N",
+      "ann_time": 2.513889,
+      "v6_det_time": 2.498272,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 160.6,
+      "neg_dev_mV": 97.5
+    },
+    {
+      "record": "201",
+      "beat_type": "N",
+      "ann_time": 3.302778,
+      "v6_det_time": 3.288561,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 176.8,
+      "neg_dev_mV": 82.8
+    },
+    {
+      "record": "201",
+      "beat_type": "N",
+      "ann_time": 3.95,
+      "v6_det_time": 3.934483,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 162.8,
+      "neg_dev_mV": 91.2
+    },
+    {
+      "record": "201",
+      "beat_type": "N",
+      "ann_time": 4.502778,
+      "v6_det_time": 4.486561,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 134.7,
+      "neg_dev_mV": 78.5
+    },
+    {
+      "record": "201",
+      "beat_type": "N",
+      "ann_time": 5.458333,
+      "v6_det_time": 5.445994,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 157.1,
+      "neg_dev_mV": 83.5
+    },
+    {
+      "record": "201",
+      "beat_type": "N",
+      "ann_time": 6.211111,
+      "v6_det_time": 6.20015,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 154.3,
+      "neg_dev_mV": 70.1
+    },
+    {
+      "record": "201",
+      "beat_type": "N",
+      "ann_time": 6.930556,
+      "v6_det_time": 6.919017,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 138.9,
+      "neg_dev_mV": 70.6
+    },
+    {
+      "record": "201",
+      "beat_type": "N",
+      "ann_time": 7.558333,
+      "v6_det_time": 7.546694,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 147.3,
+      "neg_dev_mV": 61.8
+    },
+    {
+      "record": "201",
+      "beat_type": "N",
+      "ann_time": 8.208333,
+      "v6_det_time": 8.194594,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 171.9,
+      "neg_dev_mV": 90.0
+    },
+    {
+      "record": "201",
+      "beat_type": "N",
+      "ann_time": 8.880556,
+      "v6_det_time": 8.865739,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 137.5,
+      "neg_dev_mV": 81.6
+    },
+    {
+      "record": "201",
+      "beat_type": "N",
+      "ann_time": 9.638889,
+      "v6_det_time": 9.62565,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 144.5,
+      "neg_dev_mV": 75.9
+    },
+    {
+      "record": "202",
+      "beat_type": "N",
+      "ann_time": 2.061111,
+      "v6_det_time": 2.045494,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 173.3,
+      "neg_dev_mV": 103.1
+    },
+    {
+      "record": "202",
+      "beat_type": "N",
+      "ann_time": 3.208333,
+      "v6_det_time": 3.191439,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 167.0,
+      "neg_dev_mV": 101.8
+    },
+    {
+      "record": "202",
+      "beat_type": "N",
+      "ann_time": 4.377778,
+      "v6_det_time": 4.363661,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 179.1,
+      "neg_dev_mV": 102.3
+    },
+    {
+      "record": "202",
+      "beat_type": "N",
+      "ann_time": 5.5,
+      "v6_det_time": 5.485083,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 160.1,
+      "neg_dev_mV": 90.1
+    },
+    {
+      "record": "202",
+      "beat_type": "N",
+      "ann_time": 6.569444,
+      "v6_det_time": 6.556706,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 169.3,
+      "neg_dev_mV": 83.2
+    },
+    {
+      "record": "202",
+      "beat_type": "N",
+      "ann_time": 7.658333,
+      "v6_det_time": 7.642717,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 157.3,
+      "neg_dev_mV": 84.0
+    },
+    {
+      "record": "202",
+      "beat_type": "N",
+      "ann_time": 8.797222,
+      "v6_det_time": 8.783093,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 151.5,
+      "neg_dev_mV": 86.1
+    },
+    {
+      "record": "202",
+      "beat_type": "N",
+      "ann_time": 9.969444,
+      "v6_det_time": 9.954128,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 159.0,
+      "neg_dev_mV": 85.2
+    },
+    {
+      "record": "203",
+      "beat_type": "N",
+      "ann_time": 2.394444,
+      "v6_det_time": 2.383483,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 86.7,
+      "neg_dev_mV": 64.5
+    },
+    {
+      "record": "203",
+      "beat_type": "N",
+      "ann_time": 3.527778,
+      "v6_det_time": 3.513361,
+      "t4_v6_offset_ms": -8.33,
+      "polarity": "positive",
+      "pos_dev_mV": 97.6,
+      "neg_dev_mV": 67.4
+    },
+    {
+      "record": "203",
+      "beat_type": "N",
+      "ann_time": 4.119444,
+      "v6_det_time": 4.108106,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 103.2,
+      "neg_dev_mV": 64.8
+    },
+    {
+      "record": "203",
+      "beat_type": "N",
+      "ann_time": 4.775,
+      "v6_det_time": 4.761361,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 127.0,
+      "neg_dev_mV": 94.6
+    },
+    {
+      "record": "203",
+      "beat_type": "N",
+      "ann_time": 5.205556,
+      "v6_det_time": 5.206806,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 106.7,
+      "neg_dev_mV": 61.6
+    },
+    {
+      "record": "203",
+      "beat_type": "N",
+      "ann_time": 5.838889,
+      "v6_det_time": 5.868917,
+      "t4_v6_offset_ms": 7.61,
+      "polarity": "positive",
+      "pos_dev_mV": 102.3,
+      "neg_dev_mV": 71.6
+    },
+    {
+      "record": "203",
+      "beat_type": "V",
+      "ann_time": 6.252778,
+      "v6_det_time": 6.244317,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "negative",
+      "pos_dev_mV": -16.6,
+      "neg_dev_mV": 56.5
+    },
+    {
+      "record": "203",
+      "beat_type": "V",
+      "ann_time": 6.577778,
+      "v6_det_time": 6.571794,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "negative",
+      "pos_dev_mV": -22.9,
+      "neg_dev_mV": 73.0
+    },
+    {
+      "record": "203",
+      "beat_type": "N",
+      "ann_time": 6.994444,
+      "v6_det_time": 7.032706,
+      "t4_v6_offset_ms": 15.84,
+      "polarity": "positive",
+      "pos_dev_mV": 76.1,
+      "neg_dev_mV": 42.7
+    },
+    {
+      "record": "203",
+      "beat_type": "N",
+      "ann_time": 7.386111,
+      "v6_det_time": 7.383106,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 92.0,
+      "neg_dev_mV": 53.1
+    },
+    {
+      "record": "203",
+      "beat_type": "N",
+      "ann_time": 7.755556,
+      "v6_det_time": 7.75085,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 87.6,
+      "neg_dev_mV": 60.5
+    },
+    {
+      "record": "203",
+      "beat_type": "N",
+      "ann_time": 8.147222,
+      "v6_det_time": 8.138261,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 90.2,
+      "neg_dev_mV": 63.3
+    },
+    {
+      "record": "203",
+      "beat_type": "N",
+      "ann_time": 8.688889,
+      "v6_det_time": 8.674572,
+      "t4_v6_offset_ms": -11.11,
+      "polarity": "positive",
+      "pos_dev_mV": 93.4,
+      "neg_dev_mV": 63.1
+    },
+    {
+      "record": "203",
+      "beat_type": "N",
+      "ann_time": 9.258333,
+      "v6_det_time": 9.241677,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 115.2,
+      "neg_dev_mV": 94.5
+    },
+    {
+      "record": "203",
+      "beat_type": "N",
+      "ann_time": 9.622222,
+      "v6_det_time": 9.608683,
+      "t4_v6_offset_ms": -8.33,
+      "polarity": "positive",
+      "pos_dev_mV": 107.0,
+      "neg_dev_mV": 67.6
+    },
+    {
+      "record": "205",
+      "beat_type": "N",
+      "ann_time": 2.622222,
+      "v6_det_time": 2.613161,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 148.1,
+      "neg_dev_mV": 32.8
+    },
+    {
+      "record": "205",
+      "beat_type": "N",
+      "ann_time": 3.3,
+      "v6_det_time": 3.290239,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 153.3,
+      "neg_dev_mV": 24.6
+    },
+    {
+      "record": "205",
+      "beat_type": "N",
+      "ann_time": 3.972222,
+      "v6_det_time": 3.965839,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 150.7,
+      "neg_dev_mV": 13.8
+    },
+    {
+      "record": "205",
+      "beat_type": "N",
+      "ann_time": 4.641667,
+      "v6_det_time": 4.631806,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 165.1,
+      "neg_dev_mV": 32.4
+    },
+    {
+      "record": "205",
+      "beat_type": "N",
+      "ann_time": 5.283333,
+      "v6_det_time": 5.27545,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 156.6,
+      "neg_dev_mV": 28.3
+    },
+    {
+      "record": "205",
+      "beat_type": "N",
+      "ann_time": 5.958333,
+      "v6_det_time": 5.949972,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 151.4,
+      "neg_dev_mV": 43.2
+    },
+    {
+      "record": "205",
+      "beat_type": "N",
+      "ann_time": 6.647222,
+      "v6_det_time": 6.638861,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 152.7,
+      "neg_dev_mV": 36.5
+    },
+    {
+      "record": "205",
+      "beat_type": "N",
+      "ann_time": 7.322222,
+      "v6_det_time": 7.312861,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 152.0,
+      "neg_dev_mV": 43.4
+    },
+    {
+      "record": "205",
+      "beat_type": "N",
+      "ann_time": 7.980556,
+      "v6_det_time": 7.973072,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 169.1,
+      "neg_dev_mV": 28.2
+    },
+    {
+      "record": "205",
+      "beat_type": "N",
+      "ann_time": 8.647222,
+      "v6_det_time": 8.637361,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 175.0,
+      "neg_dev_mV": 30.7
+    },
+    {
+      "record": "205",
+      "beat_type": "N",
+      "ann_time": 9.316667,
+      "v6_det_time": 9.306906,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 171.0,
+      "neg_dev_mV": 22.9
+    },
+    {
+      "record": "205",
+      "beat_type": "N",
+      "ann_time": 9.983333,
+      "v6_det_time": 9.974372,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 164.5,
+      "neg_dev_mV": 44.7
+    },
+    {
+      "record": "207",
+      "beat_type": "R",
+      "ann_time": 2.319444,
+      "v6_det_time": 2.314839,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 104.6,
+      "neg_dev_mV": 62.5
+    },
+    {
+      "record": "207",
+      "beat_type": "V",
+      "ann_time": 2.994444,
+      "v6_det_time": 2.978428,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "negative",
+      "pos_dev_mV": -45.9,
+      "neg_dev_mV": 95.4
+    },
+    {
+      "record": "207",
+      "beat_type": "R",
+      "ann_time": 4.411111,
+      "v6_det_time": 4.405228,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 92.4,
+      "neg_dev_mV": 51.8
+    },
+    {
+      "record": "207",
+      "beat_type": "V",
+      "ann_time": 5.058333,
+      "v6_det_time": 5.045094,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "negative",
+      "pos_dev_mV": -35.4,
+      "neg_dev_mV": 85.6
+    },
+    {
+      "record": "207",
+      "beat_type": "R",
+      "ann_time": 6.505556,
+      "v6_det_time": 6.50215,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 91.9,
+      "neg_dev_mV": 52.0
+    },
+    {
+      "record": "207",
+      "beat_type": "V",
+      "ann_time": 7.202778,
+      "v6_det_time": 7.185883,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "negative",
+      "pos_dev_mV": -44.4,
+      "neg_dev_mV": 92.9
+    },
+    {
+      "record": "207",
+      "beat_type": "R",
+      "ann_time": 8.641667,
+      "v6_det_time": 8.639839,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 89.9,
+      "neg_dev_mV": 51.0
+    },
+    {
+      "record": "207",
+      "beat_type": "V",
+      "ann_time": 9.325,
+      "v6_det_time": 9.311111,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "negative",
+      "pos_dev_mV": -45.0,
+      "neg_dev_mV": 86.1
+    },
+    {
+      "record": "208",
+      "beat_type": "V",
+      "ann_time": 2.369444,
+      "v6_det_time": 2.360483,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 90.8,
+      "neg_dev_mV": 63.9
+    },
+    {
+      "record": "208",
+      "beat_type": "N",
+      "ann_time": 3.280556,
+      "v6_det_time": 3.27515,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 112.2,
+      "neg_dev_mV": 26.3
+    },
+    {
+      "record": "208",
+      "beat_type": "V",
+      "ann_time": 3.827778,
+      "v6_det_time": 3.892817,
+      "t4_v6_offset_ms": 42.62,
+      "polarity": "positive",
+      "pos_dev_mV": 117.7,
+      "neg_dev_mV": 92.1
+    },
+    {
+      "record": "208",
+      "beat_type": "V",
+      "ann_time": 4.386111,
+      "v6_det_time": 4.456706,
+      "t4_v6_offset_ms": 50.0,
+      "polarity": "positive",
+      "pos_dev_mV": 120.6,
+      "neg_dev_mV": 93.2
+    },
+    {
+      "record": "208",
+      "beat_type": "N",
+      "ann_time": 5.166667,
+      "v6_det_time": 5.160683,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 121.9,
+      "neg_dev_mV": 44.2
+    },
+    {
+      "record": "208",
+      "beat_type": "V",
+      "ann_time": 5.716667,
+      "v6_det_time": 5.786761,
+      "t4_v6_offset_ms": 50.0,
+      "polarity": "positive",
+      "pos_dev_mV": 112.8,
+      "neg_dev_mV": 74.1
+    },
+    {
+      "record": "208",
+      "beat_type": "V",
+      "ann_time": 6.227778,
+      "v6_det_time": 6.303528,
+      "t4_v6_offset_ms": 55.56,
+      "polarity": "positive",
+      "pos_dev_mV": 107.7,
+      "neg_dev_mV": 71.8
+    },
+    {
+      "record": "208",
+      "beat_type": "N",
+      "ann_time": 7.105556,
+      "v6_det_time": 7.10075,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 116.4,
+      "neg_dev_mV": 30.9
+    },
+    {
+      "record": "208",
+      "beat_type": "V",
+      "ann_time": 7.630556,
+      "v6_det_time": 7.697472,
+      "t4_v6_offset_ms": 44.69,
+      "polarity": "positive",
+      "pos_dev_mV": 109.6,
+      "neg_dev_mV": 84.1
+    },
+    {
+      "record": "208",
+      "beat_type": "V",
+      "ann_time": 8.138889,
+      "v6_det_time": 8.134583,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 114.1,
+      "neg_dev_mV": 80.3
+    },
+    {
+      "record": "208",
+      "beat_type": "N",
+      "ann_time": 8.891667,
+      "v6_det_time": 8.884983,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 114.8,
+      "neg_dev_mV": 33.6
+    },
+    {
+      "record": "208",
+      "beat_type": "V",
+      "ann_time": 9.475,
+      "v6_det_time": 9.549672,
+      "t4_v6_offset_ms": 52.25,
+      "polarity": "positive",
+      "pos_dev_mV": 111.9,
+      "neg_dev_mV": 78.9
+    },
+    {
+      "record": "209",
+      "beat_type": "N",
+      "ann_time": 2.469444,
+      "v6_det_time": 2.464739,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 100.2,
+      "neg_dev_mV": 4.7
+    },
+    {
+      "record": "209",
+      "beat_type": "N",
+      "ann_time": 3.091667,
+      "v6_det_time": 3.088661,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 106.5,
+      "neg_dev_mV": 2.5
+    },
+    {
+      "record": "209",
+      "beat_type": "N",
+      "ann_time": 3.711111,
+      "v6_det_time": 3.706406,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 112.0,
+      "neg_dev_mV": 2.0
+    },
+    {
+      "record": "209",
+      "beat_type": "N",
+      "ann_time": 4.313889,
+      "v6_det_time": 4.308683,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 122.5,
+      "neg_dev_mV": 12.6
+    },
+    {
+      "record": "209",
+      "beat_type": "N",
+      "ann_time": 4.925,
+      "v6_det_time": 4.923272,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 130.4,
+      "neg_dev_mV": 8.8
+    },
+    {
+      "record": "209",
+      "beat_type": "N",
+      "ann_time": 5.552778,
+      "v6_det_time": 5.546994,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 121.2,
+      "neg_dev_mV": 25.0
+    },
+    {
+      "record": "209",
+      "beat_type": "N",
+      "ann_time": 6.211111,
+      "v6_det_time": 6.206406,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 115.3,
+      "neg_dev_mV": 16.6
+    },
+    {
+      "record": "209",
+      "beat_type": "N",
+      "ann_time": 6.877778,
+      "v6_det_time": 6.873672,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 106.1,
+      "neg_dev_mV": 11.1
+    },
+    {
+      "record": "209",
+      "beat_type": "N",
+      "ann_time": 7.513889,
+      "v6_det_time": 7.510883,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 100.2,
+      "neg_dev_mV": 1.5
+    },
+    {
+      "record": "209",
+      "beat_type": "N",
+      "ann_time": 8.15,
+      "v6_det_time": 8.144444,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 127.1,
+      "neg_dev_mV": 10.4
+    },
+    {
+      "record": "209",
+      "beat_type": "N",
+      "ann_time": 8.788889,
+      "v6_det_time": 8.785083,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 117.0,
+      "neg_dev_mV": 16.8
+    },
+    {
+      "record": "209",
+      "beat_type": "N",
+      "ann_time": 9.413889,
+      "v6_det_time": 9.409283,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 112.4,
+      "neg_dev_mV": 11.7
+    },
+    {
+      "record": "210",
+      "beat_type": "N",
+      "ann_time": 2.405556,
+      "v6_det_time": 2.395194,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 98.9,
+      "neg_dev_mV": 55.5
+    },
+    {
+      "record": "210",
+      "beat_type": "N",
+      "ann_time": 3.002778,
+      "v6_det_time": 2.992617,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 114.1,
+      "neg_dev_mV": 73.7
+    },
+    {
+      "record": "210",
+      "beat_type": "N",
+      "ann_time": 3.605556,
+      "v6_det_time": 3.593917,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 117.6,
+      "neg_dev_mV": 70.9
+    },
+    {
+      "record": "210",
+      "beat_type": "N",
+      "ann_time": 4.405556,
+      "v6_det_time": 4.396494,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 114.1,
+      "neg_dev_mV": 69.3
+    },
+    {
+      "record": "210",
+      "beat_type": "N",
+      "ann_time": 5.05,
+      "v6_det_time": 5.040539,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 108.7,
+      "neg_dev_mV": 59.0
+    },
+    {
+      "record": "210",
+      "beat_type": "N",
+      "ann_time": 5.633333,
+      "v6_det_time": 5.62535,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 116.6,
+      "neg_dev_mV": 66.3
+    },
+    {
+      "record": "210",
+      "beat_type": "N",
+      "ann_time": 6.247222,
+      "v6_det_time": 6.238661,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 109.2,
+      "neg_dev_mV": 64.0
+    },
+    {
+      "record": "210",
+      "beat_type": "N",
+      "ann_time": 6.966667,
+      "v6_det_time": 6.955626,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 105.8,
+      "neg_dev_mV": 69.9
+    },
+    {
+      "record": "210",
+      "beat_type": "N",
+      "ann_time": 7.636111,
+      "v6_det_time": 7.62595,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 101.8,
+      "neg_dev_mV": 65.0
+    },
+    {
+      "record": "210",
+      "beat_type": "N",
+      "ann_time": 8.297222,
+      "v6_det_time": 8.286361,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 102.3,
+      "neg_dev_mV": 61.8
+    },
+    {
+      "record": "210",
+      "beat_type": "N",
+      "ann_time": 9.016667,
+      "v6_det_time": 9.007606,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 102.3,
+      "neg_dev_mV": 62.5
+    },
+    {
+      "record": "210",
+      "beat_type": "N",
+      "ann_time": 9.622222,
+      "v6_det_time": 9.611181,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 104.8,
+      "neg_dev_mV": 65.0
+    },
+    {
+      "record": "212",
+      "beat_type": "R",
+      "ann_time": 2.566667,
+      "v6_det_time": 2.561361,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 91.1,
+      "neg_dev_mV": 8.2
+    },
+    {
+      "record": "212",
+      "beat_type": "R",
+      "ann_time": 3.244444,
+      "v6_det_time": 3.237749,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 117.5,
+      "neg_dev_mV": 35.0
+    },
+    {
+      "record": "212",
+      "beat_type": "R",
+      "ann_time": 4.0,
+      "v6_det_time": 3.993317,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 113.1,
+      "neg_dev_mV": 39.3
+    },
+    {
+      "record": "212",
+      "beat_type": "R",
+      "ann_time": 4.741667,
+      "v6_det_time": 4.735783,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 105.9,
+      "neg_dev_mV": 8.4
+    },
+    {
+      "record": "212",
+      "beat_type": "R",
+      "ann_time": 5.425,
+      "v6_det_time": 5.419317,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 89.9,
+      "neg_dev_mV": 15.2
+    },
+    {
+      "record": "212",
+      "beat_type": "R",
+      "ann_time": 6.086111,
+      "v6_det_time": 6.079128,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 102.3,
+      "neg_dev_mV": 2.1
+    },
+    {
+      "record": "212",
+      "beat_type": "R",
+      "ann_time": 6.658333,
+      "v6_det_time": 6.653328,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 121.5,
+      "neg_dev_mV": 9.3
+    },
+    {
+      "record": "212",
+      "beat_type": "R",
+      "ann_time": 7.233333,
+      "v6_det_time": 7.229115,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 114.7,
+      "neg_dev_mV": 10.5
+    },
+    {
+      "record": "212",
+      "beat_type": "R",
+      "ann_time": 7.85,
+      "v6_det_time": 7.846194,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 91.1,
+      "neg_dev_mV": 0.7
+    },
+    {
+      "record": "212",
+      "beat_type": "R",
+      "ann_time": 8.469444,
+      "v6_det_time": 8.464339,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 86.7,
+      "neg_dev_mV": 6.9
+    },
+    {
+      "record": "212",
+      "beat_type": "R",
+      "ann_time": 9.111111,
+      "v6_det_time": 9.106706,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 123.9,
+      "neg_dev_mV": 16.7
+    },
+    {
+      "record": "212",
+      "beat_type": "R",
+      "ann_time": 9.855556,
+      "v6_det_time": 9.848072,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 127.1,
+      "neg_dev_mV": 42.5
+    },
+    {
+      "record": "213",
+      "beat_type": "N",
+      "ann_time": 2.425,
+      "v6_det_time": 2.413561,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 140.3,
+      "neg_dev_mV": 48.4
+    },
+    {
+      "record": "213",
+      "beat_type": "N",
+      "ann_time": 2.988889,
+      "v6_det_time": 2.978628,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 130.8,
+      "neg_dev_mV": 36.3
+    },
+    {
+      "record": "213",
+      "beat_type": "N",
+      "ann_time": 3.533333,
+      "v6_det_time": 3.523872,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 129.8,
+      "neg_dev_mV": 46.9
+    },
+    {
+      "record": "213",
+      "beat_type": "N",
+      "ann_time": 4.072222,
+      "v6_det_time": 4.064239,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 127.6,
+      "neg_dev_mV": 35.0
+    },
+    {
+      "record": "213",
+      "beat_type": "N",
+      "ann_time": 4.597222,
+      "v6_det_time": 4.587761,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 127.6,
+      "neg_dev_mV": 33.3
+    },
+    {
+      "record": "213",
+      "beat_type": "N",
+      "ann_time": 5.136111,
+      "v6_det_time": 5.12765,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 129.8,
+      "neg_dev_mV": 41.0
+    },
+    {
+      "record": "213",
+      "beat_type": "N",
+      "ann_time": 5.686111,
+      "v6_det_time": 5.67545,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 134.9,
+      "neg_dev_mV": 37.3
+    },
+    {
+      "record": "213",
+      "beat_type": "N",
+      "ann_time": 6.211111,
+      "v6_det_time": 6.203728,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 128.7,
+      "neg_dev_mV": 31.4
+    },
+    {
+      "record": "213",
+      "beat_type": "N",
+      "ann_time": 6.758333,
+      "v6_det_time": 6.75003,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 128.1,
+      "neg_dev_mV": 41.2
+    },
+    {
+      "record": "213",
+      "beat_type": "N",
+      "ann_time": 7.311111,
+      "v6_det_time": 7.298972,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 132.7,
+      "neg_dev_mV": 41.0
+    },
+    {
+      "record": "213",
+      "beat_type": "N",
+      "ann_time": 7.866667,
+      "v6_det_time": 7.857806,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 125.2,
+      "neg_dev_mV": 39.7
+    },
+    {
+      "record": "213",
+      "beat_type": "N",
+      "ann_time": 8.391667,
+      "v6_det_time": 8.382906,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 128.1,
+      "neg_dev_mV": 40.4
+    },
+    {
+      "record": "213",
+      "beat_type": "N",
+      "ann_time": 8.941667,
+      "v6_det_time": 8.932306,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 132.2,
+      "neg_dev_mV": 46.5
+    },
+    {
+      "record": "213",
+      "beat_type": "N",
+      "ann_time": 9.466667,
+      "v6_det_time": 9.457306,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 128.1,
+      "neg_dev_mV": 43.2
+    },
+    {
+      "record": "214",
+      "beat_type": "L",
+      "ann_time": 2.708333,
+      "v6_det_time": 2.705028,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 104.6,
+      "neg_dev_mV": 56.8
+    },
+    {
+      "record": "214",
+      "beat_type": "L",
+      "ann_time": 3.583333,
+      "v6_det_time": 3.57525,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 108.3,
+      "neg_dev_mV": 67.4
+    },
+    {
+      "record": "214",
+      "beat_type": "L",
+      "ann_time": 4.463889,
+      "v6_det_time": 4.458006,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 109.1,
+      "neg_dev_mV": 61.2
+    },
+    {
+      "record": "214",
+      "beat_type": "L",
+      "ann_time": 5.291667,
+      "v6_det_time": 5.284453,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 110.5,
+      "neg_dev_mV": 70.1
+    },
+    {
+      "record": "214",
+      "beat_type": "V",
+      "ann_time": 5.930556,
+      "v6_det_time": 5.954428,
+      "t4_v6_offset_ms": 38.89,
+      "polarity": "positive",
+      "pos_dev_mV": 57.8,
+      "neg_dev_mV": 43.0
+    },
+    {
+      "record": "214",
+      "beat_type": "L",
+      "ann_time": 6.886111,
+      "v6_det_time": 6.87625,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 111.0,
+      "neg_dev_mV": 69.8
+    },
+    {
+      "record": "214",
+      "beat_type": "L",
+      "ann_time": 7.658333,
+      "v6_det_time": 7.649672,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 103.6,
+      "neg_dev_mV": 70.5
+    },
+    {
+      "record": "214",
+      "beat_type": "L",
+      "ann_time": 8.536111,
+      "v6_det_time": 8.530328,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 100.7,
+      "neg_dev_mV": 70.3
+    },
+    {
+      "record": "214",
+      "beat_type": "V",
+      "ann_time": 8.986111,
+      "v6_det_time": 9.008783,
+      "t4_v6_offset_ms": 0.25,
+      "polarity": "positive",
+      "pos_dev_mV": 72.1,
+      "neg_dev_mV": 41.8
+    },
+    {
+      "record": "215",
+      "beat_type": "N",
+      "ann_time": 2.502778,
+      "v6_det_time": 2.50035,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 75.2,
+      "neg_dev_mV": 20.2
+    },
+    {
+      "record": "215",
+      "beat_type": "N",
+      "ann_time": 3.05,
+      "v6_det_time": 3.046894,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 86.2,
+      "neg_dev_mV": 22.2
+    },
+    {
+      "record": "215",
+      "beat_type": "N",
+      "ann_time": 3.594444,
+      "v6_det_time": 3.587161,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 103.5,
+      "neg_dev_mV": 40.8
+    },
+    {
+      "record": "215",
+      "beat_type": "N",
+      "ann_time": 4.113889,
+      "v6_det_time": 4.109683,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 92.5,
+      "neg_dev_mV": 16.9
+    },
+    {
+      "record": "215",
+      "beat_type": "N",
+      "ann_time": 4.636111,
+      "v6_det_time": 4.630428,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 86.2,
+      "neg_dev_mV": 18.4
+    },
+    {
+      "record": "215",
+      "beat_type": "N",
+      "ann_time": 5.15,
+      "v6_det_time": 5.148072,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 74.7,
+      "neg_dev_mV": 7.1
+    },
+    {
+      "record": "215",
+      "beat_type": "N",
+      "ann_time": 5.672222,
+      "v6_det_time": 5.668517,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 77.8,
+      "neg_dev_mV": 7.4
+    },
+    {
+      "record": "215",
+      "beat_type": "N",
+      "ann_time": 6.169444,
+      "v6_det_time": 6.165739,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 87.8,
+      "neg_dev_mV": 3.9
+    },
+    {
+      "record": "215",
+      "beat_type": "N",
+      "ann_time": 6.686111,
+      "v6_det_time": 6.681206,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 85.7,
+      "neg_dev_mV": 14.3
+    },
+    {
+      "record": "215",
+      "beat_type": "N",
+      "ann_time": 7.205556,
+      "v6_det_time": 7.20275,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 81.5,
+      "neg_dev_mV": 7.5
+    },
+    {
+      "record": "215",
+      "beat_type": "N",
+      "ann_time": 7.738889,
+      "v6_det_time": 7.735583,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 81.0,
+      "neg_dev_mV": 20.4
+    },
+    {
+      "record": "215",
+      "beat_type": "N",
+      "ann_time": 8.305556,
+      "v6_det_time": 8.30165,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 83.1,
+      "neg_dev_mV": 27.1
+    },
+    {
+      "record": "215",
+      "beat_type": "N",
+      "ann_time": 8.886111,
+      "v6_det_time": 8.87565,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 117.1,
+      "neg_dev_mV": 58.8
+    },
+    {
+      "record": "215",
+      "beat_type": "N",
+      "ann_time": 9.441667,
+      "v6_det_time": 9.436083,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 103.5,
+      "neg_dev_mV": 41.3
+    },
+    {
+      "record": "217",
+      "beat_type": "/",
+      "ann_time": 2.255556,
+      "v6_det_time": 2.231906,
+      "t4_v6_offset_ms": -22.22,
+      "polarity": "positive",
+      "pos_dev_mV": 60.0,
+      "neg_dev_mV": 13.7
+    },
+    {
+      "record": "217",
+      "beat_type": "/",
+      "ann_time": 3.141667,
+      "v6_det_time": 3.117617,
+      "t4_v6_offset_ms": -22.22,
+      "polarity": "positive",
+      "pos_dev_mV": 60.6,
+      "neg_dev_mV": 18.3
+    },
+    {
+      "record": "217",
+      "beat_type": "/",
+      "ann_time": 3.997222,
+      "v6_det_time": 3.973272,
+      "t4_v6_offset_ms": -22.22,
+      "polarity": "positive",
+      "pos_dev_mV": 59.1,
+      "neg_dev_mV": 10.3
+    },
+    {
+      "record": "217",
+      "beat_type": "f",
+      "ann_time": 4.822222,
+      "v6_det_time": 4.814339,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 84.3,
+      "neg_dev_mV": 40.8
+    },
+    {
+      "record": "217",
+      "beat_type": "/",
+      "ann_time": 5.65,
+      "v6_det_time": 5.62595,
+      "t4_v6_offset_ms": -22.22,
+      "polarity": "positive",
+      "pos_dev_mV": 46.5,
+      "neg_dev_mV": 8.6
+    },
+    {
+      "record": "217",
+      "beat_type": "/",
+      "ann_time": 6.458333,
+      "v6_det_time": 6.436361,
+      "t4_v6_offset_ms": -19.44,
+      "polarity": "positive",
+      "pos_dev_mV": 55.4,
+      "neg_dev_mV": 5.1
+    },
+    {
+      "record": "217",
+      "beat_type": "/",
+      "ann_time": 7.302778,
+      "v6_det_time": 7.27745,
+      "t4_v6_offset_ms": -22.22,
+      "polarity": "positive",
+      "pos_dev_mV": 54.0,
+      "neg_dev_mV": 4.6
+    },
+    {
+      "record": "217",
+      "beat_type": "/",
+      "ann_time": 8.130556,
+      "v6_det_time": 8.107006,
+      "t4_v6_offset_ms": -22.22,
+      "polarity": "positive",
+      "pos_dev_mV": 61.7,
+      "neg_dev_mV": 12.8
+    },
+    {
+      "record": "217",
+      "beat_type": "/",
+      "ann_time": 8.988889,
+      "v6_det_time": 8.963861,
+      "t4_v6_offset_ms": -22.22,
+      "polarity": "positive",
+      "pos_dev_mV": 57.7,
+      "neg_dev_mV": 6.6
+    },
+    {
+      "record": "217",
+      "beat_type": "/",
+      "ann_time": 9.847222,
+      "v6_det_time": 9.821594,
+      "t4_v6_offset_ms": -25.0,
+      "polarity": "positive",
+      "pos_dev_mV": 61.3,
+      "neg_dev_mV": 12.6
+    },
+    {
+      "record": "219",
+      "beat_type": "N",
+      "ann_time": 2.463889,
+      "v6_det_time": 2.45145,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 143.5,
+      "neg_dev_mV": 79.8
+    },
+    {
+      "record": "219",
+      "beat_type": "N",
+      "ann_time": 3.35,
+      "v6_det_time": 3.336761,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 148.6,
+      "neg_dev_mV": 89.2
+    },
+    {
+      "record": "219",
+      "beat_type": "N",
+      "ann_time": 3.936111,
+      "v6_det_time": 3.922972,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 154.4,
+      "neg_dev_mV": 93.9
+    },
+    {
+      "record": "219",
+      "beat_type": "N",
+      "ann_time": 4.744444,
+      "v6_det_time": 4.732306,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 152.2,
+      "neg_dev_mV": 79.8
+    },
+    {
+      "record": "219",
+      "beat_type": "N",
+      "ann_time": 5.344444,
+      "v6_det_time": 5.331306,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 151.2,
+      "neg_dev_mV": 84.8
+    },
+    {
+      "record": "219",
+      "beat_type": "N",
+      "ann_time": 6.130556,
+      "v6_det_time": 6.118317,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 153.1,
+      "neg_dev_mV": 79.5
+    },
+    {
+      "record": "219",
+      "beat_type": "N",
+      "ann_time": 6.883333,
+      "v6_det_time": 6.870794,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 153.1,
+      "neg_dev_mV": 83.6
+    },
+    {
+      "record": "219",
+      "beat_type": "N",
+      "ann_time": 7.566667,
+      "v6_det_time": 7.553128,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 149.0,
+      "neg_dev_mV": 88.1
+    },
+    {
+      "record": "219",
+      "beat_type": "N",
+      "ann_time": 8.363889,
+      "v6_det_time": 8.347972,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 151.5,
+      "neg_dev_mV": 101.0
+    },
+    {
+      "record": "219",
+      "beat_type": "N",
+      "ann_time": 8.972222,
+      "v6_det_time": 8.959983,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 150.6,
+      "neg_dev_mV": 78.5
+    },
+    {
+      "record": "219",
+      "beat_type": "N",
+      "ann_time": 9.602778,
+      "v6_det_time": 9.590139,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 148.0,
+      "neg_dev_mV": 79.3
+    },
+    {
+      "record": "220",
+      "beat_type": "N",
+      "ann_time": 2.544444,
+      "v6_det_time": 2.539739,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 126.3,
+      "neg_dev_mV": 21.9
+    },
+    {
+      "record": "220",
+      "beat_type": "N",
+      "ann_time": 3.369444,
+      "v6_det_time": 3.367117,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 121.5,
+      "neg_dev_mV": 16.6
+    },
+    {
+      "record": "220",
+      "beat_type": "N",
+      "ann_time": 4.216667,
+      "v6_det_time": 4.212061,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 112.5,
+      "neg_dev_mV": 30.9
+    },
+    {
+      "record": "220",
+      "beat_type": "N",
+      "ann_time": 5.044444,
+      "v6_det_time": 5.040639,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 126.6,
+      "neg_dev_mV": 23.0
+    },
+    {
+      "record": "220",
+      "beat_type": "N",
+      "ann_time": 5.891667,
+      "v6_det_time": 5.884283,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 131.0,
+      "neg_dev_mV": 39.8
+    },
+    {
+      "record": "220",
+      "beat_type": "N",
+      "ann_time": 6.733333,
+      "v6_det_time": 6.729028,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 129.5,
+      "neg_dev_mV": 28.1
+    },
+    {
+      "record": "220",
+      "beat_type": "N",
+      "ann_time": 7.563889,
+      "v6_det_time": 7.558883,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 134.6,
+      "neg_dev_mV": 13.2
+    },
+    {
+      "record": "220",
+      "beat_type": "N",
+      "ann_time": 8.405556,
+      "v6_det_time": 8.40115,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 134.9,
+      "neg_dev_mV": 25.5
+    },
+    {
+      "record": "220",
+      "beat_type": "N",
+      "ann_time": 9.25,
+      "v6_det_time": 9.246194,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 131.0,
+      "neg_dev_mV": 22.5
+    },
+    {
+      "record": "221",
+      "beat_type": "N",
+      "ann_time": 2.566667,
+      "v6_det_time": 2.556006,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 146.2,
+      "neg_dev_mV": 75.6
+    },
+    {
+      "record": "221",
+      "beat_type": "N",
+      "ann_time": 3.447222,
+      "v6_det_time": 3.436561,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 148.9,
+      "neg_dev_mV": 77.8
+    },
+    {
+      "record": "221",
+      "beat_type": "V",
+      "ann_time": 3.972222,
+      "v6_det_time": 3.959283,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 121.6,
+      "neg_dev_mV": 108.2
+    },
+    {
+      "record": "221",
+      "beat_type": "N",
+      "ann_time": 5.011111,
+      "v6_det_time": 5.00175,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 140.7,
+      "neg_dev_mV": 64.4
+    },
+    {
+      "record": "221",
+      "beat_type": "N",
+      "ann_time": 5.733333,
+      "v6_det_time": 5.724372,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 140.7,
+      "neg_dev_mV": 57.4
+    },
+    {
+      "record": "221",
+      "beat_type": "N",
+      "ann_time": 6.544444,
+      "v6_det_time": 6.535783,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 146.6,
+      "neg_dev_mV": 61.9
+    },
+    {
+      "record": "221",
+      "beat_type": "V",
+      "ann_time": 7.0,
+      "v6_det_time": 6.981006,
+      "t4_v6_offset_ms": -5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 125.7,
+      "neg_dev_mV": 101.7
+    },
+    {
+      "record": "221",
+      "beat_type": "N",
+      "ann_time": 7.847222,
+      "v6_det_time": 7.838761,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 139.4,
+      "neg_dev_mV": 56.1
+    },
+    {
+      "record": "221",
+      "beat_type": "N",
+      "ann_time": 8.511111,
+      "v6_det_time": 8.50007,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 145.7,
+      "neg_dev_mV": 69.9
+    },
+    {
+      "record": "221",
+      "beat_type": "N",
+      "ann_time": 9.791667,
+      "v6_det_time": 9.781806,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 143.9,
+      "neg_dev_mV": 70.9
+    },
+    {
+      "record": "222",
+      "beat_type": "N",
+      "ann_time": 2.477778,
+      "v6_det_time": 2.471894,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 136.6,
+      "neg_dev_mV": 5.3
+    },
+    {
+      "record": "222",
+      "beat_type": "N",
+      "ann_time": 3.313889,
+      "v6_det_time": 3.309483,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 149.2,
+      "neg_dev_mV": 16.4
+    },
+    {
+      "record": "222",
+      "beat_type": "N",
+      "ann_time": 4.116667,
+      "v6_det_time": 4.108983,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 145.5,
+      "neg_dev_mV": 4.6
+    },
+    {
+      "record": "222",
+      "beat_type": "N",
+      "ann_time": 4.938889,
+      "v6_det_time": 4.933883,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 129.9,
+      "neg_dev_mV": 1.1
+    },
+    {
+      "record": "222",
+      "beat_type": "N",
+      "ann_time": 5.755556,
+      "v6_det_time": 5.75175,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 137.3,
+      "neg_dev_mV": 1.9
+    },
+    {
+      "record": "222",
+      "beat_type": "N",
+      "ann_time": 6.486111,
+      "v6_det_time": 6.480906,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 150.7,
+      "neg_dev_mV": 16.5
+    },
+    {
+      "record": "222",
+      "beat_type": "N",
+      "ann_time": 7.344444,
+      "v6_det_time": 7.342017,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 80.1,
+      "neg_dev_mV": 27.5
+    },
+    {
+      "record": "222",
+      "beat_type": "N",
+      "ann_time": 8.163889,
+      "v6_det_time": 8.161141,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 77.1,
+      "neg_dev_mV": 30.8
+    },
+    {
+      "record": "222",
+      "beat_type": "N",
+      "ann_time": 8.863889,
+      "v6_det_time": 8.859483,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 110.6,
+      "neg_dev_mV": 5.5
+    },
+    {
+      "record": "222",
+      "beat_type": "N",
+      "ann_time": 9.777778,
+      "v6_det_time": 9.774472,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 128.4,
+      "neg_dev_mV": 18.6
+    },
+    {
+      "record": "223",
+      "beat_type": "N",
+      "ann_time": 2.108333,
+      "v6_det_time": 2.092417,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 161.0,
+      "neg_dev_mV": 102.4
+    },
+    {
+      "record": "223",
+      "beat_type": "N",
+      "ann_time": 2.872222,
+      "v6_det_time": 2.857106,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 157.5,
+      "neg_dev_mV": 98.5
+    },
+    {
+      "record": "223",
+      "beat_type": "N",
+      "ann_time": 3.627778,
+      "v6_det_time": 3.614839,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 154.0,
+      "neg_dev_mV": 85.7
+    },
+    {
+      "record": "223",
+      "beat_type": "N",
+      "ann_time": 4.372222,
+      "v6_det_time": 4.353828,
+      "t4_v6_offset_ms": 3.73,
+      "polarity": "positive",
+      "pos_dev_mV": 155.9,
+      "neg_dev_mV": 108.0
+    },
+    {
+      "record": "223",
+      "beat_type": "N",
+      "ann_time": 5.152778,
+      "v6_det_time": 5.135483,
+      "t4_v6_offset_ms": 5.03,
+      "polarity": "positive",
+      "pos_dev_mV": 175.8,
+      "neg_dev_mV": 116.7
+    },
+    {
+      "record": "223",
+      "beat_type": "N",
+      "ann_time": 5.902778,
+      "v6_det_time": 5.887761,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 160.6,
+      "neg_dev_mV": 98.6
+    },
+    {
+      "record": "223",
+      "beat_type": "N",
+      "ann_time": 6.619444,
+      "v6_det_time": 6.604228,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 153.2,
+      "neg_dev_mV": 98.5
+    },
+    {
+      "record": "223",
+      "beat_type": "N",
+      "ann_time": 7.35,
+      "v6_det_time": 7.333783,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 154.4,
+      "neg_dev_mV": 101.5
+    },
+    {
+      "record": "223",
+      "beat_type": "N",
+      "ann_time": 8.077778,
+      "v6_det_time": 8.062961,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 155.5,
+      "neg_dev_mV": 95.1
+    },
+    {
+      "record": "223",
+      "beat_type": "N",
+      "ann_time": 8.819444,
+      "v6_det_time": 8.80265,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 161.0,
+      "neg_dev_mV": 99.3
+    },
+    {
+      "record": "223",
+      "beat_type": "N",
+      "ann_time": 9.566667,
+      "v6_det_time": 9.55175,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 166.0,
+      "neg_dev_mV": 99.0
+    },
+    {
+      "record": "228",
+      "beat_type": "N",
+      "ann_time": 2.016667,
+      "v6_det_time": 2.006806,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 140.2,
+      "neg_dev_mV": 43.1
+    },
+    {
+      "record": "228",
+      "beat_type": "N",
+      "ann_time": 2.947222,
+      "v6_det_time": 2.938761,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 143.5,
+      "neg_dev_mV": 49.2
+    },
+    {
+      "record": "228",
+      "beat_type": "N",
+      "ann_time": 3.794444,
+      "v6_det_time": 3.783483,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 133.5,
+      "neg_dev_mV": 37.9
+    },
+    {
+      "record": "228",
+      "beat_type": "N",
+      "ann_time": 4.586111,
+      "v6_det_time": 4.57705,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 128.4,
+      "neg_dev_mV": 19.4
+    },
+    {
+      "record": "228",
+      "beat_type": "N",
+      "ann_time": 5.375,
+      "v6_det_time": 5.367417,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 130.1,
+      "neg_dev_mV": 29.1
+    },
+    {
+      "record": "228",
+      "beat_type": "N",
+      "ann_time": 6.175,
+      "v6_det_time": 6.166439,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 120.0,
+      "neg_dev_mV": 24.9
+    },
+    {
+      "record": "228",
+      "beat_type": "N",
+      "ann_time": 6.941667,
+      "v6_det_time": 6.933683,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 138.5,
+      "neg_dev_mV": 32.8
+    },
+    {
+      "record": "228",
+      "beat_type": "N",
+      "ann_time": 7.758333,
+      "v6_det_time": 7.749672,
+      "t4_v6_offset_ms": -2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 119.2,
+      "neg_dev_mV": 16.0
+    },
+    {
+      "record": "228",
+      "beat_type": "N",
+      "ann_time": 8.594444,
+      "v6_det_time": 8.586083,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 120.0,
+      "neg_dev_mV": 15.5
+    },
+    {
+      "record": "228",
+      "beat_type": "N",
+      "ann_time": 9.45,
+      "v6_det_time": 9.441817,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 144.4,
+      "neg_dev_mV": 34.7
+    },
+    {
+      "record": "230",
+      "beat_type": "N",
+      "ann_time": 2.444444,
+      "v6_det_time": 2.441667,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 87.6,
+      "neg_dev_mV": 29.6
+    },
+    {
+      "record": "230",
+      "beat_type": "N",
+      "ann_time": 3.161111,
+      "v6_det_time": 3.159983,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 78.4,
+      "neg_dev_mV": 18.5
+    },
+    {
+      "record": "230",
+      "beat_type": "N",
+      "ann_time": 3.888889,
+      "v6_det_time": 3.889439,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 76.8,
+      "neg_dev_mV": 19.7
+    },
+    {
+      "record": "230",
+      "beat_type": "N",
+      "ann_time": 4.627778,
+      "v6_det_time": 4.624472,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 105.4,
+      "neg_dev_mV": 57.6
+    },
+    {
+      "record": "230",
+      "beat_type": "N",
+      "ann_time": 5.35,
+      "v6_det_time": 5.353628,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 98.4,
+      "neg_dev_mV": 49.1
+    },
+    {
+      "record": "230",
+      "beat_type": "N",
+      "ann_time": 6.108333,
+      "v6_det_time": 6.109183,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 103.5,
+      "neg_dev_mV": 53.9
+    },
+    {
+      "record": "230",
+      "beat_type": "N",
+      "ann_time": 6.852778,
+      "v6_det_time": 6.847872,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 111.1,
+      "neg_dev_mV": 55.2
+    },
+    {
+      "record": "230",
+      "beat_type": "N",
+      "ann_time": 7.572222,
+      "v6_det_time": 7.567617,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 114.1,
+      "neg_dev_mV": 57.5
+    },
+    {
+      "record": "230",
+      "beat_type": "N",
+      "ann_time": 8.291667,
+      "v6_det_time": 8.287461,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 114.9,
+      "neg_dev_mV": 59.6
+    },
+    {
+      "record": "230",
+      "beat_type": "N",
+      "ann_time": 9.008333,
+      "v6_det_time": 9.004228,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 111.1,
+      "neg_dev_mV": 52.9
+    },
+    {
+      "record": "230",
+      "beat_type": "N",
+      "ann_time": 9.727778,
+      "v6_det_time": 9.721694,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 123.0,
+      "neg_dev_mV": 61.3
+    },
+    {
+      "record": "231",
+      "beat_type": "R",
+      "ann_time": 2.352778,
+      "v6_det_time": 2.348672,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 113.0,
+      "neg_dev_mV": 10.6
+    },
+    {
+      "record": "231",
+      "beat_type": "R",
+      "ann_time": 3.238889,
+      "v6_det_time": 3.232806,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 114.0,
+      "neg_dev_mV": 2.1
+    },
+    {
+      "record": "231",
+      "beat_type": "R",
+      "ann_time": 4.2,
+      "v6_det_time": 4.192317,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 114.7,
+      "neg_dev_mV": 0.7
+    },
+    {
+      "record": "231",
+      "beat_type": "R",
+      "ann_time": 5.091667,
+      "v6_det_time": 5.085883,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 116.4,
+      "neg_dev_mV": 13.3
+    },
+    {
+      "record": "231",
+      "beat_type": "R",
+      "ann_time": 6.833333,
+      "v6_det_time": 6.824472,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 135.2,
+      "neg_dev_mV": 33.8
+    },
+    {
+      "record": "231",
+      "beat_type": "R",
+      "ann_time": 7.747222,
+      "v6_det_time": 7.741439,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 121.2,
+      "neg_dev_mV": 0.7
+    },
+    {
+      "record": "231",
+      "beat_type": "R",
+      "ann_time": 8.577778,
+      "v6_det_time": 8.571094,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 114.4,
+      "neg_dev_mV": 12.7
+    },
+    {
+      "record": "231",
+      "beat_type": "R",
+      "ann_time": 9.5,
+      "v6_det_time": 9.491639,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 118.8,
+      "neg_dev_mV": 5.9
+    },
+    {
+      "record": "232",
+      "beat_type": "A",
+      "ann_time": 2.047222,
+      "v6_det_time": 2.045594,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 118.1,
+      "neg_dev_mV": 8.6
+    },
+    {
+      "record": "232",
+      "beat_type": "A",
+      "ann_time": 2.777778,
+      "v6_det_time": 2.77605,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 127.4,
+      "neg_dev_mV": 32.8
+    },
+    {
+      "record": "232",
+      "beat_type": "R",
+      "ann_time": 4.608333,
+      "v6_det_time": 4.60165,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 128.3,
+      "neg_dev_mV": 11.7
+    },
+    {
+      "record": "232",
+      "beat_type": "A",
+      "ann_time": 5.286111,
+      "v6_det_time": 5.281106,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 129.1,
+      "neg_dev_mV": 11.9
+    },
+    {
+      "record": "232",
+      "beat_type": "A",
+      "ann_time": 5.988889,
+      "v6_det_time": 5.989839,
+      "t4_v6_offset_ms": 5.56,
+      "polarity": "positive",
+      "pos_dev_mV": 98.7,
+      "neg_dev_mV": 15.0
+    },
+    {
+      "record": "232",
+      "beat_type": "R",
+      "ann_time": 7.858333,
+      "v6_det_time": 7.858783,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 83.5,
+      "neg_dev_mV": 11.5
+    },
+    {
+      "record": "232",
+      "beat_type": "A",
+      "ann_time": 8.516667,
+      "v6_det_time": 8.517717,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 81.9,
+      "neg_dev_mV": 2.8
+    },
+    {
+      "record": "233",
+      "beat_type": "N",
+      "ann_time": 2.080556,
+      "v6_det_time": 2.074972,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 70.0,
+      "neg_dev_mV": 42.3
+    },
+    {
+      "record": "233",
+      "beat_type": "N",
+      "ann_time": 2.677778,
+      "v6_det_time": 2.670694,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 69.5,
+      "neg_dev_mV": 41.4
+    },
+    {
+      "record": "233",
+      "beat_type": "V",
+      "ann_time": 3.075,
+      "v6_det_time": 3.055806,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "negative",
+      "pos_dev_mV": -79.5,
+      "neg_dev_mV": 99.6
+    },
+    {
+      "record": "233",
+      "beat_type": "N",
+      "ann_time": 3.841667,
+      "v6_det_time": 3.837061,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 83.1,
+      "neg_dev_mV": 54.4
+    },
+    {
+      "record": "233",
+      "beat_type": "V",
+      "ann_time": 4.372222,
+      "v6_det_time": 4.357406,
+      "t4_v6_offset_ms": -36.11,
+      "polarity": "negative",
+      "pos_dev_mV": -20.1,
+      "neg_dev_mV": 62.7
+    },
+    {
+      "record": "233",
+      "beat_type": "N",
+      "ann_time": 5.052778,
+      "v6_det_time": 5.049272,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 82.9,
+      "neg_dev_mV": 55.7
+    },
+    {
+      "record": "233",
+      "beat_type": "N",
+      "ann_time": 5.652778,
+      "v6_det_time": 5.648272,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 82.9,
+      "neg_dev_mV": 57.1
+    },
+    {
+      "record": "233",
+      "beat_type": "V",
+      "ann_time": 6.036111,
+      "v6_det_time": 6.019474,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "negative",
+      "pos_dev_mV": -72.4,
+      "neg_dev_mV": 98.9
+    },
+    {
+      "record": "233",
+      "beat_type": "N",
+      "ann_time": 6.802778,
+      "v6_det_time": 6.794594,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 58.6,
+      "neg_dev_mV": 24.6
+    },
+    {
+      "record": "233",
+      "beat_type": "N",
+      "ann_time": 7.419444,
+      "v6_det_time": 7.412261,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 67.1,
+      "neg_dev_mV": 32.4
+    },
+    {
+      "record": "233",
+      "beat_type": "N",
+      "ann_time": 8.011111,
+      "v6_det_time": 8.004228,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 80.2,
+      "neg_dev_mV": 47.4
+    },
+    {
+      "record": "233",
+      "beat_type": "V",
+      "ann_time": 8.369444,
+      "v6_det_time": 8.391139,
+      "t4_v6_offset_ms": 44.02,
+      "polarity": "positive",
+      "pos_dev_mV": 41.5,
+      "neg_dev_mV": 3.1
+    },
+    {
+      "record": "233",
+      "beat_type": "N",
+      "ann_time": 9.186111,
+      "v6_det_time": 9.181106,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 94.9,
+      "neg_dev_mV": 60.8
+    },
+    {
+      "record": "233",
+      "beat_type": "N",
+      "ann_time": 9.780556,
+      "v6_det_time": 9.77585,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 100.4,
+      "neg_dev_mV": 77.0
+    },
+    {
+      "record": "234",
+      "beat_type": "N",
+      "ann_time": 2.336111,
+      "v6_det_time": 2.32565,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 160.8,
+      "neg_dev_mV": 63.9
+    },
+    {
+      "record": "234",
+      "beat_type": "N",
+      "ann_time": 3.005556,
+      "v6_det_time": 2.995594,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 157.2,
+      "neg_dev_mV": 59.0
+    },
+    {
+      "record": "234",
+      "beat_type": "N",
+      "ann_time": 3.686111,
+      "v6_det_time": 3.67545,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 154.5,
+      "neg_dev_mV": 43.6
+    },
+    {
+      "record": "234",
+      "beat_type": "N",
+      "ann_time": 4.338889,
+      "v6_det_time": 4.328928,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 146.6,
+      "neg_dev_mV": 54.9
+    },
+    {
+      "record": "234",
+      "beat_type": "N",
+      "ann_time": 4.983333,
+      "v6_det_time": 4.973472,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 156.8,
+      "neg_dev_mV": 58.9
+    },
+    {
+      "record": "234",
+      "beat_type": "N",
+      "ann_time": 5.672222,
+      "v6_det_time": 5.662061,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 149.2,
+      "neg_dev_mV": 50.1
+    },
+    {
+      "record": "234",
+      "beat_type": "N",
+      "ann_time": 6.358333,
+      "v6_det_time": 6.349172,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 140.4,
+      "neg_dev_mV": 39.7
+    },
+    {
+      "record": "234",
+      "beat_type": "N",
+      "ann_time": 7.022222,
+      "v6_det_time": 7.011083,
+      "t4_v6_offset_ms": -0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 139.5,
+      "neg_dev_mV": 38.2
+    },
+    {
+      "record": "234",
+      "beat_type": "N",
+      "ann_time": 7.663889,
+      "v6_det_time": 7.653128,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 151.4,
+      "neg_dev_mV": 60.2
+    },
+    {
+      "record": "234",
+      "beat_type": "N",
+      "ann_time": 8.316667,
+      "v6_det_time": 8.304628,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 139.0,
+      "neg_dev_mV": 45.1
+    },
+    {
+      "record": "234",
+      "beat_type": "N",
+      "ann_time": 8.963889,
+      "v6_det_time": 8.952788,
+      "t4_v6_offset_ms": 0.0,
+      "polarity": "positive",
+      "pos_dev_mV": 130.6,
+      "neg_dev_mV": 27.6
+    },
+    {
+      "record": "234",
+      "beat_type": "N",
+      "ann_time": 9.619444,
+      "v6_det_time": 9.610083,
+      "t4_v6_offset_ms": 2.78,
+      "polarity": "positive",
+      "pos_dev_mV": 134.6,
+      "neg_dev_mV": 34.5
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "record": "231",
+    "status": "OK",
+    "duration_s": 1805.6,
+    "scoring_window": "2.0-1804.6s",
+    "n_beats_total": 1571,
+    "n_beats_scored": 1568,
+    "n_detections": 1564,
+    "tp": 1564,
+    "fn": 4,
+    "fp": 0,
+    "sensitivity": 0.9974,
+    "ppv": 1.0,
+    "f1": 0.9987,
+    "timing_mean_ms": -5.7,
+    "timing_std_ms": 1.3,
+    "timing_max_abs_ms": 26.0,
+    "rpeak_localization_se": 0.9974,
+    "rpeak_tp_at_50ms": 1564,
+    "qrs_margin_min_mv": 1.34,
+    "qrs_margin_median_mv": 23.69,
+    "fp_margin_max_mv": null,
+    "fp_details": [],
+    "fn_details": [
+      {
+        "ann_time": 205.8972,
+        "mwi_peak": 0.40224,
+        "margin_mv": -2.76
+      },
+      {
+        "ann_time": 206.9083,
+        "mwi_peak": 0.401053,
+        "margin_mv": -3.95
+      },
+      {
+        "ann_time": 207.8806,
+        "mwi_peak": 0.401697,
+        "margin_mv": -3.3
+      },
+      {
+        "ann_time": 209.8111,
+        "mwi_peak": 0.403308,
+        "margin_mv": -1.69
+      }
+    ]
+  }
+]

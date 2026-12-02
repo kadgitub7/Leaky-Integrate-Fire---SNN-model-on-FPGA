@@ -1,0 +1,156 @@
+[
+  {
+    "record": "100",
+    "status": "OK",
+    "sim_time_s": 67.5,
+    "n_annotations": 10,
+    "v6": {
+      "detections": 10,
+      "TP": 10,
+      "FP": 0,
+      "FN": 0,
+      "Se": 100.0,
+      "PPV": 100.0,
+      "timing": {
+        "mean_ms": -7.77,
+        "std_ms": 1.02,
+        "within_5ms": 0.0,
+        "within_10ms": 100.0
+      }
+    },
+    "v7": {
+      "detections": 20,
+      "TP": 7,
+      "FP": 13,
+      "FN": 3,
+      "timing": {
+        "mean_ms": -135.34,
+        "std_ms": 9.69,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      }
+    }
+  },
+  {
+    "record": "101",
+    "status": "OK",
+    "sim_time_s": 68.0,
+    "n_annotations": 8,
+    "v6": {
+      "detections": 8,
+      "TP": 8,
+      "FP": 0,
+      "FN": 0,
+      "Se": 100.0,
+      "PPV": 100.0,
+      "timing": {
+        "mean_ms": -8.42,
+        "std_ms": 0.35,
+        "within_5ms": 0.0,
+        "within_10ms": 100.0
+      }
+    },
+    "v7": {
+      "detections": 20,
+      "TP": 6,
+      "FP": 14,
+      "FN": 2,
+      "timing": {
+        "mean_ms": -118.39,
+        "std_ms": 8.73,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      }
+    }
+  },
+  {
+    "record": "108",
+    "status": "OK",
+    "sim_time_s": 70.3,
+    "n_annotations": 9,
+    "v6": {
+      "detections": 9,
+      "TP": 9,
+      "FP": 0,
+      "FN": 0,
+      "Se": 100.0,
+      "PPV": 100.0,
+      "timing": {
+        "mean_ms": -9.57,
+        "std_ms": 5.08,
+        "within_5ms": 22.2,
+        "within_10ms": 33.3
+      }
+    },
+    "v7": {
+      "detections": 10,
+      "TP": 0,
+      "FP": 10,
+      "FN": 9
+    }
+  },
+  {
+    "record": "200",
+    "status": "OK",
+    "sim_time_s": 72.1,
+    "n_annotations": 12,
+    "v6": {
+      "detections": 12,
+      "TP": 12,
+      "FP": 0,
+      "FN": 0,
+      "Se": 100.0,
+      "PPV": 100.0,
+      "timing": {
+        "mean_ms": 0.86,
+        "std_ms": 18.74,
+        "within_5ms": 16.7,
+        "within_10ms": 16.7
+      }
+    },
+    "v7": {
+      "detections": 19,
+      "TP": 8,
+      "FP": 11,
+      "FN": 4,
+      "timing": {
+        "mean_ms": -50.68,
+        "std_ms": 53.82,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      }
+    }
+  },
+  {
+    "record": "207",
+    "status": "OK",
+    "sim_time_s": 41.1,
+    "n_annotations": 8,
+    "v6": {
+      "detections": 8,
+      "TP": 8,
+      "FP": 0,
+      "FN": 0,
+      "Se": 100.0,
+      "PPV": 100.0,
+      "timing": {
+        "mean_ms": -9.43,
+        "std_ms": 5.72,
+        "within_5ms": 37.5,
+        "within_10ms": 50.0
+      }
+    },
+    "v7": {
+      "detections": 16,
+      "TP": 5,
+      "FP": 11,
+      "FN": 3,
+      "timing": {
+        "mean_ms": -47.74,
+        "std_ms": 2.32,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      }
+    }
+  }
+]

@@ -1,0 +1,3378 @@
+{
+  "aggregate": {
+    "Baseline (V6)": {
+      "n_beats": 482,
+      "mean_ms": -7.22,
+      "median_ms": -8.46,
+      "std_ms": 13.61,
+      "p95_abs_ms": 28.89,
+      "max_abs_ms": 75.75,
+      "within_5ms_pct": 17.4,
+      "within_10ms_pct": 57.7
+    },
+    "T1: diff zero-cross +/-": {
+      "n_beats": 482,
+      "mean_ms": 6.41,
+      "median_ms": 11.86,
+      "std_ms": 15.37,
+      "p95_abs_ms": 24.73,
+      "max_abs_ms": 75.75,
+      "within_5ms_pct": 2.9,
+      "within_10ms_pct": 10.0
+    },
+    "T2: diff zero-cross -/+": {
+      "n_beats": 482,
+      "mean_ms": -6.6,
+      "median_ms": -8.36,
+      "std_ms": 13.86,
+      "p95_abs_ms": 27.48,
+      "max_abs_ms": 75.75,
+      "within_5ms_pct": 16.4,
+      "within_10ms_pct": 56.2
+    },
+    "T3: ECG local max": {
+      "n_beats": 482,
+      "mean_ms": -0.71,
+      "median_ms": 0.0,
+      "std_ms": 11.44,
+      "p95_abs_ms": 33.33,
+      "max_abs_ms": 55.56,
+      "within_5ms_pct": 73.4,
+      "within_10ms_pct": 84.9
+    },
+    "T4: ECG abs extremum": {
+      "n_beats": 482,
+      "mean_ms": 1.11,
+      "median_ms": 0.0,
+      "std_ms": 10.16,
+      "p95_abs_ms": 22.22,
+      "max_abs_ms": 60.18,
+      "within_5ms_pct": 77.2,
+      "within_10ms_pct": 90.5
+    },
+    "T5: Qualified extremum": {
+      "n_beats": 482,
+      "mean_ms": 0.69,
+      "median_ms": 0.0,
+      "std_ms": 11.56,
+      "p95_abs_ms": 25.0,
+      "max_abs_ms": 66.34,
+      "within_5ms_pct": 72.0,
+      "within_10ms_pct": 82.0
+    }
+  },
+  "per_record": [
+    {
+      "record": "100",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 10,
+        "mean_ms": -7.19,
+        "median_ms": -7.43,
+        "std_ms": 1.02,
+        "p95_abs_ms": 8.56,
+        "max_abs_ms": 8.56,
+        "within_5ms": 0.0,
+        "within_10ms": 100.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 10,
+        "mean_ms": 10.87,
+        "median_ms": 10.81,
+        "std_ms": 1.28,
+        "p95_abs_ms": 12.69,
+        "max_abs_ms": 12.96,
+        "within_5ms": 0.0,
+        "within_10ms": 30.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 10,
+        "mean_ms": -7.19,
+        "median_ms": -7.43,
+        "std_ms": 1.02,
+        "p95_abs_ms": 8.56,
+        "max_abs_ms": 8.56,
+        "within_5ms": 0.0,
+        "within_10ms": 100.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 10,
+        "mean_ms": 1.11,
+        "median_ms": 0.0,
+        "std_ms": 1.36,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 10,
+        "mean_ms": 1.11,
+        "median_ms": 0.0,
+        "std_ms": 1.36,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 10,
+        "mean_ms": 1.11,
+        "median_ms": 0.0,
+        "std_ms": 1.36,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "101",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 8,
+        "mean_ms": -8.46,
+        "median_ms": -8.46,
+        "std_ms": 0.37,
+        "p95_abs_ms": 8.99,
+        "max_abs_ms": 9.16,
+        "within_5ms": 0.0,
+        "within_10ms": 100.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 8,
+        "mean_ms": 10.57,
+        "median_ms": 10.28,
+        "std_ms": 0.68,
+        "p95_abs_ms": 11.66,
+        "max_abs_ms": 11.66,
+        "within_5ms": 0.0,
+        "within_10ms": 12.5
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 8,
+        "mean_ms": -8.46,
+        "median_ms": -8.46,
+        "std_ms": 0.37,
+        "p95_abs_ms": 8.99,
+        "max_abs_ms": 9.16,
+        "within_5ms": 0.0,
+        "within_10ms": 100.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 8,
+        "mean_ms": -0.35,
+        "median_ms": 0.0,
+        "std_ms": 0.92,
+        "p95_abs_ms": 1.81,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 8,
+        "mean_ms": -0.35,
+        "median_ms": 0.0,
+        "std_ms": 0.92,
+        "p95_abs_ms": 1.81,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 8,
+        "mean_ms": -0.35,
+        "median_ms": 0.0,
+        "std_ms": 0.92,
+        "p95_abs_ms": 1.81,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "102",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 9,
+        "mean_ms": -4.76,
+        "median_ms": -5.01,
+        "std_ms": 1.18,
+        "p95_abs_ms": 6.34,
+        "max_abs_ms": 6.58,
+        "within_5ms": 44.4,
+        "within_10ms": 100.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 9,
+        "mean_ms": 9.72,
+        "median_ms": 9.88,
+        "std_ms": 0.89,
+        "p95_abs_ms": 10.99,
+        "max_abs_ms": 11.26,
+        "within_5ms": 0.0,
+        "within_10ms": 66.7
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 9,
+        "mean_ms": -2.6,
+        "median_ms": -5.01,
+        "std_ms": 6.87,
+        "p95_abs_ms": 12.62,
+        "max_abs_ms": 16.64,
+        "within_5ms": 33.3,
+        "within_10ms": 88.9
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 9,
+        "mean_ms": -1.85,
+        "median_ms": -2.78,
+        "std_ms": 1.31,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 9,
+        "mean_ms": -1.85,
+        "median_ms": -2.78,
+        "std_ms": 1.31,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 9,
+        "mean_ms": -1.85,
+        "median_ms": -2.78,
+        "std_ms": 1.31,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "103",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 9,
+        "mean_ms": -10.55,
+        "median_ms": -9.87,
+        "std_ms": 1.29,
+        "p95_abs_ms": 12.72,
+        "max_abs_ms": 13.24,
+        "within_5ms": 0.0,
+        "within_10ms": 55.6
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 9,
+        "mean_ms": 12.41,
+        "median_ms": 12.26,
+        "std_ms": 0.82,
+        "p95_abs_ms": 13.66,
+        "max_abs_ms": 13.66,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 9,
+        "mean_ms": -10.55,
+        "median_ms": -9.87,
+        "std_ms": 1.29,
+        "p95_abs_ms": 12.72,
+        "max_abs_ms": 13.24,
+        "within_5ms": 0.0,
+        "within_10ms": 55.6
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 9,
+        "mean_ms": 1.54,
+        "median_ms": 2.78,
+        "std_ms": 1.38,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 9,
+        "mean_ms": 1.54,
+        "median_ms": 2.78,
+        "std_ms": 1.38,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 9,
+        "mean_ms": 1.54,
+        "median_ms": 2.78,
+        "std_ms": 1.38,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "104",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 10,
+        "mean_ms": -9.44,
+        "median_ms": -5.21,
+        "std_ms": 9.8,
+        "p95_abs_ms": 29.0,
+        "max_abs_ms": 32.48,
+        "within_5ms": 30.0,
+        "within_10ms": 80.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 10,
+        "mean_ms": -2.73,
+        "median_ms": 3.28,
+        "std_ms": 13.11,
+        "p95_abs_ms": 29.0,
+        "max_abs_ms": 32.48,
+        "within_5ms": 70.0,
+        "within_10ms": 80.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 10,
+        "mean_ms": -9.44,
+        "median_ms": -5.21,
+        "std_ms": 9.8,
+        "p95_abs_ms": 29.0,
+        "max_abs_ms": 32.48,
+        "within_5ms": 30.0,
+        "within_10ms": 80.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 10,
+        "mean_ms": -7.74,
+        "median_ms": -5.56,
+        "std_ms": 8.61,
+        "p95_abs_ms": 20.83,
+        "max_abs_ms": 33.33,
+        "within_5ms": 20.0,
+        "within_10ms": 90.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 10,
+        "mean_ms": -7.74,
+        "median_ms": -5.56,
+        "std_ms": 8.61,
+        "p95_abs_ms": 20.83,
+        "max_abs_ms": 33.33,
+        "within_5ms": 20.0,
+        "within_10ms": 90.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 10,
+        "mean_ms": -7.22,
+        "median_ms": -5.56,
+        "std_ms": 9.06,
+        "p95_abs_ms": 20.83,
+        "max_abs_ms": 33.33,
+        "within_5ms": 20.0,
+        "within_10ms": 90.0
+      }
+    },
+    {
+      "record": "105",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 11,
+        "mean_ms": -16.88,
+        "median_ms": -16.99,
+        "std_ms": 0.54,
+        "p95_abs_ms": 17.54,
+        "max_abs_ms": 17.59,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 11,
+        "mean_ms": -16.88,
+        "median_ms": -16.99,
+        "std_ms": 0.54,
+        "p95_abs_ms": 17.54,
+        "max_abs_ms": 17.59,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 11,
+        "mean_ms": -16.88,
+        "median_ms": -16.99,
+        "std_ms": 0.54,
+        "p95_abs_ms": 17.54,
+        "max_abs_ms": 17.59,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 11,
+        "mean_ms": -1.52,
+        "median_ms": -2.78,
+        "std_ms": 1.38,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 11,
+        "mean_ms": -1.52,
+        "median_ms": -2.78,
+        "std_ms": 1.38,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 11,
+        "mean_ms": -1.52,
+        "median_ms": -2.78,
+        "std_ms": 1.38,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "106",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 9,
+        "mean_ms": -9.46,
+        "median_ms": -9.36,
+        "std_ms": 0.7,
+        "p95_abs_ms": 10.58,
+        "max_abs_ms": 10.66,
+        "within_5ms": 0.0,
+        "within_10ms": 77.8
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 9,
+        "mean_ms": 13.38,
+        "median_ms": 13.36,
+        "std_ms": 0.84,
+        "p95_abs_ms": 14.54,
+        "max_abs_ms": 14.54,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 9,
+        "mean_ms": -10.45,
+        "median_ms": -9.36,
+        "std_ms": 2.96,
+        "p95_abs_ms": 15.42,
+        "max_abs_ms": 18.59,
+        "within_5ms": 0.0,
+        "within_10ms": 66.7
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 9,
+        "mean_ms": 1.23,
+        "median_ms": 0.0,
+        "std_ms": 1.38,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 9,
+        "mean_ms": 1.23,
+        "median_ms": 0.0,
+        "std_ms": 1.38,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 9,
+        "mean_ms": 1.23,
+        "median_ms": 0.0,
+        "std_ms": 1.38,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "107",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 9,
+        "mean_ms": -11.3,
+        "median_ms": -11.34,
+        "std_ms": 1.15,
+        "p95_abs_ms": 13.06,
+        "max_abs_ms": 13.14,
+        "within_5ms": 0.0,
+        "within_10ms": 11.1
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 9,
+        "mean_ms": 12.17,
+        "median_ms": 11.66,
+        "std_ms": 1.78,
+        "p95_abs_ms": 15.15,
+        "max_abs_ms": 16.34,
+        "within_5ms": 0.0,
+        "within_10ms": 11.1
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 9,
+        "mean_ms": -11.3,
+        "median_ms": -11.34,
+        "std_ms": 1.15,
+        "p95_abs_ms": 13.06,
+        "max_abs_ms": 13.14,
+        "within_5ms": 0.0,
+        "within_10ms": 11.1
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 9,
+        "mean_ms": -10.49,
+        "median_ms": -11.11,
+        "std_ms": 1.15,
+        "p95_abs_ms": 11.11,
+        "max_abs_ms": 11.11,
+        "within_5ms": 0.0,
+        "within_10ms": 22.2
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 9,
+        "mean_ms": -10.49,
+        "median_ms": -11.11,
+        "std_ms": 1.15,
+        "p95_abs_ms": 11.11,
+        "max_abs_ms": 11.11,
+        "within_5ms": 0.0,
+        "within_10ms": 22.2
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 9,
+        "mean_ms": -10.49,
+        "median_ms": -11.11,
+        "std_ms": 1.15,
+        "p95_abs_ms": 11.11,
+        "max_abs_ms": 11.11,
+        "within_5ms": 0.0,
+        "within_10ms": 22.2
+      }
+    },
+    {
+      "record": "108",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 9,
+        "mean_ms": -9.57,
+        "median_ms": -11.24,
+        "std_ms": 5.08,
+        "p95_abs_ms": 14.72,
+        "max_abs_ms": 14.72,
+        "within_5ms": 22.2,
+        "within_10ms": 33.3
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 9,
+        "mean_ms": -9.57,
+        "median_ms": -11.24,
+        "std_ms": 5.08,
+        "p95_abs_ms": 14.72,
+        "max_abs_ms": 14.72,
+        "within_5ms": 22.2,
+        "within_10ms": 33.3
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 9,
+        "mean_ms": 4.79,
+        "median_ms": 13.9,
+        "std_ms": 13.55,
+        "p95_abs_ms": 16.35,
+        "max_abs_ms": 17.22,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 9,
+        "mean_ms": -21.79,
+        "median_ms": -33.33,
+        "std_ms": 23.22,
+        "p95_abs_ms": 37.14,
+        "max_abs_ms": 37.14,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 9,
+        "mean_ms": -0.31,
+        "median_ms": 0.0,
+        "std_ms": 1.57,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 9,
+        "mean_ms": -5.81,
+        "median_ms": -19.47,
+        "std_ms": 19.23,
+        "p95_abs_ms": 24.75,
+        "max_abs_ms": 24.75,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      }
+    },
+    {
+      "record": "109",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 13,
+        "mean_ms": 24.0,
+        "median_ms": 31.91,
+        "std_ms": 18.63,
+        "p95_abs_ms": 38.69,
+        "max_abs_ms": 39.94,
+        "within_5ms": 0.0,
+        "within_10ms": 15.4
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 13,
+        "mean_ms": 28.39,
+        "median_ms": 31.91,
+        "std_ms": 10.7,
+        "p95_abs_ms": 38.69,
+        "max_abs_ms": 39.94,
+        "within_5ms": 0.0,
+        "within_10ms": 7.7
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 13,
+        "mean_ms": 24.0,
+        "median_ms": 31.91,
+        "std_ms": 18.63,
+        "p95_abs_ms": 38.69,
+        "max_abs_ms": 39.94,
+        "within_5ms": 0.0,
+        "within_10ms": 15.4
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 13,
+        "mean_ms": 7.49,
+        "median_ms": 9.48,
+        "std_ms": 8.18,
+        "p95_abs_ms": 16.47,
+        "max_abs_ms": 17.72,
+        "within_5ms": 0.0,
+        "within_10ms": 53.8
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 13,
+        "mean_ms": 20.27,
+        "median_ms": 9.48,
+        "std_ms": 24.79,
+        "p95_abs_ms": 59.07,
+        "max_abs_ms": 60.18,
+        "within_5ms": 0.0,
+        "within_10ms": 53.8
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 13,
+        "mean_ms": 17.26,
+        "median_ms": 22.25,
+        "std_ms": 13.3,
+        "p95_abs_ms": 28.99,
+        "max_abs_ms": 30.43,
+        "within_5ms": 0.0,
+        "within_10ms": 23.1
+      }
+    },
+    {
+      "record": "111",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 10,
+        "mean_ms": -18.56,
+        "median_ms": -9.06,
+        "std_ms": 15.94,
+        "p95_abs_ms": 44.66,
+        "max_abs_ms": 48.45,
+        "within_5ms": 0.0,
+        "within_10ms": 70.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 10,
+        "mean_ms": -2.18,
+        "median_ms": 8.54,
+        "std_ms": 17.5,
+        "p95_abs_ms": 30.13,
+        "max_abs_ms": 30.88,
+        "within_5ms": 0.0,
+        "within_10ms": 40.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 10,
+        "mean_ms": -14.91,
+        "median_ms": -9.06,
+        "std_ms": 12.38,
+        "p95_abs_ms": 36.93,
+        "max_abs_ms": 48.45,
+        "within_5ms": 0.0,
+        "within_10ms": 70.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 10,
+        "mean_ms": -10.17,
+        "median_ms": -2.78,
+        "std_ms": 12.77,
+        "p95_abs_ms": 32.41,
+        "max_abs_ms": 44.44,
+        "within_5ms": 60.0,
+        "within_10ms": 70.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 10,
+        "mean_ms": -10.17,
+        "median_ms": -2.78,
+        "std_ms": 12.77,
+        "p95_abs_ms": 32.41,
+        "max_abs_ms": 44.44,
+        "within_5ms": 60.0,
+        "within_10ms": 70.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 10,
+        "mean_ms": -14.44,
+        "median_ms": -2.78,
+        "std_ms": 17.29,
+        "p95_abs_ms": 41.94,
+        "max_abs_ms": 44.44,
+        "within_5ms": 60.0,
+        "within_10ms": 70.0
+      }
+    },
+    {
+      "record": "112",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 11,
+        "mean_ms": -6.65,
+        "median_ms": -6.78,
+        "std_ms": 0.85,
+        "p95_abs_ms": 7.73,
+        "max_abs_ms": 7.88,
+        "within_5ms": 0.0,
+        "within_10ms": 100.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 11,
+        "mean_ms": 11.83,
+        "median_ms": 11.56,
+        "std_ms": 0.75,
+        "p95_abs_ms": 13.06,
+        "max_abs_ms": 13.76,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 11,
+        "mean_ms": -6.65,
+        "median_ms": -6.78,
+        "std_ms": 0.85,
+        "p95_abs_ms": 7.73,
+        "max_abs_ms": 7.88,
+        "within_5ms": 0.0,
+        "within_10ms": 100.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 11,
+        "mean_ms": 0.25,
+        "median_ms": 0.0,
+        "std_ms": 0.8,
+        "p95_abs_ms": 1.39,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 11,
+        "mean_ms": 0.25,
+        "median_ms": 0.0,
+        "std_ms": 0.8,
+        "p95_abs_ms": 1.39,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 11,
+        "mean_ms": 0.25,
+        "median_ms": 0.0,
+        "std_ms": 0.8,
+        "p95_abs_ms": 1.39,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "113",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 7,
+        "mean_ms": -7.01,
+        "median_ms": -6.98,
+        "std_ms": 1.33,
+        "p95_abs_ms": 8.99,
+        "max_abs_ms": 9.26,
+        "within_5ms": 0.0,
+        "within_10ms": 100.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 7,
+        "mean_ms": 11.94,
+        "median_ms": 11.86,
+        "std_ms": 0.74,
+        "p95_abs_ms": 13.01,
+        "max_abs_ms": 13.16,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 7,
+        "mean_ms": -7.01,
+        "median_ms": -6.98,
+        "std_ms": 1.33,
+        "p95_abs_ms": 8.99,
+        "max_abs_ms": 9.26,
+        "within_5ms": 0.0,
+        "within_10ms": 100.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 7,
+        "mean_ms": 1.19,
+        "median_ms": 0.0,
+        "std_ms": 1.37,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 7,
+        "mean_ms": 1.19,
+        "median_ms": 0.0,
+        "std_ms": 1.37,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 7,
+        "mean_ms": 1.19,
+        "median_ms": 0.0,
+        "std_ms": 1.37,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "114",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 8,
+        "mean_ms": -6.15,
+        "median_ms": -4.96,
+        "std_ms": 2.53,
+        "p95_abs_ms": 10.54,
+        "max_abs_ms": 10.96,
+        "within_5ms": 50.0,
+        "within_10ms": 87.5
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 8,
+        "mean_ms": 9.4,
+        "median_ms": 19.21,
+        "std_ms": 14.28,
+        "p95_abs_ms": 21.42,
+        "max_abs_ms": 21.49,
+        "within_5ms": 0.0,
+        "within_10ms": 25.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 8,
+        "mean_ms": 5.09,
+        "median_ms": 5.23,
+        "std_ms": 1.03,
+        "p95_abs_ms": 6.4,
+        "max_abs_ms": 6.61,
+        "within_5ms": 37.5,
+        "within_10ms": 100.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 8,
+        "mean_ms": 12.71,
+        "median_ms": 13.23,
+        "std_ms": 1.25,
+        "p95_abs_ms": 13.89,
+        "max_abs_ms": 13.89,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 8,
+        "mean_ms": -0.35,
+        "median_ms": -4.17,
+        "std_ms": 8.38,
+        "p95_abs_ms": 13.89,
+        "max_abs_ms": 13.89,
+        "within_5ms": 25.0,
+        "within_10ms": 75.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 8,
+        "mean_ms": 12.9,
+        "median_ms": 13.61,
+        "std_ms": 1.18,
+        "p95_abs_ms": 13.89,
+        "max_abs_ms": 13.89,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      }
+    },
+    {
+      "record": "115",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 8,
+        "mean_ms": -5.18,
+        "median_ms": -5.28,
+        "std_ms": 1.4,
+        "p95_abs_ms": 7.14,
+        "max_abs_ms": 7.38,
+        "within_5ms": 37.5,
+        "within_10ms": 100.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 8,
+        "mean_ms": 13.56,
+        "median_ms": 13.56,
+        "std_ms": 0.5,
+        "p95_abs_ms": 14.27,
+        "max_abs_ms": 14.44,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 8,
+        "mean_ms": -5.18,
+        "median_ms": -5.28,
+        "std_ms": 1.4,
+        "p95_abs_ms": 7.14,
+        "max_abs_ms": 7.38,
+        "within_5ms": 37.5,
+        "within_10ms": 100.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 8,
+        "mean_ms": 3.47,
+        "median_ms": 2.78,
+        "std_ms": 1.2,
+        "p95_abs_ms": 5.56,
+        "max_abs_ms": 5.56,
+        "within_5ms": 75.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 8,
+        "mean_ms": 3.47,
+        "median_ms": 2.78,
+        "std_ms": 1.2,
+        "p95_abs_ms": 5.56,
+        "max_abs_ms": 5.56,
+        "within_5ms": 75.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 8,
+        "mean_ms": 3.47,
+        "median_ms": 2.78,
+        "std_ms": 1.2,
+        "p95_abs_ms": 5.56,
+        "max_abs_ms": 5.56,
+        "within_5ms": 75.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "116",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 11,
+        "mean_ms": -11.18,
+        "median_ms": -11.24,
+        "std_ms": 1.71,
+        "p95_abs_ms": 13.78,
+        "max_abs_ms": 14.02,
+        "within_5ms": 0.0,
+        "within_10ms": 27.3
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 11,
+        "mean_ms": 11.3,
+        "median_ms": 13.66,
+        "std_ms": 8.02,
+        "p95_abs_ms": 14.59,
+        "max_abs_ms": 14.74,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 11,
+        "mean_ms": -11.18,
+        "median_ms": -11.24,
+        "std_ms": 1.71,
+        "p95_abs_ms": 13.78,
+        "max_abs_ms": 14.02,
+        "within_5ms": 0.0,
+        "within_10ms": 27.3
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 11,
+        "mean_ms": 3.03,
+        "median_ms": 2.78,
+        "std_ms": 0.8,
+        "p95_abs_ms": 4.17,
+        "max_abs_ms": 5.56,
+        "within_5ms": 90.9,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 11,
+        "mean_ms": 3.03,
+        "median_ms": 2.78,
+        "std_ms": 0.8,
+        "p95_abs_ms": 4.17,
+        "max_abs_ms": 5.56,
+        "within_5ms": 90.9,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 11,
+        "mean_ms": 3.03,
+        "median_ms": 2.78,
+        "std_ms": 0.8,
+        "p95_abs_ms": 4.17,
+        "max_abs_ms": 5.56,
+        "within_5ms": 90.9,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "117",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 7,
+        "mean_ms": -28.37,
+        "median_ms": -27.53,
+        "std_ms": 2.42,
+        "p95_abs_ms": 31.75,
+        "max_abs_ms": 31.78,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 7,
+        "mean_ms": -14.88,
+        "median_ms": -14.22,
+        "std_ms": 3.24,
+        "p95_abs_ms": 19.17,
+        "max_abs_ms": 19.41,
+        "within_5ms": 0.0,
+        "within_10ms": 14.3
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 7,
+        "mean_ms": -28.37,
+        "median_ms": -27.53,
+        "std_ms": 2.42,
+        "p95_abs_ms": 31.75,
+        "max_abs_ms": 31.78,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 7,
+        "mean_ms": -24.21,
+        "median_ms": -25.0,
+        "std_ms": 2.86,
+        "p95_abs_ms": 27.78,
+        "max_abs_ms": 27.78,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 7,
+        "mean_ms": -21.62,
+        "median_ms": -22.22,
+        "std_ms": 5.46,
+        "p95_abs_ms": 26.94,
+        "max_abs_ms": 27.78,
+        "within_5ms": 0.0,
+        "within_10ms": 14.3
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 7,
+        "mean_ms": -24.21,
+        "median_ms": -25.0,
+        "std_ms": 2.86,
+        "p95_abs_ms": 27.78,
+        "max_abs_ms": 27.78,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      }
+    },
+    {
+      "record": "118",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 9,
+        "mean_ms": 6.23,
+        "median_ms": 7.21,
+        "std_ms": 10.74,
+        "p95_abs_ms": 19.99,
+        "max_abs_ms": 20.19,
+        "within_5ms": 22.2,
+        "within_10ms": 66.7
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 9,
+        "mean_ms": 9.33,
+        "median_ms": 12.76,
+        "std_ms": 9.89,
+        "p95_abs_ms": 16.62,
+        "max_abs_ms": 18.59,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 9,
+        "mean_ms": 6.23,
+        "median_ms": 7.21,
+        "std_ms": 10.74,
+        "p95_abs_ms": 19.99,
+        "max_abs_ms": 20.19,
+        "within_5ms": 22.2,
+        "within_10ms": 66.7
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 9,
+        "mean_ms": 4.94,
+        "median_ms": 5.56,
+        "std_ms": 1.15,
+        "p95_abs_ms": 5.56,
+        "max_abs_ms": 5.56,
+        "within_5ms": 22.2,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 9,
+        "mean_ms": 7.34,
+        "median_ms": 5.56,
+        "std_ms": 7.1,
+        "p95_abs_ms": 18.51,
+        "max_abs_ms": 27.15,
+        "within_5ms": 22.2,
+        "within_10ms": 88.9
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 9,
+        "mean_ms": 5.67,
+        "median_ms": 5.56,
+        "std_ms": 3.33,
+        "p95_abs_ms": 10.68,
+        "max_abs_ms": 10.88,
+        "within_5ms": 22.2,
+        "within_10ms": 77.8
+      }
+    },
+    {
+      "record": "119",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 8,
+        "mean_ms": -8.69,
+        "median_ms": -7.08,
+        "std_ms": 4.77,
+        "p95_abs_ms": 16.52,
+        "max_abs_ms": 21.17,
+        "within_5ms": 0.0,
+        "within_10ms": 87.5
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 8,
+        "mean_ms": 8.5,
+        "median_ms": 12.56,
+        "std_ms": 11.25,
+        "p95_abs_ms": 18.71,
+        "max_abs_ms": 21.17,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 8,
+        "mean_ms": -8.69,
+        "median_ms": -7.08,
+        "std_ms": 4.77,
+        "p95_abs_ms": 16.52,
+        "max_abs_ms": 21.17,
+        "within_5ms": 0.0,
+        "within_10ms": 87.5
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 8,
+        "mean_ms": 0.49,
+        "median_ms": 0.0,
+        "std_ms": 0.94,
+        "p95_abs_ms": 2.21,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 8,
+        "mean_ms": 0.49,
+        "median_ms": 0.0,
+        "std_ms": 0.94,
+        "p95_abs_ms": 2.21,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 8,
+        "mean_ms": 1.04,
+        "median_ms": 0.0,
+        "std_ms": 1.93,
+        "p95_abs_ms": 4.58,
+        "max_abs_ms": 5.56,
+        "within_5ms": 87.5,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "121",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 8,
+        "mean_ms": -19.76,
+        "median_ms": -20.12,
+        "std_ms": 1.55,
+        "p95_abs_ms": 21.33,
+        "max_abs_ms": 21.47,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 8,
+        "mean_ms": -19.76,
+        "median_ms": -20.12,
+        "std_ms": 1.55,
+        "p95_abs_ms": 21.33,
+        "max_abs_ms": 21.47,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 8,
+        "mean_ms": -19.76,
+        "median_ms": -20.12,
+        "std_ms": 1.55,
+        "p95_abs_ms": 21.33,
+        "max_abs_ms": 21.47,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 8,
+        "mean_ms": 0.09,
+        "median_ms": 0.0,
+        "std_ms": 2.35,
+        "p95_abs_ms": 4.5,
+        "max_abs_ms": 5.56,
+        "within_5ms": 87.5,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 8,
+        "mean_ms": 0.09,
+        "median_ms": 0.0,
+        "std_ms": 2.35,
+        "p95_abs_ms": 4.5,
+        "max_abs_ms": 5.56,
+        "within_5ms": 87.5,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 8,
+        "mean_ms": 0.35,
+        "median_ms": 0.0,
+        "std_ms": 2.58,
+        "p95_abs_ms": 4.58,
+        "max_abs_ms": 5.56,
+        "within_5ms": 87.5,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "122",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 12,
+        "mean_ms": -20.34,
+        "median_ms": -20.27,
+        "std_ms": 1.12,
+        "p95_abs_ms": 21.76,
+        "max_abs_ms": 21.87,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 12,
+        "mean_ms": -20.34,
+        "median_ms": -20.27,
+        "std_ms": 1.12,
+        "p95_abs_ms": 21.76,
+        "max_abs_ms": 21.87,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 12,
+        "mean_ms": -20.34,
+        "median_ms": -20.27,
+        "std_ms": 1.12,
+        "p95_abs_ms": 21.76,
+        "max_abs_ms": 21.87,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 12,
+        "mean_ms": 0.0,
+        "median_ms": 0.0,
+        "std_ms": 1.13,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 12,
+        "mean_ms": 0.0,
+        "median_ms": 0.0,
+        "std_ms": 1.13,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 12,
+        "mean_ms": 0.0,
+        "median_ms": 0.0,
+        "std_ms": 1.13,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "123",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 6,
+        "mean_ms": -8.31,
+        "median_ms": -8.57,
+        "std_ms": 1.53,
+        "p95_abs_ms": 10.14,
+        "max_abs_ms": 10.36,
+        "within_5ms": 0.0,
+        "within_10ms": 83.3
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 6,
+        "mean_ms": 12.99,
+        "median_ms": 12.71,
+        "std_ms": 0.72,
+        "p95_abs_ms": 14.09,
+        "max_abs_ms": 14.24,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 6,
+        "mean_ms": -8.31,
+        "median_ms": -8.57,
+        "std_ms": 1.53,
+        "p95_abs_ms": 10.14,
+        "max_abs_ms": 10.36,
+        "within_5ms": 0.0,
+        "within_10ms": 83.3
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 6,
+        "mean_ms": 2.78,
+        "median_ms": 2.78,
+        "std_ms": 0.0,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 6,
+        "mean_ms": 2.78,
+        "median_ms": 2.78,
+        "std_ms": 0.0,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 6,
+        "mean_ms": 2.78,
+        "median_ms": 2.78,
+        "std_ms": 0.0,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "124",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 6,
+        "mean_ms": -17.48,
+        "median_ms": -17.54,
+        "std_ms": 0.93,
+        "p95_abs_ms": 18.67,
+        "max_abs_ms": 18.99,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 6,
+        "mean_ms": -17.48,
+        "median_ms": -17.54,
+        "std_ms": 0.93,
+        "p95_abs_ms": 18.67,
+        "max_abs_ms": 18.99,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 6,
+        "mean_ms": -17.48,
+        "median_ms": -17.54,
+        "std_ms": 0.93,
+        "p95_abs_ms": 18.67,
+        "max_abs_ms": 18.99,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 6,
+        "mean_ms": -1.85,
+        "median_ms": -2.78,
+        "std_ms": 1.31,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 6,
+        "mean_ms": -1.85,
+        "median_ms": -2.78,
+        "std_ms": 1.31,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 6,
+        "mean_ms": -1.85,
+        "median_ms": -2.78,
+        "std_ms": 1.31,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "200",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 12,
+        "mean_ms": 0.85,
+        "median_ms": -6.18,
+        "std_ms": 18.72,
+        "p95_abs_ms": 27.15,
+        "max_abs_ms": 28.13,
+        "within_5ms": 16.7,
+        "within_10ms": 16.7
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 12,
+        "mean_ms": 2.05,
+        "median_ms": -0.68,
+        "std_ms": 18.68,
+        "p95_abs_ms": 27.15,
+        "max_abs_ms": 28.13,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 12,
+        "mean_ms": 0.85,
+        "median_ms": -6.18,
+        "std_ms": 18.72,
+        "p95_abs_ms": 27.15,
+        "max_abs_ms": 28.13,
+        "within_5ms": 16.7,
+        "within_10ms": 16.7
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 12,
+        "mean_ms": -16.87,
+        "median_ms": -16.67,
+        "std_ms": 20.84,
+        "p95_abs_ms": 39.49,
+        "max_abs_ms": 40.22,
+        "within_5ms": 33.3,
+        "within_10ms": 50.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 12,
+        "mean_ms": 0.11,
+        "median_ms": 1.39,
+        "std_ms": 4.48,
+        "p95_abs_ms": 6.89,
+        "max_abs_ms": 8.33,
+        "within_5ms": 58.3,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 12,
+        "mean_ms": -7.05,
+        "median_ms": -10.59,
+        "std_ms": 19.17,
+        "p95_abs_ms": 27.52,
+        "max_abs_ms": 27.63,
+        "within_5ms": 16.7,
+        "within_10ms": 16.7
+      }
+    },
+    {
+      "record": "201",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 11,
+        "mean_ms": -13.62,
+        "median_ms": -13.74,
+        "std_ms": 1.74,
+        "p95_abs_ms": 15.92,
+        "max_abs_ms": 16.22,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 11,
+        "mean_ms": -6.68,
+        "median_ms": -13.74,
+        "std_ms": 12.61,
+        "p95_abs_ms": 15.92,
+        "max_abs_ms": 16.22,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 11,
+        "mean_ms": -13.62,
+        "median_ms": -13.74,
+        "std_ms": 1.74,
+        "p95_abs_ms": 15.92,
+        "max_abs_ms": 16.22,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 11,
+        "mean_ms": 2.53,
+        "median_ms": 2.78,
+        "std_ms": 0.8,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 11,
+        "mean_ms": 2.53,
+        "median_ms": 2.78,
+        "std_ms": 0.8,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 11,
+        "mean_ms": 2.53,
+        "median_ms": 2.78,
+        "std_ms": 0.8,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "202",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 8,
+        "mean_ms": -14.92,
+        "median_ms": -15.12,
+        "std_ms": 1.18,
+        "p95_abs_ms": 16.45,
+        "max_abs_ms": 16.89,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 8,
+        "mean_ms": -14.92,
+        "median_ms": -15.12,
+        "std_ms": 1.18,
+        "p95_abs_ms": 16.45,
+        "max_abs_ms": 16.89,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 8,
+        "mean_ms": -14.92,
+        "median_ms": -15.12,
+        "std_ms": 1.18,
+        "p95_abs_ms": 16.45,
+        "max_abs_ms": 16.89,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 8,
+        "mean_ms": 1.39,
+        "median_ms": 1.39,
+        "std_ms": 1.39,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 8,
+        "mean_ms": 1.39,
+        "median_ms": 1.39,
+        "std_ms": 1.39,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 8,
+        "mean_ms": 1.39,
+        "median_ms": 1.39,
+        "std_ms": 1.39,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "203",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 15,
+        "mean_ms": -3.76,
+        "median_ms": -8.96,
+        "std_ms": 15.67,
+        "p95_abs_ms": 32.5,
+        "max_abs_ms": 38.26,
+        "within_5ms": 20.0,
+        "within_10ms": 40.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 15,
+        "mean_ms": 7.72,
+        "median_ms": 12.66,
+        "std_ms": 15.75,
+        "p95_abs_ms": 32.5,
+        "max_abs_ms": 38.26,
+        "within_5ms": 0.0,
+        "within_10ms": 13.3
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 15,
+        "mean_ms": -1.12,
+        "median_ms": -8.96,
+        "std_ms": 16.51,
+        "p95_abs_ms": 32.5,
+        "max_abs_ms": 38.26,
+        "within_5ms": 20.0,
+        "within_10ms": 26.7
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 15,
+        "mean_ms": -3.69,
+        "median_ms": -0.0,
+        "std_ms": 12.15,
+        "p95_abs_ms": 29.15,
+        "max_abs_ms": 30.88,
+        "within_5ms": 40.0,
+        "within_10ms": 73.3
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 15,
+        "mean_ms": 0.45,
+        "median_ms": 0.0,
+        "std_ms": 6.64,
+        "p95_abs_ms": 12.53,
+        "max_abs_ms": 15.84,
+        "within_5ms": 53.3,
+        "within_10ms": 86.7
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 15,
+        "mean_ms": 4.54,
+        "median_ms": 2.78,
+        "std_ms": 11.63,
+        "p95_abs_ms": 24.11,
+        "max_abs_ms": 28.53,
+        "within_5ms": 40.0,
+        "within_10ms": 66.7
+      }
+    },
+    {
+      "record": "205",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 12,
+        "mean_ms": -8.76,
+        "median_ms": -9.01,
+        "std_ms": 1.05,
+        "p95_abs_ms": 9.86,
+        "max_abs_ms": 9.86,
+        "within_5ms": 0.0,
+        "within_10ms": 100.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 12,
+        "mean_ms": 12.3,
+        "median_ms": 12.51,
+        "std_ms": 0.74,
+        "p95_abs_ms": 13.11,
+        "max_abs_ms": 13.16,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 12,
+        "mean_ms": -8.76,
+        "median_ms": -9.01,
+        "std_ms": 1.05,
+        "p95_abs_ms": 9.86,
+        "max_abs_ms": 9.86,
+        "within_5ms": 0.0,
+        "within_10ms": 100.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 12,
+        "mean_ms": 1.39,
+        "median_ms": 1.39,
+        "std_ms": 1.39,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 12,
+        "mean_ms": 1.39,
+        "median_ms": 1.39,
+        "std_ms": 1.39,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 12,
+        "mean_ms": 1.39,
+        "median_ms": 1.39,
+        "std_ms": 1.39,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "207",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 8,
+        "mean_ms": -9.47,
+        "median_ms": -9.56,
+        "std_ms": 5.74,
+        "p95_abs_ms": 16.59,
+        "max_abs_ms": 16.89,
+        "within_5ms": 37.5,
+        "within_10ms": 50.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 8,
+        "mean_ms": -0.28,
+        "median_ms": 0.15,
+        "std_ms": 14.77,
+        "p95_abs_ms": 16.59,
+        "max_abs_ms": 16.89,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 8,
+        "mean_ms": -9.47,
+        "median_ms": -9.56,
+        "std_ms": 5.74,
+        "p95_abs_ms": 16.59,
+        "max_abs_ms": 16.89,
+        "within_5ms": 37.5,
+        "within_10ms": 50.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 8,
+        "mean_ms": -19.05,
+        "median_ms": -19.22,
+        "std_ms": 18.41,
+        "p95_abs_ms": 39.01,
+        "max_abs_ms": 39.32,
+        "within_5ms": 50.0,
+        "within_10ms": 50.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 8,
+        "mean_ms": 1.39,
+        "median_ms": 0.0,
+        "std_ms": 2.78,
+        "p95_abs_ms": 5.56,
+        "max_abs_ms": 5.56,
+        "within_5ms": 75.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 8,
+        "mean_ms": -12.74,
+        "median_ms": -12.91,
+        "std_ms": 12.12,
+        "p95_abs_ms": 26.35,
+        "max_abs_ms": 26.63,
+        "within_5ms": 50.0,
+        "within_10ms": 50.0
+      }
+    },
+    {
+      "record": "208",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 12,
+        "mean_ms": 32.24,
+        "median_ms": 30.37,
+        "std_ms": 38.38,
+        "p95_abs_ms": 75.16,
+        "max_abs_ms": 75.75,
+        "within_5ms": 16.7,
+        "within_10ms": 50.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 12,
+        "mean_ms": 39.95,
+        "median_ms": 41.93,
+        "std_ms": 31.28,
+        "p95_abs_ms": 75.16,
+        "max_abs_ms": 75.75,
+        "within_5ms": 0.0,
+        "within_10ms": 8.3
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 12,
+        "mean_ms": 32.24,
+        "median_ms": 30.37,
+        "std_ms": 38.38,
+        "p95_abs_ms": 75.16,
+        "max_abs_ms": 75.75,
+        "within_5ms": 16.7,
+        "within_10ms": 50.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 12,
+        "mean_ms": 25.75,
+        "median_ms": 22.7,
+        "std_ms": 23.65,
+        "p95_abs_ms": 53.74,
+        "max_abs_ms": 55.56,
+        "within_5ms": 50.0,
+        "within_10ms": 50.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 12,
+        "mean_ms": 25.75,
+        "median_ms": 22.7,
+        "std_ms": 23.65,
+        "p95_abs_ms": 53.74,
+        "max_abs_ms": 55.56,
+        "within_5ms": 50.0,
+        "within_10ms": 50.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 12,
+        "mean_ms": 31.65,
+        "median_ms": 29.15,
+        "std_ms": 29.47,
+        "p95_abs_ms": 65.57,
+        "max_abs_ms": 66.34,
+        "within_5ms": 50.0,
+        "within_10ms": 50.0
+      }
+    },
+    {
+      "record": "209",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 12,
+        "mean_ms": -4.24,
+        "median_ms": -4.66,
+        "std_ms": 1.13,
+        "p95_abs_ms": 5.66,
+        "max_abs_ms": 5.78,
+        "within_5ms": 75.0,
+        "within_10ms": 100.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 12,
+        "mean_ms": 12.36,
+        "median_ms": 12.41,
+        "std_ms": 0.66,
+        "p95_abs_ms": 13.35,
+        "max_abs_ms": 13.46,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 12,
+        "mean_ms": -4.24,
+        "median_ms": -4.66,
+        "std_ms": 1.13,
+        "p95_abs_ms": 5.66,
+        "max_abs_ms": 5.78,
+        "within_5ms": 75.0,
+        "within_10ms": 100.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 12,
+        "mean_ms": 3.01,
+        "median_ms": 2.78,
+        "std_ms": 0.77,
+        "p95_abs_ms": 4.03,
+        "max_abs_ms": 5.56,
+        "within_5ms": 91.7,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 12,
+        "mean_ms": 3.01,
+        "median_ms": 2.78,
+        "std_ms": 0.77,
+        "p95_abs_ms": 4.03,
+        "max_abs_ms": 5.56,
+        "within_5ms": 91.7,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 12,
+        "mean_ms": 3.01,
+        "median_ms": 2.78,
+        "std_ms": 0.77,
+        "p95_abs_ms": 4.03,
+        "max_abs_ms": 5.56,
+        "within_5ms": 91.7,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "210",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 12,
+        "mean_ms": -9.95,
+        "median_ms": -10.16,
+        "std_ms": 1.08,
+        "p95_abs_ms": 11.31,
+        "max_abs_ms": 11.64,
+        "within_5ms": 0.0,
+        "within_10ms": 41.7
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 12,
+        "mean_ms": 13.39,
+        "median_ms": 13.46,
+        "std_ms": 0.74,
+        "p95_abs_ms": 14.47,
+        "max_abs_ms": 14.64,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 12,
+        "mean_ms": -9.95,
+        "median_ms": -10.16,
+        "std_ms": 1.08,
+        "p95_abs_ms": 11.31,
+        "max_abs_ms": 11.64,
+        "within_5ms": 0.0,
+        "within_10ms": 41.7
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 12,
+        "mean_ms": -0.23,
+        "median_ms": 0.0,
+        "std_ms": 0.77,
+        "p95_abs_ms": 1.25,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 12,
+        "mean_ms": -0.23,
+        "median_ms": 0.0,
+        "std_ms": 0.77,
+        "p95_abs_ms": 1.25,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 12,
+        "mean_ms": -0.23,
+        "median_ms": 0.0,
+        "std_ms": 0.77,
+        "p95_abs_ms": 1.25,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "212",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 12,
+        "mean_ms": -5.6,
+        "median_ms": -5.49,
+        "std_ms": 1.12,
+        "p95_abs_ms": 7.21,
+        "max_abs_ms": 7.48,
+        "within_5ms": 25.0,
+        "within_10ms": 100.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 12,
+        "mean_ms": 11.59,
+        "median_ms": 11.51,
+        "std_ms": 1.05,
+        "p95_abs_ms": 12.95,
+        "max_abs_ms": 13.06,
+        "within_5ms": 0.0,
+        "within_10ms": 8.3
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 12,
+        "mean_ms": -5.6,
+        "median_ms": -5.49,
+        "std_ms": 1.12,
+        "p95_abs_ms": 7.21,
+        "max_abs_ms": 7.48,
+        "within_5ms": 25.0,
+        "within_10ms": 100.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 12,
+        "mean_ms": 2.08,
+        "median_ms": 2.78,
+        "std_ms": 1.2,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 12,
+        "mean_ms": 2.08,
+        "median_ms": 2.78,
+        "std_ms": 1.2,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 12,
+        "mean_ms": 2.08,
+        "median_ms": 2.78,
+        "std_ms": 1.2,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "213",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 14,
+        "mean_ms": -9.42,
+        "median_ms": -9.36,
+        "std_ms": 1.28,
+        "p95_abs_ms": 11.68,
+        "max_abs_ms": 12.14,
+        "within_5ms": 0.0,
+        "within_10ms": 71.4
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 14,
+        "mean_ms": 12.38,
+        "median_ms": 12.45,
+        "std_ms": 1.12,
+        "p95_abs_ms": 13.96,
+        "max_abs_ms": 14.04,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 14,
+        "mean_ms": -9.42,
+        "median_ms": -9.36,
+        "std_ms": 1.28,
+        "p95_abs_ms": 11.68,
+        "max_abs_ms": 12.14,
+        "within_5ms": 0.0,
+        "within_10ms": 71.4
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 14,
+        "mean_ms": 0.6,
+        "median_ms": 0.0,
+        "std_ms": 1.14,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 14,
+        "mean_ms": 0.6,
+        "median_ms": 0.0,
+        "std_ms": 1.14,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 14,
+        "mean_ms": 0.6,
+        "median_ms": 0.0,
+        "std_ms": 1.14,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "214",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 9,
+        "mean_ms": -0.25,
+        "median_ms": -5.88,
+        "std_ms": 12.7,
+        "p95_abs_ms": 23.39,
+        "max_abs_ms": 23.87,
+        "within_5ms": 11.1,
+        "within_10ms": 77.8
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 9,
+        "mean_ms": 16.69,
+        "median_ms": 14.84,
+        "std_ms": 3.7,
+        "p95_abs_ms": 23.39,
+        "max_abs_ms": 23.87,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 9,
+        "mean_ms": -0.25,
+        "median_ms": -5.88,
+        "std_ms": 12.7,
+        "p95_abs_ms": 23.39,
+        "max_abs_ms": 23.87,
+        "within_5ms": 11.1,
+        "within_10ms": 77.8
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 9,
+        "mean_ms": 3.11,
+        "median_ms": 2.78,
+        "std_ms": 1.52,
+        "p95_abs_ms": 5.56,
+        "max_abs_ms": 5.56,
+        "within_5ms": 77.8,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 9,
+        "mean_ms": 7.13,
+        "median_ms": 2.78,
+        "std_ms": 11.33,
+        "p95_abs_ms": 25.56,
+        "max_abs_ms": 38.89,
+        "within_5ms": 66.7,
+        "within_10ms": 88.9
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 9,
+        "mean_ms": 5.82,
+        "median_ms": 2.78,
+        "std_ms": 4.36,
+        "p95_abs_ms": 13.83,
+        "max_abs_ms": 14.34,
+        "within_5ms": 55.6,
+        "within_10ms": 77.8
+      }
+    },
+    {
+      "record": "215",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 14,
+        "mean_ms": -4.5,
+        "median_ms": -3.81,
+        "std_ms": 2.15,
+        "p95_abs_ms": 8.4,
+        "max_abs_ms": 10.46,
+        "within_5ms": 71.4,
+        "within_10ms": 92.9
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 14,
+        "mean_ms": 13.67,
+        "median_ms": 13.71,
+        "std_ms": 0.95,
+        "p95_abs_ms": 15.14,
+        "max_abs_ms": 15.34,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 14,
+        "mean_ms": -4.5,
+        "median_ms": -3.81,
+        "std_ms": 2.15,
+        "p95_abs_ms": 8.4,
+        "max_abs_ms": 10.46,
+        "within_5ms": 71.4,
+        "within_10ms": 92.9
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 14,
+        "mean_ms": 3.17,
+        "median_ms": 2.78,
+        "std_ms": 1.77,
+        "p95_abs_ms": 5.56,
+        "max_abs_ms": 5.56,
+        "within_5ms": 71.4,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 14,
+        "mean_ms": 3.17,
+        "median_ms": 2.78,
+        "std_ms": 1.77,
+        "p95_abs_ms": 5.56,
+        "max_abs_ms": 5.56,
+        "within_5ms": 71.4,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 14,
+        "mean_ms": 3.17,
+        "median_ms": 2.78,
+        "std_ms": 1.77,
+        "p95_abs_ms": 5.56,
+        "max_abs_ms": 5.56,
+        "within_5ms": 71.4,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "217",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 10,
+        "mean_ms": -22.51,
+        "median_ms": -24.0,
+        "std_ms": 4.97,
+        "p95_abs_ms": 25.49,
+        "max_abs_ms": 25.63,
+        "within_5ms": 0.0,
+        "within_10ms": 10.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 10,
+        "mean_ms": -3.0,
+        "median_ms": -4.26,
+        "std_ms": 5.2,
+        "p95_abs_ms": 9.62,
+        "max_abs_ms": 12.26,
+        "within_5ms": 50.0,
+        "within_10ms": 90.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 10,
+        "mean_ms": -22.51,
+        "median_ms": -24.0,
+        "std_ms": 4.97,
+        "p95_abs_ms": 25.49,
+        "max_abs_ms": 25.63,
+        "within_5ms": 0.0,
+        "within_10ms": 10.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 10,
+        "mean_ms": -20.56,
+        "median_ms": -22.22,
+        "std_ms": 5.15,
+        "p95_abs_ms": 23.75,
+        "max_abs_ms": 25.0,
+        "within_5ms": 0.0,
+        "within_10ms": 10.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 10,
+        "mean_ms": -20.56,
+        "median_ms": -22.22,
+        "std_ms": 5.15,
+        "p95_abs_ms": 23.75,
+        "max_abs_ms": 25.0,
+        "within_5ms": 0.0,
+        "within_10ms": 10.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 10,
+        "mean_ms": -20.56,
+        "median_ms": -22.22,
+        "std_ms": 5.15,
+        "p95_abs_ms": 23.75,
+        "max_abs_ms": 25.0,
+        "within_5ms": 0.0,
+        "within_10ms": 10.0
+      }
+    },
+    {
+      "record": "219",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 11,
+        "mean_ms": -13.02,
+        "median_ms": -12.64,
+        "std_ms": 1.02,
+        "p95_abs_ms": 14.73,
+        "max_abs_ms": 15.92,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 11,
+        "mean_ms": -5.87,
+        "median_ms": -12.64,
+        "std_ms": 12.13,
+        "p95_abs_ms": 15.13,
+        "max_abs_ms": 15.92,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 11,
+        "mean_ms": -13.02,
+        "median_ms": -12.64,
+        "std_ms": 1.02,
+        "p95_abs_ms": 14.73,
+        "max_abs_ms": 15.92,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 11,
+        "mean_ms": 0.51,
+        "median_ms": 0.0,
+        "std_ms": 1.07,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 11,
+        "mean_ms": 0.51,
+        "median_ms": 0.0,
+        "std_ms": 1.07,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 11,
+        "mean_ms": 0.51,
+        "median_ms": 0.0,
+        "std_ms": 1.07,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "220",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 9,
+        "mean_ms": -4.48,
+        "median_ms": -4.41,
+        "std_ms": 1.26,
+        "p95_abs_ms": 6.43,
+        "max_abs_ms": 7.38,
+        "within_5ms": 77.8,
+        "within_10ms": 100.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 9,
+        "mean_ms": 13.02,
+        "median_ms": 13.06,
+        "std_ms": 1.05,
+        "p95_abs_ms": 14.36,
+        "max_abs_ms": 14.44,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 9,
+        "mean_ms": -4.48,
+        "median_ms": -4.41,
+        "std_ms": 1.26,
+        "p95_abs_ms": 6.43,
+        "max_abs_ms": 7.38,
+        "within_5ms": 77.8,
+        "within_10ms": 100.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 9,
+        "mean_ms": 3.4,
+        "median_ms": 2.78,
+        "std_ms": 1.15,
+        "p95_abs_ms": 5.56,
+        "max_abs_ms": 5.56,
+        "within_5ms": 77.8,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 9,
+        "mean_ms": 3.4,
+        "median_ms": 2.78,
+        "std_ms": 1.15,
+        "p95_abs_ms": 5.56,
+        "max_abs_ms": 5.56,
+        "within_5ms": 77.8,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 9,
+        "mean_ms": 3.4,
+        "median_ms": 2.78,
+        "std_ms": 1.15,
+        "p95_abs_ms": 5.56,
+        "max_abs_ms": 5.56,
+        "within_5ms": 77.8,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "221",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 10,
+        "mean_ms": -10.96,
+        "median_ms": -10.26,
+        "std_ms": 2.97,
+        "p95_abs_ms": 16.27,
+        "max_abs_ms": 18.99,
+        "within_5ms": 0.0,
+        "within_10ms": 50.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 10,
+        "mean_ms": 7.64,
+        "median_ms": 13.43,
+        "std_ms": 11.89,
+        "p95_abs_ms": 16.81,
+        "max_abs_ms": 18.99,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 10,
+        "mean_ms": -10.96,
+        "median_ms": -10.26,
+        "std_ms": 2.97,
+        "p95_abs_ms": 16.27,
+        "max_abs_ms": 18.99,
+        "within_5ms": 0.0,
+        "within_10ms": 50.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 10,
+        "mean_ms": 1.11,
+        "median_ms": 2.78,
+        "std_ms": 2.83,
+        "p95_abs_ms": 4.31,
+        "max_abs_ms": 5.56,
+        "within_5ms": 90.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 10,
+        "mean_ms": 1.11,
+        "median_ms": 2.78,
+        "std_ms": 2.83,
+        "p95_abs_ms": 4.31,
+        "max_abs_ms": 5.56,
+        "within_5ms": 90.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 10,
+        "mean_ms": 1.11,
+        "median_ms": 2.78,
+        "std_ms": 2.83,
+        "p95_abs_ms": 4.31,
+        "max_abs_ms": 5.56,
+        "within_5ms": 90.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "222",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 10,
+        "mean_ms": -4.49,
+        "median_ms": -4.41,
+        "std_ms": 1.49,
+        "p95_abs_ms": 6.87,
+        "max_abs_ms": 7.68,
+        "within_5ms": 60.0,
+        "within_10ms": 100.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 10,
+        "mean_ms": 10.75,
+        "median_ms": 10.73,
+        "std_ms": 0.92,
+        "p95_abs_ms": 11.92,
+        "max_abs_ms": 11.96,
+        "within_5ms": 0.0,
+        "within_10ms": 30.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 10,
+        "mean_ms": -4.49,
+        "median_ms": -4.41,
+        "std_ms": 1.49,
+        "p95_abs_ms": 6.87,
+        "max_abs_ms": 7.68,
+        "within_5ms": 60.0,
+        "within_10ms": 100.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 10,
+        "mean_ms": 1.39,
+        "median_ms": 1.39,
+        "std_ms": 1.39,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 10,
+        "mean_ms": 1.39,
+        "median_ms": 1.39,
+        "std_ms": 1.39,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 10,
+        "mean_ms": 1.39,
+        "median_ms": 1.39,
+        "std_ms": 1.39,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "223",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 11,
+        "mean_ms": -15.69,
+        "median_ms": -15.22,
+        "std_ms": 1.39,
+        "p95_abs_ms": 17.84,
+        "max_abs_ms": 18.39,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 11,
+        "mean_ms": -15.69,
+        "median_ms": -15.22,
+        "std_ms": 1.39,
+        "p95_abs_ms": 17.84,
+        "max_abs_ms": 18.39,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 11,
+        "mean_ms": -15.69,
+        "median_ms": -15.22,
+        "std_ms": 1.39,
+        "p95_abs_ms": 17.84,
+        "max_abs_ms": 18.39,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 11,
+        "mean_ms": 4.58,
+        "median_ms": 5.56,
+        "std_ms": 1.22,
+        "p95_abs_ms": 5.56,
+        "max_abs_ms": 5.56,
+        "within_5ms": 36.4,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 11,
+        "mean_ms": 4.58,
+        "median_ms": 5.56,
+        "std_ms": 1.22,
+        "p95_abs_ms": 5.56,
+        "max_abs_ms": 5.56,
+        "within_5ms": 36.4,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 11,
+        "mean_ms": 4.8,
+        "median_ms": 5.56,
+        "std_ms": 1.24,
+        "p95_abs_ms": 5.56,
+        "max_abs_ms": 5.56,
+        "within_5ms": 27.3,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "228",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 10,
+        "mean_ms": -8.77,
+        "median_ms": -8.51,
+        "std_ms": 0.94,
+        "p95_abs_ms": 10.47,
+        "max_abs_ms": 10.96,
+        "within_5ms": 0.0,
+        "within_10ms": 90.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 10,
+        "mean_ms": 13.28,
+        "median_ms": 13.26,
+        "std_ms": 1.11,
+        "p95_abs_ms": 14.59,
+        "max_abs_ms": 14.64,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 10,
+        "mean_ms": -8.77,
+        "median_ms": -8.51,
+        "std_ms": 0.94,
+        "p95_abs_ms": 10.47,
+        "max_abs_ms": 10.96,
+        "within_5ms": 0.0,
+        "within_10ms": 90.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 10,
+        "mean_ms": -1.67,
+        "median_ms": -2.78,
+        "std_ms": 1.36,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 10,
+        "mean_ms": -1.67,
+        "median_ms": -2.78,
+        "std_ms": 1.36,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 10,
+        "mean_ms": -1.67,
+        "median_ms": -2.78,
+        "std_ms": 1.36,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "230",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 11,
+        "mean_ms": -2.37,
+        "median_ms": -3.31,
+        "std_ms": 2.85,
+        "p95_abs_ms": 5.49,
+        "max_abs_ms": 6.08,
+        "within_5ms": 90.9,
+        "within_10ms": 100.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 11,
+        "mean_ms": 13.47,
+        "median_ms": 13.26,
+        "std_ms": 0.69,
+        "p95_abs_ms": 14.34,
+        "max_abs_ms": 14.44,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 11,
+        "mean_ms": -2.37,
+        "median_ms": -3.31,
+        "std_ms": 2.85,
+        "p95_abs_ms": 5.49,
+        "max_abs_ms": 6.08,
+        "within_5ms": 90.9,
+        "within_10ms": 100.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 11,
+        "mean_ms": 3.03,
+        "median_ms": 2.78,
+        "std_ms": 0.8,
+        "p95_abs_ms": 4.17,
+        "max_abs_ms": 5.56,
+        "within_5ms": 90.9,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 11,
+        "mean_ms": 3.03,
+        "median_ms": 2.78,
+        "std_ms": 0.8,
+        "p95_abs_ms": 4.17,
+        "max_abs_ms": 5.56,
+        "within_5ms": 90.9,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 11,
+        "mean_ms": 3.03,
+        "median_ms": 2.78,
+        "std_ms": 0.8,
+        "p95_abs_ms": 4.17,
+        "max_abs_ms": 5.56,
+        "within_5ms": 90.9,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "231",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 8,
+        "mean_ms": -6.67,
+        "median_ms": -6.38,
+        "std_ms": 1.47,
+        "p95_abs_ms": 8.69,
+        "max_abs_ms": 8.86,
+        "within_5ms": 12.5,
+        "within_10ms": 100.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 8,
+        "mean_ms": 10.18,
+        "median_ms": 10.38,
+        "std_ms": 0.79,
+        "p95_abs_ms": 11.02,
+        "max_abs_ms": 11.14,
+        "within_5ms": 0.0,
+        "within_10ms": 25.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 8,
+        "mean_ms": -7.77,
+        "median_ms": -7.18,
+        "std_ms": 2.24,
+        "p95_abs_ms": 11.51,
+        "max_abs_ms": 12.94,
+        "within_5ms": 0.0,
+        "within_10ms": 87.5
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 8,
+        "mean_ms": 0.35,
+        "median_ms": 0.0,
+        "std_ms": 0.92,
+        "p95_abs_ms": 1.81,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 8,
+        "mean_ms": 0.35,
+        "median_ms": 0.0,
+        "std_ms": 0.92,
+        "p95_abs_ms": 1.81,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 8,
+        "mean_ms": 0.35,
+        "median_ms": 0.0,
+        "std_ms": 0.92,
+        "p95_abs_ms": 1.81,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "232",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 7,
+        "mean_ms": -1.8,
+        "median_ms": -1.63,
+        "std_ms": 2.8,
+        "p95_abs_ms": 6.18,
+        "max_abs_ms": 6.68,
+        "within_5ms": 71.4,
+        "within_10ms": 100.0
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 7,
+        "mean_ms": 11.78,
+        "median_ms": 11.46,
+        "std_ms": 1.11,
+        "p95_abs_ms": 13.59,
+        "max_abs_ms": 13.9,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 7,
+        "mean_ms": -1.8,
+        "median_ms": -1.63,
+        "std_ms": 2.8,
+        "p95_abs_ms": 6.18,
+        "max_abs_ms": 6.68,
+        "within_5ms": 71.4,
+        "within_10ms": 100.0
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 7,
+        "mean_ms": 3.17,
+        "median_ms": 2.78,
+        "std_ms": 0.97,
+        "p95_abs_ms": 4.72,
+        "max_abs_ms": 5.56,
+        "within_5ms": 85.7,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 7,
+        "mean_ms": 3.17,
+        "median_ms": 2.78,
+        "std_ms": 0.97,
+        "p95_abs_ms": 4.72,
+        "max_abs_ms": 5.56,
+        "within_5ms": 85.7,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 7,
+        "mean_ms": 3.17,
+        "median_ms": 2.78,
+        "std_ms": 0.97,
+        "p95_abs_ms": 4.72,
+        "max_abs_ms": 5.56,
+        "within_5ms": 85.7,
+        "within_10ms": 100.0
+      }
+    },
+    {
+      "record": "233",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 14,
+        "mean_ms": -6.16,
+        "median_ms": -6.23,
+        "std_ms": 9.07,
+        "p95_abs_ms": 20.07,
+        "max_abs_ms": 21.69,
+        "within_5ms": 28.6,
+        "within_10ms": 71.4
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 14,
+        "mean_ms": 7.79,
+        "median_ms": 13.66,
+        "std_ms": 13.08,
+        "p95_abs_ms": 20.07,
+        "max_abs_ms": 21.69,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 14,
+        "mean_ms": -6.16,
+        "median_ms": -6.23,
+        "std_ms": 9.07,
+        "p95_abs_ms": 20.07,
+        "max_abs_ms": 21.69,
+        "within_5ms": 28.6,
+        "within_10ms": 71.4
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 14,
+        "mean_ms": -6.35,
+        "median_ms": 1.39,
+        "std_ms": 15.62,
+        "p95_abs_ms": 37.08,
+        "max_abs_ms": 38.89,
+        "within_5ms": 78.6,
+        "within_10ms": 78.6
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 14,
+        "mean_ms": 2.15,
+        "median_ms": 2.78,
+        "std_ms": 15.21,
+        "p95_abs_ms": 38.88,
+        "max_abs_ms": 44.02,
+        "within_5ms": 85.7,
+        "within_10ms": 85.7
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 14,
+        "mean_ms": -3.63,
+        "median_ms": 1.39,
+        "std_ms": 12.31,
+        "p95_abs_ms": 27.13,
+        "max_abs_ms": 28.81,
+        "within_5ms": 71.4,
+        "within_10ms": 71.4
+      }
+    },
+    {
+      "record": "234",
+      "Baseline (V6)": {
+        "method": "Baseline (V6)",
+        "n_matched": 12,
+        "mean_ms": -10.39,
+        "median_ms": -10.31,
+        "std_ms": 0.78,
+        "p95_abs_ms": 11.54,
+        "max_abs_ms": 12.04,
+        "within_5ms": 0.0,
+        "within_10ms": 41.7
+      },
+      "T1: diff zero-cross +/-": {
+        "method": "T1: diff zero-cross +/-",
+        "n_matched": 12,
+        "mean_ms": 12.82,
+        "median_ms": 13.11,
+        "std_ms": 0.86,
+        "p95_abs_ms": 13.96,
+        "max_abs_ms": 14.04,
+        "within_5ms": 0.0,
+        "within_10ms": 0.0
+      },
+      "T2: diff zero-cross -/+": {
+        "method": "T2: diff zero-cross -/+",
+        "n_matched": 12,
+        "mean_ms": -10.39,
+        "median_ms": -10.31,
+        "std_ms": 0.78,
+        "p95_abs_ms": 11.54,
+        "max_abs_ms": 12.04,
+        "within_5ms": 0.0,
+        "within_10ms": 41.7
+      },
+      "T3: ECG local max": {
+        "method": "T3: ECG local max",
+        "n_matched": 12,
+        "mean_ms": 1.39,
+        "median_ms": 1.39,
+        "std_ms": 1.39,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T4: ECG abs extremum": {
+        "method": "T4: ECG abs extremum",
+        "n_matched": 12,
+        "mean_ms": 1.39,
+        "median_ms": 1.39,
+        "std_ms": 1.39,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      },
+      "T5: Qualified extremum": {
+        "method": "T5: Qualified extremum",
+        "n_matched": 12,
+        "mean_ms": 1.39,
+        "median_ms": 1.39,
+        "std_ms": 1.39,
+        "p95_abs_ms": 2.78,
+        "max_abs_ms": 2.78,
+        "within_5ms": 100.0,
+        "within_10ms": 100.0
+      }
+    }
+  ]
+}

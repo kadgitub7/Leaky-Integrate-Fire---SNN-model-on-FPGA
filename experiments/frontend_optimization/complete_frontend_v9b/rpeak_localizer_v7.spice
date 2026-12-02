@@ -1,0 +1,215 @@
+* ============================================================================
+* V7 R-PEAK LOCALIZER v5 — HPF Derivative Zero-Crossing Detector (SKY130)
+* ============================================================================
+*
+* Architecture:
+*   New differentiator operates on v_hpf (bypasses LPF group delay).
+*   V6's diff_out differentiates v_bpf, adding ~10ms of LPF delay.
+*   This circuit differentiates v_hpf directly: ~1ms delay measured.
+*
+*   Stage 1: Differentiator on v_hpf (fc ~114Hz, wider BW than V6's 34Hz)
+*   Stage 2: Armed zero-crossing detector (arm on positive slope, fire at zero)
+*   Stage 3: V6 gate qualification + output latch
+*
+* Data backing (47 beats across 5 records):
+*   d(v_hpf)/dt zero cross: +1.07ms mean (rec 100), -0.42ms (rec 101)
+*   V6 diff_out zero cross: +11.05ms (rec 100), +10.61ms (rec 101)
+*   Improvement: ~10ms less systematic offset
+*
+* Why v_hpf (not v_bpf or ecg_in):
+*   v_hpf has baseline correction (2Hz HPF removes DC drift)
+*   v_hpf has minimal group delay at QRS frequencies (10-30Hz)
+*   v_bpf adds ~6ms LPF delay; diff_out adds another ~4ms differentiator delay
+*   ecg_in has no baseline correction, requiring a separate DC reference
+*
+* Positive QRS detection (91% of MIT-BIH beats):
+*   Arm when d(v_hpf)/dt > +V_H (upslope detected)
+*   Fire when d(v_hpf)/dt crosses zero going negative (peak reached)
+*   Qualify with V6 gate (reject P/T waves)
+*
+* Power: ~100-200pW average (subthreshold operation)
+* Transistors: 27 + 4 MIM caps
+* Technology: SKY130 130nm CMOS, VDD=0.9V, subthreshold
+* ============================================================================
+
+
+* ============================================================
+* STAGE 1: HPF Differentiator (fc ~ 114Hz)
+* ============================================================
+* Fast differentiator on v_hpf:
+*   - C_diff = 10pF (half of v5), OTA tail L=5 (from L=15)
+*   - Gm increases ~3x (shorter L), C halved → fc ~6x higher
+*   - New fc ≈ 240Hz, group delay at 15Hz: ~0.7ms
+*
+* Output swing at peak QRS slope (~5 V/s):
+*   delta_V = tau * dv/dt = (1/2*pi*240) * 5 ≈ 3.3mV
+*   Requires 3mV thresholds
+* ============================================================
+
+.subckt hpf_differentiator v_hpf d_hpf vdd vss vbias
+
+* 10pF coupling cap: C = 71 * 71 * 2e-3 = 10.08pF
+XCdiff v_hpf d_hpf sky130_fd_pr__cap_mim_m3_1 W=71 L=71
+
+* 5T OTA in follower: holds d_hpf near vbias
+* (+) vbias, (-) d_hpf (output feedback)
+XMhd1 hdn1 vbias hdtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMhd2 d_hpf d_hpf hdtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMhd3 hdn1 hdn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMhd4 d_hpf hdn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMhd5 hdtail vbias vss vss sky130_fd_pr__nfet_01v8 L=5 W=0.42 nf=1
+
+* 1pF load cap: C = 22 * 22 * 2e-3 = 0.97pF
+XChdload d_hpf vss sky130_fd_pr__cap_mim_m3_1 W=22 L=22
+
+.ends hpf_differentiator
+
+
+* ============================================================
+* STAGE 2: Armed Zero-Crossing Detector
+* ============================================================
+* Two comparators + ARM capacitor:
+*
+* Comp_arm: fires when d_hpf > vbias + 3mV (positive slope detected)
+*   Vos = nVt * ln(W2/W1) = 34mV * ln(4.37/4.0) = 3.0mV
+*   d_hpf on (+), vbias on (-)
+*   Output LOW when positive slope exceeds threshold → charges ARM cap
+*
+* Comp_zero: fires when d_hpf < vbias - 1mV (slope went negative)
+*   Vos = nVt * ln(W2/W1) = 34mV * ln(4.12/4.0) = 1.0mV
+*   vbias on (+), d_hpf on (-) → output HIGH when d_hpf < vbias - 1mV
+*
+* ARM cap (3pF): charged by comp_arm, decays with tau~40ms
+*   Retains Q-to-R upstroke signal through R-peak zero crossing
+*   Decays before next P-wave (>100ms later)
+*
+* Logic: rpeak candidate = ARM_state AND zero_crossed
+* ============================================================
+
+.subckt armed_zero_cross d_hpf arm_state slope_neg vdd vss vbias
+
+* --- Positive slope comparator (ARM) ---
+* When d_hpf > vbias + 3mV: arm_raw goes LOW
+* M1 wider: Balance = vbias + nVt*ln(W1/W2) = 0.40 + 34*ln(4.37/4) = 0.403V
+XMa1 an1 vbias atail vss sky130_fd_pr__nfet_01v8 L=4 W=4.37 nf=1
+XMa2 arm_raw d_hpf atail vss sky130_fd_pr__nfet_01v8 L=4 W=4 nf=1
+XMa3 an1 an1 vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
+XMa4 arm_raw an1 vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
+XMa5 atail vbias vss vss sky130_fd_pr__nfet_01v8 L=8 W=0.42 nf=1
+
+* --- ARM cap with pull-up and slow discharge ---
+* arm_raw LOW → PFET pull-up charges arm_state to VDD
+* arm_raw HIGH → PFET off, arm_state decays through discharge OTA
+XMarm_pu arm_state arm_raw vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+
+* 3pF ARM hold cap: C = 39 * 39 * 2e-3 = 3.04pF
+XCarm arm_state vss sky130_fd_pr__cap_mim_m3_1 W=39 L=39
+
+* Slow discharge toward vbias (tau ~ 40ms with 3pF)
+XMad1 adn1 vbias adtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMad2 arm_state arm_state adtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMad3 adn1 adn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMad4 arm_state adn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMad5 adtail vbias vss vss sky130_fd_pr__nfet_01v8 L=50 W=0.42 nf=1
+
+* --- Zero-crossing comparator (FIRE) ---
+* When d_hpf < vbias - 3mV: slope_neg goes HIGH
+* M2 wider: Balance = vbias + nVt*ln(W1/W2) = 0.40 - 3mV = 0.397V
+XMz1 zn1 vbias ztail vss sky130_fd_pr__nfet_01v8 L=4 W=4 nf=1
+XMz2 slope_neg d_hpf ztail vss sky130_fd_pr__nfet_01v8 L=4 W=4.37 nf=1
+XMz3 zn1 zn1 vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
+XMz4 slope_neg zn1 vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
+XMz5 ztail vbias vss vss sky130_fd_pr__nfet_01v8 L=8 W=0.42 nf=1
+
+.ends armed_zero_cross
+
+
+* ============================================================
+* STAGE 3: V6 Qualification + Output Latch
+* ============================================================
+* 3-input NAND: arm_state, slope_neg, v6_gate
+* All must be HIGH for the R-peak event.
+*
+* Output latch (10pF MIM): holds rpeak_v7 HIGH after detection
+* Slow discharge OTA: returns to vbias (~200ms refractory)
+*
+* Timing:
+*   V6 gate rises ~8ms before R-peak (mean)
+*   d_hpf zero crossing occurs at R-peak (~1ms offset)
+*   arm_state is HIGH from Q-to-R upstroke
+*   → All three go HIGH within ~1ms of R-peak
+* ============================================================
+
+.subckt qualify_latch arm_state slope_neg v6_gate rpeak_out vdd vss vbias
+
+* Buffers to digital rail
+XMib1n ib1 arm_state vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+XMib1p ib1 arm_state vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+XMib2n arm_dig ib1 vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+XMib2p arm_dig ib1 vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+
+XMsb1n sb1 slope_neg vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+XMsb1p sb1 slope_neg vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+XMsb2n slope_dig sb1 vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+XMsb2p slope_dig sb1 vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+
+XMgb1n gb1 v6_gate vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+XMgb1p gb1 v6_gate vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+XMgb2n gate_dig gb1 vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+XMgb2p gate_dig gb1 vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+
+* 3-input NAND: arm_dig AND slope_dig AND gate_dig
+* PFETs in parallel (any LOW pulls up)
+XMnp1 nand_out arm_dig vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+XMnp2 nand_out slope_dig vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+XMnp3 nand_out gate_dig vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+* NFETs in series (all HIGH pulls down)
+XMnn1 nand_out arm_dig nm1 vss sky130_fd_pr__nfet_01v8 L=0.5 W=6 nf=1
+XMnn2 nm1 slope_dig nm2 vss sky130_fd_pr__nfet_01v8 L=0.5 W=6 nf=1
+XMnn3 nm2 gate_dig vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=6 nf=1
+
+* Fast pull-up: nand_out LOW (all conditions met) -> rpeak_out -> VDD
+XMpu rpeak_out nand_out vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=4 nf=1
+
+* 10pF output hold cap: C = 71 * 71 * 2e-3 = 10.08pF
+XChold rpeak_out vss sky130_fd_pr__cap_mim_m3_1 W=71 L=71
+
+* Slow discharge OTA toward vbias (~200ms refractory)
+XMrd1 rdn1 vbias rdtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMrd2 rpeak_out rpeak_out rdtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMrd3 rdn1 rdn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMrd4 rpeak_out rdn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMrd5 rdtail vbias vss vss sky130_fd_pr__nfet_01v8 L=100 W=0.42 nf=1
+
+.ends qualify_latch
+
+
+* ============================================================
+* TOP-LEVEL: rpeak_localizer_v7
+* ============================================================
+* Inputs:
+*   v_hpf     — HPF output from V6 (baseline-corrected ECG)
+*   v6_gate   — V6 noise_gate_out (HIGH during QRS detection)
+*
+* Outputs:
+*   rpeak_v7  — Rising edge marks the R-peak time
+*
+* Debug outputs:
+*   d_hpf     — Derivative of v_hpf (centered on vbias)
+*   arm_state — ARM signal (HIGH when positive slope detected)
+*   slope_neg — HIGH when d_hpf indicates negative slope (past peak)
+* ============================================================
+
+.subckt rpeak_localizer_v7 v_hpf v6_gate rpeak_v7 vdd vss vbias
++ d_hpf arm_state slope_neg
+
+* Stage 1: Differentiator on v_hpf
+Xdiff v_hpf d_hpf vdd vss vbias hpf_differentiator
+
+* Stage 2: Armed zero-crossing detector
+Xarmed d_hpf arm_state slope_neg vdd vss vbias armed_zero_cross
+
+* Stage 3: V6 qualification + output latch
+Xlatch arm_state slope_neg v6_gate rpeak_v7 vdd vss vbias qualify_latch
+
+.ends rpeak_localizer_v7

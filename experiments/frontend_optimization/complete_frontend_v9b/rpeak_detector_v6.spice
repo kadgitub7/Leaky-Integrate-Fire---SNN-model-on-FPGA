@@ -5,12 +5,10 @@
 *   ECG → BPF(1-100Hz) → d/dt → Square → MWI → Threshold → Output
 *
 * Paper uses: fixed 100mV threshold, current-mode chain, no refractory
-* Our adaptation: fixed threshold (MWI > vbias) + refractory hold
-*   - MWI rests at ~0.395V (4.7mV below vbias=0.40V)
-*   - QRS peaks push MWI to 0.406-0.88V (above vbias)
-*   - Pacemaker artifacts stay at <0.398V (below vbias)
-*   - 8.4mV natural gap needs no offset
-*   - Refractory hold (10pF + slow OTA) prevents double-detection
+* Our adaptation: fixed threshold (MWI > vbias + 5mV)
+*   - Following paper's fixed-threshold philosophy
+*   - 5mV offset: nominally between pacemaker (4.6mV) and QRS (5.9mV)
+*   - Refractory hold retained to prevent double-detection
 *
 * Technology: SKY130 130nm CMOS, VDD=0.9V, subthreshold
 * ============================================================================
@@ -149,23 +147,22 @@ XCavg vout vss sky130_fd_pr__cap_mim_m3_1 W=224 L=224
 
 
 * ============================================================
-* STAGE 6: Fixed Threshold (MWI > vbias)
+* STAGE 6: Fixed Threshold (MWI > vbias + 5mV)
 * ============================================================
 * Paper approach: fixed threshold, no adaptive tracking.
-* Comparator fires when MWI > vbias (0.40V).
-* Equal W = no offset (Vos = 0mV).
+* Vos = nVt * ln(W_ref/W_mwi) = 34mV * ln(2.32/2.0) = 5mV
+* Threshold = vbias + 5mV = 0.405V
 *
 * MWI data (tau~68ms):
-*   MWI at rest: ~0.3953V (4.7mV below vbias)
-*   Weakest QRS (rec108 last beat): 0.4059V (+5.9mV above vbias)
-*   Pacemaker artifacts: < 0.3975V (-2.5mV below vbias)
-*   Natural gap: 8.4mV (no offset needed)
+*   Weakest QRS (rec108 last beat): 0.4059V (+0.9mV above threshold)
+*   Strongest pacemaker (rec108): 0.4046V (-0.4mV below threshold)
+*   Separation: 1.3mV nominal
 * ============================================================
 
 .subckt noise_gate_v6 mwi_out slow_avg gate_out vdd vss vbias
 
-* Comparator: MWI vs vbias (fixed threshold, equal W = 0mV offset)
-XMng1 ng_n1 vbias ng_tail vss sky130_fd_pr__nfet_01v8 L=4 W=2 nf=1
+* Comparator: MWI vs vbias with 5mV W-mismatch offset (fixed threshold)
+XMng1 ng_n1 vbias ng_tail vss sky130_fd_pr__nfet_01v8 L=4 W=2.32 nf=1
 XMng2 ng_out mwi_out ng_tail vss sky130_fd_pr__nfet_01v8 L=4 W=2 nf=1
 XMng3 ng_n1 ng_n1 vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
 XMng4 ng_out ng_n1 vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
@@ -214,7 +211,7 @@ Xsqmwi diff_out mwi_out vdd vss vbias gilbert_sq_mwi
 * Stage 5: Slow average (tau ≈ 1.5s)
 Xsavg mwi_out slow_avg vdd vss vbias slow_avg_v6
 
-* Stage 6: Fixed threshold (MWI > vbias, no offset)
+* Stage 6: Fixed threshold (MWI > vbias + 5mV)
 Xngate mwi_out slow_avg noise_gate_out vdd vss vbias noise_gate_v6
 
 * Output directly from noise gate (no refractory — paper approach)
