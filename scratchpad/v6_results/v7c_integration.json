@@ -1,0 +1,382 @@
+[
+  {
+    "record": "100",
+    "status": "OK",
+    "sim_time_s": 120.2,
+    "n_annotations": 10,
+    "v6": {
+      "detections": 10,
+      "TP": 10,
+      "FP": 0,
+      "FN": 0,
+      "Se": 100.0,
+      "PPV": 100.0,
+      "timing": {
+        "mean_ms": -7.76,
+        "std_ms": 1.02
+      }
+    },
+    "v7c": {
+      "detections": 10,
+      "TP": 10,
+      "FP": 0,
+      "FN": 0,
+      "Se": 100.0,
+      "PPV": 100.0,
+      "timing": {
+        "mean_ms": -30.62,
+        "std_ms": 2.49,
+        "within_1ms": 0.0,
+        "within_5ms": 0.0
+      }
+    },
+    "beat_details": [
+      {
+        "beat": 1,
+        "ann_t_ms": 2627.8,
+        "v7c_t_ms": 2592.3,
+        "offset_ms": -35.46,
+        "v_peak_at_ann": 0.53595,
+        "v_hpf_at_ann": 0.53525,
+        "peak_drop_at_ann": 0.197,
+        "gate_at_ann": 0.9
+      },
+      {
+        "beat": 2,
+        "ann_t_ms": 3419.4,
+        "v7c_t_ms": 3391.5,
+        "offset_ms": -27.91,
+        "v_peak_at_ann": 0.54055,
+        "v_hpf_at_ann": 0.53358,
+        "peak_drop_at_ann": 0.1995,
+        "gate_at_ann": 0.9
+      },
+      {
+        "beat": 3,
+        "ann_t_ms": 4208.3,
+        "v7c_t_ms": 4177.6,
+        "offset_ms": -30.68,
+        "v_peak_at_ann": 0.55125,
+        "v_hpf_at_ann": 0.54064,
+        "peak_drop_at_ann": 0.2019,
+        "gate_at_ann": 0.9
+      },
+      {
+        "beat": 4,
+        "ann_t_ms": 5025.0,
+        "v7c_t_ms": 4995.1,
+        "offset_ms": -29.91,
+        "v_peak_at_ann": 0.55145,
+        "v_hpf_at_ann": 0.54695,
+        "peak_drop_at_ann": 0.2005,
+        "gate_at_ann": 0.9
+      },
+      {
+        "beat": 5,
+        "ann_t_ms": 5677.8,
+        "v7c_t_ms": 5643.4,
+        "offset_ms": -34.36,
+        "v_peak_at_ann": 0.54335,
+        "v_hpf_at_ann": 0.5355,
+        "peak_drop_at_ann": 0.2002,
+        "gate_at_ann": 0.9
+      }
+    ],
+    "diagnostics": {
+      "peak_drop_transitions": 20,
+      "v_peak_range": [
+        0.39894,
+        0.5775
+      ],
+      "v_hpf_range": [
+        0.34153,
+        0.54975
+      ]
+    }
+  },
+  {
+    "record": "101",
+    "status": "OK",
+    "sim_time_s": 120.3,
+    "n_annotations": 8,
+    "v6": {
+      "detections": 8,
+      "TP": 8,
+      "FP": 0,
+      "FN": 0,
+      "Se": 100.0,
+      "PPV": 100.0,
+      "timing": {
+        "mean_ms": -8.45,
+        "std_ms": 0.38
+      }
+    },
+    "v7c": {
+      "detections": 8,
+      "TP": 8,
+      "FP": 0,
+      "FN": 0,
+      "Se": 100.0,
+      "PPV": 100.0,
+      "timing": {
+        "mean_ms": 5.55,
+        "std_ms": 0.72,
+        "within_1ms": 0.0,
+        "within_5ms": 37.5
+      }
+    },
+    "beat_details": [
+      {
+        "beat": 1,
+        "ann_t_ms": 2866.7,
+        "v7c_t_ms": 2873.2,
+        "offset_ms": 6.51,
+        "v_peak_at_ann": 0.54397,
+        "v_hpf_at_ann": 0.53415,
+        "peak_drop_at_ann": 0.2008,
+        "gate_at_ann": 0.9
+      },
+      {
+        "beat": 2,
+        "ann_t_ms": 3800.0,
+        "v7c_t_ms": 3806.8,
+        "offset_ms": 6.81,
+        "v_peak_at_ann": 0.54861,
+        "v_hpf_at_ann": 0.53894,
+        "peak_drop_at_ann": 0.2013,
+        "gate_at_ann": 0.9
+      },
+      {
+        "beat": 3,
+        "ann_t_ms": 4755.6,
+        "v7c_t_ms": 4760.5,
+        "offset_ms": 4.93,
+        "v_peak_at_ann": 0.54061,
+        "v_hpf_at_ann": 0.52255,
+        "peak_drop_at_ann": 0.2033,
+        "gate_at_ann": 0.9
+      },
+      {
+        "beat": 4,
+        "ann_t_ms": 5655.6,
+        "v7c_t_ms": 5660.5,
+        "offset_ms": 4.93,
+        "v_peak_at_ann": 0.5575,
+        "v_hpf_at_ann": 0.54103,
+        "peak_drop_at_ann": 0.2038,
+        "gate_at_ann": 0.9
+      },
+      {
+        "beat": 5,
+        "ann_t_ms": 6525.0,
+        "v7c_t_ms": 6530.6,
+        "offset_ms": 5.59,
+        "v_peak_at_ann": 0.57738,
+        "v_hpf_at_ann": 0.56495,
+        "peak_drop_at_ann": 0.2041,
+        "gate_at_ann": 0.9
+      }
+    ],
+    "diagnostics": {
+      "peak_drop_transitions": 9,
+      "v_peak_range": [
+        0.39895,
+        0.59452
+      ],
+      "v_hpf_range": [
+        0.3269,
+        0.56495
+      ]
+    }
+  },
+  {
+    "record": "200",
+    "status": "OK",
+    "sim_time_s": 122.4,
+    "n_annotations": 12,
+    "v6": {
+      "detections": 12,
+      "TP": 12,
+      "FP": 0,
+      "FN": 0,
+      "Se": 100.0,
+      "PPV": 100.0,
+      "timing": {
+        "mean_ms": 0.86,
+        "std_ms": 18.74
+      }
+    },
+    "v7c": {
+      "detections": 12,
+      "TP": 12,
+      "FP": 0,
+      "FN": 0,
+      "Se": 100.0,
+      "PPV": 100.0,
+      "timing": {
+        "mean_ms": -3.11,
+        "std_ms": 20.53,
+        "within_1ms": 0.0,
+        "within_5ms": 0.0
+      }
+    },
+    "beat_details": [
+      {
+        "beat": 1,
+        "ann_t_ms": 2677.8,
+        "v7c_t_ms": 2695.2,
+        "offset_ms": 17.42,
+        "v_peak_at_ann": 0.45523,
+        "v_hpf_at_ann": 0.45343,
+        "peak_drop_at_ann": 0.1593,
+        "gate_at_ann": 0.3989
+      },
+      {
+        "beat": 2,
+        "ann_t_ms": 3186.1,
+        "v7c_t_ms": 3162.5,
+        "offset_ms": -23.65,
+        "v_peak_at_ann": 0.39964,
+        "v_hpf_at_ann": 0.2935,
+        "peak_drop_at_ann": 0.8968,
+        "gate_at_ann": 0.9
+      },
+      {
+        "beat": 3,
+        "ann_t_ms": 3980.6,
+        "v7c_t_ms": 3994.8,
+        "offset_ms": 14.24,
+        "v_peak_at_ann": 0.46457,
+        "v_hpf_at_ann": 0.46235,
+        "peak_drop_at_ann": 0.166,
+        "gate_at_ann": 0.3996
+      },
+      {
+        "beat": 4,
+        "ann_t_ms": 4472.2,
+        "v7c_t_ms": 4448.6,
+        "offset_ms": -23.65,
+        "v_peak_at_ann": 0.40046,
+        "v_hpf_at_ann": 0.28821,
+        "peak_drop_at_ann": 0.8973,
+        "gate_at_ann": 0.9
+      },
+      {
+        "beat": 5,
+        "ann_t_ms": 5227.8,
+        "v7c_t_ms": 5246.7,
+        "offset_ms": 18.92,
+        "v_peak_at_ann": 0.45133,
+        "v_hpf_at_ann": 0.44966,
+        "peak_drop_at_ann": 0.1565,
+        "gate_at_ann": 0.3989
+      }
+    ],
+    "diagnostics": {
+      "peak_drop_transitions": 12,
+      "v_peak_range": [
+        0.39895,
+        0.46838
+      ],
+      "v_hpf_range": [
+        0.27857,
+        0.46552
+      ]
+    }
+  },
+  {
+    "record": "207",
+    "status": "OK",
+    "sim_time_s": 113.4,
+    "n_annotations": 8,
+    "v6": {
+      "detections": 8,
+      "TP": 8,
+      "FP": 0,
+      "FN": 0,
+      "Se": 100.0,
+      "PPV": 100.0,
+      "timing": {
+        "mean_ms": -9.46,
+        "std_ms": 5.71
+      }
+    },
+    "v7c": {
+      "detections": 8,
+      "TP": 8,
+      "FP": 0,
+      "FN": 0,
+      "Se": 100.0,
+      "PPV": 100.0,
+      "timing": {
+        "mean_ms": -2.35,
+        "std_ms": 23.26,
+        "within_1ms": 0.0,
+        "within_5ms": 0.0
+      }
+    },
+    "beat_details": [
+      {
+        "beat": 1,
+        "ann_t_ms": 2319.4,
+        "v7c_t_ms": 2341.7,
+        "offset_ms": 22.29,
+        "v_peak_at_ann": 0.49289,
+        "v_hpf_at_ann": 0.48726,
+        "peak_drop_at_ann": 0.1846,
+        "gate_at_ann": 0.8999
+      },
+      {
+        "beat": 2,
+        "ann_t_ms": 2994.4,
+        "v7c_t_ms": 2967.8,
+        "offset_ms": -26.63,
+        "v_peak_at_ann": 0.39924,
+        "v_hpf_at_ann": 0.28806,
+        "peak_drop_at_ann": 0.8972,
+        "gate_at_ann": 0.9
+      },
+      {
+        "beat": 3,
+        "ann_t_ms": 4411.1,
+        "v7c_t_ms": 4430.2,
+        "offset_ms": 19.12,
+        "v_peak_at_ann": 0.48566,
+        "v_hpf_at_ann": 0.48084,
+        "peak_drop_at_ann": 0.1804,
+        "gate_at_ann": 0.9
+      },
+      {
+        "beat": 4,
+        "ann_t_ms": 5058.3,
+        "v7c_t_ms": 5035.1,
+        "offset_ms": -23.25,
+        "v_peak_at_ann": 0.40032,
+        "v_hpf_at_ann": 0.30217,
+        "peak_drop_at_ann": 0.896,
+        "gate_at_ann": 0.9
+      },
+      {
+        "beat": 5,
+        "ann_t_ms": 6505.6,
+        "v7c_t_ms": 6526.8,
+        "offset_ms": 21.19,
+        "v_peak_at_ann": 0.48499,
+        "v_hpf_at_ann": 0.48079,
+        "peak_drop_at_ann": 0.1797,
+        "gate_at_ann": 0.8999
+      }
+    ],
+    "diagnostics": {
+      "peak_drop_transitions": 10,
+      "v_peak_range": [
+        0.39895,
+        0.49309
+      ],
+      "v_hpf_range": [
+        0.28305,
+        0.48726
+      ]
+    }
+  }
+]

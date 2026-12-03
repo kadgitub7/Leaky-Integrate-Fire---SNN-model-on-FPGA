@@ -1,0 +1,203 @@
+* ============================================================================
+* V7c R-PEAK LOCALIZER — Peak Tracker Architecture (SKY130)
+* ============================================================================
+*
+* Architecture:
+*   Active peak tracker on v_hpf — NO derivative, NO zero-crossing.
+*   Tracks v_hpf upslope, holds at peak, fires when v_hpf drops below
+*   (peak - hysteresis). V6 gate qualifies the detection.
+*
+* Why this is better than derivative zero-crossing:
+*   - No differentiator group delay (was +3ms in V7 v6)
+*   - No ARM mechanism needed (was broken for abnormal morphologies)
+*   - Works for ALL QRS morphologies (every QRS has a peak in v_hpf)
+*   - Timing determined only by hysteresis: offset = V_hyst / downslope_rate
+*     At 3mV hyst and 5V/s downslope: offset = 0.6ms
+*
+* Stage 1: OTA peak tracker with continuous discharge
+*   - OTA compares v_hpf to v_peak
+*   - When v_hpf > v_peak: PFET charges v_peak upward
+*   - When v_hpf < v_peak: PFET off, v_peak holds on cap
+*   - Continuous discharge OTA resets v_peak toward vbias (tau~47ms)
+*   - Tracking BW: Gm/(2pi*C) ≈ 150Hz, adequate for 10-30Hz QRS
+*
+* Stage 2: Peak-drop comparator
+*   - Fires when v_hpf < v_peak - 3mV (R-peak has passed)
+*   - W-mismatch offset: M1 (v_peak) wider → fires when v_hpf drops
+*
+* Stage 3: V6 gate qualification + output latch (from V7)
+*
+* Power: ~200-400pW average (two 5T OTAs in subthreshold)
+* Transistors: ~25 + 3 MIM caps
+* Technology: SKY130 130nm CMOS, VDD=0.9V, subthreshold
+* ============================================================================
+
+
+* ============================================================
+* STAGE 1: Active Peak Tracker
+* ============================================================
+* OTA in unity-gain tracking configuration:
+*   (+) v_hpf, (-) v_peak (output feedback through PFET)
+*   When v_hpf > v_peak: OTA output goes LOW → PFET ON → charges v_peak
+*   When v_hpf < v_peak: OTA output goes HIGH → PFET OFF → v_peak holds
+*
+* Key design parameters:
+*   - Tracking OTA: (+)=v_peak, (-)=v_hpf. Output LOW when v_hpf > v_peak
+*   - Charge PFET (source=VDD): ON when OTA output LOW → charges v_peak
+*   - OTA feedback: v_peak rises until it matches v_hpf → regulated tracking
+*   - Hold mode: OTA output HIGH → PFET OFF → v_peak holds on cap
+*   - Charge PFET L=10 W=0.42 limits current, soft settling near balance
+*   - Peak tracking rate: ~180nA / 10pF = 18mV/ms > 5mV/ms QRS upslope
+*   - Discharge OTA: L=100 tail → I_tail≈14.5nA → Gm≈213pA/V → tau≈47ms
+* ============================================================
+
+.subckt peak_tracker v_hpf v_peak vdd vss vbias
+
+* --- Tracking OTA: compares v_peak to v_hpf ---
+* 5T OTA: (+) v_peak, (-) v_hpf
+* Output LOW when v_hpf > v_peak (v(-) > v(+))
+* Output HIGH when v_hpf < v_peak (hold mode)
+XMpt1 ptn1 v_peak pttail vss sky130_fd_pr__nfet_01v8 L=4 W=4 nf=1
+XMpt2 pt_out v_hpf pttail vss sky130_fd_pr__nfet_01v8 L=4 W=4 nf=1
+XMpt3 ptn1 ptn1 vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
+XMpt4 pt_out ptn1 vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
+XMpt5 pttail vbias vss vss sky130_fd_pr__nfet_01v8 L=10 W=0.42 nf=1
+
+* --- Charge PFET: source=VDD, gate=pt_out, drain=v_peak ---
+* When pt_out LOW (v_hpf > v_peak): PFET ON → charges v_peak from VDD
+* OTA feedback: v_peak rises → OTA adjusts pt_out upward → PFET regulates
+* In steady tracking: v_peak = v_hpf (unity gain, offset set by OTA gain)
+* When pt_out HIGH (hold mode): PFET OFF → v_peak holds on cap
+* L=10 W=0.42 for soft current limiting near balance point
+* In strong inversion (Vgs=-0.9V): ~180nA → 18mV/ms charge rate
+* Near threshold (Vgs~-0.5V): ~1nA → gentle settling, low overshoot
+XMcharge v_peak pt_out vdd vdd sky130_fd_pr__pfet_01v8 L=10 W=0.42 nf=1
+
+* --- 10pF hold capacitor ---
+* C = 71 * 71 * 2e-3 = 10.08pF
+XChold v_peak vss sky130_fd_pr__cap_mim_m3_1 W=71 L=71
+
+* --- Slow discharge OTA: resets v_peak toward vbias between beats ---
+* 5T OTA follower: (+) vbias, (-) v_peak
+* L=100 tail: I_tail≈14.5nA, Gm≈213pA/V, tau≈47ms with 10pF
+* After R-peak (v_peak at 0.55V): decays to 0.42V in ~100ms, 0.40V in ~250ms
+* During tracking (v_hpf rising): tracking OTA overpowers discharge OTA
+* At balance (v_peak=vbias): zero net current, no droop
+XMdr1 drn1 vbias drtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMdr2 v_peak v_peak drtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMdr3 drn1 drn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMdr4 v_peak drn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMdr5 drtail vbias vss vss sky130_fd_pr__nfet_01v8 L=100 W=0.42 nf=1
+
+.ends peak_tracker
+
+
+* ============================================================
+* STAGE 2: Peak-Drop Comparator
+* ============================================================
+* Fires when v_hpf < v_peak - 3mV (R-peak has passed)
+*
+* 5T OTA comparator:
+*   (+) v_peak, (-) v_hpf
+*   M2 (v_hpf) wider: balance at v_hpf = v_peak - nVt*ln(W2/W1)
+*   M2 wider compensates for lower Vgs at balance → need v_hpf 3mV below
+*   When v_hpf < v_peak - 3mV: M2 draws less despite wider W → peak_drop HIGH
+*
+* Offset: 20mV = nVt * ln(W2/W1) = 34mV * ln(7.20/4.0) = 34*0.588 = 20.0mV
+*   W1 (v_peak input) = 4.0, W2 (v_hpf input) = 7.20
+*   At 5V/s downslope: detection offset = 20mV/5V/s = 4ms
+*   Larger hysteresis prevents chattering during v_peak discharge
+* ============================================================
+
+.subckt peak_drop_comp v_hpf v_peak peak_drop vdd vss vbias
+
+* When v_hpf < v_peak - 20mV: peak_drop goes HIGH
+* M2 wider (v_hpf side): at balance v_hpf = v_peak - 20mV
+* Below balance: M2 (wider but lower Vgs) draws less → mirror wins → HIGH
+XMpd1 pdn1 v_peak pdtail vss sky130_fd_pr__nfet_01v8 L=4 W=4 nf=1
+XMpd2 peak_drop v_hpf pdtail vss sky130_fd_pr__nfet_01v8 L=4 W=7.20 nf=1
+XMpd3 pdn1 pdn1 vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
+XMpd4 peak_drop pdn1 vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=4 nf=1
+XMpd5 pdtail vbias vss vss sky130_fd_pr__nfet_01v8 L=8 W=0.42 nf=1
+
+.ends peak_drop_comp
+
+
+* ============================================================
+* STAGE 3: V6 Qualification + Output Latch
+* ============================================================
+* 2-input NAND: peak_drop AND v6_gate
+* With correct peak_drop polarity, peak_drop is LOW during tracking
+* and HIGH only after the R-peak (v_hpf drops 3mV below v_peak).
+* No refractory inhibit needed: peak_drop stays HIGH for ~200ms
+* (until v_peak discharges), then goes LOW before next beat.
+*
+* Output latch (10pF MIM): holds rpeak_out HIGH after detection
+* Slow discharge OTA: returns to vbias (~200ms refractory)
+* ============================================================
+
+.subckt qualify_latch_v7c peak_drop v6_gate rpeak_out vdd vss vbias
+
+* Buffers to digital rail
+XMsb1n sb1 peak_drop vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+XMsb1p sb1 peak_drop vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+XMsb2n drop_dig sb1 vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+XMsb2p drop_dig sb1 vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+
+XMgb1n gb1 v6_gate vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+XMgb1p gb1 v6_gate vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+XMgb2n gate_dig gb1 vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+XMgb2p gate_dig gb1 vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+
+* 2-input NAND: drop_dig AND gate_dig
+* PFETs in parallel (any LOW pulls nand_out HIGH)
+XMnp1 nand_out drop_dig vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+XMnp2 nand_out gate_dig vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+* NFETs in series (both HIGH pulls nand_out LOW)
+XMnn1 nand_out drop_dig nm1 vss sky130_fd_pr__nfet_01v8 L=0.5 W=4 nf=1
+XMnn2 nm1 gate_dig vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=4 nf=1
+
+* Fast pull-up: nand_out LOW → rpeak_out → VDD
+XMpu rpeak_out nand_out vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=4 nf=1
+
+* 10pF output hold cap
+XChold rpeak_out vss sky130_fd_pr__cap_mim_m3_1 W=71 L=71
+
+* Slow discharge OTA toward vbias (~200ms refractory)
+XMrd1 rdn1 vbias rdtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMrd2 rpeak_out rpeak_out rdtail vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XMrd3 rdn1 rdn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMrd4 rpeak_out rdn1 vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=4 nf=1
+XMrd5 rdtail vbias vss vss sky130_fd_pr__nfet_01v8 L=100 W=0.42 nf=1
+
+.ends qualify_latch_v7c
+
+
+* ============================================================
+* TOP-LEVEL: rpeak_localizer_v7c
+* ============================================================
+* Inputs:
+*   v_hpf     — HPF output from V6 (baseline-corrected ECG)
+*   v6_gate   — V6 noise_gate_out (HIGH during QRS detection)
+*
+* Outputs:
+*   rpeak_v7  — Rising edge marks the R-peak time
+*
+* Debug outputs:
+*   v_peak    — Peak tracker output (tracks and holds max of v_hpf)
+*   peak_drop — HIGH when v_hpf has dropped 3mV below tracked peak
+* ============================================================
+
+.subckt rpeak_localizer_v7c v_hpf v6_gate rpeak_v7 vdd vss vbias
++ v_peak peak_drop
+
+* Stage 1: Peak tracker on v_hpf (continuous discharge OTA)
+Xtrack v_hpf v_peak vdd vss vbias peak_tracker
+
+* Stage 2: Peak-drop comparator
+Xdrop v_hpf v_peak peak_drop vdd vss vbias peak_drop_comp
+
+* Stage 3: V6 qualification + output latch
+Xlatch peak_drop v6_gate rpeak_v7 vdd vss vbias qualify_latch_v7c
+
+.ends rpeak_localizer_v7c

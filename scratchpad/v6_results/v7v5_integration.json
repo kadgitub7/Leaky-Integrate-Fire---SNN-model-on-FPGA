@@ -1,338 +1,8 @@
 [
   {
-    "record": "100",
-    "status": "OK",
-    "sim_time_s": 146.0,
-    "n_annotations": 10,
-    "v6": {
-      "detections": 10,
-      "TP": 10,
-      "FP": 0,
-      "FN": 0,
-      "Se": 100.0,
-      "PPV": 100.0,
-      "timing": {
-        "mean_ms": -7.62,
-        "std_ms": 1.01,
-        "within_1ms": 0.0,
-        "within_5ms": 0.0,
-        "within_10ms": 100.0
-      }
-    },
-    "v7": {
-      "detections": 11,
-      "TP": 10,
-      "FP": 1,
-      "FN": 0,
-      "Se": 100.0,
-      "PPV": 90.9,
-      "timing": {
-        "mean_ms": -27.23,
-        "std_ms": 36.75,
-        "within_1ms": 10.0,
-        "within_5ms": 40.0,
-        "within_10ms": 40.0
-      }
-    },
-    "beat_details": [
-      {
-        "beat": 1,
-        "ann_t_ms": 2627.8,
-        "v7_t_ms": 2595.6,
-        "offset_ms": -32.2,
-        "d_hpf_at_ann": 0.40075,
-        "arm_at_ann": 0.8937,
-        "slope_at_ann": 0.156,
-        "gate_at_ann": 0.9,
-        "d_hpf_at_v7": 0.39674,
-        "arm_at_v7": 0.3987
-      },
-      {
-        "beat": 2,
-        "ann_t_ms": 3419.4,
-        "v7_t_ms": 3393.3,
-        "offset_ms": -26.13,
-        "d_hpf_at_ann": 0.39967,
-        "arm_at_ann": 0.8287,
-        "slope_at_ann": 0.1667,
-        "gate_at_ann": 0.9,
-        "d_hpf_at_v7": 0.39685,
-        "arm_at_v7": 0.3987
-      },
-      {
-        "beat": 3,
-        "ann_t_ms": 4208.3,
-        "v7_t_ms": 4209.3,
-        "offset_ms": 0.95,
-        "d_hpf_at_ann": 0.39914,
-        "arm_at_ann": 0.818,
-        "slope_at_ann": 0.1751,
-        "gate_at_ann": 0.9,
-        "d_hpf_at_v7": 0.39647,
-        "arm_at_v7": 0.787
-      },
-      {
-        "beat": 4,
-        "ann_t_ms": 5025.0,
-        "v7_t_ms": 5028.1,
-        "offset_ms": 3.13,
-        "d_hpf_at_ann": 0.40003,
-        "arm_at_ann": 0.8437,
-        "slope_at_ann": 0.1625,
-        "gate_at_ann": 0.9,
-        "d_hpf_at_v7": 0.39608,
-        "arm_at_v7": 0.7423
-      },
-      {
-        "beat": 5,
-        "ann_t_ms": 5677.8,
-        "v7_t_ms": 5681.1,
-        "offset_ms": 3.33,
-        "d_hpf_at_ann": 0.39959,
-        "arm_at_ann": 0.826,
-        "slope_at_ann": 0.1679,
-        "gate_at_ann": 0.9,
-        "d_hpf_at_v7": 0.39612,
-        "arm_at_v7": 0.7174
-      }
-    ],
-    "diagnostics": {
-      "arm_state_transitions": 10,
-      "slope_neg_transitions": 10,
-      "d_hpf_range": [
-        0.04332,
-        0.40282
-      ],
-      "arm_range": [
-        0.3987,
-        0.9123
-      ]
-    }
-  },
-  {
-    "record": "101",
-    "status": "OK",
-    "sim_time_s": 49.7,
-    "n_annotations": 8,
-    "v6": {
-      "detections": 8,
-      "TP": 8,
-      "FP": 0,
-      "FN": 0,
-      "Se": 100.0,
-      "PPV": 100.0,
-      "timing": {
-        "mean_ms": -8.3,
-        "std_ms": 0.35,
-        "within_1ms": 0.0,
-        "within_5ms": 0.0,
-        "within_10ms": 100.0
-      }
-    },
-    "v7": {
-      "detections": 10,
-      "TP": 8,
-      "FP": 2,
-      "FN": 0,
-      "Se": 100.0,
-      "PPV": 80.0,
-      "timing": {
-        "mean_ms": 0.73,
-        "std_ms": 0.55,
-        "within_1ms": 75.0,
-        "within_5ms": 100.0,
-        "within_10ms": 100.0
-      }
-    },
-    "beat_details": [
-      {
-        "beat": 1,
-        "ann_t_ms": 2866.7,
-        "v7_t_ms": 2867.9,
-        "offset_ms": 1.25,
-        "d_hpf_at_ann": 0.39937,
-        "arm_at_ann": 0.821,
-        "slope_at_ann": 0.1711,
-        "gate_at_ann": 0.9,
-        "d_hpf_at_v7": 0.39661,
-        "arm_at_v7": 0.7802
-      },
-      {
-        "beat": 2,
-        "ann_t_ms": 3800.0,
-        "v7_t_ms": 3802.0,
-        "offset_ms": 1.95,
-        "d_hpf_at_ann": 0.39937,
-        "arm_at_ann": 0.8211,
-        "slope_at_ann": 0.1711,
-        "gate_at_ann": 0.9,
-        "d_hpf_at_v7": 0.39677,
-        "arm_at_v7": 0.7573
-      },
-      {
-        "beat": 3,
-        "ann_t_ms": 4755.6,
-        "v7_t_ms": 4756.0,
-        "offset_ms": 0.45,
-        "d_hpf_at_ann": 0.39798,
-        "arm_at_ann": 0.7875,
-        "slope_at_ann": 0.2137,
-        "gate_at_ann": 0.9,
-        "d_hpf_at_v7": 0.3962,
-        "arm_at_v7": 0.7728
-      },
-      {
-        "beat": 4,
-        "ann_t_ms": 5655.6,
-        "v7_t_ms": 5656.0,
-        "offset_ms": 0.45,
-        "d_hpf_at_ann": 0.3982,
-        "arm_at_ann": 0.8141,
-        "slope_at_ann": 0.2026,
-        "gate_at_ann": 0.9,
-        "d_hpf_at_v7": 0.39599,
-        "arm_at_v7": 0.7994
-      },
-      {
-        "beat": 5,
-        "ann_t_ms": 6525.0,
-        "v7_t_ms": 6233.7,
-        "offset_ms": -291.32,
-        "d_hpf_at_ann": 0.39776,
-        "arm_at_ann": 0.8155,
-        "slope_at_ann": 0.2287,
-        "gate_at_ann": 0.9,
-        "d_hpf_at_v7": 0.39689,
-        "arm_at_v7": 0.3987
-      }
-    ],
-    "diagnostics": {
-      "arm_state_transitions": 8,
-      "slope_neg_transitions": 8,
-      "d_hpf_range": [
-        0.01343,
-        0.40347
-      ],
-      "arm_range": [
-        0.3987,
-        0.9099
-      ]
-    }
-  },
-  {
-    "record": "108",
-    "status": "OK",
-    "sim_time_s": 51.2,
-    "n_annotations": 9,
-    "v6": {
-      "detections": 10,
-      "TP": 9,
-      "FP": 1,
-      "FN": 0,
-      "Se": 100.0,
-      "PPV": 90.0,
-      "timing": {
-        "mean_ms": -7.98,
-        "std_ms": 5.1,
-        "within_1ms": 22.2,
-        "within_5ms": 22.2,
-        "within_10ms": 55.6
-      }
-    },
-    "v7": {
-      "detections": 24,
-      "TP": 7,
-      "FP": 17,
-      "FN": 2,
-      "Se": 77.8,
-      "PPV": 29.2,
-      "timing": {
-        "mean_ms": -61.32,
-        "std_ms": 9.34,
-        "within_1ms": 0.0,
-        "within_5ms": 0.0,
-        "within_10ms": 0.0
-      }
-    },
-    "beat_details": [
-      {
-        "beat": 1,
-        "ann_t_ms": 2191.7,
-        "v7_t_ms": 2374.0,
-        "offset_ms": 182.29,
-        "d_hpf_at_ann": 0.39739,
-        "arm_at_ann": 0.3987,
-        "slope_at_ann": 0.2627,
-        "gate_at_ann": 0.8999,
-        "d_hpf_at_v7": 0.39678,
-        "arm_at_v7": 0.3987
-      },
-      {
-        "beat": 2,
-        "ann_t_ms": 3208.3,
-        "v7_t_ms": 3000.4,
-        "offset_ms": -207.9,
-        "d_hpf_at_ann": 0.39752,
-        "arm_at_ann": 0.3987,
-        "slope_at_ann": 0.2488,
-        "gate_at_ann": 0.8999,
-        "d_hpf_at_v7": 0.3966,
-        "arm_at_v7": 0.3987
-      },
-      {
-        "beat": 3,
-        "ann_t_ms": 3208.3,
-        "v7_t_ms": 3153.1,
-        "offset_ms": -55.21,
-        "d_hpf_at_ann": 0.39752,
-        "arm_at_ann": 0.3987,
-        "slope_at_ann": 0.2488,
-        "gate_at_ann": 0.8999,
-        "d_hpf_at_v7": 0.39636,
-        "arm_at_v7": 0.3987
-      },
-      {
-        "beat": 4,
-        "ann_t_ms": 3208.3,
-        "v7_t_ms": 3671.2,
-        "offset_ms": 462.86,
-        "d_hpf_at_ann": 0.39752,
-        "arm_at_ann": 0.3987,
-        "slope_at_ann": 0.2488,
-        "gate_at_ann": 0.8999,
-        "d_hpf_at_v7": 0.39681,
-        "arm_at_v7": 0.3987
-      },
-      {
-        "beat": 5,
-        "ann_t_ms": 4147.2,
-        "v7_t_ms": 3956.0,
-        "offset_ms": -191.22,
-        "d_hpf_at_ann": 0.39792,
-        "arm_at_ann": 0.3987,
-        "slope_at_ann": 0.2178,
-        "gate_at_ann": 0.8999,
-        "d_hpf_at_v7": 0.39658,
-        "arm_at_v7": 0.3987
-      }
-    ],
-    "diagnostics": {
-      "arm_state_transitions": 1,
-      "slope_neg_transitions": 13,
-      "d_hpf_range": [
-        0.1335,
-        0.40057
-      ],
-      "arm_range": [
-        0.2434,
-        0.9088
-      ]
-    }
-  },
-  {
     "record": "200",
     "status": "OK",
-    "sim_time_s": 49.4,
+    "sim_time_s": 139.4,
     "n_annotations": 12,
     "v6": {
       "detections": 12,
@@ -342,8 +12,8 @@
       "Se": 100.0,
       "PPV": 100.0,
       "timing": {
-        "mean_ms": 1.24,
-        "std_ms": 18.83,
+        "mean_ms": 1.65,
+        "std_ms": 18.93,
         "within_1ms": 0.0,
         "within_5ms": 16.7,
         "within_10ms": 16.7
@@ -357,72 +27,72 @@
       "Se": 100.0,
       "PPV": 100.0,
       "timing": {
-        "mean_ms": -10.33,
-        "std_ms": 18.78,
+        "mean_ms": -8.06,
+        "std_ms": 18.84,
         "within_1ms": 0.0,
         "within_5ms": 0.0,
-        "within_10ms": 50.0
+        "within_10ms": 16.7
       }
     },
     "beat_details": [
       {
         "beat": 1,
         "ann_t_ms": 2677.8,
-        "v7_t_ms": 2686.5,
-        "offset_ms": 8.68,
-        "d_hpf_at_ann": 0.39839,
+        "v7_t_ms": 2688.6,
+        "offset_ms": 10.78,
+        "d_hpf_at_ann": 0.3998,
         "arm_at_ann": 0.3987,
-        "slope_at_ann": 0.1947,
+        "slope_at_ann": 0.1499,
         "gate_at_ann": 0.3989,
-        "d_hpf_at_v7": 0.39673,
+        "d_hpf_at_v7": 0.39492,
         "arm_at_v7": 0.3987
       },
       {
         "beat": 2,
         "ann_t_ms": 3186.1,
-        "v7_t_ms": 3157.3,
-        "offset_ms": -28.82,
-        "d_hpf_at_ann": 0.39761,
+        "v7_t_ms": 3159.4,
+        "offset_ms": -26.73,
+        "d_hpf_at_ann": 0.3977,
         "arm_at_ann": 0.3987,
-        "slope_at_ann": 0.2405,
+        "slope_at_ann": 0.1678,
         "gate_at_ann": 0.9,
-        "d_hpf_at_v7": 0.39686,
+        "d_hpf_at_v7": 0.39472,
         "arm_at_v7": 0.3987
       },
       {
         "beat": 3,
         "ann_t_ms": 3980.6,
-        "v7_t_ms": 3987.3,
-        "offset_ms": 6.71,
-        "d_hpf_at_ann": 0.39847,
+        "v7_t_ms": 3989.3,
+        "offset_ms": 8.78,
+        "d_hpf_at_ann": 0.40003,
         "arm_at_ann": 0.3987,
-        "slope_at_ann": 0.1919,
+        "slope_at_ann": 0.1487,
         "gate_at_ann": 0.399,
-        "d_hpf_at_v7": 0.39675,
+        "d_hpf_at_v7": 0.39439,
         "arm_at_v7": 0.3987
       },
       {
         "beat": 4,
         "ann_t_ms": 4472.2,
-        "v7_t_ms": 4442.7,
-        "offset_ms": -29.51,
-        "d_hpf_at_ann": 0.39808,
+        "v7_t_ms": 4445.0,
+        "offset_ms": -27.23,
+        "d_hpf_at_ann": 0.39884,
         "arm_at_ann": 0.3987,
-        "slope_at_ann": 0.2085,
+        "slope_at_ann": 0.1561,
         "gate_at_ann": 0.9,
-        "d_hpf_at_v7": 0.39678,
+        "d_hpf_at_v7": 0.39451,
         "arm_at_v7": 0.3987
       },
       {
         "beat": 5,
         "ann_t_ms": 5227.8,
-        "v7_t_ms": 5235.4,
-        "offset_ms": 7.59,
-        "d_hpf_at_ann": 0.39836,
+        "v7_t_ms": 5239.2,
+        "offset_ms": 11.46,
+        "d_hpf_at_ann": 0.39973,
         "arm_at_ann": 0.3987,
-        "slope_at_ann": 0.1961,
+        "slope_at_ann": 0.1503,
         "gate_at_ann": 0.3989,
-        "d_hpf_at_v7": 0.39685,
+        "d_hpf_at_v7": 0.39472,
         "arm_at_v7": 0.3987
       }
     ],
@@ -430,19 +100,19 @@
       "arm_state_transitions": 0,
       "slope_neg_transitions": 12,
       "d_hpf_range": [
-        0.11578,
-        0.39933
+        0.08747,
+        0.40218
       ],
       "arm_range": [
-        0.2806,
-        0.9121
+        0.3466,
+        0.9184
       ]
     }
   },
   {
     "record": "207",
     "status": "OK",
-    "sim_time_s": 50.0,
+    "sim_time_s": 104.9,
     "n_annotations": 8,
     "v6": {
       "detections": 8,
@@ -452,10 +122,10 @@
       "Se": 100.0,
       "PPV": 100.0,
       "timing": {
-        "mean_ms": -8.94,
-        "std_ms": 5.84,
-        "within_1ms": 0.0,
-        "within_5ms": 37.5,
+        "mean_ms": -8.47,
+        "std_ms": 5.94,
+        "within_1ms": 12.5,
+        "within_5ms": 50.0,
         "within_10ms": 50.0
       }
     },
@@ -467,85 +137,85 @@
       "Se": 100.0,
       "PPV": 100.0,
       "timing": {
-        "mean_ms": -13.3,
-        "std_ms": 16.98,
+        "mean_ms": -7.92,
+        "std_ms": 19.66,
         "within_1ms": 0.0,
-        "within_5ms": 50.0,
-        "within_10ms": 50.0
+        "within_5ms": 0.0,
+        "within_10ms": 12.5
       }
     },
     "beat_details": [
       {
         "beat": 1,
         "ann_t_ms": 2319.4,
-        "v7_t_ms": 2324.1,
-        "offset_ms": 4.62,
-        "d_hpf_at_ann": 0.39811,
-        "arm_at_ann": 0.3988,
-        "slope_at_ann": 0.2071,
+        "v7_t_ms": 2328.7,
+        "offset_ms": 9.26,
+        "d_hpf_at_ann": 0.39931,
+        "arm_at_ann": 0.5245,
+        "slope_at_ann": 0.1527,
         "gate_at_ann": 0.8999,
-        "d_hpf_at_v7": 0.39685,
-        "arm_at_v7": 0.3987
+        "d_hpf_at_v7": 0.39492,
+        "arm_at_v7": 0.4018
       },
       {
         "beat": 2,
         "ann_t_ms": 2994.4,
-        "v7_t_ms": 2962.1,
-        "offset_ms": -32.38,
-        "d_hpf_at_ann": 0.39743,
+        "v7_t_ms": 2964.6,
+        "offset_ms": -29.81,
+        "d_hpf_at_ann": 0.39703,
         "arm_at_ann": 0.3987,
-        "slope_at_ann": 0.2578,
+        "slope_at_ann": 0.1795,
         "gate_at_ann": 0.9,
-        "d_hpf_at_v7": 0.39682,
+        "d_hpf_at_v7": 0.39468,
         "arm_at_v7": 0.3987
       },
       {
         "beat": 3,
         "ann_t_ms": 4411.1,
-        "v7_t_ms": 4413.2,
-        "offset_ms": 2.12,
-        "d_hpf_at_ann": 0.39762,
-        "arm_at_ann": 0.399,
-        "slope_at_ann": 0.2399,
+        "v7_t_ms": 4422.1,
+        "offset_ms": 10.98,
+        "d_hpf_at_ann": 0.39804,
+        "arm_at_ann": 0.7408,
+        "slope_at_ann": 0.1635,
         "gate_at_ann": 0.8999,
-        "d_hpf_at_v7": 0.39685,
-        "arm_at_v7": 0.3988
+        "d_hpf_at_v7": 0.39493,
+        "arm_at_v7": 0.4265
       },
       {
         "beat": 4,
         "ann_t_ms": 5058.3,
-        "v7_t_ms": 5025.4,
-        "offset_ms": -32.9,
-        "d_hpf_at_ann": 0.39672,
+        "v7_t_ms": 5029.4,
+        "offset_ms": -28.91,
+        "d_hpf_at_ann": 0.39514,
         "arm_at_ann": 0.3987,
-        "slope_at_ann": 0.3501,
+        "slope_at_ann": 0.3184,
         "gate_at_ann": 0.9,
-        "d_hpf_at_v7": 0.39679,
+        "d_hpf_at_v7": 0.39494,
         "arm_at_v7": 0.3987
       },
       {
         "beat": 5,
         "ann_t_ms": 6505.6,
-        "v7_t_ms": 6509.1,
-        "offset_ms": 3.52,
-        "d_hpf_at_ann": 0.39833,
-        "arm_at_ann": 0.399,
-        "slope_at_ann": 0.1973,
+        "v7_t_ms": 6519.1,
+        "offset_ms": 13.55,
+        "d_hpf_at_ann": 0.39986,
+        "arm_at_ann": 0.7788,
+        "slope_at_ann": 0.1495,
         "gate_at_ann": 0.8999,
-        "d_hpf_at_v7": 0.39669,
-        "arm_at_v7": 0.3987
+        "d_hpf_at_v7": 0.39493,
+        "arm_at_v7": 0.4138
       }
     ],
     "diagnostics": {
-      "arm_state_transitions": 0,
+      "arm_state_transitions": 7,
       "slope_neg_transitions": 12,
       "d_hpf_range": [
-        0.06624,
-        0.39974
+        0.03316,
+        0.40328
       ],
       "arm_range": [
         0.3987,
-        0.9156
+        0.9125
       ]
     }
   }
