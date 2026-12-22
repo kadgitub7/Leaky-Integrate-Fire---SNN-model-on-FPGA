@@ -1,0 +1,6 @@
+ideal AFE                                    Se 99.66 PPV 99.45  mean err -0.16 ms
+0.5 Hz AC coupling                           Se 99.64 PPV 99.42  mean err -0.66 ms
+0.5 Hz AC coupling, output clips at +-400 mV Se 99.64 PPV 99.42  mean err -0.66 ms
+0.5 Hz AC coupling, output clips at +-300 mV Se 99.64 PPV 99.42  mean err -0.63 ms
+0.5 Hz AC coupling, output clips at +-200 mV Se 99.64 PPV 99.41  mean err -0.24 ms
+record 114 on V5 instead of MLII: [1875.    3.    3.]

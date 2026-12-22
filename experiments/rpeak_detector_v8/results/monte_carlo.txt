@@ -1,0 +1,26 @@
+1-sigma offsets [mV] {'oh': 1.39, 'on': 1.96, 'ol': 0.19, 'oc': 2.0}
+MONTE CARLO 128 chips: Se mean 99.60 p5 99.35 min 99.23 | PPV mean 99.38 p5 99.01 min 97.26 | yield Se>=99.4 94%, PPV>=99.0 95%, both 89%
+mean FN by rec [(108, 105), (210, 55), (203, 52), (201, 47), (105, 19), (116, 18)] mean FP [(207, 306), (105, 97), (108, 66), (203, 47), (228, 25), (200, 12)]
+nominal              Se 99.66 PPV 99.45
+gain x0.70           Se 98.98 PPV 99.67
+gain x0.80           Se 99.40 PPV 99.58
+gain x0.90           Se 99.57 PPV 99.52
+gain x1.10           Se 99.70 PPV 99.39
+gain x1.25           Se 99.70 PPV 99.27
+gain x1.40           Se 99.66 PPV 99.12
+comp offset -6 mV    Se 99.06 PPV 99.66
+comp offset -4 mV    Se 99.35 PPV 99.59
+comp offset -2 mV    Se 99.53 PPV 99.54
+comp offset +2 mV    Se 99.72 PPV 99.34
+comp offset +4 mV    Se 99.64 PPV 98.95
+comp offset +6 mV    Se 99.49 PPV 98.14
+all RC x0.70         Se 99.73 PPV 99.22
+all RC x0.85         Se 99.71 PPV 99.35
+all RC x1.18         Se 99.54 PPV 99.53
+all RC x1.40         Se 99.29 PPV 99.58
+phi 36               Se 99.69 PPV 99.42
+phi 42               Se 99.62 PPV 99.48
+input noise 5 uVrms   Se 99.66 PPV 99.45
+input noise 10 uVrms   Se 99.66 PPV 99.45
+input noise 20 uVrms   Se 99.67 PPV 99.43
+input noise 40 uVrms   Se 99.69 PPV 99.38

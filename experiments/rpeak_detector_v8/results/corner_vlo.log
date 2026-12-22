@@ -1,0 +1,7 @@
+100 TP 11 FN 0 FP 0 (behav TP 11 FP 0) med err 3.49 P=2606 pW wall 76 [] []
+113 TP 9 FN 0 FP 0 (behav TP 9 FP 0) med err 3.19 P=2607 pW wall 69 [] []
+203 TP 20 FN 0 FP 0 (behav TP 20 FP 0) med err 5.86 P=2618 pW wall 67 [] []
+207 TP 12 FN 0 FP 0 (behav TP 12 FP 0) med err -1.25 P=2619 pW wall 70 [] []
+208 TP 15 FN 0 FP 0 (behav TP 15 FP 0) med err 3.92 P=2615 pW wall 195 [] []
+210 TP 13 FN 0 FP 0 (behav TP 13 FP 0) med err 10.69 P=2615 pW wall 72 [] []
+TOTAL 6 records [80  0  0] Se 100.00 PPV 100.00 | latency med 3.49, |e|<=2.8 after own-median 63.7% | mean power 2613 pW

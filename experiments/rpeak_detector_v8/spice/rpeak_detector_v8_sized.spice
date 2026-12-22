@@ -1,0 +1,145 @@
+* ============================================================================
+* R-PEAK DETECTOR V8 - SKY130, VDD = 0.9 V, subthreshold. Requires .option scale=1.0u
+*  ecg --C1--[HPF ~5 Hz]--> h --+--> OTA follower  p = +h --+
+*                               +--> OTA inverter  n = -h --+--> max follower e (full-wave rectifier)
+*  e --> slew-limited peak hold ph --> averager vth = (ph+e0)/2  [e0 leg off in refractory = T-wave guard]
+*  e > vth  --> ARM.   ecg --Cd--[active differentiator]--> s = -slope.  first sign change after ARM (or timeout) --> FIRE
+* Bias: all tails mirror one 30 pA reference (vb). OTA output follows the first (diode-side) input.
+* ============================================================================
+* matched OTA for the threshold path (offset critical: 144 um2 devices)
+.subckt ota5 inp inn out tail vdd vss
+XM1 x inp tail vss sky130_fd_pr__nfet_01v8 L=12 W=12 nf=1
+XM2 out inn tail vss sky130_fd_pr__nfet_01v8 L=12 W=12 nf=1
+XM3 x x vdd vdd sky130_fd_pr__pfet_01v8 L=6 W=24 nf=1
+XM4 out x vdd vdd sky130_fd_pr__pfet_01v8 L=6 W=24 nf=1
+.ends
+* weaker pair (higher Vgs) for h/p/n nodes, which swing far above vref
+.subckt ota5h inp inn out tail vdd vss
+XM1 x inp tail vss sky130_fd_pr__nfet_01v8 L=20 W=5 nf=1
+XM2 out inn tail vss sky130_fd_pr__nfet_01v8 L=20 W=5 nf=1
+XM3 x x vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=20 nf=1
+XM4 out x vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=20 nf=1
+.ends
+* faster OTA for the slope path
+.subckt otaf inp inn out tail vdd vss
+XM1 x inp tail vss sky130_fd_pr__nfet_01v8 L=6 W=8 nf=1
+XM2 out inn tail vss sky130_fd_pr__nfet_01v8 L=6 W=8 nf=1
+XM3 x x vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=10 nf=1
+XM4 out x vdd vdd sky130_fd_pr__pfet_01v8 L=4 W=10 nf=1
+.ends
+.subckt inv a y vdd vss
+XMp y a vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+XMn y a vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=0.5 nf=1
+.ends
+.subckt nor2 a b y vdd vss
+XMp1 m a vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=4 nf=1
+XMp2 y b m vdd sky130_fd_pr__pfet_01v8 L=0.5 W=4 nf=1
+XMn1 y a vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=0.5 nf=1
+XMn2 y b vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=0.5 nf=1
+.ends
+.subckt nand2 a b y vdd vss
+XMp1 y a vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+XMp2 y b vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+XMn1 y a m vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+XMn2 m b vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+.ends
+.subckt tgate a y en enb vdd vss
+XMn y en a vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+XMp y enb a vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+.ends
+* current-starved comparator buffer: limits crowbar current on slow edges
+.subckt sinv a y vb vdd vss
+XMp y a vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=1 nf=1
+XMn y a t vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+XMt t vb vss vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+.ends
+
+.subckt rpeak_detector_v8 ecg fire refr vref vb vdd vss h p n e e0 ph vth s gate sp arm
+* ---- 1. high-pass: C1 into a unity OTA at vref
+XC1 ecg h sky130_fd_pr__cap_mim_m3_1 W=70.7 L=70.7
+XO1 vref h h t1 vdd vss ota5h
+XT1 t1 vb vss vss sky130_fd_pr__nfet_01v8 L=25.5 W=0.42 nf=1
+* ---- 2. +h and -h, each with a smoothing pole
+XO2 h p p t2 vdd vss ota5h
+XT2 t2 vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
+XC2 p vss sky130_fd_pr__cap_mim_m3_1 W=27.7 L=27.7
+XO3 vref h n t3 vdd vss ota5h
+XT3 t3 vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
+XO4 vref n n t4 vdd vss ota5h
+XT4 t4 vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
+XC3 n vss sky130_fd_pr__cap_mim_m3_1 W=27.7 L=27.7
+* ---- 3. full-wave rectifier (max follower), zero-signal replica e0, and leak target ef = e0 + n.Vt.ln(m)
+*         followers sit in isolated p-wells (deep n-well), body = source: without this, body effect cuts follower gain to ~0.75
+XM5a vdd p e e sky130_fd_pr__nfet_01v8 L=12 W=12 nf=1
+XM5b vdd n e e sky130_fd_pr__nfet_01v8 L=12 W=12 nf=1
+XT5 e vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
+XM6a vdd vref e0 e0 sky130_fd_pr__nfet_01v8 L=12 W=12 nf=1
+XM6b vdd vref e0 e0 sky130_fd_pr__nfet_01v8 L=12 W=12 nf=1
+XT6 e0 vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
+XM7a vdd vref ef ef sky130_fd_pr__nfet_01v8 L=12 W=38.1 nf=1
+XT7 ef vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
+* ---- 4. peak hold: OTA charges ph through a diode-connected FET (slew limited), slow OTA leaks it to ef
+XO5 e ph a5 t5 vdd vss ota5
+XT8 t5 vb vss vss sky130_fd_pr__nfet_01v8 L=10 W=4.0 nf=1
+XMd a5 a5 ph vss sky130_fd_pr__nfet_01v8 L=1 W=2 nf=1
+XO6 ef ph ph t6 vdd vss ota5
+XT9 t6 vb t6b vss sky130_fd_pr__nfet_01v8 L=55.7 W=0.42 nf=1
+XT9b t6b vb t6c vss sky130_fd_pr__nfet_01v8 L=55.7 W=0.42 nf=1
+XT9c t6c vb vss vss sky130_fd_pr__nfet_01v8 L=55.7 W=0.42 nf=1
+XC4 ph vss sky130_fd_pr__cap_mim_m3_1 W=122.5 L=122.5
+* ---- 5. threshold = midpoint of ph and e0; e0 leg gated off while refr is high
+XO7 ph vth vth t7 vdd vss ota5
+XT10 t7 vb vss vss sky130_fd_pr__nfet_01v8 L=60.1 W=0.42 nf=1
+XO8 e0 vth vth t8 vdd vss ota5
+XT11 t8 vb t8b vss sky130_fd_pr__nfet_01v8 L=48.1 W=0.42 nf=1
+XS1 t8b refrb vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+XC5 vth vss sky130_fd_pr__cap_mim_m3_1 W=100.0 L=100.0
+* ---- 6. gate comparator
+XO9 vth e c1 t9 vdd vss ota5
+XT12 t9 vb vss vss sky130_fd_pr__nfet_01v8 L=4 W=1 nf=1
+XI1 c1 gate vb vdd vss sinv
+* ---- 7. active differentiator: Cd into a virtual ground d; feedback OTA (weak gm) + Cf + clamp diodes; s falls when ecg rises
+XC6 ecg d sky130_fd_pr__cap_mim_m3_1 W=44.7 L=44.7
+XO10 vref d s t10 vdd vss otaf
+XT13 t10 vb vss vss sky130_fd_pr__nfet_01v8 L=2 W=6 nf=1
+XO12 s vref d t12 vdd vss otaf
+XT16 t12 vb vss vss sky130_fd_pr__nfet_01v8 L=37.5 W=0.42 nf=1
+XC9 s d sky130_fd_pr__cap_mim_m3_1 W=10 L=10
+XMc1 s s d vss sky130_fd_pr__nfet_01v8 L=1 W=10 nf=1
+XMc2 d d s vss sky130_fd_pr__nfet_01v8 L=1 W=10 nf=1
+XO11 s vref c2 t11 vdd vss otaf
+XT14 t11 vb vss vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
+XI2 c2 sp vb vdd vss sinv
+* ---- 8. logic: ARM latch, slope-sign memory (tracks while not armed), change detector, ARM timeout
+XI3 gate gateb vdd vss inv
+XN1 gateb refr set vdd vss nor2
+XN2 set arm armb vdd vss nor2
+XN3 rst armb arm vdd vss nor2
+XI4 sp spb vdd vss inv
+XG1 sp m1 armb arm vdd vss tgate
+XI5 m1 slb vdd vss inv
+XI6 slb sl vdd vss inv
+XG2 sl m1 arm armb vdd vss tgate
+XG3 sp same sl slb vdd vss tgate
+XG4 spb same slb sl vdd vss tgate
+XPt ct arm vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+XTt ct vb ctx vss sky130_fd_pr__nfet_01v8 L=28.9 W=0.42 nf=1
+XSt ctx arm vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
+XC10 ct vss sky130_fd_pr__cap_mim_m3_1 W=36.7 L=36.7
+XI14 ct to vb vdd vss sinv
+XI15 to ctok vdd vss inv
+XN5 same ctok go vdd vss nand2
+XN4 go arm fireb vdd vss nand2
+XI7 fireb fire vdd vss inv
+* ---- 9. refractory: fire charges C7, tail discharges it; delayed copy resets ARM (~1 ms) so C7 always charges fully
+XPc cr fireb vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=4 nf=1
+XT15 cr vb vss vss sky130_fd_pr__nfet_01v8 L=26.8 W=0.42 nf=1
+XC7 cr vss sky130_fd_pr__cap_mim_m3_1 W=63.2 L=63.2
+XI8 cr r1 vb vdd vss sinv
+XI9 r1 refr vdd vss inv
+XI10 refr refrb vdd vss inv
+XI11 refrb r2 vdd vss inv
+XI12 r2 r3 vb vdd vss sinv
+XC8 r3 vss sky130_fd_pr__cap_mim_m3_1 W=32 L=32
+XI13 r3 rst vdd vss inv
+.ends
