@@ -53,6 +53,15 @@ XMp y a vdd vdd sky130_fd_pr__pfet_01v8 L=2 W=1 nf=1
 XMn y a t vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
 XMt t vb vss vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
 .ends
+* Schmitt inverter: gives latches clean edges from slow ramps
+.subckt smt a y vdd vss
+XMp1 mp a vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+XMp2 y a mp vdd sky130_fd_pr__pfet_01v8 L=0.5 W=2 nf=1
+XMp3 vss y mp vdd sky130_fd_pr__pfet_01v8 L=0.5 W=1 nf=1
+XMn1 mn a vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=0.5 nf=1
+XMn2 y a mn vss sky130_fd_pr__nfet_01v8 L=0.5 W=0.5 nf=1
+XMn3 vdd y mn vss sky130_fd_pr__nfet_01v8 L=0.5 W=0.5 nf=1
+.ends
 
 .subckt rpeak_detector_v8 ecg fire refr vref vb vdd vss h p n e e0 ph vth s gate sp arm
 * ---- 1. high-pass: C1 into a unity OTA at vref
@@ -97,7 +106,9 @@ XC5 vth vss sky130_fd_pr__cap_mim_m3_1 W=@WC5@ L=@WC5@
 * ---- 6. gate comparator
 XO9 vth e c1 t9 vdd vss ota5
 XT12 t9 vb vss vss sky130_fd_pr__nfet_01v8 L=4 W=1 nf=1
-XI1 c1 gate vb vdd vss sinv
+XI1 c1 g0 vb vdd vss sinv
+XI1s g0 gn vdd vss smt
+XI1i gn gate vdd vss inv
 * ---- 7. active differentiator: Cd into a virtual ground d; feedback OTA (weak gm) + Cf + clamp diodes; s falls when ecg rises
 XC6 ecg d sky130_fd_pr__cap_mim_m3_1 W=@WCD@ L=@WCD@
 XO10 vref d s t10 vdd vss otaf
@@ -109,7 +120,9 @@ XMc1 s s d vss sky130_fd_pr__nfet_01v8 L=1 W=10 nf=1
 XMc2 d d s vss sky130_fd_pr__nfet_01v8 L=1 W=10 nf=1
 XO11 s vref c2 t11 vdd vss otaf
 XT14 t11 vb vss vss sky130_fd_pr__nfet_01v8 L=2 W=4 nf=1
-XI2 c2 sp vb vdd vss sinv
+XI2 c2 s0 vb vdd vss sinv
+XI2s s0 sn vdd vss smt
+XI2i sn sp vdd vss inv
 * ---- 8. logic: ARM latch, slope-sign memory (tracks while not armed), change detector, ARM timeout
 XI3 gate gateb vdd vss inv
 XN1 gateb refr set vdd vss nor2
@@ -127,7 +140,7 @@ XTt ct vb ctx vss sky130_fd_pr__nfet_01v8 L=@LT@ W=0.42 nf=1
 XSt ctx arm vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
 XC10 ct vss sky130_fd_pr__cap_mim_m3_1 W=@WCT@ L=@WCT@
 XI14 ct to vb vdd vss sinv
-XI15 to ctok vdd vss inv
+XI15 to ctok vdd vss smt
 XN5 same ctok go vdd vss nand2
 XN4 go arm fireb vdd vss nand2
 XI7 fireb fire vdd vss inv
@@ -136,10 +149,10 @@ XPc cr fireb vdd vdd sky130_fd_pr__pfet_01v8 L=0.5 W=4 nf=1
 XT15 cr vb vss vss sky130_fd_pr__nfet_01v8 L=@LR@ W=0.42 nf=1
 XC7 cr vss sky130_fd_pr__cap_mim_m3_1 W=@WC7@ L=@WC7@
 XI8 cr r1 vb vdd vss sinv
-XI9 r1 refr vdd vss inv
+XI9 r1 refr vdd vss smt
 XI10 refr refrb vdd vss inv
 XI11 refrb r2 vdd vss inv
 XI12 r2 r3 vb vdd vss sinv
 XC8 r3 vss sky130_fd_pr__cap_mim_m3_1 W=32 L=32
-XI13 r3 rst vdd vss inv
+XI13 r3 rst vdd vss smt
 .ends

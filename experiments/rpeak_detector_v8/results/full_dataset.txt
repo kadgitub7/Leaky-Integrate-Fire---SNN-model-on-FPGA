@@ -1,0 +1,8 @@
+ALL Se 99.62 PPV 99.48 | fire-peak: med 1.56 med|e| 1.58 P95 22.9 <=2.8ms 92.2% | lag removed: P95 24.4 <=2.8 92.2% | gate before peak 99.5% | vs label <=1smp 65.1% P95 20.3 | own-record <=2.8ms 94.3% P95 4.1
+TP FN FP [100236    385    519]
+DS1 Se 99.49 PPV 99.25 | fire-peak: med 1.55 med|e| 1.58 P95 19.7 <=2.8ms 91.9% | lag removed: P95 21.3 <=2.8 91.9% | gate before peak 99.3% | vs label <=1smp 58.0% P95 15.6
+DS2 Se 99.75 PPV 99.73 | fire-peak: med 1.57 med|e| 1.59 P95 24.2 <=2.8ms 92.5% | lag removed: P95 25.8 <=2.8 92.6% | gate before peak 99.7% | vs label <=1smp 72.5% P95 25.3
+fires inside ventricular-flutter episodes (record 207, no beats annotated): 288 -> PPV without them 99.77
+40 records without split-QRS 108/111/117/118 Se 99.69 PPV 99.48 | fire-peak: med 1.57 med|e| 1.57 P95 2.0 <=2.8ms 97.8% | lag removed: P95 0.6 <=2.8 97.9% | gate before peak 99.5% | vs label <=1smp 69.4% P95 6.7
+error histogram about lag [ms] {'<-40': 1021, '-40..-15': 5468, '-15..-2.8': 771, '+-2.8': 92460, '2.8..15': 25, '>15': 491} within 1 ms: 91.6%
+records with Se<99 or PPV<99: [(105, 'Se 99.3 PPV 96.5'), (108, 'Se 94.7 PPV 98.5'), (201, 'Se 97.3 PPV 100.0'), (203, 'Se 98.3 PPV 98.8'), (207, 'Se 99.5 PPV 86.2'), (210, 'Se 97.8 PPV 99.8')]

@@ -11,7 +11,7 @@ def sizing(p, **ov):
     s=dict(WC1=side(C1),L1=Lfor(I1),WC2=side(IU*p['t2']/(2*PHI)),WF=round(24*math.exp(p['F']*1e-3/PHI),1),LA=10,WA=round(4.76*.42*Ia/(2*IU),2),LK1=round(1.17*Lfor(Il)/3,1),
       WC4=side(C4),LV=Lfor(Iv),LP=Lfor(Iv*p['k0']),WC5=side(C5),WCD=side(Cd),LFB=37.5,LT=Lfor(It),WCT=side(Ct),LR=Lfor(Ir),WC7=side(C7)); s.update(ov); assert max(v for k,v in s.items() if k[0]=='L')<=100,s; return s
 COSIM='''* ---- 8. logic (event-driven equivalent of the gates in rpeak_detector_v8.spice; ct timer stays transistor-level)
-.model adc adc_bridge(in_low=0.4 in_high=0.5 rise_delay=1e-8 fall_delay=1e-8)
+.model adc adc_bridge(in_low=@LO in_high=@HI rise_delay=1e-8 fall_delay=1e-8)
 .model dac dac_bridge(out_low=0 out_high=0.9 t_rise=2e-6 t_fall=2e-6)
 .model gi d_inverter(rise_delay=1e-8 fall_delay=1e-8)
 .model ga d_and(rise_delay=1e-8 fall_delay=1e-8)
@@ -45,9 +45,9 @@ def netlist(s,cosim=True):
     t=open(os.path.join(HERE,'spice','rpeak_detector_v8.spice')).read()
     if cosim: t=t[:t.index('* ---- 8.')]+COSIM+t[t.index('* ---- 9.'):]
     for k,v in s.items(): t=t.replace('@%s@'%k,str(v))
-    assert '@' not in t; return t
+    assert '@' not in t.replace('@LO','').replace('@HI',''); return t
 OUT='h p n e e0 ph vth s gate sp arm fire refr'.split()
-def bench(name,t,vmv,s,tran=None,corner='tt',temp=37,vdd=.9,save=OUT,extra='',vref=.42,step='1m',net=None,iref=IU,cosim=True,cs=1e-15):
+def bench(name,t,vmv,s,tran=None,corner='tt',temp=37,vdd=.9,save=OUT,extra='',vref=.42,step='1m',net=None,iref=IU,cosim=True,cs=1e-15,tmo=1500,band=5e-5):
     """t [s], vmv [mV] at the detector input (after AFE)."""
     os.makedirs(RUN,exist_ok=True); open(os.path.join(RUN,'.spiceinit'),'w').write('set num_threads=1\n'); pts=np.c_[t,vmv*1e-3+.45]
     pw='\n'.join('+ '+' '.join('%.7g %.6g'%tuple(q) for q in pts[i:i+8]) for i in range(0,len(pts),8))
@@ -61,7 +61,7 @@ Iref 0 vb {iref}
 XMb vb vb 0 0 sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
 Vecg ecg 0 pwl(
 {pw} )
-{(net or netlist(s,cosim)).replace('out_high=0.9','out_high=%g'%vdd).replace('in_low=0.4 in_high=0.5','in_low=%g in_high=%g'%(vdd/2-.05,vdd/2+.05))}
+{(net or netlist(s,cosim)).replace('out_high=0.9','out_high=%g'%vdd).replace('in_low=@LO in_high=@HI','in_low=%g in_high=%g'%(vdd/2-band,vdd/2+band))}
 Xdet ecg fire refr vref vb vdd 0 h p n e e0 ph vth s gate sp arm rpeak_detector_v8
 .ic {ic}
 {extra}
@@ -75,7 +75,11 @@ quit
 .endc
 .end
 """)
-    import time; t0=time.time(); r=subprocess.run([NG,'-b',name+'.spice'],capture_output=True,text=True,cwd=RUN); log=r.stdout+r.stderr; open(f+'.log','w').write(log)
+    import time; t0=time.time()
+    if os.path.exists(f+'.txt'): os.remove(f+'.txt')   # never score output left over from an earlier run
+    try: r=subprocess.run([NG,'-b',name+'.spice'],capture_output=True,text=True,cwd=RUN,timeout=tmo); log=r.stdout+r.stderr
+    except subprocess.TimeoutExpired as x: raise RuntimeError('STALLED '+name+' at '+(re.findall(r'Reference value :\s*(\S+)',(x.stdout or b'').decode(errors='ignore') if isinstance(x.stdout,bytes) else (x.stdout or '')) or ['?'])[-1]+' s')
+    open(f+'.log','w').write(log)
     try: a=np.loadtxt(f+'.txt',skiprows=1)
     except Exception: raise RuntimeError(log[-1500:])
     o={'t':a[:,0]}; o.update({k:a[:,i+1] for i,k in enumerate(save+['idd'])}); o['wall']=time.time()-t0; o['log']=log

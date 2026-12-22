@@ -1,0 +1,6 @@
+FAILED STALLED tt37b_108
+Traceback (most recent call last):
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\rpeak_detector_v8\_v108.py", line 29, in <module>
+    t=np.array([[r['TP'],r['FN'],r['FP']] for r in res.values()]).sum(0); e=np.concatenate([r['err'] for r in res.values()]); own_=np.concatenate([np.abs(np.array(r['err'])-np.median(r['err'])) for r in res.values() if r['err']])
+                                                                            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: need at least one array to concatenate

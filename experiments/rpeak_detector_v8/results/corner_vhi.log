@@ -1,5 +1,7 @@
-100 TP 11 FN 0 FP 0 (behav TP 11 FP 0) med err 1.61 P=3262 pW wall 97 [] []
-113 TP 9 FN 0 FP 0 (behav TP 9 FP 0) med err 1.73 P=3250 pW wall 88 [] []
-203 TP 20 FN 0 FP 0 (behav TP 20 FP 0) med err -1.14 P=3279 pW wall 80 [] []
-207 TP 12 FN 0 FP 0 (behav TP 12 FP 0) med err 1.27 P=3264 pW wall 215 [] []
-208 TP 15 FN 0 FP 0 (behav TP 15 FP 0) med err 1.49 P=3269 pW wall 85 [] []
+100 TP 11 FN 0 FP 0 (behav TP 11 FP 0) med err 1.61 P=3332 pW wall 260 [] [] refr [234, 238]
+113 TP 9 FN 0 FP 0 (behav TP 9 FP 0) med err 1.65 P=3293 pW wall 219 [] [] refr [234, 238]
+203 TP 20 FN 0 FP 0 (behav TP 20 FP 0) med err -1.13 P=3339 pW wall 199 [] [] refr [234, 238]
+207 TP 12 FN 0 FP 0 (behav TP 12 FP 0) med err 1.22 P=3308 pW wall 191 [] [] refr [234, 240]
+208 TP 15 FN 0 FP 0 (behav TP 15 FP 0) med err 1.40 P=3326 pW wall 181 [] [] refr [234, 238]
+210 TP 13 FN 0 FP 0 (behav TP 13 FP 0) med err 0.18 P=3342 pW wall 193 [] [] refr [234, 238]
+TOTAL 6 records [80  0  0] Se 100.00 PPV 100.00 | latency med 1.22, |e|<=2.8 after own-median 87.5% | mean power 3323 pW
