@@ -47,14 +47,14 @@ def netlist(s,cosim=True):
     for k,v in s.items(): t=t.replace('@%s@'%k,str(v))
     assert '@' not in t.replace('@LO','').replace('@HI',''); return t
 OUT='h p n e e0 ph vth s gate sp arm fire refr'.split()
-def bench(name,t,vmv,s,tran=None,corner='tt',temp=37,vdd=.9,save=OUT,extra='',vref=.42,step='1m',net=None,iref=IU,cosim=True,cs=1e-15,tmo=1500,band=5e-5):
+def bench(name,t,vmv,s,tran=None,corner='tt',temp=37,vdd=.9,save=OUT,extra='',vref=.42,step='1m',net=None,iref=IU,cosim=True,cs=1e-15,tmo=1500,band=5e-5,tol='reltol=0.01 abstol=1e-13 vntol=1e-4 trtol=20'):
     """t [s], vmv [mV] at the detector input (after AFE)."""
     os.makedirs(RUN,exist_ok=True); open(os.path.join(RUN,'.spiceinit'),'w').write('set num_threads=1\n'); pts=np.c_[t,vmv*1e-3+.45]
     pw='\n'.join('+ '+' '.join('%.7g %.6g'%tuple(q) for q in pts[i:i+8]) for i in range(0,len(pts),8))
     f=os.path.join(RUN,name); ic=' '.join('v(%s)=%s'%(k,v) for k,v in dict(h=vref,p=vref,n=vref,s=vref,ph=.33,vth=.30,refr=0,**({} if cosim else dict(arm=0,fire=0))).items()); lib=LIB
     open(f+'.spice','w').write(f"""* {name}
 .lib {lib} {corner}
-.option scale=1.0u method=gear reltol=0.01 abstol=1e-13 vntol=1e-4 gmin=1e-15 trtol=20 itl4=100 cshunt={cs} temp={temp}
+.option scale=1.0u method=gear {tol} gmin=1e-15 itl4=100 cshunt={cs} temp={temp}
 Vdd vdd 0 {vdd}
 Vref vref 0 {vref}
 Iref 0 vb {iref}

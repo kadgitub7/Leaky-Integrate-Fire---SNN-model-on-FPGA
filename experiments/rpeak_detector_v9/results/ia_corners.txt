@@ -1,0 +1,5 @@
+tt    I 8.00 nA P 7.6 nW | gain at 5/20/60/150 Hz 90 77 70 51 | out dc 0.154 | noise 1-150 Hz 9.5 uV in | tail 0.094 x 0.245
+vlo   I 8.00 nA P 6.8 nW | gain at 5/20/60/150 Hz 63 67 65 59 | out dc 0.184 | noise 1-150 Hz 10.6 uV in | tail 0.092 x 0.155
+vhi   I 8.00 nA P 8.3 nW | gain at 5/20/60/150 Hz 94 67 65 58 | out dc 0.145 | noise 1-150 Hz 11.2 uV in | tail 0.095 x 0.335
+ss    I 8.00 nA P 7.6 nW | gain at 5/20/60/150 Hz 67 68 67 61 | out dc 0.169 | noise 1-150 Hz 11.0 uV in | tail 0.083 x 0.203
+ff    I 8.00 nA P 7.6 nW | gain at 5/20/60/150 Hz 71 57 58 60 | out dc 0.369 | noise 1-150 Hz 12.8 uV in | tail 0.106 x 0.290

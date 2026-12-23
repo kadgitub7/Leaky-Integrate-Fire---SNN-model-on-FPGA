@@ -1,0 +1,14 @@
+all mismatch                       pass  79% (Se  85%, PPV  91%) min Se 98.69 PPV 96.29
+no gate-comparator offset (oc)     pass  94% (Se  98%, PPV  96%) min Se 99.32 PPV 98.37
+no -h inverter offset (on)         pass  90% (Se  94%, PPV  95%) min Se 99.09 PPV 98.61
+no high-pass offset (oh)           pass  79% (Se  85%, PPV  92%) min Se 98.69 PPV 95.96
+no threshold floor/ratio error     pass  78% (Se  84%, PPV  92%) min Se 98.70 PPV 96.65
+no RC / bias spread                pass  80% (Se  85%, PPV  92%) min Se 98.81 PPV 97.44
+no oc, on, oh                      pass 100% (Se 100%, PPV 100%) min Se 99.46 PPV 99.27
+no oc, no RC spread                pass  98% (Se 100%, PPV  98%) min Se 99.41 PPV 98.68
+clean                                  Se 99.62 PPV 99.50 lag 1.71 w1 96.1 w2.8 97.3 P95 0.77
+60 Hz hum 10 uV peak                   Se 99.62 PPV 99.49 lag 1.71 w1 93.8 w2.8 97.1 P95 1.19
+60 Hz hum 20 uV peak                   Se 99.62 PPV 99.49 lag 1.70 w1 87.5 w2.8 96.4 P95 1.95
+60 Hz hum 50 uV peak                   Se 99.65 PPV 99.46 lag 1.61 w1 62.8 w2.8 90.5 P95 4.82
+2 mV electrode step every 30 s         Se 99.17 PPV 98.04 lag 1.72 w1 94.5 w2.8 95.8 P95 1.22
+baseline wander 0.5 mV at 0.3 Hz       Se 99.60 PPV 99.48 lag 1.72 w1 91.9 w2.8 93.4 P95 24.18

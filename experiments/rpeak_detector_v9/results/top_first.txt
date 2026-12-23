@@ -1,0 +1,8 @@
+t_ib 100 [94.46, 11.51, 134.85] fires 8 P 2.3 nW vb 0.298 vref 0.426 wall 380
+t_ib 106 [13.93, 105.44] fires 8 P 2.3 nW vb 0.298 vref 0.426 wall 379
+t_ib 109 [15.6, 17.94, 17.4] fires 6 P 2.3 nW vb 0.298 vref 0.426 wall 332
+t_ib 111 [nan, -27.43, 12.46] fires 8 P 2.3 nW vb 0.298 vref 0.426 wall 372
+t_ib 118 [11.17, 10.52, 11.0] fires 5 P 2.3 nW vb 0.298 vref 0.426 wall 412
+t_ib 203 [132.53, 13.52, 26.72, -0.46, 15.29, 18.97, -44.88] fires 9 P 2.3 nW vb 0.298 vref 0.426 wall 406
+t_ib 208 [17.18, 18.23, 12.52, 18.13] fires 7 P 2.4 nW vb 0.298 vref 0.426 wall 416
+== t_ib beats 25 missed 1 lag 15.44 within 1 ms 8%

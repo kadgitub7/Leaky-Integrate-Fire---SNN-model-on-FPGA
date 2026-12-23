@@ -1,0 +1,3 @@
+sigma [mV] {'oh': 1.91, 'on': 2.71, 'oc': 2.03, 'ow': 2.59, 'os': 0.5} I0 10%
+nominal [99.62 99.5   1.71 96.08 96.08]
+48 chips: Se&PPV pass 75% | Se min 98.95 PPV min 97.19 | lag 1.02..2.06 ms | within 1 ms: trimmed lag mean 94.4 p5 92.1 min 84.5; one common lag mean 93.4 p5 88.8

@@ -1,0 +1,10 @@
+tt 37 C 0.90 V edge 0.005 us: steps 26118 | end 26.0 of 26.0 us | ARM peak 5.6 mV, ARMB dip 60.2 mV, FIRE peak 0.5 mV | sp swing 0.90
+tt 37 C 0.90 V edge 0.1 us: steps 1534 | end 26.4 of 26.4 us | ARM peak 1.1 mV, ARMB dip 9.4 mV, FIRE peak 0.3 mV | sp swing 0.90
+tt 37 C 0.90 V edge 2 us: steps 1104 | end 178.0 of 178.0 us | ARM peak 0.1 mV, ARMB dip 1.4 mV, FIRE peak 0.1 mV | sp swing 0.90
+tt 37 C 0.90 V edge 20 us: steps 8555 | end 1690.0 of 1690.0 us | ARM peak 0.0 mV, ARMB dip 0.2 mV, FIRE peak 0.0 mV | sp swing 0.90
+ss 37 C 0.90 V edge 0.005 us: steps 26110 | end 26.0 of 26.0 us | ARM peak 6.6 mV, ARMB dip 63.1 mV, FIRE peak 0.5 mV | sp swing 0.90
+ff 37 C 0.90 V edge 0.005 us: steps 26138 | end 26.0 of 26.0 us | ARM peak 5.1 mV, ARMB dip 56.2 mV, FIRE peak 0.5 mV | sp swing 0.90
+tt 37 C 0.81 V edge 0.005 us: steps 26097 | end 26.0 of 26.0 us | ARM peak 4.7 mV, ARMB dip 64.6 mV, FIRE peak 0.2 mV | sp swing 0.81
+tt 37 C 0.99 V edge 0.005 us: steps 26172 | end 26.0 of 26.0 us | ARM peak 7.7 mV, ARMB dip 44.9 mV, FIRE peak 0.8 mV | sp swing 0.99
+tt 25 C 0.90 V edge 0.005 us: steps 26112 | end 26.0 of 26.0 us | ARM peak 5.0 mV, ARMB dip 65.8 mV, FIRE peak 0.4 mV | sp swing 0.90
+tt 45 C 0.90 V edge 0.005 us: steps 26121 | end 26.0 of 26.0 us | ARM peak 6.1 mV, ARMB dip 56.9 mV, FIRE peak 0.6 mV | sp swing 0.90

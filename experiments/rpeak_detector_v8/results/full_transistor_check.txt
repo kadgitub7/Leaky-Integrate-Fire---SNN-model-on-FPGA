@@ -1,3 +1,3 @@
-rec 208 all-transistor fires [0.6538 1.0069 1.2302] mixed [0.6539 1.1348] COUNT DIFFERS | power all-transistor 2970 pW, mixed 2955 pW | steps 29845 wall 315
-rec 203 all-transistor fires [0.4196 0.7475 1.1373] mixed [0.465  0.7773 1.1606] | max diff 45.452 ms | power all-transistor 2960 pW, mixed 2960 pW | steps 29640 wall 319
-rec 113 all-transistor fires [0.6989 1.1339] mixed [1.1948] COUNT DIFFERS | power all-transistor 2962 pW, mixed 2935 pW | steps 34879 wall 410
+rec 208 all-transistor fires [0.6538 1.1346] mixed [0.6539 1.135 ] | max diff 0.385 ms | power all-transistor 3002 pW, mixed 2965 pW | steps 82660 wall 237
+rec 203 all-transistor fires [0.4651 0.7767 1.1603] mixed [0.4653 0.7773 1.1606] | max diff 0.597 ms | power all-transistor 3003 pW, mixed 2975 pW | steps 79990 wall 214
+rec 113 all-transistor fires [1.1947] mixed [1.1947] | max diff 0.058 ms | power all-transistor 2985 pW, mixed 2946 pW | steps 97740 wall 301

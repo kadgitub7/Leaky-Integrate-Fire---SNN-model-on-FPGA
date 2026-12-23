@@ -1,0 +1,10 @@
+all  rec 43 TP/FN/FP [236, 3, 0] | lag 2.29 | within 1 ms: own lag 90.7%, nominal lag 90.7% | <=2.8 95.3% P95 2.33 | P 2014 pW [(205, 'FP', [], 'FN', [3.2]), (207, 'FP', [], 'FN', [1.61]), (210, 'FP', [], 'FN', [0.86])]
+   records with beats >1 ms off: {108: [-30.5, -31.8, -30.7], 114: [1.5], 117: [-25.3, 1.0, -23.7], 121: [-1.2], 200: [1.1], 203: [1.0, -24.0, -21.1], 205: [5.7, 1.4, 2.6, 6.7, 4.4, 2.2, 2.1], 207: [72.5, 1.6], 233: [1.4]}
+vlo  rec 6 TP/FN/FP [21, 1, 0] | lag 2.10 | within 1 ms: own lag 66.7%, nominal lag 66.7% | <=2.8 85.7% P95 15.99 | P 1718 pW [(207, 'FP', [], 'FN', [1.61])]
+vhi  rec 6 TP/FN/FP [20, 2, 0] | lag 2.74 | within 1 ms: own lag 80.0%, nominal lag 70.0% | <=2.8 90.0% P95 17.31 | P 2456 pW [(207, 'FP', [], 'FN', [1.61]), (210, 'FP', [], 'FN', [0.86])]
+ss   rec 6 TP/FN/FP [21, 1, 0] | lag 2.53 | within 1 ms: own lag 61.9%, nominal lag 61.9% | <=2.8 85.7% P95 65.92 | P 1912 pW [(207, 'FP', [], 'FN', [1.61])]
+ff   rec 6 TP/FN/FP [20, 2, 0] | lag 2.51 | within 1 ms: own lag 80.0%, nominal lag 80.0% | <=2.8 85.0% P95 20.25 | P 2255 pW [(207, 'FP', [], 'FN', [1.61]), (210, 'FP', [], 'FN', [0.86])]
+t25  rec 6 TP/FN/FP [20, 2, 0] | lag 2.29 | within 1 ms: own lag 75.0%, nominal lag 75.0% | <=2.8 90.0% P95 16.70 | P 1834 pW [(207, 'FP', [], 'FN', [1.61]), (210, 'FP', [], 'FN', [0.86])]
+t45  rec 6 TP/FN/FP [20, 2, 0] | lag 2.54 | within 1 ms: own lag 85.0%, nominal lag 75.0% | <=2.8 90.0% P95 17.47 | P 2126 pW [(207, 'FP', [], 'FN', [1.61]), (210, 'FP', [], 'FN', [0.86])]
+ilo  rec 6 TP/FN/FP [19, 3, 0] | lag 2.82 | within 1 ms: own lag 78.9%, nominal lag 68.4% | <=2.8 89.5% P95 20.06 | P 1613 pW [(203, 'FP', [], 'FN', [2.74]), (207, 'FP', [], 'FN', [1.61]), (210, 'FP', [], 'FN', [0.86])]
+ihi  rec 6 TP/FN/FP [21, 1, 0] | lag 2.00 | within 1 ms: own lag 81.0%, nominal lag 76.2% | <=2.8 85.7% P95 16.81 | P 2408 pW [(207, 'FP', [], 'FN', [1.61])]
