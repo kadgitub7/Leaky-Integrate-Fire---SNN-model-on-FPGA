@@ -1,0 +1,3 @@
+from amp import *; RUN=os.path.join(os.environ['TEMP'],'clf2')
+for i in map(int,sys.argv[1:]):
+    d=np.loadtxt(f'{RUN}/fe100_0_60_{i}.txt'); t,o=d[:,0],d[:,3]; x=record('100')[0][int(60*FU):int(61.5*FU),0]*1e-3; y,r=amplifier('100',0,x=x,vr=d[-1,11]); u=np.arange(len(y))/FU; O=np.interp(u,t,o); w=u>.35; P=np.polyfit(y[w],O[w],1); q=O[w]-np.polyval(P,y[w]); rs=np.interp(u,t,d[:,5]); print('reset ends',(rs>.45).mean(),'supply',-np.interp(u,t,d[:,9])[w].mean()*1e9); print(i,'gain vs model',P[0].round(4),'rms',(q.std()*1e3).round(2),'peak',(O[w].max()-np.median(O[w])).round(4),(y[w].max()-np.median(y[w])).round(4),'drift',(np.polyfit(u[w],q,1)[0]*1e3).round(1),'mV/s'); print((O-y)[::150]*1e3//1)

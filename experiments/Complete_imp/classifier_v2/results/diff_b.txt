@@ -1,0 +1,18 @@
+C:\Users\kadhi\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\getlimits.py:559: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+C:\Users\kadhi\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\getlimits.py:91: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+C:\Users\kadhi\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\getlimits.py:559: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+C:\Users\kadhi\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\getlimits.py:91: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+diff part 0 | clean [93.49 99.03  3.82 59.14  0.  ] | chips [93.09 98.59  3.98 59.14  0.  ] | layer-2 conductance 3140 uS
+C:\Users\kadhi\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\getlimits.py:559: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+C:\Users\kadhi\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\getlimits.py:91: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+C:\Users\kadhi\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\getlimits.py:559: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+C:\Users\kadhi\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\getlimits.py:91: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+diff part 1 | clean [92.84 98.09  4.67 61.52  1.21] | chips [92.2  97.37  4.31 61.72  0.89] | layer-2 conductance 3127 uS

@@ -1,0 +1,4 @@
+100 60 lead 0 gain 88.1 centre 242 mV | input -0.27 to 1.23 mV, output 0.218 to 0.354 | misfit rms 3.1 mV max 15.4 | reset active 0.0 % | supply 5.81 nA, vb 300 mV, vr 393
+208 60 lead 0 gain 87.7 centre 243 mV | input -0.89 to 1.96 mV, output 0.161 to 0.431 | misfit rms 11.2 mV max 32.2 | reset active 0.0 % | supply 5.81 nA, vb 300 mV, vr 393
+207 200 lead 0 gain 86.2 centre 228 mV | input -0.61 to 0.69 mV, output 0.176 to 0.293 | misfit rms 3.7 mV max 10.2 | reset active 0.0 % | supply 5.81 nA, vb 300 mV, vr 393
+119 60 lead 1 gain 84.2 centre 252 mV | input -1.77 to 0.91 mV, output 0.102 to 0.334 | misfit rms 7.0 mV max 33.5 | reset active 0.0 % | supply 5.81 nA, vb 300 mV, vr 393

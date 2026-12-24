@@ -1,0 +1,15 @@
+rhp1      part 0 | ideal [acc N S V F jk] [93.87 98.2   7.53 73.4   0.   55.24] | 4 chips [93.25 98.65  9.09 59.19  0.   48.85]
+rhp1      part 1 | ideal [acc N S V F jk] [93.56 97.84  8.48 73.22  1.45 55.4 ] | 4 chips [93.54 98.44 14.16 64.34  1.33 53.58]
+ring3     part 0 | ideal [acc N S V F jk] [93.78 98.48  7.42 68.94  0.   54.03] | 4 chips [92.91 98.7   9.86 53.78  0.   46.84]
+ring3     part 1 | ideal [acc N S V F jk] [93.51 98.    8.48 70.68  1.21 53.92] | 4 chips [93.37 98.57 13.71 60.45  1.33 51.76]
+Traceback (most recent call last):
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\exp2.py", line 9, in <module>
+    if not os.path.exists(f): X,y,r=ds(recs,**V[nm]); np.savez(f,X=X,y=y,r=r)
+                                    ~~^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\sc.py", line 49, in ds
+    def ds(recs,**k): o=[feats(q,**k) for q in recs]; return np.concatenate([a for a,_ in o]),np.concatenate([b for _,b in o]).astype('i8'),np.repeat([int(q) for q in recs],[len(b) for _,b in o])
+                         ~~~~~^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\sc.py", line 46, in feats
+    elif q[0]=='dl': T=casc(a0,1/FU,UT2/(p['tau']*ts),UT2,q[1])[-1]; X[:,3]=cg*(at(r+.069*ts,T)-at(R,T))
+         ~^^^
+TypeError: 'NoneType' object is not subscriptable

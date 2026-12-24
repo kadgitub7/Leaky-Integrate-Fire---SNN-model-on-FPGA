@@ -1,0 +1,28 @@
+t_ib 100 [2.9, 2.74, 2.7] fires 4 P 7.8 nW vb 0.298 vref 0.426 wall 1083
+t_ib 106 [2.29, 2.52] fires 4 P 7.8 nW vb 0.298 vref 0.426 wall 1141
+t_ref 100 [2.84, 2.66, 2.34] fires 8 P 8.8 nW vb 0.300 vref 0.429 wall 2281
+t_ref 111 [81.14, 2.43, 3.08] fires 8 P 8.7 nW vb 0.300 vref 0.429 wall 2409
+t_vlo 106 [84.74, 0.06, 2.62] fires 7 P 6.2 nW vb 0.294 vref 0.422 wall 1509
+t_ss 106 [2.17, 3.27, 3.41] fires 5 P 5.7 nW vb 0.303 vref 0.438 wall 1184
+t_ff 106 [nan, nan, nan] fires 3 P 11.0 nW vb 0.291 vref 0.415 wall 2478
+t_ib 109 [1.1, 2.55, 4.24] fires 5 P 7.8 nW vb 0.298 vref 0.426 wall 564
+t_ib 111 [nan, 3.65, 2.95] fires 3 P 7.8 nW vb 0.298 vref 0.426 wall 1364
+t_ib 118 [2.89, 2.89, 2.8] fires 7 P 7.8 nW vb 0.298 vref 0.426 wall 481
+t_ib 203 [2.36, 1.89, 3.76, 3.57, 4.32, 39.72, 2.83] fires 8 P 7.8 nW vb 0.298 vref 0.426 wall 1287
+t_ib 208 [1.24, 4.61, 2.68, 2.02] fires 10 P 7.8 nW vb 0.298 vref 0.426 wall 524
+t_jump 100  FAILED TIMEOUT t_jump_100
+t_jump 203 [2.38, 3.98, -26.07, -80.95, nan, nan, 3.3, 2.86, 6.07, -18.49] fires 10 P 7.8 nW vb 0.298 vref 0.426 wall 804
+t_n11 100 [2.84, 2.38, 2.69] fires 4 P 7.8 nW vb 0.298 vref 0.426 wall 764
+t_n11 106 [2.73, 4.31] fires 4 P 7.8 nW vb 0.298 vref 0.426 wall 718
+t_n11 109 [1.21, 1.72, 2.59] fires 5 P 7.8 nW vb 0.298 vref 0.426 wall 530
+t_n11 111 [nan, 2.55, 3.1] fires 3 P 7.8 nW vb 0.298 vref 0.426 wall 831
+t_n11 118 [2.98, 2.94, 2.76] fires 7 P 7.8 nW vb 0.298 vref 0.426 wall 410
+t_n11 203 [1.61, 2.98, 4.01, -7.85, 3.99, 25.51, 3.29] fires 8 P 7.8 nW vb 0.298 vref 0.426 wall 545
+t_n11 208 [1.83, 4.9, 3.13, 1.89] fires 10 P 7.8 nW vb 0.298 vref 0.426 wall 876
+== t_ib beats 25 missed 1 lag 2.81 within 1 ms 72%
+== t_ref beats 6 missed 0 lag 2.75 within 1 ms 83%
+== t_vlo beats 3 missed 0 lag 2.62 within 1 ms 33%
+== t_ss beats 3 missed 0 lag 3.27 within 1 ms 67%
+== t_ff beats 3 missed 3 lag nan within 1 ms 0%
+== t_jump beats 10 missed 2 lag 2.62 within 1 ms 30%
+== t_n11 beats 25 missed 1 lag 2.80 within 1 ms 60%

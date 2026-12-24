@@ -1,0 +1,7 @@
+tt 37C 1.8V 20000 Hz, out held at 0.864 V: delivers 538.163 nA, switches take 286.626 nA (charge balance: 1.75 pC per cycle lost, stray capacitor alone 1.73), gate drive 4.251 nA | output resistance 0.07 Mohm (ideal 0.06) | efficiency without clock generator 88.8 % | both phases on 0.00 %
+ss 20C 1.62V 20000 Hz, out held at 0.774 V: delivers 356.826 nA, switches take 194.593 nA (charge balance: 1.62 pC per cycle lost, stray capacitor alone 1.55), gate drive 2.523 nA | output resistance 0.10 Mohm (ideal 0.06) | efficiency without clock generator 86.5 % | both phases on 0.00 %
+ff 45C 1.98V 20000 Hz, out held at 0.954 V: delivers 473.913 nA, switches take 256.311 nA (charge balance: 1.94 pC per cycle lost, stray capacitor alone 1.91), gate drive 10.776 nA | output resistance 0.08 Mohm (ideal 0.06) | efficiency without clock generator 85.5 % | both phases on 0.00 %
+tt 37C 1.8V 20000 Hz, out held at 0.881 V: delivers 265.342 nA, switches take 150.475 nA (charge balance: 1.78 pC per cycle lost, stray capacitor alone 1.76), gate drive 4.194 nA | output resistance 0.07 Mohm (ideal 0.06) | efficiency without clock generator 84.0 % | both phases on 0.00 %
+clock generator tt 37C 1.8V bias 0.298 V: 1187 Hz, takes 0.967 nA with gate drive | both phases on 0.00 %
+clock generator ff 45C 1.98V bias 0.25 V: 1410 Hz, takes 4.349 nA with gate drive | both phases on 0.00 %
+clock generator ss 20C 1.62V bias 0.33 V: 627 Hz, takes 0.259 nA with gate drive | both phases on 0.00 %

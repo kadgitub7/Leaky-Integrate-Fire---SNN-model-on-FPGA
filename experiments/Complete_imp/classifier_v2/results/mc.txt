@@ -1,0 +1,8 @@
+clean [95.2 98.5 16.2 79.1 78.4]
+rr                 mean [95.1 98.9 16.2 73.8 72.7] worst chip acc 94.7
+vn                 mean [95.2 98.6 15.5 79.  77.9] worst chip acc 95.1
+vr                 mean [95.2 98.4 16.1 80.7 77.3] worst chip acc 95.0
+vc                 mean [95.1 98.3 17.1 80.3 76.4] worst chip acc 94.7
+vs                 mean [95.2 98.4 15.4 80.9 77.7] worst chip acc 95.1
+mir                mean [95.2 98.4 17.2 79.9 77.5] worst chip acc 95.0
+all                mean [94.8 98.6 15.3 74.4 69.6] worst chip acc 94.1

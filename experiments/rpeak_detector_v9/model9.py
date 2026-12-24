@@ -5,17 +5,17 @@ import os,sys,json
 HERE9=os.path.dirname(os.path.abspath(__file__)); V8=os.path.join(HERE9,'..','rpeak_detector_v8'); sys.path.insert(0,V8)
 from ckt import *
 from scipy.signal import butter,sosfiltfilt,resample_poly
-CK9=CK+['fh','tw','Tw','mg','ow','I0','Cf','Icl','os']   # I0 [pA] NFET-resistor current, Cf [pF], Icl [pA] clamp diode at 0 V, os [mV] slope-comparator offset; Cd fixed 4 pF
+CK9=CK+['fh','tw','Tw','mg','ow','I0','Cf','Icl','os','fq']   # I0 [pA] NFET-resistor current, Cf [pF], Icl [pA] clamp diode at 0 V, os [mV] slope-comparator offset; Cd fixed 4 pF
 P8=json.load(open(os.path.join(V8,'design_params.json')))
-P9={**P8,'fh':.5,'tw':.001,'Tw':.06,'mg':5.,'ow':0.,'I0':20.,'Cf':1.,'Icl':.005,'os':0.,'Tw':.045,'mg':10.,'fh':.35}
+P9={**P8,'fh':.5,'tw':.001,'Tw':.06,'mg':5.,'ow':0.,'I0':20.,'Cf':1.,'Icl':.005,'os':0.,'Tw':.045,'mg':10.,'fh':.35,'fq':.35}   # fq: corner between beats, fh: corner while the gate or the re-trigger window is open [Hz]
 @njit(cache=True,nogil=True,fastmath=True)
 def sim9(x,noise,dt,p):
-    G,f1,t2,SR,F,LK,t3,refr,t4,oc,ol,on,oh,phi,k0,tto,fh,tw,Tw,mg,ow,I0,Cf,Icl,os_=p
-    D=2*phi; a1=dt*2*math.pi*f1*D; a2=min(dt/t2,.9)*D; a3=dt/t3*D; a4=1-math.exp(-dt/t4); aw=dt*2*math.pi*fh*D; ap=1-math.exp(-dt/tw)
+    G,f1,t2,SR,F,LK,t3,refr,t4,oc,ol,on,oh,phi,k0,tto,fh,tw,Tw,mg,ow,I0,Cf,Icl,os_,fq=p
+    D=2*phi; a1=dt*2*math.pi*f1*D; a2=min(dt/t2,.9)*D; a3=dt/t3*D; a4=1-math.exp(-dt/t4); aw0=dt*2*math.pi*fh*D; aw1=dt*2*math.pi*fq*D; busy=False; ap=1-math.exp(-dt/tw)
     H=0.;P=0.;N=0.;ph=60.;V=40.;u0=x[0]*G;y=u0;last=-1e9;arm=False;tg=0.;sg=False;W=0.;Wp=0.;hold=1e9;S=0.;UT=26.7;NV=39.
     fire=[];first=[];dp=0.
     for i in range(1,len(x)):
-        t=i*dt; u=(x[i]+noise[i%len(noise)])*G; H+=u-u0-a1*th((H-oh)/D); W+=u-u0-aw*th(W/D); du=u-u0; u0=u
+        t=i*dt; u=(x[i]+noise[i%len(noise)])*G; H+=u-u0-a1*th((H-oh)/D); W+=u-u0-(aw0 if busy else aw1)*th(W/D); du=u-u0; u0=u
         P+=a2*th((H-P)/D); N+=a2*(th((on-H)/D)-th(N/D))
         if N>350: N=350.
         if N<-350: N=-350.
@@ -33,7 +33,7 @@ def sim9(x,noise,dt,p):
             q=math.exp(min(-z/UT,12.)); c=math.exp(min(z/NV,12.)) if z>0 else 0.
             f=Cf*z-b+dt*1e3*(I0*(1-q)+Icl*c); g=Cf+dt*1e3*(I0*q/UT+Icl*c/NV); w=f/g; w=15. if w>15. else (-15. if w<-15. else w); z-=w
             if abs(w)<.005: break
-        S=z; dn=-(S-os_); s=dn>0
+        S=z; dn=-(S-os_); busy=(not ref and E+oc>V) or t-last<Tw; s=dn>0
         if not arm:
             if (not ref and E+oc>V) or (t-last<Tw and t-last>.0015 and R>hold+mg+ow): arm=True;tg=t;sg=s; re=ref
         elif re and R<=hold+mg+ow: arm=False   # re-arm is only valid while the amplitude exceeds the held peak

@@ -1,0 +1,6 @@
+tt 27C 1.8V: Iref 1.33 uA (5% after 0.35 us) vcm 302.0 col 301.9 mV (ripple 0.00) mirror node 0.58 | A wins: o0 1.80 o1 0.00, after swap o0 0.00 o1 1.80, swap time 0.03 us | supply 346 uA, off 0.1 nA
+ss 0C 1.62V: Iref 1.06 uA (5% after 0.43 us) vcm 301.9 col 301.9 mV (ripple 0.00) mirror node 0.33 | A wins: o0 1.62 o1 0.00, after swap o0 0.00 o1 1.62, swap time 0.03 us | supply 328 uA, off 0.0 nA
+ff 50C 1.98V: Iref 1.59 uA (5% after 0.32 us) vcm 302.1 col 302.0 mV (ripple 0.00) mirror node 0.83 | A wins: o0 1.98 o1 0.00, after swap o0 0.00 o1 1.98, swap time 0.03 us | supply 363 uA, off 0.5 nA
+sf 27C 1.62V: Iref 1.35 uA (5% after 0.38 us) vcm 301.6 col 301.6 mV (ripple 0.00) mirror node 0.36 | A wins: o0 1.62 o1 0.00, after swap o0 0.00 o1 1.62, swap time 0.03 us | supply 337 uA, off 0.0 nA
+fs 27C 1.62V: Iref 1.24 uA (5% after 0.37 us) vcm 302.2 col 302.1 mV (ripple 0.00) mirror node 0.45 | A wins: o0 1.62 o1 0.00, after swap o0 0.00 o1 1.62, swap time 0.03 us | supply 340 uA, off 0.2 nA
+ss 50C 1.62V: Iref 1.41 uA (5% after 0.37 us) vcm 302.0 col 301.9 mV (ripple 0.00) mirror node 0.40 | A wins: o0 1.62 o1 0.00, after swap o0 0.00 o1 1.62, swap time 0.03 us | supply 344 uA, off 0.0 nA

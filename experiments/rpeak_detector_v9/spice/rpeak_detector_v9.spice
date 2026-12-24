@@ -96,6 +96,8 @@ XV4 v3 vref v4 vss sky130_fd_pr__nfet_01v8 L=100 W=0.42 nf=1
 XV5 v4 vref vss vss sky130_fd_pr__nfet_01v8 L=100 W=0.42 nf=1
 XC1 vref vss sky130_fd_pr__cap_mim_m3_1 W=31.6 L=31.6
 XC2 vg vss sky130_fd_pr__cap_mim_m3_1 W=31.6 L=31.6
+* 20 pF holds the shared bias line still: logic edges otherwise kick it 2-3 mV, which shows up as 5-10 mV steps on s and d
+XC3 vb vss sky130_fd_pr__cap_mim_m3_1 W=100 L=100
 .ends
 * enlarged matched OTAs (offset, not speed, limits yield): x2 gate comparator, x4 averager, x4 h/p/n followers
 .subckt ota5c inp inn out tail vdd vss
@@ -119,7 +121,7 @@ XM4 out x vdd vdd sky130_fd_pr__pfet_01v8 L=8 W=40 nf=1
 
 .subckt rpeak_detector_v9 ecg fire refr win vref vg vb vdd vss h p n e e0 ph vth s gate sp arm w ew q rw cz d az
 * ---- 1. high-pass: C1 into a unity OTA at vref
-XC1 ecg h sky130_fd_pr__cap_mim_m3_1 W=70.7 L=70.7
+XC1 h ecg sky130_fd_pr__cap_mim_m3_1 W=70.7 L=70.7
 XO1 vref h h t1 vdd vss ota5g
 XT1 t1 vb vss vss sky130_fd_pr__nfet_01v8 L=25.5 W=0.42 nf=1
 * ---- 2. +h and -h, each with a smoothing pole
@@ -139,7 +141,7 @@ XT5 e vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
 XM6a vdd vref e0 e0 sky130_fd_pr__nfet_01v8 L=12 W=24 nf=1
 XM6b vdd vref e0 e0 sky130_fd_pr__nfet_01v8 L=12 W=24 nf=1
 XT6 e0 vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
-XM7a vdd vref ef ef sky130_fd_pr__nfet_01v8 L=12 W=38.1 nf=1
+XM7a vdd vref ef ef sky130_fd_pr__nfet_01v8 L=12 W=76.2 nf=1
 XT7 ef vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
 * ---- 4. peak hold: OTA charges ph through a diode-connected FET (slew limited), slow OTA leaks it to ef
 XO5 e ph a5 t5 vdd vss ota5
@@ -165,12 +167,12 @@ XI1s g0 gn vdd vss smt
 XI1i gn gate vdd vss inv
 * ---- 7. slope sensor: Cd into virtual ground d; feedback = one subthreshold NFET as resistor (no mirror pole, no offset) + Cf
 *         comparator auto-zeroes its offset on C11 while az is high (refractory, after the re-trigger window)
-XC6 ecg d sky130_fd_pr__cap_mim_m3_1 W=44.7 L=44.7
+XC6 d ecg sky130_fd_pr__cap_mim_m3_1 W=44.7 L=44.7
 XO10 vref d s t10 vdd vss otal
 XT13 t10 vb vss vss sky130_fd_pr__nfet_01v8 L=2 W=3 nf=1
 XMr s vg d vss sky130_fd_pr__nfet_01v8 L=2 W=5.3 nf=1
 XMc1 s s d vss sky130_fd_pr__nfet_01v8 L=1 W=10 nf=1
-XC9 s d sky130_fd_pr__cap_mim_m3_1 W=31.6 L=31.6
+XC9 d s sky130_fd_pr__cap_mim_m3_1 W=31.6 L=31.6
 XS2 s azdb sm vss sky130_fd_pr__nfet_01v8 L=0.5 W=2 nf=1
 XS3 d azd sm vss sky130_fd_pr__nfet_01v8 L=0.5 W=2 nf=1
 * T-switch: the middle node is parked at vref, so the hold cap sees no drain bias and does not droop between beats;
@@ -232,12 +234,16 @@ XI25 azb azd vdd vss inv
 XI26 azd azdb vdd vss inv
 XN9 win fireb smp vdd vss nand2
 * ---- 10. re-trigger path: wide-band amplitude |w|, held at each FIRE; a larger peak inside the window re-arms the latch
-XC12 ecg w sky130_fd_pr__cap_mim_m3_1 W=70.7 L=70.7
+XC12 w ecg sky130_fd_pr__cap_mim_m3_1 W=70.7 L=70.7
 XO14 vref w w t14 vdd vss ota5h
 XT17 t14 vb t14b vss sky130_fd_pr__nfet_01v8 L=88 W=0.42 nf=1
 XT17b t14b vb t14c vss sky130_fd_pr__nfet_01v8 L=88 W=0.42 nf=1
 XT17c t14c vb t14d vss sky130_fd_pr__nfet_01v8 L=88 W=0.42 nf=1
 XT17d t14d vb vss vss sky130_fd_pr__nfet_01v8 L=88 W=0.42 nf=1
+* between beats (en low) an extra tail leg raises the high-pass from 0.35 to ~2 Hz, so wander and electrode jumps die out before the next beat
+XT23 t14 vb t14x vss sky130_fd_pr__nfet_01v8 L=80 W=0.42 nf=1
+XS9 t14x enb vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=0.42 nf=1
+XI29 en enb vdd vss inv
 XO15 vref w wn t15 vdd vss ota5h
 XT18 t15 vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
 XO16 vref wn wn t16 vdd vss ota5h

@@ -1,0 +1,4 @@
+cold_start | quiet {'ecg': 0.262, 'xfe.vr': 0.39, 'xfe.ip': 0.404, 'xfe.im': 0.403, 'xfe.out': 0.396, 'xfe.tl': 0.111, 'xfe.x': 0.263} | supply 6396 pA | pulse gain 84, delay 1.26 ms
+p2: beat height before 73.2 mV, after step [116, 116, 107] % | resets (time s, length ms) [] | supply 6368 pA
+m2: beat height before 73.2 mV, after step [-1, 102, 105] % | resets (time s, length ms) [(1.299, 113.2)] | supply 6368 pA
+m10 FAILED TimeoutExpired

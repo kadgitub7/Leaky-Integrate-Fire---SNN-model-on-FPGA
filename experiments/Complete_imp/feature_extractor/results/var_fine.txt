@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\t_var.py", line 5, in <module>
+    import t_fe; t_fe.run=run; a,d=t_fe.one(('100',60.9,0,T)); t_,o=d[:,0],d[:,3]; x=record('100')[0][int(60.9*FU):int((60.9+T)*FU),0]*1e-3; y,r=amplifier('100',0,x=x,vr=d[-1,11]); u=np.arange(len(y))/FU; O=np.interp(u,t_,o); w=u>.05; q=(O-y)[w]*1e3; print(nm,len(t_),f'{time.time()-t:.0f}s misfit rms {q.std():.2f} mean {q.mean():.2f}, peak {np.ptp(O[w])*1e3:.1f} vs {np.ptp(y[w])*1e3:.1f}',q[::60].round(1))
+                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\t_fe.py", line 5, in one
+        d=run(f'fe{k}_{lead}_{int(t0)}'+('' if T==int(T) else f'_{T*1000:.0f}'),f"""* fe
+          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    {lib('tt')}
+    ^^^^^^^^^^^
+    ...<20 lines>...
+    .end
+    ^^^^
+    """,timeout=int(os.environ.get('TO','1500'))); return a,d
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\t_var.py", line 4, in run
+    def run(name,net,**k): return r0('v'+nm,V[nm](net),**k)
+                                  ~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\..\classifier_v2\sp.py", line 42, in run
+    open(f+'.spice','w').write(net.replace('@OUT@',o) if 'num_threads' in net else net.replace('@OUT@',o).replace('.control\n','.control\nset num_threads=1\n',1)); r=subprocess.run([NG,'-b',f+'.spice'],capture_output=True,text=True,timeout=timeout,cwd=RUN)
+                                                                                                                                                                      ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1222, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1646, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['C:/Spice64/bin/ngspice_con.exe', '-b', 'C:/Users/kadhi/AppData/Local/Temp/clf2/vfine.spice']' timed out after 100 seconds

@@ -1,0 +1,10 @@
+t_ib 100 [2.46, 2.86, 2.74] fires 4 P 7.8 nW vb 0.298 vref 0.426 wall 392
+t_ib 106 [2.69, 1.37] fires 7 P 7.9 nW vb 0.298 vref 0.426 wall 460
+t_ib 109 [1.21, 3.52, 0.59] fires 5 P 7.9 nW vb 0.298 vref 0.426 wall 470
+t_ib 111 [nan, nan, 2.95] fires 4 P 8.9 nW vb 0.298 vref 0.426 wall 402
+t_ib 118 [2.65, 2.59, 2.83] fires 8 P 7.8 nW vb 0.298 vref 0.426 wall 493
+t_ib 203 [2.66, 1.12, nan, 2.82, 4.47, 3.61, 2.9] fires 7 P 7.8 nW vb 0.298 vref 0.426 wall 460
+t_ib 208 [2.35, 4.29, 2.83, 2.22] fires 12 P 7.9 nW vb 0.298 vref 0.426 wall 847
+t_jump 100 [2.31, nan, nan, 2.88, 2.82] fires 7 P 7.9 nW vb 0.298 vref 0.426 wall 615
+t_jump 203 [2.23, 2.16, -60.29, -66.36, 3.27, nan, 2.57, 2.55, 5.5, -18.42] fires 13 P 7.8 nW vb 0.298 vref 0.426 wall 845
+t_ref 100 [2.71, 2.64, 2.59] fires 6 P 8.8 nW vb 0.300 vref 0.429 wall 721

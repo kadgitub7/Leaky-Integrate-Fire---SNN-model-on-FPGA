@@ -1,0 +1,13 @@
+as designed: mean 94.69 worst 94.02
+error of 2 % of the range on every feature: random per beat mean 94.60 worst 93.52 | fixed offset per chip mean 94.71 worst 93.75 | gain error (of value) mean 94.73 worst 94.32
+error of 5 % of the range on every feature: random per beat mean 94.23 worst 93.22 | fixed offset per chip mean 94.48 worst 92.23 | gain error (of value) mean 94.70 worst 94.15
+error of 10 % of the range on every feature: random per beat mean 92.06 worst 88.67 | fixed offset per chip mean 92.88 worst 78.57 | gain error (of value) mean 94.68 worst 93.93
+error of 20 % of the range on every feature: random per beat mean 82.09 worst 75.28 | fixed offset per chip mean 86.59 worst 24.70 | gain error (of value) mean 94.56 worst 93.43
+F1 alone, 10 % of range: random per beat mean 93.74 worst 93.52 | fixed offset mean 94.53 worst 93.68
+F4 alone, 10 % of range: random per beat mean 94.31 worst 93.45 | fixed offset mean 94.71 worst 94.32
+F2 alone, 10 % of range: random per beat mean 94.05 worst 93.28 | fixed offset mean 94.29 worst 90.85
+F5 alone, 10 % of range: random per beat mean 94.31 worst 93.33 | fixed offset mean 94.57 worst 93.55
+F6 alone, 10 % of range: random per beat mean 94.30 worst 93.48 | fixed offset mean 94.77 worst 94.38
+F3 alone, 10 % of range: random per beat mean 94.21 worst 93.35 | fixed offset mean 94.52 worst 93.05
+F7 alone, 10 % of range: random per beat mean 94.26 worst 93.27 | fixed offset mean 94.47 worst 92.23
+F8 alone, 10 % of range: random per beat mean 94.34 worst 93.43 | fixed offset mean 94.67 worst 94.13

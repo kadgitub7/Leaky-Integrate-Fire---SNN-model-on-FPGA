@@ -1,0 +1,6 @@
+neuron tt  27 {}: out-vcm mV [384.8 321.  257.3 193.7 130.3  67.5   8.1   3.    6.    9.1] | col mV [-0.3 -0.2 -0.1  0.   0.2  0.4  1.1  9.1 18.1 27.2] Iq 1.6 uA, settle 0.51 0.64 us, peak 1 mV
+neuron ss   0 {}: out-vcm mV [400.5 333.5 266.5 199.6 132.9  66.7   4.1   2.9   5.9   8.8] | col mV [-0.7 -0.7 -0.6 -0.5 -0.3 -0.1  0.5  9.1 18.2 27.3] Iq 1.6 uA, settle 0.59 0.69 us, peak 1 mV
+neuron ff  50 {}: out-vcm mV [373.1 311.9 250.9 190.  129.4  69.4  12.7   3.2   6.3   9.3] | col mV [ 0.2  0.3  0.4  0.6  0.8  1.   1.8  9.1 18.1 27.1] Iq 1.6 uA, settle 0.43 0.57 us, peak 2 mV
+driver tt  27 {}: error mV [ 1.81  1.07  0.67  0.34  0.06 -0.17 -0.36] Iq 36 uA, settle 1mV up 0.17 down 0.20 us, peak 4 mV
+driver ss   0 {}: error mV [ 1.51  0.91  0.49  0.03 -0.36 -0.61 -0.79] Iq 15 uA, settle 1mV up 0.20 down 0.22 us, peak 2 mV
+driver ff  50 {}: error mV [2.24 1.38 0.98 0.7  0.46 0.26 0.08] Iq 66 uA, settle 1mV up 0.15 down 0.19 us, peak 7 mV

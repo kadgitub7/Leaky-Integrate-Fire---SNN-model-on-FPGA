@@ -7,6 +7,53 @@
 **Simulator:** ngspice (`C:\Spice64\bin\ngspice_con.exe`)
 **All SPICE files require:** `.option scale=1.0u`
 
+
+> ## CORRECTIONS (2026-12-23): read this first, it overrides the text below
+>
+> The first version of this document (2026-11-19) had mistakes. The classifier is trained on the definitions in
+> `experiments/Complete_imp/validation/generate_circuit_feature_cache.py`, not on those in `validate_3way.py`:
+>
+> | Item | Written below | What the classifier is trained on |
+> |---|---|---|
+> | F2 | `pre_rr - post_rr` | `pre_rr - previous pre_rr` (backward difference, what `rr_timing` already computes) |
+> | EWMA alpha for F1 | 0.10 | 0.015 (what `rr_timing` already has) |
+> | F6 sample point | R+28 ms (sample +10) | R+83 ms (sample +30) |
+>
+> So there is no "alpha mismatch" (Problem 2): do NOT change `Cewma` to 45 pF. F2's low Py-Ideal value comes from comparing with the wrong Python formula, not from a testbench bug.
+> F6 at R+28 ms is the wrong point even though it correlated well with the wrong reference. Fix `compute_python_features()` before trusting any rho for F1, F2 or F6.
+>
+> The results table "Latest, PIPE_RPK_DEL=3.0" in section 8 was from an older run. The best run at 3.0 ms (Py-Ideal / Py-Analog / Id-Analog), still against the old formulas:
+> F1 .959/.956/.991, F2 .789/.985/.732, F3 .983/.750/.743, F4 .990/.898/.910, F5 .968/.465/.449, F6 .958/.944/.964, F7 .964/.625/.623, F8 .999/.824/.828.
+>
+> `validate_3way.py` is at `experiments/frontend_optimization/complete_frontend_v9b/validate_3way.py`, not in `scratchpad/`.
+>
+> ### What the classifier needs from the frontend (classifier_v2)
+> **Changed on 2026-12-23 (evening): new ranges, and F4 is now used as a magnitude.** The earlier table used mean and standard deviation; a 99 s gap in record 207 had stretched F1 and F2 about tenfold. Please use this table.
+>
+> Each feature is a held voltage, linear in the feature: `V = centre + slope * (feature - mid)`. Beyond the full-scale value the voltage may clip. RR features in seconds, ECG features in mV at the electrode (MIT-BIH units).
+>
+> | Feature | Chip pin | mid | full scale (mid +-) | centre (V) | slope | range used (V) | 5% error |
+> |---|---|---|---|---|---|---|---|
+> | F1 | f0 | 0 s | 0.58 s | 0.345 | 129 mV/s | 0.27-0.42 | 7.5 mV |
+> | F4 | f1 | 0 mV | 1.50 mV | 0.410 | 93 mV/mV | 0.27-0.55 | 14 mV |
+> | F2 | f2 | 0 s | 0.90 s | 0.400 | 144 mV/s | 0.27-0.53 | 13 mV |
+> | F5 | f3 | -0.04 mV | 0.46 mV | 0.320 | 87 mV/mV | 0.28-0.36 | 4 mV |
+> | F6 | f4 | -0.68 mV | 1.04 mV | 0.300 | 154 mV/mV | 0.14-0.46 | 16 mV |
+> | F3 | f5 | 0 mV | 2.94 mV | 0.395 | 42.5 mV/mV | 0.27-0.52 | 12.5 mV |
+> | F7 | f6 | 0.96 mV | 2.35 mV | 0.430 | 38 mV/mV | 0.34-0.52 | 9 mV |
+> | F8 | f7 | 0.34 mV | 2.45 mV | 0.300 | 65 mV/mV | 0.14-0.46 | 16 mV |
+>
+> - **F4**: keep delivering the signed difference (now minus previous). The classifier's input stage takes the magnitude itself.
+> - **How much error is allowed** (`results/robust_features.txt`): 5% of the range on all eight at once costs about 0.5 points of accuracy if random from beat to beat and 0.2 points if it is a fixed offset; 10% costs 2.6 and 1.8 points, and the worst simulated chip then falls to 79%. Gain errors up to 20% cost almost nothing. F1 and F2 are the most sensitive.
+> - **Trigger timing** (`results/timing.txt`): a trigger 2.8 to 8.3 ms late costs 0.2 points or less, though F recall drops; random jitter of 2.8 ms costs 0.2 and 5.6 ms costs 1.0. Your 1.4 ms lag is fine.
+> - **Centre and slope are assumptions** taken from `interface_register.json`. Please send measured transfer curves (output voltage against the feature, per feature, with corners). Offsets and gains are absorbed by two or three resistors per channel. Older cached circuit data show saturating (tanh-like) curves for F1 and F2; a curve that bends needs retraining, so we need to know. If a feature has the opposite polarity, say so (swap its two rows).
+> - **Test bench warning**: `full_accuracy_test.py:68` and `integration_test.py:124` scale every record by a gain worked out from that record's own maximum. The chip has no such step. Please test with one fixed gain for all records.
+> - **Suggestion for F4**: a true lead-1 peak (rectified peak detector over the QRS) instead of the sample at R improved the software model from 92.8% to 93.8% on held-out DS1 patients.
+> - The pins drive transistor gates only, so a high-impedance hold capacitor is fine. All eight must be stable for 3 us after the `go` edge.
+> - `go`: one rising edge per beat, 0 to 0.9 V, when all eight features are held. It may stay high as long as you like. The classifier makes its own power and store pulses.
+> - `vref`: 0.300 V, drives a gate only. The v8/v9 R-peak work uses 0.42 V while `bias_gen` gives 0.30 V: please keep a 0.30 V output for the classifier.
+> - 0.9 V supply: `ldo.py` in classifier_v2 (0.889-0.930 V over corners, checked at 50 nA and 10 uA, needs a 1 uF capacitor). Please send your average and peak supply current.
+
 ---
 
 ## Table of Contents
@@ -94,7 +141,7 @@ F1 = rr_s - ewma_rr_before
 
 ### Feature Reorder (Frontend → Classifier)
 
-Frontend output `[F1, F2, F3, F4, F5, F6, F7, F8]` maps to classifier rows `[0, 3, 1, 4, 5, 2, 6, 7]`.
+Frontend output `[F1, F2, F3, F4, F5, F6, F7, F8]` goes to classifier rows by this list: `[0, 3, 1, 4, 5, 2, 6, 7]` is, for each classifier row, the index of the frontend output it takes. Row order is therefore F1, F4, F2, F5, F6, F3, F7, F8.
 
 ---
 
@@ -452,7 +499,7 @@ Where `PWB_TARGET_MS = 205.6`, `PWP_TARGET_MS = 130.6`, `capture_offset_ms = rpe
 
 ## 8. Current Status — Per-Feature Root Cause Analysis
 
-### Latest Test Results (Record 100, 30 beats, PIPE_RPK_DEL=3.0)
+### Test Results, older run (Record 100, 30 beats): superseded, see CORRECTIONS at the top
 
 | Feature | Py-Ideal rho | Py-Analog rho | Id-Analog rho | n | Status |
 |---------|-------------|---------------|---------------|---|--------|
@@ -530,7 +577,7 @@ A well-known analog circuit that fires at the actual R-peak rather than a thresh
 
 **Alternative solution:** Capture at a flatter ECG region. The region near the true R-peak has near-zero slope, so even with current 1.5ms jitter, capture error would be minimal. This requires the rpeak_pulse_delayed trigger (c7 on fast timer) to fire closer to the true peak — currently calibrated to fire at annotation time (R+0ms), which is ~6.6ms after the rpeak_pulse.
 
-### Problem 2: EWMA Alpha Mismatch (affects Py-Ideal rho for F1, F2)
+### Problem 2: EWMA Alpha Mismatch: WITHDRAWN, see CORRECTIONS at the top
 
 **The issue:** Python uses `EWMA_ALPHA = 0.10` but SPICE rr_timing has `alpha ≈ 0.015` (Cesamp=5pF/(5pF+330pF)).
 
@@ -644,7 +691,7 @@ design_logs/integration/
 
 ```powershell
 cd C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA
-python scratchpad/validate_3way.py
+python experiments/frontend_optimization/complete_frontend_v9b/validate_3way.py
 ```
 
 **Runtime:** ~3-4 minutes per record (ideal sim ~40s, analog sim ~160s)

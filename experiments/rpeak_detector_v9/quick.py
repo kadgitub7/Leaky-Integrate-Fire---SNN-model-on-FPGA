@@ -3,12 +3,12 @@ import pickle; from build9 import *
 def go(a):
     r,kw,ov,tag=a; t,v,ref=ecgseg(r,300.,3.2); o='?'
     for st in ('0.5m','0.37m'):
-        try: o=bench9('%s_%d'%(tag,r),t,v,tmo=260,step=st,**kw,**ov); break
+        try: o=bench9('%s_%d'%(tag,r),t,v,tmo=1500,step=st,**kw,**ov); break
         except Exception as e: o=str(e)[-300:]
     if isinstance(o,str): return r,None,o
     pickle.dump(o,open(os.path.join(RUN,'%s_%d.pkl'%(tag,r)),'wb')); vr=np.median(o['vref'])
     return r,final_err(o,ref,.3),'fires %d P %.0f pW wall %.0f vref %.3f'%(len(o['fires']),o['pW'],o['wall'],vr)
-def batch(recs,kw={},ov={},tag='q9',wk=6):
+def batch(recs,kw={},ov={},tag='q9',wk=4):
     E=[]
     for r,e,s in ThreadPoolExecutor(wk).map(go,[(r,kw,ov,tag) for r in recs]):
         print(r,'' if e is None else e.round(2).tolist(),s,flush=True); E+=[] if e is None else [e]

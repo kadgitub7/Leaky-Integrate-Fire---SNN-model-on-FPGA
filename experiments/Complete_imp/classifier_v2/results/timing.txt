@@ -1,0 +1,6 @@
+on time              beats 50964 [acc N S V F] [95.21 99.15  9.65 72.32 66.18]
+8.3 ms late          beats 50965 [acc N S V F] [94.98 99.28 13.47 70.23 34.06]
+2.8 ms late          beats 50964 [acc N S V F] [95.28 99.21 12.83 72.77 56.52]
+random, sd 2.8 ms    beats 50964 [acc N S V F] [94.99 98.97  9.33 72.08 61.11]
+5.6 ms late          beats 50965 [acc N S V F] [95.2  99.26 13.04 72.45 43.  ]
+random, sd 5.6 ms    beats 50964 [acc N S V F] [94.17 98.22  8.91 70.79 55.56]

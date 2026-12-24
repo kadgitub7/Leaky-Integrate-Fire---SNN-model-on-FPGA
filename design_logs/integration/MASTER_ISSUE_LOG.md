@@ -1,7 +1,78 @@
 # Master Issue Log — Full Analog ECG Classifier Integration
 **Created:** 2026-11-14
 **Status:** Active remediation
-**Baseline:** 94.71% predicted analog accuracy (distortion-aware retrained, seed 42, full DS2 with Record 123), 8→64→5 MLP on SKY130. All real transistors (2 ideal master refs remaining).
+**Baseline (2026-12-23):** classifier_v2, `experiments/Complete_imp/classifier_v2/README.md`. DS2 with Python features: 92.53% nominal chip, 92.8% mean over 40 simulated chips (worst 89.4%). The 93% target is narrowly missed.
+**Withdrawn:** every earlier accuracy for the analog classifier (94.93%, 94.25%, 94.71%, 94.70%). See AUDIT-2026-12-23 below.
+
+---
+
+## DESIGN-REVIEW-2026-12-23: framework, accuracy, energy, reviewer questions (classifier_v2, second version)
+
+Full tables: `experiments/Complete_imp/classifier_v2/README.md`. Raw outputs: `classifier_v2/results/`. First version kept in `results/v2_sd_scaling/`.
+
+**Accuracy.** DS2 94.34% nominal (first version 92.53%), 40 simulated chips mean 93.70%, worst 90.87%. Seeds 43 and 44: 94.63%, 94.88%. Perfect frontend assumed. DS2 was used to diagnose the first version, so this is a second look at DS2, not an untouched test.
+
+**Where the 96% came from** (`classifier_crossbar/CLASSIFIER_REPORT.md`): 96.04% was the best of five seeds, picked on DS2 (mean 95.76%), with software features that the circuits do not compute, record 123 missing, 0% F recall, and one feature that used the next beat. The same network on the features the circuits do compute gives about 94.3%. Restoring the magnitude in F4 gives 95.3% in software, 94.3-94.9% with the chip model.
+
+**Open problems found in this review**
+
+| ID | Problem | Owner | Status |
+|---|---|---|---|
+| DR-01 | F1 and F2 ranges stretched tenfold by a 99 s gap in record 207 | classifier | FIXED, new interface table in FRONTEND_HANDOFF.md |
+| DR-02 | F4 lost its absolute value when it became a circuit | classifier | FIXED, rectifier in the input stage (`rect.txt`) |
+| DR-03 | Decision circuit raised two outputs on near-ties | classifier | FIXED (`wta_offset.txt`), 62 of 62 beats one-hot |
+| DR-04 | Linear regulator from 1.8 V doubles the frontend's energy: system about 40 nJ per beat | classifier/system | OPEN, see DR-05 |
+| DR-05 | Switched-capacitor converter (`sc.py`) to replace the regulator | classifier/system | IN PROGRESS: typical efficiency about 78%, system about 23 nJ per beat (`converter.txt`). Start-up, ripple and the 1.62 V case (0.77 V out) still open |
+| DR-06 | Frontend test benches scale each record by its own maximum (`full_accuracy_test.py:68`, `integration_test.py:124`); the chip cannot | frontend | OPEN |
+| DR-07 | Transfer curves of the feature circuits are assumed; older cached data show F1 and F2 saturating | frontend | OPEN, blocks the end-to-end accuracy |
+| DR-08 | Second lead's front end does not exist yet; its energy is an estimate | frontend | OPEN |
+| DR-09 | ReRAM spread comes from another process (NeuRRAM). Measured SKY130 data: Didin et al., IEEE JxCDC 2026, DOI 10.1109/JXCDC.2026.3670667 | user to get the paper | OPEN |
+| DR-10 | Stuck-on cells: 1% costs 1 point, 2.5% costs 7 | programming procedure | OPEN: verify and cut off bad cells |
+| DR-11 | DS2 has been looked at twice; no untouched data set | user decision | OPEN |
+| DR-12 | Layer 2 is one positive array, the block diagram shows a differential one | user decision | tested both, no clear difference (`diff_a.txt`, `diff_b.txt`) |
+| DR-13 | Novelty: "first foundry ReRAM ECG classifier" is not safe (Esmanhotto et al. 2022, DOI 10.1002/aisy.202200145: fabricated 130 nm HfO2 array, ECG arrhythmia, about 95%) | paper | reword the claim |
+
+**Journal review of November (19 findings), state now**
+
+| Finding | State |
+|---|---|
+| JR-001 WTA/netlist not working, JR-002 ideal elements, JR-003 ReRAM as resistors, JR-006 start-up, JR-007 record 123, JR-012 best seed, JR-015 energy by hand, JR-019 cell yield | answered for the classifier |
+| JR-004 corners, JR-005 mismatch, JR-014 PFET mismatch | answered for the classifier; frontend open |
+| JR-008 V recall | 86.6% nominal, 86.8% chip mean (80.4% was accepted) |
+| JR-009 F and Q | F 62%, Q 0 of 7 beats; macro F1 0.65; report openly |
+| JR-010 frontend noise, JR-011 frontend and classifier together, JR-013 hold capacitors | open, frontend |
+| JR-016 drift | uniform loss up to 30% tolerated; no time-dependent drift data |
+| JR-017 precision | not a concern: circuit noise is far larger |
+| JR-018 comparison table | numbers collected, table to be written |
+
+---
+
+## AUDIT-2026-12-23: the November classifier does not work, and the entries that said it did were wrong
+
+Checked by running `classifier_crossbar/top_level_classifier_circuit.spice` in ngspice on real beats and reading the scripts that produced the numbers.
+
+| Claim in this log | What was found |
+|---|---|
+| 94.70% analog accuracy, circuit functional | A Python matrix product (`W * D`), never a circuit result. In ngspice the netlist gives the same outputs (0.143, 0.142, 0.196, 0.143, 0.143 V) for a V beat, an F beat and zero input: it always decides S. |
+| Seed problem fixed, single DS2 evaluation (MAJOR-005) | The training epoch was still picked by its DS2 accuracy, so the test set leaked into the result. |
+| 72 bias mirrors calibrated (MAJOR-003) | Bias currents were multiplied by the scale factor instead of divided, asking for about 1e11 uA; the 69 mirrors sit at the 100 um limit. The 4-sigma input offset is missing from the bias. |
+| Zero ideal elements (MAJOR-003, MAJOR-008) | The 8 input conditioners are ideal behavioural sources. |
+| ReRAM fixed (FATAL-001) | The PDK current equation was used, but there was no device-to-device spread, no programming check and no read-disturb check, and the 1.8 V access transistors would not survive forming or RESET (2.4-3.3 V). |
+| Matching of PFETs (MAJOR-002) | Mismatch was set to zero. |
+
+The classifier was redesigned and retrained as `classifier_v2`. The old netlist is kept only for reference.
+
+| Issue | Status 2026-12-23 | Evidence (classifier_v2/results) |
+|---|---|---|
+| FATAL-001 ReRAM | FIXED in v2 | `reram.txt`: read model within 0.011% of the PDK equation; programming and read disturb simulated with the full PDK dynamics. Spread sigma 3.87 uS is from a published 130 nm HfOx array (NeuRRAM), because the PDK gives none |
+| FATAL-002 WTA | FIXED in v2 | `blocks.txt`: 5% current difference decided at 6 corners, 0.05 us |
+| MAJOR-001 corners | Classifier, regulator and sequencer DONE at selected corners; frontend open | `full_*.txt`, `ldo.txt`, `seq.txt` |
+| MAJOR-002 mismatch | Classifier DONE (40 simulated chips in the behavioural model, 8 chips at transistor level); frontend and regulator open | `ds2.txt`, `full_mc*.txt` |
+| MAJOR-003 ideal elements | FIXED in v2 | `chip.py`: only SKY130 devices and the ReRAM equation |
+| MAJOR-005 test leakage | Fixed for the first version; the second version was diagnosed on DS2 and scored again, see DR-11 | README |
+| MAJOR-006 energy | FIXED: simulated supply energy: 7.2-7.6 nJ per beat typical, 15.3 nJ worst corner (first version 8.0-8.5 and 19.5) | `system.txt` |
+| MAJOR-007 integration | Classifier side ready; waits for the frontend | interface table in FRONTEND_HANDOFF.md |
+| MAJOR-008 start-up, 0.9 V | Classifier, sequencer and regulator start from zero without `.ic`; frontend open | `system.txt`, `ldo.txt` |
 
 ---
 
@@ -20,7 +91,7 @@
   5. If accuracy drops >1%, retrain MLP on characterization-aware features
 - **Files to modify:** `retrain_circuit_features.py` (weight mapping), crossbar generator scripts, `top_level_classifier_circuit.spice`
 - **Risk:** Accuracy may change by 0.5-2% due to nonlinearity; variability adds noise
-- **Status:** FIXED (characterized + validated)
+- **Status in November (not correct, see AUDIT-2026-12-23):** FIXED (characterized + validated)
   - **Approach:** Since OpenVAF is not available on this system, used ngspice behavioral source (B element) implementing the identical steady-state sinh I-V equation from the sky130_fd_pr_reram compact model: `I = I_k1 * exp(-(Tox-Tf0)/(Tox-Tf_ref)) * sinh(V/V_ref)`. Each cell is a 1T1R subcircuit (sky130 NFET access transistor + behavioral ReRAM).
   - **ReRAM parameters (from PDK):** I_k1=6.14e-5, Tox=5.0nm, Tf_ref=4.7249nm, V_ref=0.430V, Tf range=[3.3nm, 4.9nm], G range=[0.296, 99.273] uS
   - **Validation:** 8-point conductance mapping validated in ngspice (0.33% mean error vs ideal R). Behavioral model matches PDK compact model at V_READ=0.15V.
@@ -49,7 +120,7 @@
   5. Integrate working WTA back into top-level
   6. Switch from .op to .tran with proper startup sequence
 - **Files to modify:** `WTA_5class.spice`, `top_level_classifier_circuit.spice`, `verify_circuit_classifier.py`
-- **Status:** FIXED (isolation-tested + integrated into top-level)
+- **Status in November (not correct, see AUDIT-2026-12-23):** FIXED (isolation-tested + integrated into top-level)
   - **Fix applied:** Replaced broken Lazzaro NFET-input WTA with PFET-input shared-source max detector
   - **New topology:** 5 PFET inputs (shared source + tail current) + 5 NFET diode loads = 11 transistors
   - **Root cause:** Original had Xin source=GND (no shared inhibition) and no current source on comm nodes
@@ -71,7 +142,7 @@
   2. Run key blocks (bias_gen, diff pairs, timer) at ss/tt/ff corners
   3. Report accuracy at worst-case corner
   4. Identify blocks that fail at corners → redesign with wider margins
-- **Status:** NOT STARTED
+- **Status:** see AUDIT-2026-12-23 (was: NOT STARTED)
 
 ### MAJOR-002: All PFET Mismatch Parameters Zeroed
 - **Severity:** MAJOR
@@ -81,7 +152,7 @@
   1. Remove all `_diff = 0` parameter overrides
   2. Run Monte Carlo (200+ iterations) on WTA, interstage mirrors, bias_gen
   3. Report yield vs accuracy curve
-- **Status:** NOT STARTED (depends on FATAL-002 fix)
+- **Status:** see AUDIT-2026-12-23 (was: NOT STARTED) (depends on FATAL-002 fix)
 
 ### MAJOR-003: 216 Ideal SPICE Elements in Classifier
 - **Severity:** MAJOR
@@ -95,7 +166,7 @@
   - **VCVS → B-source followers:** B-source with same gain/offset formula + V_COL_OFFSET
   - **CCCS → col_readout subcircuit:** 6-transistor differential current mirror (NFET diode+mirror for G+, NFET diode+mirror→PFET conversion for G-)
   - **Ideal I sources → Current mirrors from master bias:** Pending — BSIM4 mirror scaling is nonlinear (W^1.21 NFET, sublinear PFET), need ngspice-calibrated W values
-- **Status:** COMPLETE — all 216 ideal elements replaced with real SKY130 transistors
+- **Status in November (not correct, see AUDIT-2026-12-23):** COMPLETE — all 216 ideal elements replaced with real SKY130 transistors
   - **V_COL_OFFSET calibration:** Measured V_col for W=50u L=1u NFET diode at 0.5-15uA currents. V_col ranges 0.431-0.574V. Optimal V_COL_OFFSET=0.52V. Changed from 0.60→0.52.
   - **col_readout subcircuit:** 6-transistor differential readout validated in isolation test (<2% error). Replaces 0V Vsource + CCCS per column.
   - **Bias mirrors:** ngspice-calibrated W values for all 72 bias sources. Sweep 19 W values [0.5u-60u], interpolate for each target. NFET W range [11.24, 100.00]u, PFET W range [30.91, 100.00]u. 1uA master NFET + 1uA master PFET references (only 2 ideal elements remaining).
@@ -131,7 +202,7 @@
   1. Use a single seed (e.g., 42) for final deployment
   2. Report mean±std from 10 seeds for statistical context only
   3. Final headline number = accuracy with deployed seed on full DS2
-- **Status:** FIXED
+- **Status in November (not correct, see AUDIT-2026-12-23):** FIXED
   - Deploy seed fixed to 42 (no cherry-picking on test set)
   - 10-seed stats still reported for context: mean=94.48% ± 0.32%
   - **Honest headline numbers (seed 42, full DS2 with Record 123):**
@@ -148,7 +219,7 @@
 - **Origin:** `crossbar_energy_validation.py` line 143
 - **Description:** Uses MLP_48_24 (2168 MACs) but actual design is 8→64→5 (832 MACs).
 - **Fix plan:** Add correct architecture config and recompute. Trivial fix.
-- **Status:** NOT STARTED
+- **Status:** see AUDIT-2026-12-23 (was: NOT STARTED)
 
 ### MAJOR-007: Frontend + Classifier Never Simulated Together
 - **Severity:** MAJOR
@@ -300,7 +371,7 @@
   2. Design frontend bias_gen startup circuit (weak NFET pull-down + cap kick) — DEFERRED to MAJOR-007
   3. Design LDO/bandgap for 0.9V from 1.8V supply — DEFERRED to MAJOR-007
   4. Verify system starts from zero initial conditions
-- **Status:** CLASSIFIER PORTION COMPLETE
+- **Status in November (not correct, see AUDIT-2026-12-23):** CLASSIFIER PORTION COMPLETE
   - Replaced 2 ideal current sources (Ibias_master_n, Ibias_master_p) with R-based self-biasing reference
   - **Topology:** R_bias=1.182MOhm (VDD → nbias) + NFET diode (W=2u L=0.5u) + NFET mirror for PFET master
   - **Natural startup:** resistive path forces current flow from VDD ramp-up — no zero-current equilibrium
@@ -316,17 +387,13 @@
 
 ---
 
-## Remediation Priority Order
+## Remaining work (2026-12-23)
 
-1. ~~**FATAL-002** (WTA fix)~~ — DONE (PFET-input max detector, 500/500 validated)
-2. ~~**FATAL-001** (ReRAM PDK cells)~~ — DONE (1664 cells converted, 94.93% accuracy, no degradation)
-3. ~~**MAJOR-004 + MAJOR-005** (Record 123 + seed fix)~~ — DONE (94.25% honest, full DS2)
-4. ~~**MAJOR-003** (Replace ideal elements)~~ — DONE (distortion-aware retrain: 94.71%, sinh fix, zero ideal except 2 master bias)
-5. ~~**MAJOR-008** (Startup/independence — classifier)~~ — DONE (R-based self-biasing reference, zero ideal elements, 52.9mV WTA margin)
-6. **MAJOR-007** (Frontend+classifier integration) — needs 1-5 done first. Includes frontend startup/LDO from MAJOR-008.
-7. **MAJOR-006** (Energy recompute) — trivial, do after architecture stabilizes
-8. **MAJOR-001 + MAJOR-002** (PVT + mismatch) — do after circuit is working
-9. **Energy profiler run** — do after all circuits are real
+1. Frontend features meeting the interface table in FRONTEND_HANDOFF.md (frontend team).
+2. Set the conditioning resistors from the measured feature curves, then simulate frontend and classifier together (MAJOR-007).
+3. Corners and mismatch for the frontend (MAJOR-001, MAJOR-002), and mismatch for the regulator.
+4. Accuracy with the real frontend features. All scores so far assume perfect features.
+5. Row/column drivers for programming the array (2.4-3.3 V), layout and extracted simulation.
 
 ---
 
@@ -362,3 +429,7 @@
 | 2026-11-18 | MAJOR-007 | Fix: Separate fast EWMA (5pF/50pF, alpha=0.091, tau=11) for pwave | F1 improved 0.962→0.992 (PASS). F5 worsened (fundamental RR limitation, not EWMA) |
 | 2026-11-18 | MAJOR-007 | Root cause confirmed: F5 failure is RR-prediction, not EWMA convergence | Timer fires at fixed ~618ms post-rpeak. RR range 673-1026ms → ±180ms trigger error |
 | 2026-11-18 | MAJOR-007 | Feature scorecard: 4/8 working (F1,F2,F4,F6), 4/8 failing (F3,F5,F7,F8) | Design decision needed: retrain on 4 features vs redesign circuits |
+| 2026-12-23 | ALL | Audit: old classifier netlist simulated on real beats | Always decides S; November accuracy claims withdrawn |
+| 2026-12-23 | FATAL-001/002, MAJOR-001/002/003/005/006/008 | classifier_v2 designed, trained on DS1, verified at transistor level | DS2 92.53% (nominal), see classifier_v2/README.md |
+| 2026-12-23 | MAJOR-007 | FRONTEND_HANDOFF.md corrected: F2, F6 and alpha definitions, result table, interface | Frontend team to be told |
+| 2026-12-23 | DR-01..DR-13 | Design review; classifier retrained with percentile ranges and rectified F4, smaller row drivers, one-hot decision stage | DS2 94.34% nominal, 7.2-7.6 nJ per beat typical; second look at DS2 |

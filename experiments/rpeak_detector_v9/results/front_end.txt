@@ -1,0 +1,6 @@
+tt | quiet {'ecg': 0.248, 'xfe.vr': 0.36, 'xfe.ip': 0.362, 'xfe.im': 0.361, 'xfe.out': 0.357, 'xfe.tl': 0.117, 'xfe.x': 0.263} | supply 5212 pA | pulse gain 83, delay 1.35 ms
+vlo FAILED TimeoutExpired
+ss | quiet {'ecg': 0.255, 'xfe.vr': 0.384, 'xfe.ip': 0.361, 'xfe.im': 0.36, 'xfe.out': 0.375, 'xfe.tl': 0.102, 'xfe.x': 0.216} | supply 5739 pA | pulse gain 86, delay 1.35 ms
+ff | quiet {'ecg': 0.21, 'xfe.vr': 0.337, 'xfe.ip': 0.359, 'xfe.im': 0.359, 'xfe.out': 0.308, 'xfe.tl': 0.13, 'xfe.x': 0.312} | supply 4734 pA | pulse gain 87, delay 1.75 ms
+neg | quiet {'ecg': 0.248, 'xfe.vr': 0.36, 'xfe.ip': 0.362, 'xfe.im': 0.361, 'xfe.out': 0.357, 'xfe.tl': 0.117, 'xfe.x': 0.263} | supply 5212 pA | pulse gain 67, delay 1.35 ms
+cold_start | quiet {'ecg': 0.176, 'xfe.vr': 0.36, 'xfe.ip': 0.37, 'xfe.im': 0.37, 'xfe.out': 0.284, 'xfe.tl': 0.124, 'xfe.x': 0.262} | supply 5222 pA | pulse gain 79, delay 1.35 ms

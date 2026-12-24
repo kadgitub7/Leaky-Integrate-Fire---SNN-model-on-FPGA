@@ -1,0 +1,15 @@
+clean                fq 0.35 Se 99.62 PPV 99.50 lag 1.71 w1 96.1 w2.8 97.3 P95 0.77
+clean                fq 1.00 Se 99.62 PPV 99.50 lag 1.71 w1 95.9 w2.8 97.1 P95 0.79
+clean                fq 2.00 Se 99.62 PPV 99.50 lag 1.71 w1 95.9 w2.8 97.1 P95 0.79
+clean                fq 4.00 Se 99.62 PPV 99.50 lag 1.72 w1 95.8 w2.8 97.0 P95 0.82
+clean                fq 8.00 Se 99.62 PPV 99.49 lag 1.72 w1 95.1 w2.8 96.5 P95 0.97
+wander .5 mV .3 Hz   fq 0.35 Se 99.60 PPV 99.48 lag 1.72 w1 91.9 w2.8 93.4 P95 24.18
+wander .5 mV .3 Hz   fq 1.00 Se 99.59 PPV 99.48 lag 1.72 w1 94.9 w2.8 96.4 P95 1.02
+wander .5 mV .3 Hz   fq 2.00 Se 99.59 PPV 99.48 lag 1.71 w1 95.3 w2.8 96.8 P95 0.91
+wander .5 mV .3 Hz   fq 4.00 Se 99.60 PPV 99.48 lag 1.71 w1 95.3 w2.8 96.8 P95 0.92
+wander .5 mV .3 Hz   fq 8.00 Se 99.60 PPV 99.48 lag 1.72 w1 94.6 w2.8 96.2 P95 1.10
+2 mV steps           fq 0.35 Se 99.17 PPV 98.04 lag 1.72 w1 94.5 w2.8 95.8 P95 1.22
+2 mV steps           fq 1.00 Se 99.18 PPV 98.04 lag 1.71 w1 95.2 w2.8 96.4 P95 0.95
+2 mV steps           fq 2.00 Se 99.18 PPV 98.04 lag 1.71 w1 95.3 w2.8 96.5 P95 0.92
+2 mV steps           fq 4.00 Se 99.18 PPV 98.04 lag 1.71 w1 95.2 w2.8 96.4 P95 0.96
+2 mV steps           fq 8.00 Se 99.18 PPV 98.04 lag 1.72 w1 94.5 w2.8 95.8 P95 1.21

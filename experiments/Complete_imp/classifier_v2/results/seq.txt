@@ -1,0 +1,5 @@
+tt 27C 1.8V: en +0.03..2.68 (1 pulse) store 2.54..2.63 (1) | en +0.03..2.68 (1 pulse) store 2.54..2.63 (1) us | energy 30.6 pJ, idle 0.01 nA (go low), 0.03 nA (go high), en at 9 us 0.00
+ss 0C 1.62V: en +0.03..2.95 (1 pulse) store 2.79..2.89 (1) | en +0.03..2.94 (1 pulse) store 2.79..2.88 (1) us | energy 13.6 pJ, idle 0.00 nA (go low), 0.02 nA (go high), en at 9 us 0.00
+ff 50C 1.98V: en +0.03..2.44 (1 pulse) store 2.31..2.39 (1) | en +0.03..2.44 (1 pulse) store 2.31..2.39 (1) us | energy 94.6 pJ, idle 0.33 nA (go low), 0.30 nA (go high), en at 9 us 0.00
+sf 27C 1.62V: en +0.03..2.29 (1 pulse) store 2.18..2.24 (1) | en +0.03..2.29 (1 pulse) store 2.17..2.24 (1) us | energy 13.3 pJ, idle 0.01 nA (go low), 0.02 nA (go high), en at 9 us 0.00
+fs 27C 1.98V: en +0.04..3.14 (1 pulse) store 2.97..3.08 (1) | en +0.04..3.13 (1 pulse) store 2.97..3.08 (1) us | energy 79.2 pJ, idle 0.38 nA (go low), 0.35 nA (go high), en at 9 us 0.00

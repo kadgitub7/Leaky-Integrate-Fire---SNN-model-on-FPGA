@@ -1,0 +1,6 @@
+now FAILED TimeoutExpired
+pair_40-10             delay ms narrow/normal/broad [1.53 1.31 0.68] spread 0.85 | gain [87. 82. 79.] | x-tl 194 mV
+pair_load_L6 FAILED TimeoutExpired
+pair_Cf_11x11 FAILED TimeoutExpired
+pair_2_mV              delay ms narrow/normal/broad [1.5  1.46 1.8 ] spread 0.34 | gain [89. 88. 88.] | x-tl 193 mV
+pair_-1_mV             delay ms narrow/normal/broad [1.76 1.62 2.07] spread 0.45 | gain [84. 84. 83.] | x-tl 194 mV

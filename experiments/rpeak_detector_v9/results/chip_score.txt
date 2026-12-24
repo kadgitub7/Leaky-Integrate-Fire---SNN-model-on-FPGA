@@ -1,0 +1,28 @@
+t_ff 106 beats at [1.49, 2.56, 3.58] err [2.36, 2.94, 1.93] false [] 11.0 nW
+t_ib 100 beats at [0.95, 1.79, 2.57] err [2.76, 2.78, 2.73] false [] 7.8 nW
+t_ib 106 beats at [1.49, 2.56] err [2.58, 3.03] false [] 7.8 nW
+t_ib 109 beats at [1.15, 1.86, 2.59] err [1.63, 2.9, 2.4] false [] 7.8 nW
+t_ib 111 beats at [1.13, 2.01, 2.9] err [nan, 3.18, 2.86] false [] 7.8 nW
+t_ib 118 beats at [1.26, 2.06, 2.82] err [2.75, 2.85, 2.81] false [] 7.8 nW
+t_ib 203 beats at [1.32, 1.71, 2.08, 2.39, 2.74, 3.08] err [2.51, 3.86, 3.55, 3.99, 40.69, 2.79] false [] 7.8 nW
+t_ib 208 beats at [0.87, 1.33, 2.12, 2.65] err [2.89, 3.33, 2.87, 2.62] false [] 7.8 nW
+t_jump 100 beats at [0.95, 1.79, 2.57, 3.33, 4.13] err [2.76, nan, nan, 2.75, 2.7] false [1.61, 2.24] 8.0 nW
+t_jump 203 beats at [1.32, 1.71, 2.08, 2.39, 2.74, 3.08, 3.82, 4.23, 4.54] err [2.49, -26.04, -91.33, nan, nan, 3.4, 2.68, 6.13, -18.41] false [] 7.8 nW
+t_n11 100 beats at [0.95, 1.79, 2.57] err [2.89, 2.55, 2.75] false [] 7.8 nW
+t_n11 106 beats at [1.49, 2.56] err [2.37, 4.37] false [] 7.8 nW
+t_n11 109 beats at [1.15, 1.86, 2.59] err [1.75, 1.72, 2.95] false [] 7.8 nW
+t_n11 111 beats at [1.13, 2.01, 2.9] err [nan, 2.71, 3.3] false [] 7.8 nW
+t_n11 118 beats at [1.26, 2.06, 2.82] err [2.86, 2.84, 2.69] false [] 7.8 nW
+t_n11 203 beats at [1.32, 1.71, 2.08, 2.39, 2.74, 3.08] err [2.38, 4.13, 3.59, -14.81, 25.43, 3.28] false [] 7.8 nW
+t_n11 208 beats at [0.87, 1.33, 2.12, 2.65] err [2.46, 4.92, 3.18, 1.92] false [] 7.8 nW
+t_ref 100 beats at [1.79, 2.57, 3.33] err [2.67, 2.65, 2.63] false [] 8.7 nW
+t_ref 111 beats at [2.01, 2.9, 3.78] err [81.83, 2.38, 2.64] false [] 8.6 nW
+t_ss 106 beats at [1.49, 2.56, 3.58] err [132.13, 3.83, 3.55] false [] 5.7 nW
+t_vlo 106 beats at [1.49, 2.56, 3.58] err [82.92, 0.59, 2.8] false [] 6.1 nW
+== t_ff n 3 missed 0 lag 2.36 | within 1 ms 100% | within 1.5 ms 100%
+== t_ib n 24 missed 1 lag 2.85 | within 1 ms 79% | within 1.5 ms 92%
+== t_jump n 14 missed 4 lag 2.69 | within 1 ms 43% | within 1.5 ms 43%
+== t_n11 n 24 missed 1 lag 2.84 | within 1 ms 67% | within 1.5 ms 79%
+== t_ref n 6 missed 0 lag 2.64 | within 1 ms 83% | within 1.5 ms 83%
+== t_ss n 3 missed 0 lag 3.83 | within 1 ms 67% | within 1.5 ms 67%
+== t_vlo n 3 missed 0 lag 2.80 | within 1 ms 33% | within 1.5 ms 33%

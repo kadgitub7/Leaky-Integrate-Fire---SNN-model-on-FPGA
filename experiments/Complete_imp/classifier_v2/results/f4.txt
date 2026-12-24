@@ -1,0 +1,8 @@
+F4 = sample at R, now-previous (circuit today) DS2 94.29 +- 0.52 [N S V F] [97.1 51.1 87.7 36.1] | DS1 held-out 92.49 +- 0.43 [98.4  5.2 53.4  0. ]
+F4 = |sample at R, now-previous| DS2 95.30 +- 0.26 [N S V F] [97.7 60.3 87.9 55.1] | DS1 held-out 92.77 +- 0.51 [98.3  5.1 57.4  0.9]
+F4 = rectified peak, now-previous DS2 94.67 +- 0.32 [N S V F] [97.5 49.9 85.9 64.5] | DS1 held-out 92.91 +- 0.45 [98.4  5.2 58.1  0. ]
+F4 = |rectified peak, now-previous| DS2 94.82 +- 0.24 [N S V F] [97.1 54.5 87.9 79.9] | DS1 held-out 93.19 +- 0.42 [98.4  6.7 62.3  0.8]
+F4 = rectified peak, log ratio DS2 94.62 +- 0.16 [N S V F] [98.2 49.  82.9  0.9] | DS1 held-out 93.18 +- 0.44 [98.5  6.2 60.6  0. ]
+F4 = |rectified peak, relative| DS2 94.99 +- 0.19 [N S V F] [98.3 50.7 86.6  0.6] | DS1 held-out 93.83 +- 0.27 [98.6  7.5 68.6  0. ]
+F4 = positive peak, now-previous DS2 94.89 +- 0.21 [N S V F] [97.9 54.1 82.6 51.9] | DS1 held-out 92.55 +- 0.40 [98.3  5.3 54.5  0.1]
+F4 = rectified peak itself (no difference) DS2 94.50 +- 0.26 [N S V F] [97.7 60.1 81.7  1.2] | DS1 held-out 91.39 +- 1.56 [97.   3.8 55.4  0. ]

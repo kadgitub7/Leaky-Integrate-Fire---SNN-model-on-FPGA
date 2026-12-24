@@ -1,0 +1,10 @@
+d [-3.   -2.   -1.5  -1.   -0.7  -0.4  -0.2  -0.05  0.05  0.2   0.4   0.7
+  1.    1.5   2.    3.  ]
+tt 27C 1.8V mismatch None I 38 uA: 0.3 us after the step 0000000BB3333333 | 1.0 us 0000000BB3333333 | 1.25 us 0000000BB3333333
+tt 27C 1.8V mismatch 5 I 38 uA: 0.3 us after the step 3333333333333333 | 1.0 us 3333333333333333 | 1.25 us 3333333333333333
+tt 27C 1.8V mismatch 4 I 28 uA: 0.3 us after the step 0333333333333333 | 1.0 us 0333333333333333 | 1.25 us 0333333333333333
+ss 0C 1.62V mismatch None I 38 uA: 0.3 us after the step 0000000BB3333333 | 1.0 us 0000000BB3333333 | 1.25 us 0000000BB3333333
+ff 50C 1.98V mismatch None I 38 uA: 0.3 us after the step 0000000BB3333333 | 1.0 us 0000000BB3333333 | 1.25 us 0000000BB3333333
+tt 27C 1.8V mismatch 1 I 38 uA: 0.3 us after the step 00000B3333333333 | 1.0 us 00000B3333333333 | 1.25 us 00000B3333333333
+tt 27C 1.8V mismatch 2 I 38 uA: 0.3 us after the step 0333333333333333 | 1.0 us 0333333333333333 | 1.25 us 0333333333333333
+tt 27C 1.8V mismatch 3 I 38 uA: 0.3 us after the step 3333333333333333 | 1.0 us 3333333333333333 | 1.25 us 3333333333333333

@@ -1,0 +1,9 @@
+tt 27C 1.8V: out 979.3 mV (no load) 929.2 (50 nA) 909.0 (10 uA) | vref 182.4 fb 195.9 | own current 5.55 nA | start-up 16 ms | burst dip 25.2 overshoot -14.9 mV, ripple 9.34 mV
+tt 0C 1.8V: out 986.4 mV (no load) 936.8 (50 nA) 917.6 (10 uA) | vref 184.1 fb 197.3 | own current 4.90 nA | start-up 73 ms | burst dip 24.4 overshoot -13.7 mV, ripple 9.27 mV
+tt 50C 1.8V: out 968.2 mV (no load) 916.8 (50 nA) 896.3 (10 uA) | vref 179.8 fb 193.6 | own current 6.16 nA | start-up 8 ms | burst dip 25.1 overshoot -15.2 mV, ripple 9.56 mV
+ss 0C 1.62V: out 952.4 mV (no load) 928.9 (50 nA) 923.9 (10 uA) | vref 185.4 fb 190.5 | own current 5.02 nA | start-up 40 ms | burst dip 10.7 overshoot 1.1 mV, ripple 0.00 mV
+ff 50C 1.98V: out 943.9 mV (no load) 894.7 (50 nA) 889.3 (10 uA) | vref 178.4 fb 188.8 | own current 5.97 nA | start-up 386 ms | burst dip 9.2 overshoot 0.1 mV, ripple 0.02 mV
+sf 27C 1.62V: out 907.7 mV (no load) 900.0 (50 nA) 895.3 (10 uA) | vref 179.6 fb 181.5 | own current 4.89 nA | start-up 11 ms | burst dip 10.2 overshoot 1.5 mV, ripple 0.00 mV
+fs 27C 1.98V: out 986.3 mV (no load) 935.1 (50 nA) 929.5 (10 uA) | vref 186.5 fb 197.3 | own current 6.09 nA | start-up 527 ms | burst dip 9.3 overshoot 0.0 mV, ripple 0.01 mV
+ss 50C 1.8V: out 983.9 mV (no load) 934.2 (50 nA) 908.6 (10 uA) | vref 182.2 fb 196.8 | own current 6.42 nA | start-up 11 ms | burst dip 30.5 overshoot -20.3 mV, ripple 9.28 mV
+ff 0C 1.8V: out 976.1 mV (no load) 925.0 (50 nA) 908.0 (10 uA) | vref 182.2 fb 195.2 | own current 4.62 nA | start-up 41 ms | burst dip 22.2 overshoot -11.3 mV, ripple 9.53 mV

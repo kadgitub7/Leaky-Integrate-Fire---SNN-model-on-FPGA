@@ -1,0 +1,16 @@
+C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\rpeak_detector_v9\top9.py:81: RuntimeWarning: overflow encountered in exp
+  r,own,noise,tag,kw=a; kw=dict(kw); jump=kw.pop('jump',0); T=kw.pop('T',3.2); t,v,ref=ecgseg(r,300.,T); mv=v/P8['G']+jump/(1+np.exp(-(t-1.6)/.002))
+t_ib 100 [3.57, 3.49, 3.45] fires 4 P 6.8 nW vb 0.298 vref 0.426 wall 545
+t_ib 106 [3.54, 4.87] fires 4 P 6.9 nW vb 0.298 vref 0.426 wall 647
+t_ib 109 [3.69, 4.14, 5.06] fires 5 P 6.9 nW vb 0.298 vref 0.426 wall 1223
+t_ib 111 [nan, 3.64, 3.56] fires 5 P 6.8 nW vb 0.298 vref 0.426 wall 402
+t_ib 118 [3.34, 3.74, 3.7] fires 6 P 6.8 nW vb 0.298 vref 0.426 wall 430
+t_ib 203 [3.98, 2.96, nan, 4.7, 5.47, 70.01, 3.7] fires 8 P 6.8 nW vb 0.298 vref 0.426 wall 1475
+t_ib 208 [3.81, 4.49, 3.68, 3.22] fires 8 P 6.8 nW vb 0.298 vref 0.426 wall 1512
+t_ref 100 [37.94, 3.5, 3.34] fires 7 P 7.7 nW vb 0.300 vref 0.429 wall 2085
+t_ref 111  TIMEOUT t_ref_111
+t_n10 100 [3.71, 3.56, 3.62] fires 4 P 6.8 nW vb 0.298 vref 0.426 wall 1271
+t_n10 106 [3.61, 4.47] fires 4 P 6.9 nW vb 0.298 vref 0.426 wall 1216
+t_n10 109 [3.38, 2.79, 4.22] fires 5 P 6.9 nW vb 0.298 vref 0.426 wall 971
+t_n10 111 [nan, 55.62, 3.83] fires 4 P 6.8 nW vb 0.298 vref 0.426 wall 1761
+t_n10 118 [3.96, 3.85, 3.62] fires 10 P 6.8 nW vb 0.298 vref 0.426 wall 444

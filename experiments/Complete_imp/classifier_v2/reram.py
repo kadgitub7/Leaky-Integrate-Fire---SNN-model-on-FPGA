@@ -4,8 +4,8 @@ rram:     read model, filament fixed at Tf nm. Valid because reading does not mo
 import numpy as np
 K=dict(Ik1=6.14e-5,Tox=5.,Tref=4.7249,Vref=.43); DT=K['Tox']-K['Tref']
 RRAM=f'''.subckt rram te be Tf=3.3
-B1 te be I={K['Ik1']}*exp(-(5-Tf)/{DT:.4f})*sinh(v(te,be)/{K['Vref']})
-.ends rram'''
+B1 te be I={K['Ik1']}*exp(-(5-Tf)/{DT:.4f})*sinh(max(-8,min(8,v(te,be)/{K['Vref']})))
+.ends rram'''   # the +-3.4 V bound only stops solver trial steps from overflowing sinh
 RRAM_DYN=f'''.subckt rram_dyn te be x Tf0=3.3
 B1 te be I={K['Ik1']}*exp(-(5-v(x))/{DT:.4f})*sinh(v(te,be)/{K['Vref']})
 Bt t 0 V=300+min(abs(v(te,be)*i(B1))*{0.23e-9/3.1825e-16:.5g},2000)

@@ -1,0 +1,8 @@
+as designed: mean 94.69 worst 94.02
+0.1 % of cells stuck open (0.1 uS): mean 94.77 worst 94.37 | stuck on (60 uS): mean 94.74 worst 94.23
+0.5 % of cells stuck open (0.1 uS): mean 94.76 worst 94.32 | stuck on (60 uS): mean 94.35 worst 92.92
+1.0 % of cells stuck open (0.1 uS): mean 94.72 worst 94.30 | stuck on (60 uS): mean 93.73 worst 91.58
+2.5 % of cells stuck open (0.1 uS): mean 94.62 worst 94.22 | stuck on (60 uS): mean 87.45 worst 58.22
+all formed cells lose 10 %: mean 94.66 worst 93.98
+all formed cells lose 20 %: mean 94.64 worst 94.07
+all formed cells lose 30 %: mean 94.59 worst 94.10

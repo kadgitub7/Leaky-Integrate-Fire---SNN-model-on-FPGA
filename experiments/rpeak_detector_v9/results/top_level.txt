@@ -1,0 +1,28 @@
+t_ib 100 [2.76, 2.78, 2.73] fires 4 P 7.8 nW vb 0.298 vref 0.426 wall 348
+t_ib 106 [2.58, 3.03] fires 4 P 7.8 nW vb 0.298 vref 0.426 wall 408
+t_ref 100 [2.67, 2.65, 2.63] fires 6 P 8.7 nW vb 0.300 vref 0.429 wall 551
+t_ref 111 [81.83, 2.38, 2.64] fires 6 P 8.6 nW vb 0.300 vref 0.429 wall 404
+t_vlo 106 [82.92, 0.59, 2.8] fires 5 P 6.1 nW vb 0.294 vref 0.422 wall 328
+t_ss 106 [132.13, 3.83, 3.55] fires 4 P 5.7 nW vb 0.303 vref 0.438 wall 321
+t_ff 106 [2.36, 2.94, 1.93] fires 5 P 11.0 nW vb 0.291 vref 0.414 wall 857
+t_ib 109 [1.63, 2.9, 2.4] fires 5 P 7.8 nW vb 0.298 vref 0.426 wall 348
+t_ib 111 [nan, 3.18, 2.86] fires 3 P 7.8 nW vb 0.298 vref 0.426 wall 384
+t_ib 118 [2.75, 2.85, 2.81] fires 7 P 7.8 nW vb 0.298 vref 0.426 wall 360
+t_ib 203 [2.08, 2.51, 3.86, 3.55, 3.99, 40.69, 2.79] fires 8 P 7.8 nW vb 0.298 vref 0.426 wall 308
+t_ib 208 [2.89, 3.33, 2.87, 2.62] fires 7 P 7.8 nW vb 0.298 vref 0.426 wall 335
+t_jump 100 [2.76, nan, nan, 2.75, 2.7] fires 7 P 8.0 nW vb 0.298 vref 0.426 wall 529
+t_jump 203 [2.08, 2.49, -26.04, -91.33, nan, nan, 3.4, 2.68, 6.13, -18.41] fires 10 P 7.8 nW vb 0.298 vref 0.426 wall 473
+t_n11 100 [2.89, 2.55, 2.75] fires 4 P 7.8 nW vb 0.298 vref 0.426 wall 471
+t_n11 106 [2.37, 4.37] fires 4 P 7.8 nW vb 0.298 vref 0.426 wall 479
+t_n11 109 [1.75, 1.72, 2.95] fires 5 P 7.8 nW vb 0.298 vref 0.426 wall 464
+t_n11 111 [nan, 2.71, 3.3] fires 3 P 7.8 nW vb 0.298 vref 0.426 wall 354
+t_n11 118 [2.86, 2.84, 2.69] fires 7 P 7.8 nW vb 0.298 vref 0.426 wall 336
+t_n11 203 [1.44, 2.38, 4.13, 3.59, -14.81, 25.43, 3.28] fires 8 P 7.8 nW vb 0.298 vref 0.426 wall 264
+t_n11 208 [2.46, 4.92, 3.18, 1.92] fires 7 P 7.8 nW vb 0.298 vref 0.426 wall 326
+== t_ib beats 25 missed 1 lag 2.83 within 1 ms 80%
+== t_ref beats 6 missed 0 lag 2.64 within 1 ms 83%
+== t_vlo beats 3 missed 0 lag 2.80 within 1 ms 33%
+== t_ss beats 3 missed 0 lag 3.83 within 1 ms 67%
+== t_ff beats 3 missed 0 lag 2.36 within 1 ms 100%
+== t_jump beats 15 missed 4 lag 2.68 within 1 ms 47%
+== t_n11 beats 25 missed 1 lag 2.79 within 1 ms 64%

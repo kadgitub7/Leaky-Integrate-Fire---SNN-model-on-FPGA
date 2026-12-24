@@ -1,7 +1,7 @@
 """Generate spice/rpeak_detector_v9.spice (all-transistor) and a mixed-signal version from the v8 gate path + new v9 blocks."""
 from model9 import *; from spice_tools import *
 N='sky130_fd_pr__nfet_01v8'; C='sky130_fd_pr__cap_mim_m3_1'; PF='sky130_fd_pr__pfet_01v8'
-D9=dict(WCF=31.6,LR9=2,WR9=5.3,W10=3,W11=2,LW=22,WCW=31.6,LH=88)
+D9=dict(WCF=31.6,LR9=2,WR9=5.3,W10=3,W11=2,LW=22,LQ=80,WCW=31.6,LH=88)
 EXTRA=f'''* re-trigger comparator: inn device weaker (10 vs 16) = built-in margin n.Vt.ln(1.6) ~ 16 mV
 .subckt ota5m inp inn out tail vdd vss
 XM1 x inp tail vss {N} L=12 W=16 nf=1
@@ -42,16 +42,18 @@ XV4 v3 vref v4 vss {N} L=@LVR@ W=0.42 nf=1
 XV5 v4 vref vss vss {N} L=@LVR@ W=0.42 nf=1
 XC1 vref vss {C} W=31.6 L=31.6
 XC2 vg vss {C} W=31.6 L=31.6
+* 20 pF holds the shared bias line still: logic edges otherwise kick it 2-3 mV, which shows up as 5-10 mV steps on s and d
+XC3 vb vss {C} W=100 L=100
 .ends
 '''
 SLOPE=f'''* ---- 7. slope sensor: Cd into virtual ground d; feedback = one subthreshold NFET as resistor (no mirror pole, no offset) + Cf
 *         comparator auto-zeroes its offset on C11 while az is high (refractory, after the re-trigger window)
-XC6 ecg d {C} W=44.7 L=44.7
+XC6 d ecg {C} W=44.7 L=44.7
 XO10 vref d s t10 vdd vss otal
 XT13 t10 vb vss vss {N} L=2 W=@W10@ nf=1
 XMr s vg d vss {N} L=@LR9@ W=@WR9@ nf=1
 XMc1 s s d vss {N} L=1 W=10 nf=1
-XC9 s d {C} W=@WCF@ L=@WCF@
+XC9 d s {C} W=@WCF@ L=@WCF@
 XS2 s azdb sm vss {N} L=0.5 W=2 nf=1
 XS3 d azd sm vss {N} L=0.5 W=2 nf=1
 * T-switch: the middle node is parked at vref, so the hold cap sees no drain bias and does not droop between beats;
@@ -67,12 +69,16 @@ XI2s s0 sn vdd vss smt
 XI2i sn sp vdd vss inv
 '''
 AMP=f'''* ---- 10. re-trigger path: wide-band amplitude |w|, held at each FIRE; a larger peak inside the window re-arms the latch
-XC12 ecg w {C} W=70.7 L=70.7
+XC12 w ecg {C} W=70.7 L=70.7
 XO14 vref w w t14 vdd vss ota5h
 XT17 t14 vb t14b vss {N} L=@LH@ W=0.42 nf=1
 XT17b t14b vb t14c vss {N} L=@LH@ W=0.42 nf=1
 XT17c t14c vb t14d vss {N} L=@LH@ W=0.42 nf=1
 XT17d t14d vb vss vss {N} L=@LH@ W=0.42 nf=1
+* between beats (en low) an extra tail leg raises the high-pass from 0.35 to ~2 Hz, so wander and electrode jumps die out before the next beat
+XT23 t14 vb t14x vss {N} L=@LQ@ W=0.42 nf=1
+XS9 t14x enb vss vss {N} L=0.5 W=0.42 nf=1
+XI29 en enb vdd vss inv
 XO15 vref w wn t15 vdd vss ota5h
 XT18 t15 vb vss vss {N} L=20 W=0.42 nf=1
 XO16 vref wn wn t16 vdd vss ota5h
@@ -158,7 +164,11 @@ def netlist9(cosim=True,**ov):
     logic=logic.replace('XI3 gate gateb vdd vss inv\n','').replace(a,'XN1 gate refrb sa vdd vss nand2\nXN6 rw win sb vdd vss nand2\nXN7 sa sb set vdd vss nand2\n')
     if cosim:
         c=COSIM.replace('[gate sp refr rst to] [dg dsp drf drs dto]','[gate sp refr rst to rw win] [dg dsp drf drs dto drw dwin]').replace('Ag4 [dg drfb drsb] dset ga','Ag4 [dg drfb drsb] dsa ga\nAg9 [drw dwin drsb] dsb ga\nAg10 [dsa dsb] dset go'); assert 'Ag9' in c and 'drw' in c; logic=c
-    body=enlarge(body); out=head+EXTRA+AREA+'\n.subckt rpeak_detector_v9 ecg fire refr win vref vg vb vdd vss h p n e e0 ph vth s gate sp arm w ew q rw cz d az\n'+body+SLOPE+logic+TIM+AMP+'.ends\n'
+    for k,v in s.items(): body=body.replace('@%s@'%k,str(v))   # sizes first: enlarge() must see numbers, not @WF@
+    assert body.count('XC1 ecg h ')==1; body=body.replace('XC1 ecg h ','XC1 h ecg ')   # top plate on the high-impedance node (see top9.py)
+    body=enlarge(body); W=lambda n:float(re.search(r'^%s .*?W=([\d.]+)'%n,body,re.M)[1])
+    assert W('XM5a')==W('XM5b')==W('XM6a')==W('XM6b') and 1.5<W('XM7a')/(2*W('XM6a'))<1.7,'threshold floor ratio broken'
+    out=head+EXTRA+AREA+'\n.subckt rpeak_detector_v9 ecg fire refr win vref vg vb vdd vss h p n e e0 ph vth s gate sp arm w ew q rw cz d az\n'+body+SLOPE+logic+TIM+AMP+'.ends\n'
     for k,v in s.items(): out=out.replace('@%s@'%k,str(v))
     assert '@' not in out.replace('@LO','').replace('@HI',''),re.findall(r'@\w+@',out); return out
 SAVE='fire refr win vref vg h e e0 ph vth s gate sp arm w ew q rw cz d az vb'.split()
@@ -166,7 +176,7 @@ def bench9(name,t,vmv,cosim=True,corner='tt',temp=37,vdd=.9,step='0.5m',tmo=900,
     os.makedirs(RUN,exist_ok=True); tol=tol or ('reltol=0.01 abstol=1e-13 vntol=1e-4 trtol=20' if cosim else 'reltol=1e-3 abstol=1e-14 vntol=1e-5 trtol=1')
     pts=np.c_[t,vmv*1e-3+(.45 if front is None else 0)]; pw='\n'.join('+ '+' '.join('%.7g %.6g'%tuple(z) for z in pts[i:i+8]) for i in range(0,len(pts),8)); f=os.path.join(RUN,name)
     nt=(net or netlist9(cosim,**ov)).replace('out_high=0.9','out_high=%g'%vdd).replace('in_low=@LO in_high=@HI','in_low=%g in_high=%g'%(vdd/2-5e-5,vdd/2+5e-5))
-    ic=dict(h=.42,w=.42,p=.42,n=.42,s=.42,d=.42,cz=.42,ph=.33,vth=.30,refr=0,win=0,vref=.42,vg=.66,vb=.31,q=.25,**({} if cosim else dict(arm=0,fire=0)))
+    ic=dict(h=.42,w=.42,p=.42,n=.42,s=.42,d=.42,cz=.42,ph=.355,vth=.335,refr=0,win=0,vref=.42,vg=.66,vb=.31,q=.25,**({} if cosim else dict(arm=0,fire=0)))
     open(f+'.spice','w').write(f"""* {name}
 .lib {LIB} {corner}
 .option scale=1.0u method=gear {tol} gmin=1e-15 itl4=100 cshunt=1e-15 temp={temp}
@@ -182,6 +192,7 @@ Xdet ecg fire refr win vref vg vb vdd 0 h p n e e0 ph vth s gate sp arm w ew q r
 {extra}
 .tran {step} {t[-1]:.6g} 0 {step} uic
 .control
+set num_threads=1
 set wr_singlescale
 set wr_vecnames
 run
@@ -195,7 +206,9 @@ quit
     try: r=subprocess.run([NG,'-b',name+'.spice'],capture_output=True,text=True,cwd=RUN,timeout=tmo); log=r.stdout+r.stderr
     except subprocess.TimeoutExpired: raise RuntimeError('TIMEOUT '+name)
     if not os.path.exists(f+'.txt'): raise RuntimeError(log[-1200:])
-    a=np.loadtxt(f+'.txt',skiprows=1); o={'t':a[:,0]}; o.update({k:a[:,i+1] for i,k in enumerate(SAVE+['idd'])}); o['wall']=time.time()-t0
+    a=np.loadtxt(f+'.txt',skiprows=1)
+    if a[-1,0]<t[-1]-.01: raise RuntimeError('STOPPED EARLY at %.3f s: '%a[-1,0]+log[-300:])   # a solver abort still writes a partial file
+    o={'t':a[:,0]}; o.update({k:a[:,i+1] for i,k in enumerate(SAVE+['idd'])}); o['wall']=time.time()-t0
     x=o['fire']/vdd; i=np.where((x[:-1]<.5)&(x[1:]>=.5))[0]; o['fires']=o['t'][i+1]; x=o['refr']/vdd; i=np.where((x[:-1]<.5)&(x[1:]>=.5))[0]; o['first']=o['t'][i+1]
     q=o['t']>.6; o['pW']=-np.trapezoid(o['idd'][q],o['t'][q])/(o['t'][-1]-.6)*vdd*1e12; return o
 def ecgseg(rec,t0,T,up=4):

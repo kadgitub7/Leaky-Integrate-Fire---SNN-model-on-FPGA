@@ -1,5 +1,5 @@
 from model9 import *
-F9={**P9,'I0':40.,'Cf':1.95,'mg':16.}
+F9={**P9,'fq':2.,'I0':40.,'Cf':1.95,'mg':16.}
 if __name__=='__main__':
     UP=4; D=load_all(UP)
     for nm,p in (('v9',F9),):

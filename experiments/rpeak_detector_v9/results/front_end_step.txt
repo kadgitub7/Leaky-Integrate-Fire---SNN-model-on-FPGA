@@ -1,0 +1,6 @@
+p2: beat height before 85.9 mV, after step [75, 95, 96] % | resets (time s, length ms) [(1.394, 116.0)] | supply 5292 pA
+m2: beat height before 85.9 mV, after step [69, 98, 107] % | resets (time s, length ms) [(1.861, 73.9)] | supply 5292 pA
+p10: beat height before 85.9 mV, after step [-77, 95, 95] % | resets (time s, length ms) [(1.358, 125.2)] | supply 5292 pA
+m10 FAILED TimeoutExpired
+big: beat height before 254.1 mV, after step [1, 103, 103] % | resets (time s, length ms) [(1.376, 123.3)] | supply 5292 pA
+zero: beat height before 85.9 mV, after step [102, 95, 97] % | resets (time s, length ms) [] | supply 5292 pA

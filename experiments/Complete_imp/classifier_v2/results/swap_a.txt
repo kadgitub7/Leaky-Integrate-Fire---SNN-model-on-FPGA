@@ -1,0 +1,6 @@
+record 123 not in the old cache
+circuit features           DS2 94.21 +- 0.55 [N S V F] [97.1 51.1 87.7 36.1] | DS1 held-out 92.49 +- 0.43 [98.4  5.2 53.4  0. ]
+circuit, software F1 rr    DS2 93.93 +- 0.38 [N S V F] [97.6 31.5 88.1 37.1] | DS1 held-out 92.73 +- 0.20 [98.4  3.3 56.7  0. ]
+circuit, software F2 asym  DS2 94.09 +- 0.25 [N S V F] [96.7 57.7 87.9 30.8] | DS1 held-out 92.76 +- 0.36 [98.3  7.3 57.4  0. ]
+circuit, software F6 width DS2 93.92 +- 0.43 [N S V F] [96.8 43.1 90.1 54.8] | DS1 held-out 92.92 +- 0.16 [98.6  5.8 56.9  0. ]
+circuit, software F7 slope DS2 94.33 +- 0.33 [N S V F] [97.3 56.4 86.9 11. ] | DS1 held-out 92.60 +- 0.30 [98.6  1.5 53.   0. ]

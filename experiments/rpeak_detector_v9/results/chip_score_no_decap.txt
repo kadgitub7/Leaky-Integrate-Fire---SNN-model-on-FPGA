@@ -1,0 +1,16 @@
+t_ib 100 beats at [0.95, 1.79, 2.57] err [2.86, 2.96, 2.68] false [] 7.8 nW
+t_ib 106 beats at [1.49, 2.56] err [2.79, 3.04] false [] 7.9 nW
+t_ib 111 beats at [1.13, 2.01, 2.9] err [nan, 3.39, 1.66] false [] 7.8 nW
+t_ib 118 beats at [1.26, 2.06, 2.82] err [2.94, 2.92, 2.84] false [] 7.8 nW
+t_ib 203 beats at [1.32, 1.71, 2.08, 2.39, 2.74, 3.08] err [2.18, 2.96, 3.8, 4.28, 40.9, 2.76] false [] 7.8 nW
+t_ib 208 beats at [0.87, 1.33, 2.12, 2.65] err [0.71, 2.34, 2.78, 1.97] false [] 7.8 nW
+t_jump 203 beats at [1.32, 1.71, 2.08, 2.39, 2.74, 3.08, 3.82, 4.23, 4.54] err [2.25, -50.93, -57.08, nan, nan, 2.05, 2.64, 5.61, -18.93] false [] 7.8 nW
+t_n11 100 beats at [0.95, 1.79, 2.57] err [2.84, 2.89, 2.64] false [] 7.8 nW
+t_n11 106 beats at [1.49, 2.56] err [1.97, 0.47] false [] 7.8 nW
+t_n11 111 beats at [1.13, 2.01, 2.9] err [nan, 55.0, 3.53] false [] 7.8 nW
+t_n11 118 beats at [1.26, 2.06, 2.82] err [3.15, 2.84, 2.82] false [] 7.8 nW
+t_ss 106 beats at [1.49, 2.56, 3.58] err [137.25, 4.13, 3.89] false [] 5.8 nW
+== t_ib n 21 missed 1 lag 2.85 | within 1 ms 76% | within 1.5 ms 86%
+== t_jump n 9 missed 2 lag 2.05 | within 1 ms 33% | within 1.5 ms 33%
+== t_n11 n 11 missed 1 lag 2.84 | within 1 ms 73% | within 1.5 ms 73%
+== t_ss n 3 missed 0 lag 4.13 | within 1 ms 67% | within 1.5 ms 67%
