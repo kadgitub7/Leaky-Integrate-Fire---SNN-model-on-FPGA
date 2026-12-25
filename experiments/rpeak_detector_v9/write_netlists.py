@@ -10,7 +10,7 @@ XMbb vb vb vss vss {N} L=20 W=0.42 nf=1
 XMbc vb vb vss vss {N} L=20 W=0.42 nf=1
 Xfe inp inn ecg por rs vb vdd vss fe9
 Xbias vb vref vg vdd vss bias9
-Xdet ecg fire refr win vref vg vb vdd vss h p n e e0 ph vth s gate sp arm w ew q rw cz d az rpeak_detector_v9
+Xdet ecg fire refr win vref vg vb vdd vss h p n e e0 ph vth s gate sp arm w ew q rw cz d az rs rpeak_detector_v9
 .ends
 '''
     open(os.path.join(HERE9,'spice','rpeak_chip_v9.spice'),'w').write(chip)

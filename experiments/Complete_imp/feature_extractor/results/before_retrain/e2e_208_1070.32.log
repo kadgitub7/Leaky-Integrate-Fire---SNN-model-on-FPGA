@@ -1,0 +1,3 @@
+e2e_208_1070_tt 2296 s wall, simulated 0.97 s, triggers 2, go pulses 2, delay go-R [82.3 82.3] ms | power nW lead-1 amp 5.23, lead-2 amp 2.61, feature extractor 1.33
+e2e_208_1070_tt beat 0: true V | chip V | twin from the same voltages V | currents uA [27.  23.2 37.8 16.3 13. ] margin 10.8 | wake-up shift mV [-3.9 -3.6 -3.  -1.9 -4.1  0.2 -8.4  2.7] | 7.18 nJ, answer after 2.56 us
+e2e_208_1070_tt beat 1: true V | chip N | twin from the same voltages N | currents uA [37.7 23.  34.3 14.7 14.7] margin 3.4 | wake-up shift mV [-3.1 -0.  -0.4 -1.4 -4.8  1.6 -9.5  2.8] | 7.15 nJ, answer after 2.56 us

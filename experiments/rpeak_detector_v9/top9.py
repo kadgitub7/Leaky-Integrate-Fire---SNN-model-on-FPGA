@@ -1,6 +1,6 @@
 """Chip level: electrodes (mV) -> front-end amplifier -> detector, biased from the on-chip reference. All SKY130."""
 import pickle; from build9 import *; import ref9
-FE=f'''* ---- front end: AC-coupled OTA amplifier (gain ~ 80) + follower; an on-chip timer resets the bias nodes at power-up
+FE=f'''* ---- front end: AC-coupled OTA amplifier (gain ~ 114) + follower; an on-chip timer resets the bias nodes at power-up
 * rs high = amplifier in reset (power-up or electrode jump): beats seen then are not valid
 .subckt fe9 inp inn ecg por rs vb vdd vss
 XP1 pb vb vss vss {N} L=20 W=0.42 nf=1
@@ -12,10 +12,10 @@ XVs vm vr vss vss {N} L=99 W=0.42 nf=1
 XCr vr vss {C} W=50 L=50
 * capacitors: c0 (top plate) on the high-impedance node, c1 (bottom plate, substrate parasitic) on the driven one. The PDK model has ~0.1 mohm in
 * series with c1; on a Tohm node its round-off acts like a 0.4 pA current and ramps the node 12 mV/s
-XCp ip inp {C} W=120 L=120
-XCn im inn {C} W=120 L=120
-XCf im out {C} W=8 L=8
-XCg ip vr {C} W=8 L=8
+XCp ip inp {C} W=130 L=130
+XCn im inn {C} W=130 L=130
+XCf im out {C} W=6 L=6
+XCg ip vr {C} W=6 L=6
 XRpa mp mp ip ip {PF} L=10 W=0.42 nf=1
 XRpb mp mp vr vr {PF} L=10 W=0.42 nf=1
 XRna mn mn im im {PF} L=10 W=0.42 nf=1
@@ -70,7 +70,7 @@ XMG vdd out ecg ecg {N} L=0.5 W=100 nf=1
 XMFt ecg vb vss vss {N} L=4 W=6.72 nf=1
 .ends
 '''
-FORCE="""* simulation only: jump over the ~1 s power-on phase by presetting the slow nodes for 20 ms
+FORCE="""* simulation only: jump over the ~1 s power-on phase by presetting the slow nodes for 20 ms and holding reset for 0.25 s (0.9 s on the chip)
 .model swf sw vt=.5 vh=.1 ron=1e4 roff=1e17
 Vf1 f1 0 pulse(1 0 20m .1m .1m 100 200)
 Vf2 f2 0 {vr}
@@ -80,7 +80,7 @@ S3 xfe.im f2 f1 0 swf
 S4 xfe.out f2 f1 0 swf
 S5 xfe.por vdd f3 0 swf
 S6 xfe.lp f2 f1 0 swf
-Vf3 f3 0 pulse(0 1 25m .1m .1m 100 200)
+Vf3 f3 0 pulse(0 1 .25 .1m .1m 100 200)
 """
 def front(own=False,force=True,vr=.391): return FE+f"""Ep ep 0 vol='0.5*v(src)+0.3'
 En en 0 vol='-0.5*v(src)+0.3'
@@ -107,8 +107,7 @@ def batch(J,wk=7):
         e=np.concatenate(L); m=np.nanmedian(e) if len(e) else np.nan; print('==',k,'beats %d missed %d lag %.2f within 1 ms %.0f%%'%(len(e),np.isnan(e).sum(),m,(abs(e-m)<=1).mean()*100))
 if __name__=='__main__':
     R=(100,106,109,111,118,203,208)
-    J=[(100,False,0,'t_ib',{}),(106,False,0,'t_ib',{})]+[(r,True,0,'t_ref',dict(T=4.2)) for r in (100,111)]   # quick look at the bias line first
-    J+=[(106,True,0,'t_'+n,dict(T=4.2,**k)) for n,k in (('vlo',dict(vdd=.81)),('ss',dict(corner='ss')),('ff',dict(corner='ff')))]
-    J+=[(r,False,0,'t_ib',{}) for r in R if r not in(100,106)]+[(r,False,0,'t_jump',dict(jump=j,T=5.)) for r,j in ((100,10.),(203,-10.))]+[(r,False,11,'t_n11',{}) for r in R]
+    J=[(r,True,0,'t_'+n,{'T':4.2,**k}) for n,k in (('ref',{}),('vlo',dict(vdd=.81)),('ss',dict(corner='ss')),('ff',dict(corner='ff')),('ssvlo',dict(corner='ss',vdd=.81,T=6.5))) for r in (100,106,208)]
+    J+=[(r,False,0,'t_jump',dict(jump=10.,T=5.)) for r in (100,208)]+[(r,False,0,'t_jumpn',dict(jump=-10.,T=5.)) for r in (100,203)]
     assert 'XC3 vb vss' in netlist9() and FE.count('.ends')==1
     batch(J,wk=6)

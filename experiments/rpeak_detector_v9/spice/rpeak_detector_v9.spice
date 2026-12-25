@@ -101,8 +101,8 @@ XC3 vb vss sky130_fd_pr__cap_mim_m3_1 W=100 L=100
 .ends
 * enlarged matched OTAs (offset, not speed, limits yield): x2 gate comparator, x4 averager, x4 h/p/n followers
 .subckt ota5c inp inn out tail vdd vss
-XM1 x inp tail vss sky130_fd_pr__nfet_01v8 L=17 W=17 nf=1
-XM2 out inn tail vss sky130_fd_pr__nfet_01v8 L=17 W=17 nf=1
+XM1 x inp tail vss sky130_fd_pr__nfet_01v8 L=8.5 W=34 nf=1
+XM2 out inn tail vss sky130_fd_pr__nfet_01v8 L=8.5 W=34 nf=1
 XM3 x x vdd vdd sky130_fd_pr__pfet_01v8 L=8.5 W=34 nf=1
 XM4 out x vdd vdd sky130_fd_pr__pfet_01v8 L=8.5 W=34 nf=1
 .ends
@@ -119,7 +119,7 @@ XM3 x x vdd vdd sky130_fd_pr__pfet_01v8 L=8 W=40 nf=1
 XM4 out x vdd vdd sky130_fd_pr__pfet_01v8 L=8 W=40 nf=1
 .ends
 
-.subckt rpeak_detector_v9 ecg fire refr win vref vg vb vdd vss h p n e e0 ph vth s gate sp arm w ew q rw cz d az
+.subckt rpeak_detector_v9 ecg fire refr win vref vg vb vdd vss h p n e e0 ph vth s gate sp arm w ew q rw cz d az clr
 * ---- 1. high-pass: C1 into a unity OTA at vref
 XC1 h ecg sky130_fd_pr__cap_mim_m3_1 W=70.7 L=70.7
 XO1 vref h h t1 vdd vss ota5g
@@ -127,22 +127,22 @@ XT1 t1 vb vss vss sky130_fd_pr__nfet_01v8 L=25.5 W=0.42 nf=1
 * ---- 2. +h and -h, each with a smoothing pole
 XO2 h p p t2 vdd vss ota5g
 XT2 t2 vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
-XC2 p vss sky130_fd_pr__cap_mim_m3_1 W=27.7 L=27.7
+XC2 p vss sky130_fd_pr__cap_mim_m3_1 W=22 L=22
 XO3 vref h n t3 vdd vss ota5g
 XT3 t3 vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
 XO4 vref n n t4 vdd vss ota5g
 XT4 t4 vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
-XC3 n vss sky130_fd_pr__cap_mim_m3_1 W=27.7 L=27.7
+XC3 n vss sky130_fd_pr__cap_mim_m3_1 W=22 L=22
 * ---- 3. full-wave rectifier (max follower), zero-signal replica e0, and leak target ef = e0 + n.Vt.ln(m)
 *         followers sit in isolated p-wells (deep n-well), body = source: without this, body effect cuts follower gain to ~0.75
 XM5a vdd p e e sky130_fd_pr__nfet_01v8 L=12 W=24 nf=1
 XM5b vdd n e e sky130_fd_pr__nfet_01v8 L=12 W=24 nf=1
-XT5 e vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
+XT5 e vb vss vss sky130_fd_pr__nfet_01v8 L=5 W=0.42 nf=1
 XM6a vdd vref e0 e0 sky130_fd_pr__nfet_01v8 L=12 W=24 nf=1
 XM6b vdd vref e0 e0 sky130_fd_pr__nfet_01v8 L=12 W=24 nf=1
-XT6 e0 vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
+XT6 e0 vb vss vss sky130_fd_pr__nfet_01v8 L=5 W=0.42 nf=1
 XM7a vdd vref ef ef sky130_fd_pr__nfet_01v8 L=12 W=76.2 nf=1
-XT7 ef vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
+XT7 ef vb vss vss sky130_fd_pr__nfet_01v8 L=5 W=0.42 nf=1
 * ---- 4. peak hold: OTA charges ph through a diode-connected FET (slew limited), slow OTA leaks it to ef
 XO5 e ph a5 t5 vdd vss ota5
 XT8 t5 vb vss vss sky130_fd_pr__nfet_01v8 L=10 W=4.0 nf=1
@@ -152,6 +152,7 @@ XT9 t6 vb t6b vss sky130_fd_pr__nfet_01v8 L=55.7 W=0.42 nf=1
 XT9b t6b vb t6c vss sky130_fd_pr__nfet_01v8 L=55.7 W=0.42 nf=1
 XT9c t6c vb vss vss sky130_fd_pr__nfet_01v8 L=55.7 W=0.42 nf=1
 XC4 ph vss sky130_fd_pr__cap_mim_m3_1 W=122.5 L=122.5
+XSc ph clr ef vss sky130_fd_pr__nfet_01v8 L=0.5 W=0.42 nf=1
 * ---- 5. threshold = midpoint of ph and e0; e0 leg gated off while refr is high
 XO7 ph vth vth t7 vdd vss ota5v
 XT10 t7 vb vss vss sky130_fd_pr__nfet_01v8 L=60.1 W=0.42 nf=1
@@ -161,7 +162,7 @@ XS1 t8b refrb vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=1 nf=1
 XC5 vth vss sky130_fd_pr__cap_mim_m3_1 W=100.0 L=100.0
 * ---- 6. gate comparator
 XO9 vth e c1 t9 vdd vss ota5c
-XT12 t9 vb vss vss sky130_fd_pr__nfet_01v8 L=4 W=1 nf=1
+XT12 t9 vb vss vss sky130_fd_pr__nfet_01v8 L=2 W=2.5 nf=1
 XI1 c1 g0 vb vdd vss sinv
 XI1s g0 gn vdd vss smt
 XI1i gn gate vdd vss inv
@@ -245,12 +246,12 @@ XT23 t14 vb t14x vss sky130_fd_pr__nfet_01v8 L=80 W=0.42 nf=1
 XS9 t14x enb vss vss sky130_fd_pr__nfet_01v8 L=0.5 W=0.42 nf=1
 XI29 en enb vdd vss inv
 XO15 vref w wn t15 vdd vss ota5h
-XT18 t15 vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
+XT18 t15 vb vss vss sky130_fd_pr__nfet_01v8 L=10 W=0.42 nf=1
 XO16 vref wn wn t16 vdd vss ota5h
-XT19 t16 vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
+XT19 t16 vb vss vss sky130_fd_pr__nfet_01v8 L=10 W=0.42 nf=1
 XM8a vdd w ew ew sky130_fd_pr__nfet_01v8 L=12 W=12 nf=1
 XM8b vdd wn ew ew sky130_fd_pr__nfet_01v8 L=12 W=12 nf=1
-XT20 ew vb vss vss sky130_fd_pr__nfet_01v8 L=20 W=0.42 nf=1
+XT20 ew vb vss vss sky130_fd_pr__nfet_01v8 L=5 W=0.42 nf=1
 XS5 ew smp q vss sky130_fd_pr__nfet_01v8 L=0.5 W=3 nf=1
 XC13 q vss sky130_fd_pr__cap_mim_m3_1 W=22.4 L=22.4
 XO13 q ew c3 t13 vdd vss ota5m

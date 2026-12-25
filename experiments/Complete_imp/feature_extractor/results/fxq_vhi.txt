@@ -1,0 +1,12 @@
+fx_208_tt_vdd0.99 stopped at 0.00189889586 with step 1m
+fx_208_tt_vdd0.99 stopped at 0.00189374517 with step .7m
+fx_208_tt_vdd0.99 stopped at 0.00189865883 with step .9m
+fx_208_tt_vdd0.99 stopped at 0.00189567304 with step .4m
+fx_208_tt_vdd0.99 stopped at 0.00189789307 with step 1.3m
+Traceback (most recent call last):
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\t_fx.py", line 56, in <module>
+    t=time.time(); nmx=f'fx_{k}_{co}'+(f'_mc{int(mc)}' if mc is not None else '')+''.join(f'_{a}{b:g}' for a,b in env.items())+os.environ.get('TAG',''); d=runt(nmx,n,T,timeout=5400); np.savez(f'{RUN}/{nmx}.npz',d=d,r=r)
+                                                                                                                                                           ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\fx.py", line 23, in runt
+    raise RuntimeError(name+' never finished')
+RuntimeError: fx_208_tt_vdd0.99 never finished

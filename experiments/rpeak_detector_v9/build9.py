@@ -1,7 +1,7 @@
 """Generate spice/rpeak_detector_v9.spice (all-transistor) and a mixed-signal version from the v8 gate path + new v9 blocks."""
 from model9 import *; from spice_tools import *
 N='sky130_fd_pr__nfet_01v8'; C='sky130_fd_pr__cap_mim_m3_1'; PF='sky130_fd_pr__pfet_01v8'
-D9=dict(WCF=31.6,LR9=2,WR9=5.3,W10=3,W11=2,LW=22,LQ=80,WCW=31.6,LH=88)
+D9=dict(WCF=31.6,LR9=2,WR9=5.3,W10=3,W11=2,LW=22,LQ=80,WCW=31.6,LH=88,WC2=22)   # WC2: +h/-h smoothing caps
 EXTRA=f'''* re-trigger comparator: inn device weaker (10 vs 16) = built-in margin n.Vt.ln(1.6) ~ 16 mV
 .subckt ota5m inp inn out tail vdd vss
 XM1 x inp tail vss {N} L=12 W=16 nf=1
@@ -80,12 +80,12 @@ XT23 t14 vb t14x vss {N} L=@LQ@ W=0.42 nf=1
 XS9 t14x enb vss vss {N} L=0.5 W=0.42 nf=1
 XI29 en enb vdd vss inv
 XO15 vref w wn t15 vdd vss ota5h
-XT18 t15 vb vss vss {N} L=20 W=0.42 nf=1
+XT18 t15 vb vss vss {N} L=10 W=0.42 nf=1
 XO16 vref wn wn t16 vdd vss ota5h
-XT19 t16 vb vss vss {N} L=20 W=0.42 nf=1
+XT19 t16 vb vss vss {N} L=10 W=0.42 nf=1
 XM8a vdd w ew ew {N} L=12 W=12 nf=1
 XM8b vdd wn ew ew {N} L=12 W=12 nf=1
-XT20 ew vb vss vss {N} L=20 W=0.42 nf=1
+XT20 ew vb vss vss {N} L=5 W=0.42 nf=1
 XS5 ew smp q vss {N} L=0.5 W=3 nf=1
 XC13 q vss {C} W=22.4 L=22.4
 XO13 q ew c3 t13 vdd vss ota5m
@@ -127,8 +127,8 @@ XN9 win fireb smp vdd vss nand2
 '''
 AREA=f'''* enlarged matched OTAs (offset, not speed, limits yield): x2 gate comparator, x4 averager, x4 h/p/n followers
 .subckt ota5c inp inn out tail vdd vss
-XM1 x inp tail vss {N} L=17 W=17 nf=1
-XM2 out inn tail vss {N} L=17 W=17 nf=1
+XM1 x inp tail vss {N} L=8.5 W=34 nf=1
+XM2 out inn tail vss {N} L=8.5 W=34 nf=1
 XM3 x x vdd vdd {PF} L=8.5 W=34 nf=1
 XM4 out x vdd vdd {PF} L=8.5 W=34 nf=1
 .ends
@@ -167,16 +167,22 @@ def netlist9(cosim=True,**ov):
     for k,v in s.items(): body=body.replace('@%s@'%k,str(v))   # sizes first: enlarge() must see numbers, not @WF@
     assert body.count('XC1 ecg h ')==1; body=body.replace('XC1 ecg h ','XC1 h ecg ')   # top plate on the high-impedance node (see top9.py)
     body=enlarge(body); W=lambda n:float(re.search(r'^%s .*?W=([\d.]+)'%n,body,re.M)[1])
+    # rectifier legs 4x, gate comparator ~3.5x (its pair is short and wide: the rectifier level is now ~0.27 V): at 30 pA the wide matched followers left a 4.4 ms pole on e (+1.9 ms in the comparator), so the gate
+    # opened after the peak of small, narrow beats and FIRE slipped to the next turning point
+    for a,b in (('XT5 e vb vss vss %s L=20 '%N,'L=5 '),('XT6 e0 vb vss vss %s L=20 '%N,'L=5 '),('XT7 ef vb vss vss %s L=20 '%N,'L=5 '),('XT12 t9 vb vss vss %s L=4 W=1 '%N,'L=2 W=2.5 ')):
+        assert body.count(a)==1,a; body=body.replace(a,re.sub(r'L=\d+ (W=1 )?$',b,a))
+    # clr (amplifier in reset, at power-up or after an electrode jump) returns the held peak to its floor, so the first real beat is not hidden by the jolt
+    body=body.replace('* ---- 5.','XSc ph clr ef vss %s L=0.5 W=0.42 nf=1\n* ---- 5.'%N,1); assert 'XSc' in body
     assert W('XM5a')==W('XM5b')==W('XM6a')==W('XM6b') and 1.5<W('XM7a')/(2*W('XM6a'))<1.7,'threshold floor ratio broken'
-    out=head+EXTRA+AREA+'\n.subckt rpeak_detector_v9 ecg fire refr win vref vg vb vdd vss h p n e e0 ph vth s gate sp arm w ew q rw cz d az\n'+body+SLOPE+logic+TIM+AMP+'.ends\n'
+    out=head+EXTRA+AREA+'\n.subckt rpeak_detector_v9 ecg fire refr win vref vg vb vdd vss h p n e e0 ph vth s gate sp arm w ew q rw cz d az clr\n'+body+SLOPE+logic+TIM+AMP+'.ends\n'
     for k,v in s.items(): out=out.replace('@%s@'%k,str(v))
     assert '@' not in out.replace('@LO','').replace('@HI',''),re.findall(r'@\w+@',out); return out
-SAVE='fire refr win vref vg h e e0 ph vth s gate sp arm w ew q rw cz d az vb'.split()
+SAVE='fire refr win vref vg h e e0 ph vth s gate sp arm w ew q rw cz d az vb ecg'.split()
 def bench9(name,t,vmv,cosim=True,corner='tt',temp=37,vdd=.9,step='0.5m',tmo=900,tol=None,iref=IU,net=None,front=None,top='',extra='',**ov):
     os.makedirs(RUN,exist_ok=True); tol=tol or ('reltol=0.01 abstol=1e-13 vntol=1e-4 trtol=20' if cosim else 'reltol=1e-3 abstol=1e-14 vntol=1e-5 trtol=1')
     pts=np.c_[t,vmv*1e-3+(.45 if front is None else 0)]; pw='\n'.join('+ '+' '.join('%.7g %.6g'%tuple(z) for z in pts[i:i+8]) for i in range(0,len(pts),8)); f=os.path.join(RUN,name)
     nt=(net or netlist9(cosim,**ov)).replace('out_high=0.9','out_high=%g'%vdd).replace('in_low=@LO in_high=@HI','in_low=%g in_high=%g'%(vdd/2-5e-5,vdd/2+5e-5))
-    ic=dict(h=.42,w=.42,p=.42,n=.42,s=.42,d=.42,cz=.42,ph=.355,vth=.335,refr=0,win=0,vref=.42,vg=.66,vb=.31,q=.25,**({} if cosim else dict(arm=0,fire=0)))
+    ic=dict(h=.42,w=.42,p=.42,n=.42,s=.42,d=.42,cz=.42,ph=.29,vth=.28,refr=0,win=0,vref=.42,vg=.66,vb=.31,q=.25,**({} if cosim else dict(arm=0,fire=0)))
     open(f+'.spice','w').write(f"""* {name}
 .lib {LIB} {corner}
 .option scale=1.0u method=gear {tol} gmin=1e-15 itl4=100 cshunt=1e-15 temp={temp}
@@ -187,7 +193,7 @@ Vecg {'ecg' if front is None else 'src'} 0 pwl(
 {front or ''}
 {nt}
 Xbias vb vref vg vdd 0 bias9
-Xdet ecg fire refr win vref vg vb vdd 0 h p n e e0 ph vth s gate sp arm w ew q rw cz d az rpeak_detector_v9
+Xdet ecg fire refr win vref vg vb vdd 0 h p n e e0 ph vth s gate sp arm w ew q rw cz d az {'rs' if front else '0'} rpeak_detector_v9
 .ic {' '.join('v(%s)=%s'%z for z in ic.items())}
 {extra}
 .tran {step} {t[-1]:.6g} 0 {step} uic

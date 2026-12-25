@@ -1,6 +1,6 @@
-tt             gain  87.8 band 0.563-189 Hz | delay ms at 5/10/20/40 Hz 1.72 1.36 1.28 1.28 | input noise 0.5-150 Hz 9.7 uV | vr 0.391 ecg 0.256 ip 0.391 im 0.390 out 0.390 x 0.263 tl 0.101 rs 0.00 | 6244 pA
-ss             gain  87.8 band 0.531-189 Hz | delay ms at 5/10/20/40 Hz 1.63 1.30 1.22 1.22 | input noise 0.5-150 Hz 8.5 uV | vr 0.416 ecg 0.265 ip 0.416 im 0.414 out 0.414 x 0.216 tl 0.105 rs 0.00 | 6918 pA
-ff             gain  87.4 band 0.596-178 Hz | delay ms at 5/10/20/40 Hz 1.85 1.43 1.34 1.34 | input noise 0.5-150 Hz nan uV | vr 0.366 ecg 0.247 ip 0.366 im 0.366 out 0.366 x 0.312 tl 0.097 rs 0.00 | 5644 pA
-vlo            gain  84.8 band 0.563-189 Hz | delay ms at 5/10/20/40 Hz 1.72 1.36 1.29 1.29 | input noise 0.5-150 Hz 11.3 uV | vr 0.391 ecg 0.254 ip 0.391 im 0.388 out 0.388 x 0.173 tl 0.100 rs 0.00 | 6239 pA
-ss_vlo         gain  71.4 band 0.531-189 Hz | delay ms at 5/10/20/40 Hz 1.67 1.34 1.27 1.26 | input noise 0.5-150 Hz 6.2 uV | vr 0.416 ecg 0.253 ip 0.416 im 0.403 out 0.403 x 0.126 tl 0.097 rs 0.00 | 6889 pA
-t25            gain  88.8 band 0.563-189 Hz | delay ms at 5/10/20/40 Hz 1.75 1.37 1.29 1.29 | input noise 0.5-150 Hz 4.7 uV | vr 0.404 ecg 0.244 ip 0.404 im 0.402 out 0.402 x 0.237 tl 0.098 rs 0.00 | 6008 pA
+tt             gain 113.8 band 0.596-178 Hz | delay ms at 5/10/20/40 Hz 1.83 1.42 1.33 1.34 | input noise 0.5-150 Hz 12.7 uV | vr 0.391 ecg 0.256 ip 0.391 im 0.390 out 0.390 x 0.263 tl 0.101 rs 0.00 | 6243 pA
+ss             gain 113.9 band 0.563-189 Hz | delay ms at 5/10/20/40 Hz 1.71 1.34 1.27 1.27 | input noise 0.5-150 Hz 7.1 uV | vr 0.416 ecg 0.265 ip 0.416 im 0.415 out 0.415 x 0.216 tl 0.105 rs 0.00 | 6918 pA
+ff             gain 112.9 band 0.631-168 Hz | delay ms at 5/10/20/40 Hz 1.96 1.49 1.40 1.41 | input noise 0.5-150 Hz 8.8 uV | vr 0.366 ecg 0.247 ip 0.366 im 0.366 out 0.366 x 0.312 tl 0.097 rs 0.00 | 5644 pA
+vlo            gain 109.6 band 0.563-178 Hz | delay ms at 5/10/20/40 Hz 1.83 1.42 1.34 1.35 | input noise 0.5-150 Hz 9.6 uV | vr 0.391 ecg 0.253 ip 0.391 im 0.388 out 0.388 x 0.173 tl 0.100 rs 0.00 | 6239 pA
+ss_vlo         gain  92.2 band 0.563-178 Hz | delay ms at 5/10/20/40 Hz 1.75 1.40 1.32 1.32 | input noise 0.5-150 Hz 8.3 uV | vr 0.416 ecg 0.254 ip 0.416 im 0.403 out 0.403 x 0.126 tl 0.097 rs 0.00 | 6889 pA
+t25            gain 115.3 band 0.596-178 Hz | delay ms at 5/10/20/40 Hz 1.87 1.44 1.35 1.36 | input noise 0.5-150 Hz nan uV | vr 0.403 ecg 0.244 ip 0.403 im 0.402 out 0.402 x 0.237 tl 0.098 rs 0.00 | 6007 pA

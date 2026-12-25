@@ -1,0 +1,7 @@
+e2e_100_1770_tt beat 0 N spice [  8.7   1.    1.8   4.6 -10.1  -4.9 -32.6 107. ] | twin [  8.7  -7.1   2.1   5.3  -9.3 -14.1 -20.6 102.9] | F5 over clock phases -4.8 6.1
+e2e_117_894_tt beat 0 N spice [-4.7  0.4 -6.2  0.8  3.7  0.9 51.  13. ] | twin [ -2.9  -4.8  -4.    0.2   3.1 -16.7  46.5  -0.5] | F5 over clock phases -3.5 2.5
+e2e_113_1783_tt beat 0 N spice [ -9.5   9.7 -26.4  10.5  -1.8  21.1 -76.8 194. ] | twin [ -9.8   0.7 -26.3  11.2  -2.    6.2 -59.2 184.5] | F5 over clock phases 5.5 11.3
+e2e_213_614_tt beat 0 N spice [  -3.4   -1.2   -5.7    1.7  -40.7    4.3 -154.   186.9] | twin [  -4.3   -7.5   -6.     2.6  -36.2   -7.5 -126.4  180.5] | F5 over clock phases 2.6 19.6
+e2e_232_145_tt beat 0 S spice [ -34.9    2.7 -108.5   -1.   -15.2    8.6  -28.1   54.5] | twin [ -34.5   -0.5 -108.    -0.9  -14.1    0.6  -19.5   51. ] | F5 over clock phases -1.2 1.1
+error mean mV {'F1': np.float64(-0.2), 'F4': np.float64(6.3), 'F2': np.float64(-0.6), 'F5': np.float64(-0.4), 'F6': np.float64(-1.1), 'F3': np.float64(12.3), 'F7': np.float64(-12.3), 'F8': np.float64(7.4)} 
+      rms mV {'F1': np.float64(0.9), 'F4': np.float64(6.7), 'F2': np.float64(1.0), 'F5': np.float64(0.7), 'F6': np.float64(2.1), 'F3': np.float64(12.8), 'F7': np.float64(16.2), 'F8': np.float64(8.3)} beats 5

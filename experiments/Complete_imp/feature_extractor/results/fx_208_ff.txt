@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\t_fx.py", line 42, in <module>
+    print(k,co,'steps',len(d),f'{time.time()-t:.0f} s, end {d[-1,0]:.3f}'); C={x:d[:,i+1] for i,x in enumerate(SAVE)}; tt=d[:,0]; at=lambda n,x:float(np.interp(x,tt,C[n]))
+                           ^
+NameError: name 'd' is not defined. Did you mean: 'D'?
