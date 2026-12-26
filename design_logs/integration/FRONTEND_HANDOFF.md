@@ -8,6 +8,18 @@
 **All SPICE files require:** `.option scale=1.0u`
 
 
+> ## STATUS (2026-12-24): the feature extractor is designed, this hand-off is closed except for the trigger
+>
+> The analog feature extractor, the second-lead amplifier and the converter are in `experiments/Complete_imp/feature_extractor/` (README there). The classifier is trained on the features that circuit makes, so the interface table below is history.
+>
+> **What the R-peak team needs to know**
+> - Connect the trigger to pin `trig` of `ecg_system` (`feature_extractor/spice/ecg_system.spice`): one rising edge per beat, 0 to the front-end supply (0.88 V typical). In the tests it stays high 2 ms. A second edge within the first 83 ms (`busy` high) must not come: keep the detector's refractory time longer than that.
+> - The design uses a **frozen copy** of `rpeak_chip_v9.spice` from 24 December (`fe9` with 7x7 um feedback capacitors, bias reference `iref9`). If `fe9` or `iref9` changes again, the amplifier model must be refitted and the classifier retrained: tell whoever owns this folder first.
+> - The trigger was ideal (annotated R peak). A constant delay can be trained in; jitter cannot. Before final numbers: run the detector on DS1, retrain with its real trigger times (missed and extra beats included), then score.
+> - The supply is the converter's output, not 0.9 V: 0.88 V typical, 0.83 V (slow, 1.71 V in) to 0.97 V (fast, 1.98 V in). `iref9` needs about 0.8 V in the slow corner to start.
+> - `iref9` trim codes are out of order in the PDK model, because its legs have different widths (0.42 to 3.36 um): with b3 on, adding the smallest leg b0 raises the bias line from 297 to 320 mV, about twice the current. Use equal unit transistors. Default code (b3 only): 297 mV; from a cold start it needs about 0.6 s.
+> - In simulation, the PDK capacitor's milliohm series resistors cause false drift of tens of mV on nodes with fA currents; see `CAP` in `feature_extractor/fx.py`.
+
 > ## CORRECTIONS (2026-12-23): read this first, it overrides the text below
 >
 > The first version of this document (2026-11-19) had mistakes. The classifier is trained on the definitions in

@@ -6,6 +6,33 @@
 
 ---
 
+## INTEGRATION-2026-12-24: waveform in, class out (`experiments/Complete_imp/feature_extractor/`)
+
+Full account: README there. Netlist: `spice/ecg_system.spice`. The R-peak trigger is still ideal.
+
+**Result.** DS2 95.14% nominal (one score with frozen weights), 94.47% mean over 10 simulated chips, worst 94.09%; ideal trigger; model of the analog chain calibrated to transistor runs. S recall 36% nominal, 28% +- 27 over chips. DS2 had been looked at twice before with earlier classifiers.
+
+| ID | Problem | Status |
+|---|---|---|
+| MAJOR-007 | Front end and classifier never simulated together | DONE beat by beat with an ideal trigger: 18 beats, two overlapping stages. Front end also run from 1.8 V on its own converter, one beat, correct class. One single run with everything is too slow (many hours per beat) and was not completed |
+| DR-04, DR-05 | Supply converter | DONE: starts by itself, 879 mV, 74.7% typical. The linear regulator is removed: the classifier logic runs from the converter |
+| DR-06 | Test benches scale each record by its own maximum | DONE: one fixed gain everywhere in the new folder |
+| DR-07 | Feature transfer curves assumed | DONE: new passive switched-capacitor extractor, linear; classifier retrained on it |
+| DR-08 | Second lead's front end | DONE: `fe2.py`, 2.6 nW |
+| INT-01 | F3 jumped 74-126 mV when the classifier woke up | FIXED: two NFETs on the classifier's enable |
+| INT-02 | F5 wrong by up to 13 mV: memory capacitors joined for a moment | FIXED: read gates |
+| INT-03 | On-chip delays spread 9.6% between chips | FIXED: larger bias mirror, 1.9% |
+| INT-04 | First version of INT-03 used stacked transistors; stacks do not scale with length in the model, so the interval timer was 13% off and F1, F2 off by 8 mV | FIXED: long devices in parallel, no stacks; found by repeating end-to-end beats |
+| INT-05 | Corners move all delays by -17 to +19%; -20% costs 3 points | OPEN: mirror trim works in simulation (13-20 legs), storage of the setting not designed |
+| INT-06 | Real R-peak trigger | OPEN, the detector was handed over on 25 December: connect to pin `trig`, retrain on DS1 with its real times, then score |
+| INT-07 | S recall low and very different from chip to chip | OPEN |
+| INT-11 | On 25 December the detector team raised the gain of `fe9` again (Cp 120 to 130 um, Cf 7 to 6 um: from 97 to 114 by their measurement). This system uses the frozen 24 December version | OPEN, decide at the merge: one shared amplifier with one gain, then refit and retrain. Their hand-off: `experiments/rpeak_detector_v9/RPEAK_DETECTOR_HANDOFF.md` |
+| INT-09 | Test benches used an ideal 95 pA bias; the real reference `iref9` gives 297 instead of 300 mV on the bias line, 8% less current | FIXED in the exported netlist: 15 instead of 16 mirror legs in the extractor |
+| INT-10 | Trim codes of `iref9` are not in order in the model: the smallest leg (b0) adds the most current, b1 more than b2 (`feature_extractor/results/refcodes.txt`) | OPEN, detector team: build the legs from equal unit transistors |
+| INT-08 | Detector team changed `fe9` while it was being read | Handled: frozen copy; any further change needs a refit and retraining |
+
+---
+
 ## DESIGN-REVIEW-2026-12-23: framework, accuracy, energy, reviewer questions (classifier_v2, second version)
 
 Full tables: `experiments/Complete_imp/classifier_v2/README.md`. Raw outputs: `classifier_v2/results/`. First version kept in `results/v2_sd_scaling/`.
@@ -389,10 +416,10 @@ The classifier was redesigned and retrained as `classifier_v2`. The old netlist 
 
 ## Remaining work (2026-12-23)
 
-1. Frontend features meeting the interface table in FRONTEND_HANDOFF.md (frontend team).
-2. Set the conditioning resistors from the measured feature curves, then simulate frontend and classifier together (MAJOR-007).
-3. Corners and mismatch for the frontend (MAJOR-001, MAJOR-002), and mismatch for the regulator.
-4. Accuracy with the real frontend features. All scores so far assume perfect features.
+1. DONE 2026-12-24: features, integration and accuracy with the circuit's own features (section INTEGRATION-2026-12-24).
+2. Real R-peak trigger: connect, retrain on DS1 with its trigger times, final score (INT-06).
+3. Delay trim storage (INT-05); whole chain in the slow and fast corners.
+4. S recall (INT-07).
 5. Row/column drivers for programming the array (2.4-3.3 V), layout and extracted simulation.
 
 ---
@@ -433,3 +460,5 @@ The classifier was redesigned and retrained as `classifier_v2`. The old netlist 
 | 2026-12-23 | FATAL-001/002, MAJOR-001/002/003/005/006/008 | classifier_v2 designed, trained on DS1, verified at transistor level | DS2 92.53% (nominal), see classifier_v2/README.md |
 | 2026-12-23 | MAJOR-007 | FRONTEND_HANDOFF.md corrected: F2, F6 and alpha definitions, result table, interface | Frontend team to be told |
 | 2026-12-23 | DR-01..DR-13 | Design review; classifier retrained with percentile ranges and rectified F4, smaller row drivers, one-hot decision stage | DS2 94.34% nominal, 7.2-7.6 nJ per beat typical; second look at DS2 |
+| 2026-12-24 | MAJOR-007, DR-04 to DR-08 | Analog feature extractor, second lead, self-starting converter and retrained classifier joined (`feature_extractor/`) | DS2 95.14% nominal, 94.47% over 10 simulated chips, ideal trigger |
+| 2026-12-24 | INT-01 to INT-04, INT-09 | Five circuit faults found by transistor-level end-to-end runs and fixed | see INTEGRATION-2026-12-24 |
