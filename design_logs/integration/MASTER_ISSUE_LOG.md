@@ -1,14 +1,35 @@
 # Master Issue Log — Full Analog ECG Classifier Integration
 **Created:** 2026-11-14
 **Status:** Active remediation
+**Current (2026-12-26):** complete system with the real R-peak detector, DS2 95.26% nominal, 94.46% mean of 10 simulated chips, about 19 nJ per beat. See INTEGRATION-2026-12-26.
 **Baseline (2026-12-23):** classifier_v2, `experiments/Complete_imp/classifier_v2/README.md`. DS2 with Python features: 92.53% nominal chip, 92.8% mean over 40 simulated chips (worst 89.4%). The 93% target is narrowly missed.
 **Withdrawn:** every earlier accuracy for the analog classifier (94.93%, 94.25%, 94.71%, 94.70%). See AUDIT-2026-12-23 below.
 
 ---
 
+## INTEGRATION-2026-12-26: real R-peak detector connected (`experiments/Complete_imp/feature_extractor/`)
+
+Full account: README there. Netlist: `spice/ecg_system.spice`, inputs now only 1.8 V and the two ECG leads.
+
+**Result.** DS2 95.26% nominal (all 49,579 beats, the 147 without a trigger counted as wrong, 11 uV electrode noise, one score with frozen weights); 94.46% mean over 10 simulated chips, each with its own detector, worst 93.78%. S recall 39% nominal, 31% +- 23 over chips. 26 beats on transistors from electrodes to class: 25 same decision as the model, one tie. Classifier 7.1 nJ per beat, detector 2.7 nW. Whole system about 19 nJ per 0.8 s beat from 1.8 V (14.6 nW without the classifier). The netlist without the classifier ran two windows (records 221, 222) from 1.8 V on its own converter; the transistor classifier then gave the annotated class in all 4 beats. This is the fourth use of DS2; every choice was made on held-out DS1 patients.
+
+| ID | Problem | Status |
+|---|---|---|
+| INT-06 | Real R-peak trigger | DONE: `rpeak_detector_v9` unchanged, its FIRE starts the extractor; first FIRE counts, a second one within the beat is ignored; retrained on DS1 with its trigger times |
+| INT-11 | Two amplifier gains (97 and 114) | DONE: 114 on lead 1, model checked against joint runs; no difference in accuracy |
+| INT-12 | With the real trigger the old sample times lost 1.8 points on held-out DS1 | FIXED: F7 ends at 60 ms, F6 at 120 ms after FIRE (two delay capacitors); 0.24 points below the ideal-trigger design remain |
+| INT-13 | False FIRE at the start of simulations | FIXED, test bench only: nodes without a start value jumped at time zero |
+| INT-14 | One false FIRE in the first run from 1.8 V, envelope 28 mV below the threshold | NOT A CIRCUIT FAULT as far as simulation can show: loose solver tolerances. Three stricter settings of the same window and the detector alone with 5x the converter ripple give no false FIRE. `full.py` now uses reltol 3e-4 |
+| INT-15 | False pulses of the detector in the first 3 s after power-up; its bias trim per chip in the corners | OPEN: ignore results for 3 s; storage of the trim setting not designed |
+| INT-05 | Corners move all delays by -17 to +19% | LESS CRITICAL: -20% now costs 1.1 points (was 3.2), +20% costs 0.1 |
+| INT-07 | S recall low and very different from chip to chip | OPEN |
+| INT-10 | `iref9` trim codes out of order | OPEN, detector team |
+
+---
+
 ## INTEGRATION-2026-12-24: waveform in, class out (`experiments/Complete_imp/feature_extractor/`)
 
-Full account: README there. Netlist: `spice/ecg_system.spice`. The R-peak trigger is still ideal.
+Full account: README there. Netlist: `spice/ecg_system.spice`. The R-peak trigger was ideal in this version; replaced by INTEGRATION-2026-12-26 above.
 
 **Result.** DS2 95.14% nominal (one score with frozen weights), 94.47% mean over 10 simulated chips, worst 94.09%; ideal trigger; model of the analog chain calibrated to transistor runs. S recall 36% nominal, 28% +- 27 over chips. DS2 had been looked at twice before with earlier classifiers.
 
@@ -24,9 +45,9 @@ Full account: README there. Netlist: `spice/ecg_system.spice`. The R-peak trigge
 | INT-03 | On-chip delays spread 9.6% between chips | FIXED: larger bias mirror, 1.9% |
 | INT-04 | First version of INT-03 used stacked transistors; stacks do not scale with length in the model, so the interval timer was 13% off and F1, F2 off by 8 mV | FIXED: long devices in parallel, no stacks; found by repeating end-to-end beats |
 | INT-05 | Corners move all delays by -17 to +19%; -20% costs 3 points | OPEN: mirror trim works in simulation (13-20 legs), storage of the setting not designed |
-| INT-06 | Real R-peak trigger | OPEN, the detector was handed over on 25 December: connect to pin `trig`, retrain on DS1 with its real times, then score |
+| INT-06 | Real R-peak trigger | DONE 2026-12-26, see above |
 | INT-07 | S recall low and very different from chip to chip | OPEN |
-| INT-11 | On 25 December the detector team raised the gain of `fe9` again (Cp 120 to 130 um, Cf 7 to 6 um: from 97 to 114 by their measurement). This system uses the frozen 24 December version | OPEN, decide at the merge: one shared amplifier with one gain, then refit and retrain. Their hand-off: `experiments/rpeak_detector_v9/RPEAK_DETECTOR_HANDOFF.md` |
+| INT-11 | Detector team raised the gain of `fe9` from 97 to 114 | DONE 2026-12-26, see above |
 | INT-09 | Test benches used an ideal 95 pA bias; the real reference `iref9` gives 297 instead of 300 mV on the bias line, 8% less current | FIXED in the exported netlist: 15 instead of 16 mirror legs in the extractor |
 | INT-10 | Trim codes of `iref9` are not in order in the model: the smallest leg (b0) adds the most current, b1 more than b2 (`feature_extractor/results/refcodes.txt`) | OPEN, detector team: build the legs from equal unit transistors |
 | INT-08 | Detector team changed `fe9` while it was being read | Handled: frozen copy; any further change needs a refit and retraining |
@@ -417,8 +438,8 @@ The classifier was redesigned and retrained as `classifier_v2`. The old netlist 
 ## Remaining work (2026-12-23)
 
 1. DONE 2026-12-24: features, integration and accuracy with the circuit's own features (section INTEGRATION-2026-12-24).
-2. Real R-peak trigger: connect, retrain on DS1 with its trigger times, final score (INT-06).
-3. Delay trim storage (INT-05); whole chain in the slow and fast corners.
+2. DONE 2026-12-26: real R-peak trigger connected, retrained and scored (section INTEGRATION-2026-12-26).
+3. Whole chain in the slow and fast corners; trim storage for the detector (INT-15).
 4. S recall (INT-07).
 5. Row/column drivers for programming the array (2.4-3.3 V), layout and extracted simulation.
 
@@ -462,3 +483,4 @@ The classifier was redesigned and retrained as `classifier_v2`. The old netlist 
 | 2026-12-23 | DR-01..DR-13 | Design review; classifier retrained with percentile ranges and rectified F4, smaller row drivers, one-hot decision stage | DS2 94.34% nominal, 7.2-7.6 nJ per beat typical; second look at DS2 |
 | 2026-12-24 | MAJOR-007, DR-04 to DR-08 | Analog feature extractor, second lead, self-starting converter and retrained classifier joined (`feature_extractor/`) | DS2 95.14% nominal, 94.47% over 10 simulated chips, ideal trigger |
 | 2026-12-24 | INT-01 to INT-04, INT-09 | Five circuit faults found by transistor-level end-to-end runs and fixed | see INTEGRATION-2026-12-24 |
+| 2026-12-26 | INT-06, INT-11 to INT-14 | R-peak detector v9 joined, gain 114, new sample times, retrained on DS1 | DS2 95.26% nominal, 94.46% over 10 simulated chips |
