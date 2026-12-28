@@ -1,0 +1,281 @@
+* schematic of fe9 as drawn
+.subckt fe9 inp inn ecg por rs vb vdd vss
+Xm3a_0 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3a_1 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3a_2 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3a_3 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3a_4 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3a_5 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3a_6 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3a_7 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3a_8 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3a_9 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3a_10 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3b_0 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3b_1 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3b_2 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3b_3 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3b_4 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3b_5 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3b_6 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3b_7 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3b_8 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3b_9 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm3b_10 x x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4a_0 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4a_1 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4a_2 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4a_3 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4a_4 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4a_5 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4a_6 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4a_7 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4a_8 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4a_9 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4a_10 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4b_0 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4b_1 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4b_2 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4b_3 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4b_4 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4b_5 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4b_6 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4b_7 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4b_8 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4b_9 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xm4b_10 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82 l=3
+Xlc_0 la la vdd vdd sky130_fd_pr__pfet_01v8 w=6 l=6
+Xlc_1 la la vdd vdd sky130_fd_pr__pfet_01v8 w=6 l=6
+Xld_0 lp la vdd vdd sky130_fd_pr__pfet_01v8 w=6 l=6
+Xld_1 lp la vdd vdd sky130_fd_pr__pfet_01v8 w=6 l=6
+Xhc_0 ha ha vdd vdd sky130_fd_pr__pfet_01v8 w=6 l=6
+Xhc_1 ha ha vdd vdd sky130_fd_pr__pfet_01v8 w=6 l=6
+Xhd_0 hi ha vdd vdd sky130_fd_pr__pfet_01v8 w=6 l=6
+Xhd_1 hi ha vdd vdd sky130_fd_pr__pfet_01v8 w=6 l=6
+Xgc_0 ga ga vdd vdd sky130_fd_pr__pfet_01v8 w=6 l=6
+Xgc_1 ga ga vdd vdd sky130_fd_pr__pfet_01v8 w=6 l=6
+Xgd_0 lo ga vdd vdd sky130_fd_pr__pfet_01v8 w=6 l=6
+Xgd_1 lo ga vdd vdd sky130_fd_pr__pfet_01v8 w=6 l=6
+Xgj_mp1_0 gj_m rp vdd vdd sky130_fd_pr__pfet_01v8 w=4 l=0.5
+Xgj_mp2_0 rn bh gj_m vdd sky130_fd_pr__pfet_01v8 w=4 l=0.5
+Xip_mp1_0 ip_mp por vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.5
+Xip_mp2_0 rp por ip_mp vdd sky130_fd_pr__pfet_01v8 w=2 l=0.5
+Xhi_mp1_0 hi_mp hi vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.5
+Xhi_mp2_0 bh hi hi_mp vdd sky130_fd_pr__pfet_01v8 w=2 l=0.5
+Xgi_mp1_0 gi_mp lo vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.5
+Xgi_mp2_0 gl lo gi_mp vdd sky130_fd_pr__pfet_01v8 w=2 l=0.5
+Xgn_mp1_0 rs rn vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.5
+Xgn_mp2_0 rs gl vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.5
+Xgo_mp_0 rsb rs vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.5
+Xip_mp3_0 vss rp ip_mp vdd sky130_fd_pr__pfet_01v8 w=1 l=0.5
+Xhi_mp3_0 vss bh hi_mp vdd sky130_fd_pr__pfet_01v8 w=1 l=0.5
+Xgi_mp3_0 vss gl gi_mp vdd sky130_fd_pr__pfet_01v8 w=1 l=0.5
+Xp2_0 pb pb vdd vdd sky130_fd_pr__pfet_01v8 w=0.42 l=20
+Xp3_0 vr pb vdd vdd sky130_fd_pr__pfet_01v8 w=0.42 l=20
+Xpt_0 por pb vdd vdd sky130_fd_pr__pfet_01v8 w=0.42 l=60
+Xrna_0 mn mn im im sky130_fd_pr__pfet_01v8 w=0.42 l=10
+Xrpa_0 mp mp ip ip sky130_fd_pr__pfet_01v8 w=0.42 l=10
+Xrnb_0 mn mn out out sky130_fd_pr__pfet_01v8 w=0.42 l=10
+Xrpb_0 mp mp vr vr sky130_fd_pr__pfet_01v8 w=0.42 l=10
+Xmft_0 ecg vb vss vss sky130_fd_pr__nfet_01v8 w=6.72 l=4
+Xm1_0 x ip tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm1_1 x ip tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm1_2 x ip tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm1_3 x ip tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm1_4 x ip tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm1_5 x ip tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm1_6 x ip tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm1_7 x ip tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm1_8 x ip tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm2_0 out im tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm2_1 out im tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm2_2 out im tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm2_3 out im tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm2_4 out im tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm2_5 out im tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm2_6 out im tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm2_7 out im tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xm2_8 out im tl vss sky130_fd_pr__nfet_01v8 w=6.665 l=10
+Xmt_0 tl vb vss vss sky130_fd_pr__nfet_01v8 w=5.6 l=4
+Xmt_1 tl vb vss vss sky130_fd_pr__nfet_01v8 w=5.6 l=4
+Xmt_2 tl vb vss vss sky130_fd_pr__nfet_01v8 w=5.6 l=4
+Xmt_3 tl vb vss vss sky130_fd_pr__nfet_01v8 w=5.6 l=4
+Xha_0 ha vr ht vss sky130_fd_pr__nfet_01v8 w=5.335 l=4
+Xha_1 ha vr ht vss sky130_fd_pr__nfet_01v8 w=5.335 l=4
+Xha_2 ha vr ht vss sky130_fd_pr__nfet_01v8 w=5.335 l=4
+Xgb_0 lo lp gt vss sky130_fd_pr__nfet_01v8 w=5.335 l=4
+Xgb_1 lo lp gt vss sky130_fd_pr__nfet_01v8 w=5.335 l=4
+Xgb_2 lo lp gt vss sky130_fd_pr__nfet_01v8 w=5.335 l=4
+Xla_0 la out lt vss sky130_fd_pr__nfet_01v8 w=4 l=6
+Xla_1 la out lt vss sky130_fd_pr__nfet_01v8 w=4 l=6
+Xlb_0 lp lp lt vss sky130_fd_pr__nfet_01v8 w=4 l=6
+Xlb_1 lp lp lt vss sky130_fd_pr__nfet_01v8 w=4 l=6
+Xgn_mn1_0 rs rn gn_m vss sky130_fd_pr__nfet_01v8 w=1 l=0.5
+Xgn_mn2_0 gn_m gl vss vss sky130_fd_pr__nfet_01v8 w=1 l=0.5
+Xso_0 mt rs out vss sky130_fd_pr__nfet_01v8 w=1 l=0.5
+Xsk_0 mt rsb vr vss sky130_fd_pr__nfet_01v8 w=1 l=0.5
+Xhb_0 hi lp ht vss sky130_fd_pr__nfet_01v8 w=1 l=4
+Xga_0 ga vr gt vss sky130_fd_pr__nfet_01v8 w=1 l=4
+Xip_mn1_0 ip_mn por vss vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xip_mn2_0 rp por ip_mn vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xip_mn3_0 vdd rp ip_mn vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xhi_mn1_0 hi_mn hi vss vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xhi_mn2_0 bh hi hi_mn vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xhi_mn3_0 vdd bh hi_mn vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xgi_mn1_0 gi_mn lo vss vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xgi_mn2_0 gl lo gi_mn vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xgi_mn3_0 vdd gl gi_mn vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xgj_mn1_0 rn rp vss vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xgj_mn2_0 rn bh vss vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xgo_mn_0 rsb rs vss vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xp1_0 pb vb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=20
+Xlt_0 lt vb lt2 vss sky130_fd_pr__nfet_01v8 w=0.42 l=20
+Xlu_0 lt2 vb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=20
+Xht_0 ht vb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=20
+Xgt_0 gt vb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=20
+Xvr_0 vr vr vm vss sky130_fd_pr__nfet_01v8 w=0.42 l=99
+Xvs_0 vm vr vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=99
+Xmf_0 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmf_1 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmf_2 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmf_3 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmf_4 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmf_5 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmf_6 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmf_7 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmf_8 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmf_9 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmf_10 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmf_11 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmf_12 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmf_13 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmf_14 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmg_0 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmg_1 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmg_2 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmg_3 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmg_4 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmg_5 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmg_6 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmg_7 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmg_8 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmg_9 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmg_10 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmg_11 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmg_12 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmg_13 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xmg_14 vdd out ecg ecg sky130_fd_pr__nfet_01v8 w=6.665 l=0.5
+Xsp_0 ip rs vr vr sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xsn_0 im rs mt vr sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xcp_0 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_1 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_2 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_3 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_4 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_5 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_6 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_7 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_8 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_9 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_10 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_11 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_12 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_13 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_14 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_15 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_16 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_17 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_18 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_19 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_20 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_21 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_22 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_23 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcp_24 ip inp sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_0 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_1 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_2 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_3 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_4 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_5 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_6 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_7 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_8 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_9 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_10 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_11 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_12 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_13 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_14 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_15 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_16 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_17 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_18 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_19 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_20 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_21 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_22 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_23 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xcn_24 im inn sky130_fd_pr__cap_mim_m3_1 w=25.85 l=25.85
+Xhk_0 hi vss sky130_fd_pr__cap_mim_m3_1 w=22 l=22
+Xgk_0 lo vss sky130_fd_pr__cap_mim_m3_1 w=22 l=22
+Xcl_0 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_1 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_2 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_3 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_4 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_5 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_6 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_7 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_8 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_9 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_10 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_11 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_12 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_13 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_14 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_15 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_16 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_17 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_18 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_19 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_20 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_21 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_22 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_23 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_24 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_25 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_26 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_27 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_28 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_29 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_30 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_31 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_32 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_33 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_34 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xcl_35 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+Xct_0 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xct_1 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xct_2 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xct_3 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xct_4 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xct_5 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xct_6 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xct_7 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xct_8 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xct_9 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xct_10 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xct_11 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xct_12 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xct_13 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xct_14 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xct_15 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xcr_0 vr vss sky130_fd_pr__cap_mim_m3_1 w=24.905 l=24.905
+Xcr_1 vr vss sky130_fd_pr__cap_mim_m3_1 w=24.905 l=24.905
+Xcr_2 vr vss sky130_fd_pr__cap_mim_m3_1 w=24.905 l=24.905
+Xcr_3 vr vss sky130_fd_pr__cap_mim_m3_1 w=24.905 l=24.905
+Xcg_0 ip vr sky130_fd_pr__cap_mim_m3_1 w=5.945 l=5.945
+Xcf_0 im out sky130_fd_pr__cap_mim_m3_1 w=5.72 l=5.72
+.ends
+.end

@@ -1,0 +1,98 @@
+
+Cell sky130_fd_pr_reram__reram_cell disconnected node: 1
+Cell sky130_fd_pr_reram__reram_cell disconnected node: 2
+
+Cell sky130_fd_pr_reram__reram_cell disconnected node: TE
+Cell sky130_fd_pr_reram__reram_cell disconnected node: BE
+Equate pins:  cell sky130_fd_pr_reram__reram_cell and/or sky130_fd_pr_reram__reram_cell has no elements.
+
+Subcircuit summary:
+Circuit 1: xbar2                           |Circuit 2: xbar2                           
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_g5v0d10v5 (325)         |sky130_fd_pr__nfet_g5v0d10v5 (325)         
+sky130_fd_pr_reram__reram_cell (325)       |sky130_fd_pr_reram__reram_cell (325)       
+Number of devices: 650                     |Number of devices: 650                     
+Number of nets: 397                        |Number of nets: 397                        
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: xbar2                           |Circuit 2: xbar2                           
+-------------------------------------------|-------------------------------------------
+e2                                         |e2                                         
+e4                                         |e4                                         
+e3                                         |e3                                         
+e0                                         |e0                                         
+e1                                         |e1                                         
+vdda                                       |vdda                                       
+vss                                        |vss                                        
+h1                                         |h1                                         
+h45                                        |h45                                        
+h52                                        |h52                                        
+h27                                        |h27                                        
+h4                                         |h4                                         
+h34                                        |h34                                        
+h57                                        |h57                                        
+h14                                        |h14                                        
+h44                                        |h44                                        
+rp8                                        |rp8                                        
+h9                                         |h9                                         
+h16                                        |h16                                        
+h39                                        |h39                                        
+h0                                         |h0                                         
+h26                                        |h26                                        
+h46                                        |h46                                        
+h20                                        |h20                                        
+h21                                        |h21                                        
+h50                                        |h50                                        
+h51                                        |h51                                        
+h25                                        |h25                                        
+h8                                         |h8                                         
+h38                                        |h38                                        
+h3                                         |h3                                         
+h32                                        |h32                                        
+h33                                        |h33                                        
+h55                                        |h55                                        
+h56                                        |h56                                        
+h30                                        |h30                                        
+h13                                        |h13                                        
+h43                                        |h43                                        
+h63                                        |h63                                        
+h37                                        |h37                                        
+h60                                        |h60                                        
+h19                                        |h19                                        
+h42                                        |h42                                        
+h62                                        |h62                                        
+h29                                        |h29                                        
+h11                                        |h11                                        
+h49                                        |h49                                        
+h24                                        |h24                                        
+h6                                         |h6                                         
+h31                                        |h31                                        
+h54                                        |h54                                        
+h41                                        |h41                                        
+h61                                        |h61                                        
+h5                                         |h5                                         
+h36                                        |h36                                        
+h59                                        |h59                                        
+h23                                        |h23                                        
+h2                                         |h2                                         
+h10                                        |h10                                        
+h18                                        |h18                                        
+h28                                        |h28                                        
+h48                                        |h48                                        
+h7                                         |h7                                         
+h15                                        |h15                                        
+h35                                        |h35                                        
+h58                                        |h58                                        
+h47                                        |h47                                        
+h53                                        |h53                                        
+h17                                        |h17                                        
+h22                                        |h22                                        
+h12                                        |h12                                        
+h40                                        |h40                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes xbar2 and xbar2 are equivalent.
+Circuits match uniquely.

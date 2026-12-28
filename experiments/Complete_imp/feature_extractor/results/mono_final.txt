@@ -1,0 +1,28 @@
+
+mono_213_1429_tt_final: 277 to 478.0 ms, 43643 points | FIRE [0.33504] (model 0.3297) | go [0.45741], 122.37 ms after FIRE
+   annotated F | answer V (just before the classifier goes to sleep V) | lines at the end [0.  0.  1.8 0.  0. ] | changes of the lines, us after go: [(np.float64(2.55), 'V')]
+   classifier awake 2.67 us after go, internal supply at the end 276 mV, enable 0.0 mV
+   from 1.8 V: 14.77 nW before the answer, classification 7.61 nJ, 14.51 nW after | internal supply 878.1 to 879.7 mV, lowest at the answer 879.6 mV
+   features at the decision, mV [ -12.4   -0.8  -11.    18.5  -87.8   45.1 -243.7  292.2]
+   features of the model,      mV [  -3.1  -16.2   -5.8   20.2 -105.2   17.2 -311.9  274.7] | model answer V margin 12.1 uA
+
+mono_221_624_tt_final: 310 to 497.0 ms, 41220 points | FIRE [0.36195] (model 0.3608) | go [0.48421], 122.26 ms after FIRE
+   annotated N | answer N (just before the classifier goes to sleep N) | lines at the end [1.8 0.  0.  0.  0. ] | changes of the lines, us after go: [(np.float64(2.55), 'N')]
+   classifier awake 2.66 us after go, internal supply at the end 315 mV, enable 0.0 mV
+   from 1.8 V: 14.72 nW before the answer, classification 6.77 nJ, 15.14 nW after | internal supply 878.0 to 879.8 mV, lowest at the answer 879.7 mV
+   features at the decision, mV [-14.8  -1.7 -14.5  -9.7 -23.5  -4.4 -38.2 145. ]
+   features of the model,      mV [-12.5   3.1 -10.    3.4 -15.4  -3.5 -29.8 149.1] | model answer N margin 19.0 uA
+
+mono_228_1424_tt_final: 246 to 446.0 ms, 43307 points | FIRE [0.3029] (model 0.3000) | go [0.42572], 122.82 ms after FIRE
+   annotated V | answer V (just before the classifier goes to sleep V) | lines at the end [0.  0.  1.8 0.  0. ] | changes of the lines, us after go: [(np.float64(2.55), 'V')]
+   classifier awake 2.66 us after go, internal supply at the end 277 mV, enable 0.0 mV
+   from 1.8 V: 14.70 nW before the answer, classification 7.60 nJ, 14.62 nW after | internal supply 877.8 to 879.8 mV, lowest at the answer 879.3 mV
+   features at the decision, mV [ -51.4   41.9  -74.   -12.3  -78.7  137.2 -214.6  255.8]
+   features of the model,      mV [ -49.4   40.8  -71.1    6.3  -80.7  120.4 -237.   244.5] | model answer V margin 17.1 uA
+
+mono_232_145_tt_final: 344 to 540.0 ms, 41545 points | FIRE [0.40253] (model 0.4010) | go [0.52516], 122.63 ms after FIRE
+   annotated S | answer S (just before the classifier goes to sleep S) | lines at the end [0.  1.8 0.  0.  0. ] | changes of the lines, us after go: [(np.float64(2.55), 'S')]
+   classifier awake 2.67 us after go, internal supply at the end 303 mV, enable 0.0 mV
+   from 1.8 V: 14.68 nW before the answer, classification 7.13 nJ, 14.28 nW after | internal supply 878.3 to 879.8 mV, lowest at the answer 879.4 mV
+   features at the decision, mV [ -41.6    6.5 -112.3  -12.    -1.7   12.7   16.1   70.6]
+   features of the model,      mV [ -34.5    0.3 -107.8   -2.1    5.    -2.2   17.8   67.6] | model answer S margin 5.5 uA

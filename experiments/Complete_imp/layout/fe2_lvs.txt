@@ -1,0 +1,30 @@
+Class fe2:  Merged 172 devices.
+Class fe2:  Merged 172 devices.
+
+Subcircuit summary:
+Circuit 1: fe2                             |Circuit 2: fe2                             
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__cap_mim_m3_1 (9)             |sky130_fd_pr__cap_mim_m3_1 (9)             
+sky130_fd_pr__pfet_01v8 (29)               |sky130_fd_pr__pfet_01v8 (29)               
+sky130_fd_pr__nfet_01v8 (34)               |sky130_fd_pr__nfet_01v8 (34)               
+Number of devices: 72                      |Number of devices: 72                      
+Number of nets: 41                         |Number of nets: 41                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: fe2                             |Circuit 2: fe2                             
+-------------------------------------------|-------------------------------------------
+rs                                         |rs                                         
+out                                        |out                                        
+vdd                                        |vdd                                        
+inn                                        |inn                                        
+inp                                        |inp                                        
+vss                                        |vss                                        
+por                                        |por                                        
+vb                                         |vb                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes fe2 and fe2 are equivalent.
+Circuits match uniquely.

@@ -1,0 +1,110 @@
+
+Cell sky130_fd_pr_reram__reram_cell disconnected node: 1
+Cell sky130_fd_pr_reram__reram_cell disconnected node: 2
+
+Cell sky130_fd_pr_reram__reram_cell disconnected node: TE
+Cell sky130_fd_pr_reram__reram_cell disconnected node: BE
+Equate pins:  cell sky130_fd_pr_reram__reram_cell and/or sky130_fd_pr_reram__reram_cell has no elements.
+
+Subcircuit summary:
+Circuit 1: xbar1                           |Circuit 2: xbar1                           
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_g5v0d10v5 (1152)        |sky130_fd_pr__nfet_g5v0d10v5 (1152)        
+sky130_fd_pr_reram__reram_cell (1152)      |sky130_fd_pr_reram__reram_cell (1152)      
+Number of devices: 2304                    |Number of devices: 2304                    
+Number of nets: 1236                       |Number of nets: 1236                       
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: xbar1                           |Circuit 2: xbar1                           
+-------------------------------------------|-------------------------------------------
+c6                                         |c6                                         
+c4                                         |c4                                         
+c22                                        |c22                                        
+c15                                        |c15                                        
+c31                                        |c31                                        
+c13                                        |c13                                        
+c5                                         |c5                                         
+c11                                        |c11                                        
+c34                                        |c34                                        
+c41                                        |c41                                        
+c9                                         |c9                                         
+c42                                        |c42                                        
+c47                                        |c47                                        
+c30                                        |c30                                        
+c39                                        |c39                                        
+c45                                        |c45                                        
+c40                                        |c40                                        
+c25                                        |c25                                        
+c17                                        |c17                                        
+c12                                        |c12                                        
+c18                                        |c18                                        
+c46                                        |c46                                        
+c43                                        |c43                                        
+c61                                        |c61                                        
+c28                                        |c28                                        
+c3                                         |c3                                         
+c44                                        |c44                                        
+c29                                        |c29                                        
+c23                                        |c23                                        
+c62                                        |c62                                        
+c16                                        |c16                                        
+c32                                        |c32                                        
+c8                                         |c8                                         
+c26                                        |c26                                        
+c21                                        |c21                                        
+c57                                        |c57                                        
+c35                                        |c35                                        
+c7                                         |c7                                         
+c55                                        |c55                                        
+c27                                        |c27                                        
+c0                                         |c0                                         
+c60                                        |c60                                        
+c48                                        |c48                                        
+c33                                        |c33                                        
+c10                                        |c10                                        
+c58                                        |c58                                        
+c59                                        |c59                                        
+c14                                        |c14                                        
+c2                                         |c2                                         
+c49                                        |c49                                        
+c63                                        |c63                                        
+c36                                        |c36                                        
+c24                                        |c24                                        
+c51                                        |c51                                        
+c20                                        |c20                                        
+c19                                        |c19                                        
+c56                                        |c56                                        
+c52                                        |c52                                        
+c38                                        |c38                                        
+c37                                        |c37                                        
+c1                                         |c1                                         
+c53                                        |c53                                        
+c54                                        |c54                                        
+c50                                        |c50                                        
+rn4                                        |rn4                                        
+rn5                                        |rn5                                        
+rn3                                        |rn3                                        
+rp5                                        |rp5                                        
+rp4                                        |rp4                                        
+rp0                                        |rp0                                        
+rp7                                        |rp7                                        
+rp1                                        |rp1                                        
+rn2                                        |rn2                                        
+rn0                                        |rn0                                        
+rp6                                        |rp6                                        
+rn8                                        |rn8                                        
+rn6                                        |rn6                                        
+rp8                                        |rp8                                        
+rp2                                        |rp2                                        
+rn7                                        |rn7                                        
+rn1                                        |rn1                                        
+rp3                                        |rp3                                        
+vdda                                       |vdda                                       
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes xbar1 and xbar1 are equivalent.
+Circuits match uniquely.

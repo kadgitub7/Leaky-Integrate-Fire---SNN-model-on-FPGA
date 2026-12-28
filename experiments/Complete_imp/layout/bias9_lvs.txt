@@ -1,0 +1,27 @@
+Class bias9:  Merged 21 devices.
+Class bias9:  Merged 21 devices.
+
+Subcircuit summary:
+Circuit 1: bias9                           |Circuit 2: bias9                           
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (2)                |sky130_fd_pr__pfet_01v8 (2)                
+sky130_fd_pr__cap_mim_m3_1 (3)             |sky130_fd_pr__cap_mim_m3_1 (3)             
+sky130_fd_pr__nfet_01v8 (7)                |sky130_fd_pr__nfet_01v8 (7)                
+Number of devices: 12                      |Number of devices: 12                      
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: bias9                           |Circuit 2: bias9                           
+-------------------------------------------|-------------------------------------------
+vref                                       |vref                                       
+vss                                        |vss                                        
+vb                                         |vb                                         
+vdd                                        |vdd                                        
+vg                                         |vg                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes bias9 and bias9 are equivalent.
+Circuits match uniquely.

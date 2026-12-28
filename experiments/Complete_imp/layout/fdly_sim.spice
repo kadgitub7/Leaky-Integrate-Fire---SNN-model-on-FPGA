@@ -1,0 +1,59 @@
+.subckt fdly st q pv vdd vss
+X0 q d b_k vdd sky130_fd_pr__pfet_01v8 l=0.5 w=2 as=0.59 ps=4.59 ad=0.59 pd=4.59
+X1 vdd q b_j vss sky130_fd_pr__nfet_01v8 l=0.5 w=0.5 as=0.1475 ps=1.59 ad=0.1475 pd=1.59
+X2 x pv vdd vdd sky130_fd_pr__pfet_01v8 l=40 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X3 d x vss vss sky130_fd_pr__nfet_01v8 l=20 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X4 q d b_j vss sky130_fd_pr__nfet_01v8 l=0.5 w=0.5 as=0.1475 ps=1.59 ad=0.1475 pd=1.59
+X5 sb st vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=0.42 as=0.1239 ps=1.43 ad=0.1239 pd=1.43
+X6 b_k d vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=2 as=0.59 ps=4.59 ad=0.59 pd=4.59
+X7 b_j d vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=0.5 as=0.1475 ps=1.59 ad=0.1475 pd=1.59
+X8 x vss sky130_fd_pr__cap_mim_m3_1 w=21.805 l=21.805
+X9 d pv vdd vdd sky130_fd_pr__pfet_01v8 l=20 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X10 vss q b_k vdd sky130_fd_pr__pfet_01v8 l=0.5 w=1 as=0.295 ps=2.59 ad=0.295 pd=2.59
+X11 x sb vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=0.42 as=0.1239 ps=1.43 ad=0.1239 pd=1.43
+X12 x pv vdd vdd sky130_fd_pr__pfet_01v8 l=40 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X13 sb st vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=1 as=0.295 ps=2.59 ad=0.295 pd=2.59
+Cw0 b_k d 0.5266f
+Cw1 d sb 0.1786f
+Cw2 d x 0.1649f
+Cw3 b_j d 0.4221f
+Cw4 d vdd 4.6817f
+Cw5 d q 4.4893f
+Cw6 d st 0.0894f
+Cw7 d pv 1.4696f
+Cw8 b_k sb 0.4362f
+Cw9 b_k vdd 0.4354f
+Cw10 b_k q 0.5393f
+Cw11 b_k st 0.0477f
+Cw12 b_k pv 0.4738f
+Cw13 sb x 0.4184f
+Cw14 b_j sb 0.0603f
+Cw15 sb vdd 1.3799f
+Cw16 q sb 1.8204f
+Cw17 sb st 4.5963f
+Cw18 pv sb 0.1237f
+Cw19 b_j x 0.0282f
+Cw20 vdd x 0.4908f
+Cw21 q x 0.0390f
+Cw22 st x 0.2044f
+Cw23 pv x 0.2916f
+Cw24 b_j vdd 0.1343f
+Cw25 b_j q 0.6206f
+Cw26 b_j st 0.3001f
+Cw27 b_j pv 0.0025f
+Cw28 q vdd 1.8680f
+Cw29 st vdd 0.3861f
+Cw30 pv vdd 15.4091f
+Cw31 q st 1.0221f
+Cw32 pv q 0.1403f
+Cw33 pv st 0.1235f
+Cw34 pv vss 21.2572f
+Cw35 st vss 3.5270f
+Cw36 q vss 1.5523f
+Cw37 vdd vss 29.6093f
+Cw38 b_j vss 0.8514f
+Cw39 vss x 47.4497f
+Cw40 sb vss 2.6038f
+Cw41 b_k vss 0.7803f
+Cw42 d vss 7.0528f
+.ends

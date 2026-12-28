@@ -1,0 +1,9 @@
+beats simulated 286 of 286, failed runs 0, no or several lines high 0, records 22
+all other beats (95 %): same answer as the model 176 of 176 = 100.0 %, 95 % limits 97.9 to 100.0 %
+closest decisions (5 %): same answer as the model 88 of 110 = 80.0 %, 95 % limits 71.3 to 87.0 %
+same answer over all triggers, weighted: 99.00 %
+model on every DS2 beat 95.17 % | difference transistors - model +0.09 points | transistor level 95.26 %, sampling limits 95 % 94.90 to 95.62
+worst case: if every unseen disagreement (up to 2.1 % of the other beats) were an extra error: 93.2 %
+energy per classification 6.90 nJ, largest 9.68 | answer 2.564 us after go, largest 2.566
+
+front end and classifier on transistors: 47 DS2 beats of 22 records: same answer as the model 47 = 100.0 %, limits 92.5 to 100.0 % | right 41, model right 41 | energy 6.98 nJ

@@ -1,0 +1,18 @@
+* schematic of fdly_c2 as drawn
+.subckt fdly_c2 st q vb pv vdd vss
+Xb_1_0 b_k d vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.5
+Xb_2_0 q d b_k vdd sky130_fd_pr__pfet_01v8 w=2 l=0.5
+Xi_p_0 sb st vdd vdd sky130_fd_pr__pfet_01v8 w=1 l=0.5
+Xb_3_0 vss q b_k vdd sky130_fd_pr__pfet_01v8 w=1 l=0.5
+Xl_0 d pv vdd vdd sky130_fd_pr__pfet_01v8 w=0.42 l=20
+Xs_0 x pv vdd vdd sky130_fd_pr__pfet_01v8 w=0.42 l=40
+Xs_1 x pv vdd vdd sky130_fd_pr__pfet_01v8 w=0.42 l=40
+Xb_4_0 b_j d vss vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xb_5_0 q d b_j vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xb_6_0 vdd q b_j vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xr_0 x sb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xi_n_0 sb st vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xk_0 d x vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=20
+Xc_0 x vss sky130_fd_pr__cap_mim_m3_1 w=5.125 l=5.125
+.ends
+.end

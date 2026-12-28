@@ -1,9 +1,27 @@
 # Master Issue Log — Full Analog ECG Classifier Integration
 **Created:** 2026-11-14
 **Status:** Active remediation
-**Current (2026-12-26):** complete system with the real R-peak detector, DS2 95.26% nominal, 94.46% mean of 10 simulated chips, about 19 nJ per beat. See INTEGRATION-2026-12-26.
+**Current (2026-12-27):** final version, trained and calibrated on DS1 only: DS2 95.17% nominal (model, all beats), 95.26% with the classifier on transistors (random sample), 94.42% mean of 10 simulated chips, 18.8 nJ per beat. The complete netlist ran in one simulation for one beat each of N, S, V and F. See FINAL-TEST-2026-12-27.
 **Baseline (2026-12-23):** classifier_v2, `experiments/Complete_imp/classifier_v2/README.md`. DS2 with Python features: 92.53% nominal chip, 92.8% mean over 40 simulated chips (worst 89.4%). The 93% target is narrowly missed.
 **Withdrawn:** every earlier accuracy for the analog classifier (94.93%, 94.25%, 94.71%, 94.70%). See AUDIT-2026-12-23 below.
+
+---
+
+## FINAL-TEST-2026-12-27: complete system in one run, all of DS2, DS1-only calibration (`experiments/Complete_imp/feature_extractor/`)
+
+Full account: README there. Reports: `results/ds2_full_report.txt` (every beat, per record), `results/ds2_transistor_sample.txt`, `results/mono_final.txt`, `results/mono_final.png`.
+
+**Result.** DS2 95.17% (49,579 beats, model, one score with frozen weights; 91.1 to 97.9% if patients are drawn again); recall N 98.9, S 36.4, V 86.8, F 18.8%. 95.26% (94.90 to 95.62) with the classifier on transistors, from 286 random beats. 94.42% mean of 10 simulated chips (worst 93.63). 18.8 nJ per beat from 1.8 V, 7.0 nJ of it for the classification, 23.5 nW average; answer 125 ms after the R peak.
+
+| ID | Problem | Status |
+|---|---|---|
+| FT-01 | Two model constants had been fitted to DS2 waveforms (not labels) | FIXED: refitted on 15 DS1 windows, classifier retrained with DS2 files locked, scored once: 95.26 to 95.17%. Fifth use of DS2, disclosed |
+| FT-02 | Complete netlist never simulated in one run | DONE: `mono.py`, four beats, 0.19 s each, 9 to 11 hours each. Answers N S V V for N S V F, the model's answer in all four; 14.7 nW and 6.8 to 7.6 nJ |
+| FT-03 | Transistor checks covered few records | DONE: front end on one random window of every DS2 record; 47 beats of 22 records from electrodes to class, all with the model's class; 286 random beats through the transistor classifier: 176 of 176 ordinary beats and 88 of 110 closest decisions agree |
+| FT-04 | One clear N beat (47144) answered Q | NOT A CIRCUIT FAULT: the solver crossed the strobe's 0.6 ns fall in one 5.5 ns step and changed two latches. Resolved, they move 0.13 V of 1.8 V. `recheck.py` repeats every doubtful beat with fine steps, whatever its annotation |
+| FT-05 | In the complete runs features differ by 5 to 18 mV rms from the model (worst 30 mV), more than in the separate front-end runs | OPEN, small: no class changed; four beats only |
+| FT-06 | One rule of the detector (attack rate at least 20 x gain) was prompted by DS2 record 113; records 201 and 202 are one person | DISCLOSED: without 113 94.99%, without 202 95.06% |
+| INT-05, INT-07, INT-10, INT-15 | corners and trim, S recall, trim codes, power-up pulses | still OPEN, see below |
 
 ---
 
@@ -484,3 +502,4 @@ The classifier was redesigned and retrained as `classifier_v2`. The old netlist 
 | 2026-12-24 | MAJOR-007, DR-04 to DR-08 | Analog feature extractor, second lead, self-starting converter and retrained classifier joined (`feature_extractor/`) | DS2 95.14% nominal, 94.47% over 10 simulated chips, ideal trigger |
 | 2026-12-24 | INT-01 to INT-04, INT-09 | Five circuit faults found by transistor-level end-to-end runs and fixed | see INTEGRATION-2026-12-24 |
 | 2026-12-26 | INT-06, INT-11 to INT-14 | R-peak detector v9 joined, gain 114, new sample times, retrained on DS1 | DS2 95.26% nominal, 94.46% over 10 simulated chips |
+| 2026-12-27 | FT-01 to FT-06 | Final test: DS1-only calibration, complete netlist in one simulation, all DS2 beats, random transistor samples | DS2 95.17% nominal, 95.26% transistor-level classifier, 94.42% over 10 chips, 18.8 nJ per beat |

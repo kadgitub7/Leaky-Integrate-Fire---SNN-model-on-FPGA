@@ -1,0 +1,2310 @@
+* xbar1
+.subckt sky130_fd_pr_reram__reram_cell TE BE area_ox=0
+.ends
+.subckt xbar1 vss rn0 rn1 rn2 rn3 rn4 rn5 rn6 rn7 rn8 rp0 rp1 rp2 rp3 rp4 rp5 rp6 rp7 rp8 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c22 c23 c24 c25 c26 c27 c28 c29 c30 c31 c32 c33 c34 c35 c36 c37 c38 c39 c40 c41 c42 c43 c44 c45 c46 c47 c48 c49 c50 c51 c52 c53 c54 c55 c56 c57 c58 c59 c60 c61 c62 c63 vdda
+Xa0_c0 rn0 vdda m0_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c0 m0_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c1 rn0 vdda m0_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c1 m0_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c2 rn0 vdda m0_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c2 m0_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c3 rn0 vdda m0_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c3 m0_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c4 rn0 vdda m0_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c4 m0_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c5 rn0 vdda m0_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c5 m0_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c6 rn0 vdda m0_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c6 m0_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c7 rn0 vdda m0_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c7 m0_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c8 rn0 vdda m0_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c8 m0_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c9 rn0 vdda m0_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c9 m0_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c10 rn0 vdda m0_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c10 m0_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c11 rn0 vdda m0_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c11 m0_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c12 rn0 vdda m0_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c12 m0_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c13 rn0 vdda m0_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c13 m0_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c14 rn0 vdda m0_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c14 m0_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c15 rn0 vdda m0_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c15 m0_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c16 rn0 vdda m0_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c16 m0_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c17 rn0 vdda m0_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c17 m0_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c18 rn0 vdda m0_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c18 m0_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c19 rn0 vdda m0_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c19 m0_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c20 rn0 vdda m0_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c20 m0_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c21 rn0 vdda m0_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c21 m0_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c22 rn0 vdda m0_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c22 m0_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c23 rn0 vdda m0_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c23 m0_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c24 rn0 vdda m0_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c24 m0_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c25 rn0 vdda m0_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c25 m0_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c26 rn0 vdda m0_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c26 m0_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c27 rn0 vdda m0_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c27 m0_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c28 rn0 vdda m0_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c28 m0_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c29 rn0 vdda m0_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c29 m0_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c30 rn0 vdda m0_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c30 m0_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c31 rn0 vdda m0_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c31 m0_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c32 rn0 vdda m0_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c32 m0_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c33 rn0 vdda m0_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c33 m0_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c34 rn0 vdda m0_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c34 m0_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c35 rn0 vdda m0_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c35 m0_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c36 rn0 vdda m0_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c36 m0_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c37 rn0 vdda m0_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c37 m0_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c38 rn0 vdda m0_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c38 m0_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c39 rn0 vdda m0_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c39 m0_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c40 rn0 vdda m0_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c40 m0_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c41 rn0 vdda m0_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c41 m0_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c42 rn0 vdda m0_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c42 m0_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c43 rn0 vdda m0_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c43 m0_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c44 rn0 vdda m0_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c44 m0_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c45 rn0 vdda m0_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c45 m0_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c46 rn0 vdda m0_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c46 m0_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c47 rn0 vdda m0_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c47 m0_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c48 rn0 vdda m0_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c48 m0_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c49 rn0 vdda m0_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c49 m0_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c50 rn0 vdda m0_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c50 m0_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c51 rn0 vdda m0_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c51 m0_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c52 rn0 vdda m0_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c52 m0_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c53 rn0 vdda m0_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c53 m0_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c54 rn0 vdda m0_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c54 m0_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c55 rn0 vdda m0_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c55 m0_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c56 rn0 vdda m0_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c56 m0_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c57 rn0 vdda m0_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c57 m0_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c58 rn0 vdda m0_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c58 m0_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c59 rn0 vdda m0_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c59 m0_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c60 rn0 vdda m0_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c60 m0_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c61 rn0 vdda m0_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c61 m0_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c62 rn0 vdda m0_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c62 m0_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa0_c63 rn0 vdda m0_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr0_c63 m0_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c0 rn1 vdda m1_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c0 m1_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c1 rn1 vdda m1_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c1 m1_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c2 rn1 vdda m1_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c2 m1_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c3 rn1 vdda m1_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c3 m1_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c4 rn1 vdda m1_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c4 m1_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c5 rn1 vdda m1_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c5 m1_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c6 rn1 vdda m1_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c6 m1_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c7 rn1 vdda m1_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c7 m1_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c8 rn1 vdda m1_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c8 m1_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c9 rn1 vdda m1_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c9 m1_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c10 rn1 vdda m1_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c10 m1_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c11 rn1 vdda m1_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c11 m1_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c12 rn1 vdda m1_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c12 m1_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c13 rn1 vdda m1_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c13 m1_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c14 rn1 vdda m1_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c14 m1_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c15 rn1 vdda m1_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c15 m1_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c16 rn1 vdda m1_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c16 m1_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c17 rn1 vdda m1_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c17 m1_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c18 rn1 vdda m1_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c18 m1_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c19 rn1 vdda m1_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c19 m1_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c20 rn1 vdda m1_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c20 m1_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c21 rn1 vdda m1_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c21 m1_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c22 rn1 vdda m1_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c22 m1_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c23 rn1 vdda m1_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c23 m1_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c24 rn1 vdda m1_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c24 m1_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c25 rn1 vdda m1_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c25 m1_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c26 rn1 vdda m1_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c26 m1_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c27 rn1 vdda m1_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c27 m1_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c28 rn1 vdda m1_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c28 m1_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c29 rn1 vdda m1_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c29 m1_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c30 rn1 vdda m1_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c30 m1_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c31 rn1 vdda m1_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c31 m1_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c32 rn1 vdda m1_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c32 m1_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c33 rn1 vdda m1_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c33 m1_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c34 rn1 vdda m1_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c34 m1_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c35 rn1 vdda m1_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c35 m1_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c36 rn1 vdda m1_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c36 m1_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c37 rn1 vdda m1_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c37 m1_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c38 rn1 vdda m1_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c38 m1_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c39 rn1 vdda m1_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c39 m1_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c40 rn1 vdda m1_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c40 m1_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c41 rn1 vdda m1_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c41 m1_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c42 rn1 vdda m1_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c42 m1_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c43 rn1 vdda m1_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c43 m1_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c44 rn1 vdda m1_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c44 m1_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c45 rn1 vdda m1_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c45 m1_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c46 rn1 vdda m1_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c46 m1_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c47 rn1 vdda m1_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c47 m1_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c48 rn1 vdda m1_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c48 m1_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c49 rn1 vdda m1_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c49 m1_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c50 rn1 vdda m1_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c50 m1_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c51 rn1 vdda m1_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c51 m1_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c52 rn1 vdda m1_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c52 m1_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c53 rn1 vdda m1_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c53 m1_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c54 rn1 vdda m1_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c54 m1_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c55 rn1 vdda m1_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c55 m1_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c56 rn1 vdda m1_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c56 m1_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c57 rn1 vdda m1_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c57 m1_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c58 rn1 vdda m1_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c58 m1_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c59 rn1 vdda m1_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c59 m1_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c60 rn1 vdda m1_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c60 m1_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c61 rn1 vdda m1_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c61 m1_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c62 rn1 vdda m1_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c62 m1_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa1_c63 rn1 vdda m1_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr1_c63 m1_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c0 rn2 vdda m2_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c0 m2_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c1 rn2 vdda m2_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c1 m2_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c2 rn2 vdda m2_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c2 m2_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c3 rn2 vdda m2_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c3 m2_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c4 rn2 vdda m2_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c4 m2_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c5 rn2 vdda m2_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c5 m2_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c6 rn2 vdda m2_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c6 m2_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c7 rn2 vdda m2_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c7 m2_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c8 rn2 vdda m2_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c8 m2_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c9 rn2 vdda m2_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c9 m2_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c10 rn2 vdda m2_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c10 m2_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c11 rn2 vdda m2_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c11 m2_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c12 rn2 vdda m2_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c12 m2_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c13 rn2 vdda m2_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c13 m2_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c14 rn2 vdda m2_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c14 m2_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c15 rn2 vdda m2_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c15 m2_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c16 rn2 vdda m2_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c16 m2_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c17 rn2 vdda m2_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c17 m2_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c18 rn2 vdda m2_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c18 m2_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c19 rn2 vdda m2_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c19 m2_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c20 rn2 vdda m2_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c20 m2_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c21 rn2 vdda m2_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c21 m2_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c22 rn2 vdda m2_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c22 m2_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c23 rn2 vdda m2_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c23 m2_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c24 rn2 vdda m2_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c24 m2_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c25 rn2 vdda m2_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c25 m2_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c26 rn2 vdda m2_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c26 m2_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c27 rn2 vdda m2_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c27 m2_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c28 rn2 vdda m2_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c28 m2_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c29 rn2 vdda m2_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c29 m2_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c30 rn2 vdda m2_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c30 m2_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c31 rn2 vdda m2_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c31 m2_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c32 rn2 vdda m2_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c32 m2_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c33 rn2 vdda m2_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c33 m2_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c34 rn2 vdda m2_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c34 m2_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c35 rn2 vdda m2_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c35 m2_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c36 rn2 vdda m2_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c36 m2_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c37 rn2 vdda m2_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c37 m2_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c38 rn2 vdda m2_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c38 m2_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c39 rn2 vdda m2_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c39 m2_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c40 rn2 vdda m2_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c40 m2_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c41 rn2 vdda m2_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c41 m2_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c42 rn2 vdda m2_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c42 m2_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c43 rn2 vdda m2_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c43 m2_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c44 rn2 vdda m2_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c44 m2_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c45 rn2 vdda m2_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c45 m2_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c46 rn2 vdda m2_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c46 m2_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c47 rn2 vdda m2_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c47 m2_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c48 rn2 vdda m2_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c48 m2_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c49 rn2 vdda m2_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c49 m2_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c50 rn2 vdda m2_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c50 m2_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c51 rn2 vdda m2_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c51 m2_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c52 rn2 vdda m2_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c52 m2_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c53 rn2 vdda m2_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c53 m2_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c54 rn2 vdda m2_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c54 m2_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c55 rn2 vdda m2_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c55 m2_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c56 rn2 vdda m2_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c56 m2_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c57 rn2 vdda m2_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c57 m2_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c58 rn2 vdda m2_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c58 m2_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c59 rn2 vdda m2_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c59 m2_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c60 rn2 vdda m2_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c60 m2_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c61 rn2 vdda m2_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c61 m2_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c62 rn2 vdda m2_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c62 m2_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa2_c63 rn2 vdda m2_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr2_c63 m2_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c0 rn3 vdda m3_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c0 m3_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c1 rn3 vdda m3_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c1 m3_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c2 rn3 vdda m3_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c2 m3_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c3 rn3 vdda m3_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c3 m3_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c4 rn3 vdda m3_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c4 m3_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c5 rn3 vdda m3_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c5 m3_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c6 rn3 vdda m3_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c6 m3_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c7 rn3 vdda m3_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c7 m3_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c8 rn3 vdda m3_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c8 m3_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c9 rn3 vdda m3_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c9 m3_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c10 rn3 vdda m3_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c10 m3_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c11 rn3 vdda m3_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c11 m3_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c12 rn3 vdda m3_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c12 m3_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c13 rn3 vdda m3_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c13 m3_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c14 rn3 vdda m3_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c14 m3_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c15 rn3 vdda m3_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c15 m3_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c16 rn3 vdda m3_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c16 m3_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c17 rn3 vdda m3_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c17 m3_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c18 rn3 vdda m3_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c18 m3_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c19 rn3 vdda m3_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c19 m3_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c20 rn3 vdda m3_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c20 m3_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c21 rn3 vdda m3_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c21 m3_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c22 rn3 vdda m3_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c22 m3_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c23 rn3 vdda m3_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c23 m3_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c24 rn3 vdda m3_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c24 m3_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c25 rn3 vdda m3_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c25 m3_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c26 rn3 vdda m3_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c26 m3_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c27 rn3 vdda m3_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c27 m3_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c28 rn3 vdda m3_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c28 m3_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c29 rn3 vdda m3_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c29 m3_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c30 rn3 vdda m3_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c30 m3_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c31 rn3 vdda m3_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c31 m3_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c32 rn3 vdda m3_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c32 m3_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c33 rn3 vdda m3_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c33 m3_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c34 rn3 vdda m3_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c34 m3_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c35 rn3 vdda m3_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c35 m3_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c36 rn3 vdda m3_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c36 m3_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c37 rn3 vdda m3_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c37 m3_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c38 rn3 vdda m3_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c38 m3_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c39 rn3 vdda m3_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c39 m3_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c40 rn3 vdda m3_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c40 m3_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c41 rn3 vdda m3_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c41 m3_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c42 rn3 vdda m3_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c42 m3_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c43 rn3 vdda m3_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c43 m3_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c44 rn3 vdda m3_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c44 m3_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c45 rn3 vdda m3_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c45 m3_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c46 rn3 vdda m3_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c46 m3_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c47 rn3 vdda m3_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c47 m3_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c48 rn3 vdda m3_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c48 m3_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c49 rn3 vdda m3_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c49 m3_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c50 rn3 vdda m3_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c50 m3_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c51 rn3 vdda m3_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c51 m3_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c52 rn3 vdda m3_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c52 m3_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c53 rn3 vdda m3_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c53 m3_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c54 rn3 vdda m3_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c54 m3_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c55 rn3 vdda m3_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c55 m3_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c56 rn3 vdda m3_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c56 m3_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c57 rn3 vdda m3_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c57 m3_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c58 rn3 vdda m3_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c58 m3_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c59 rn3 vdda m3_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c59 m3_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c60 rn3 vdda m3_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c60 m3_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c61 rn3 vdda m3_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c61 m3_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c62 rn3 vdda m3_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c62 m3_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa3_c63 rn3 vdda m3_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr3_c63 m3_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c0 rn4 vdda m4_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c0 m4_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c1 rn4 vdda m4_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c1 m4_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c2 rn4 vdda m4_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c2 m4_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c3 rn4 vdda m4_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c3 m4_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c4 rn4 vdda m4_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c4 m4_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c5 rn4 vdda m4_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c5 m4_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c6 rn4 vdda m4_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c6 m4_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c7 rn4 vdda m4_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c7 m4_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c8 rn4 vdda m4_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c8 m4_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c9 rn4 vdda m4_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c9 m4_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c10 rn4 vdda m4_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c10 m4_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c11 rn4 vdda m4_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c11 m4_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c12 rn4 vdda m4_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c12 m4_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c13 rn4 vdda m4_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c13 m4_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c14 rn4 vdda m4_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c14 m4_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c15 rn4 vdda m4_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c15 m4_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c16 rn4 vdda m4_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c16 m4_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c17 rn4 vdda m4_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c17 m4_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c18 rn4 vdda m4_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c18 m4_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c19 rn4 vdda m4_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c19 m4_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c20 rn4 vdda m4_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c20 m4_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c21 rn4 vdda m4_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c21 m4_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c22 rn4 vdda m4_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c22 m4_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c23 rn4 vdda m4_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c23 m4_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c24 rn4 vdda m4_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c24 m4_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c25 rn4 vdda m4_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c25 m4_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c26 rn4 vdda m4_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c26 m4_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c27 rn4 vdda m4_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c27 m4_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c28 rn4 vdda m4_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c28 m4_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c29 rn4 vdda m4_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c29 m4_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c30 rn4 vdda m4_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c30 m4_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c31 rn4 vdda m4_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c31 m4_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c32 rn4 vdda m4_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c32 m4_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c33 rn4 vdda m4_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c33 m4_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c34 rn4 vdda m4_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c34 m4_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c35 rn4 vdda m4_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c35 m4_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c36 rn4 vdda m4_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c36 m4_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c37 rn4 vdda m4_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c37 m4_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c38 rn4 vdda m4_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c38 m4_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c39 rn4 vdda m4_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c39 m4_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c40 rn4 vdda m4_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c40 m4_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c41 rn4 vdda m4_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c41 m4_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c42 rn4 vdda m4_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c42 m4_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c43 rn4 vdda m4_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c43 m4_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c44 rn4 vdda m4_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c44 m4_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c45 rn4 vdda m4_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c45 m4_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c46 rn4 vdda m4_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c46 m4_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c47 rn4 vdda m4_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c47 m4_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c48 rn4 vdda m4_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c48 m4_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c49 rn4 vdda m4_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c49 m4_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c50 rn4 vdda m4_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c50 m4_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c51 rn4 vdda m4_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c51 m4_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c52 rn4 vdda m4_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c52 m4_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c53 rn4 vdda m4_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c53 m4_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c54 rn4 vdda m4_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c54 m4_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c55 rn4 vdda m4_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c55 m4_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c56 rn4 vdda m4_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c56 m4_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c57 rn4 vdda m4_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c57 m4_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c58 rn4 vdda m4_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c58 m4_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c59 rn4 vdda m4_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c59 m4_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c60 rn4 vdda m4_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c60 m4_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c61 rn4 vdda m4_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c61 m4_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c62 rn4 vdda m4_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c62 m4_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa4_c63 rn4 vdda m4_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr4_c63 m4_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c0 rn5 vdda m5_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c0 m5_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c1 rn5 vdda m5_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c1 m5_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c2 rn5 vdda m5_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c2 m5_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c3 rn5 vdda m5_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c3 m5_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c4 rn5 vdda m5_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c4 m5_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c5 rn5 vdda m5_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c5 m5_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c6 rn5 vdda m5_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c6 m5_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c7 rn5 vdda m5_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c7 m5_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c8 rn5 vdda m5_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c8 m5_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c9 rn5 vdda m5_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c9 m5_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c10 rn5 vdda m5_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c10 m5_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c11 rn5 vdda m5_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c11 m5_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c12 rn5 vdda m5_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c12 m5_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c13 rn5 vdda m5_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c13 m5_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c14 rn5 vdda m5_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c14 m5_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c15 rn5 vdda m5_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c15 m5_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c16 rn5 vdda m5_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c16 m5_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c17 rn5 vdda m5_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c17 m5_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c18 rn5 vdda m5_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c18 m5_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c19 rn5 vdda m5_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c19 m5_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c20 rn5 vdda m5_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c20 m5_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c21 rn5 vdda m5_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c21 m5_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c22 rn5 vdda m5_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c22 m5_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c23 rn5 vdda m5_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c23 m5_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c24 rn5 vdda m5_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c24 m5_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c25 rn5 vdda m5_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c25 m5_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c26 rn5 vdda m5_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c26 m5_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c27 rn5 vdda m5_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c27 m5_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c28 rn5 vdda m5_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c28 m5_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c29 rn5 vdda m5_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c29 m5_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c30 rn5 vdda m5_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c30 m5_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c31 rn5 vdda m5_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c31 m5_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c32 rn5 vdda m5_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c32 m5_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c33 rn5 vdda m5_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c33 m5_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c34 rn5 vdda m5_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c34 m5_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c35 rn5 vdda m5_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c35 m5_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c36 rn5 vdda m5_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c36 m5_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c37 rn5 vdda m5_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c37 m5_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c38 rn5 vdda m5_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c38 m5_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c39 rn5 vdda m5_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c39 m5_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c40 rn5 vdda m5_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c40 m5_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c41 rn5 vdda m5_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c41 m5_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c42 rn5 vdda m5_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c42 m5_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c43 rn5 vdda m5_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c43 m5_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c44 rn5 vdda m5_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c44 m5_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c45 rn5 vdda m5_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c45 m5_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c46 rn5 vdda m5_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c46 m5_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c47 rn5 vdda m5_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c47 m5_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c48 rn5 vdda m5_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c48 m5_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c49 rn5 vdda m5_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c49 m5_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c50 rn5 vdda m5_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c50 m5_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c51 rn5 vdda m5_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c51 m5_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c52 rn5 vdda m5_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c52 m5_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c53 rn5 vdda m5_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c53 m5_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c54 rn5 vdda m5_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c54 m5_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c55 rn5 vdda m5_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c55 m5_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c56 rn5 vdda m5_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c56 m5_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c57 rn5 vdda m5_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c57 m5_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c58 rn5 vdda m5_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c58 m5_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c59 rn5 vdda m5_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c59 m5_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c60 rn5 vdda m5_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c60 m5_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c61 rn5 vdda m5_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c61 m5_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c62 rn5 vdda m5_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c62 m5_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa5_c63 rn5 vdda m5_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr5_c63 m5_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c0 rn6 vdda m6_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c0 m6_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c1 rn6 vdda m6_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c1 m6_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c2 rn6 vdda m6_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c2 m6_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c3 rn6 vdda m6_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c3 m6_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c4 rn6 vdda m6_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c4 m6_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c5 rn6 vdda m6_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c5 m6_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c6 rn6 vdda m6_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c6 m6_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c7 rn6 vdda m6_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c7 m6_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c8 rn6 vdda m6_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c8 m6_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c9 rn6 vdda m6_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c9 m6_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c10 rn6 vdda m6_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c10 m6_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c11 rn6 vdda m6_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c11 m6_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c12 rn6 vdda m6_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c12 m6_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c13 rn6 vdda m6_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c13 m6_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c14 rn6 vdda m6_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c14 m6_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c15 rn6 vdda m6_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c15 m6_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c16 rn6 vdda m6_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c16 m6_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c17 rn6 vdda m6_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c17 m6_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c18 rn6 vdda m6_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c18 m6_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c19 rn6 vdda m6_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c19 m6_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c20 rn6 vdda m6_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c20 m6_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c21 rn6 vdda m6_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c21 m6_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c22 rn6 vdda m6_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c22 m6_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c23 rn6 vdda m6_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c23 m6_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c24 rn6 vdda m6_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c24 m6_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c25 rn6 vdda m6_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c25 m6_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c26 rn6 vdda m6_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c26 m6_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c27 rn6 vdda m6_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c27 m6_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c28 rn6 vdda m6_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c28 m6_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c29 rn6 vdda m6_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c29 m6_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c30 rn6 vdda m6_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c30 m6_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c31 rn6 vdda m6_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c31 m6_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c32 rn6 vdda m6_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c32 m6_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c33 rn6 vdda m6_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c33 m6_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c34 rn6 vdda m6_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c34 m6_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c35 rn6 vdda m6_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c35 m6_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c36 rn6 vdda m6_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c36 m6_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c37 rn6 vdda m6_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c37 m6_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c38 rn6 vdda m6_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c38 m6_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c39 rn6 vdda m6_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c39 m6_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c40 rn6 vdda m6_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c40 m6_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c41 rn6 vdda m6_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c41 m6_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c42 rn6 vdda m6_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c42 m6_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c43 rn6 vdda m6_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c43 m6_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c44 rn6 vdda m6_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c44 m6_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c45 rn6 vdda m6_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c45 m6_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c46 rn6 vdda m6_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c46 m6_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c47 rn6 vdda m6_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c47 m6_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c48 rn6 vdda m6_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c48 m6_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c49 rn6 vdda m6_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c49 m6_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c50 rn6 vdda m6_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c50 m6_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c51 rn6 vdda m6_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c51 m6_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c52 rn6 vdda m6_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c52 m6_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c53 rn6 vdda m6_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c53 m6_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c54 rn6 vdda m6_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c54 m6_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c55 rn6 vdda m6_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c55 m6_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c56 rn6 vdda m6_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c56 m6_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c57 rn6 vdda m6_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c57 m6_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c58 rn6 vdda m6_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c58 m6_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c59 rn6 vdda m6_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c59 m6_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c60 rn6 vdda m6_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c60 m6_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c61 rn6 vdda m6_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c61 m6_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c62 rn6 vdda m6_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c62 m6_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa6_c63 rn6 vdda m6_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr6_c63 m6_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c0 rn7 vdda m7_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c0 m7_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c1 rn7 vdda m7_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c1 m7_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c2 rn7 vdda m7_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c2 m7_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c3 rn7 vdda m7_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c3 m7_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c4 rn7 vdda m7_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c4 m7_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c5 rn7 vdda m7_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c5 m7_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c6 rn7 vdda m7_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c6 m7_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c7 rn7 vdda m7_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c7 m7_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c8 rn7 vdda m7_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c8 m7_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c9 rn7 vdda m7_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c9 m7_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c10 rn7 vdda m7_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c10 m7_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c11 rn7 vdda m7_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c11 m7_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c12 rn7 vdda m7_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c12 m7_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c13 rn7 vdda m7_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c13 m7_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c14 rn7 vdda m7_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c14 m7_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c15 rn7 vdda m7_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c15 m7_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c16 rn7 vdda m7_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c16 m7_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c17 rn7 vdda m7_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c17 m7_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c18 rn7 vdda m7_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c18 m7_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c19 rn7 vdda m7_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c19 m7_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c20 rn7 vdda m7_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c20 m7_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c21 rn7 vdda m7_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c21 m7_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c22 rn7 vdda m7_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c22 m7_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c23 rn7 vdda m7_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c23 m7_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c24 rn7 vdda m7_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c24 m7_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c25 rn7 vdda m7_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c25 m7_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c26 rn7 vdda m7_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c26 m7_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c27 rn7 vdda m7_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c27 m7_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c28 rn7 vdda m7_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c28 m7_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c29 rn7 vdda m7_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c29 m7_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c30 rn7 vdda m7_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c30 m7_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c31 rn7 vdda m7_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c31 m7_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c32 rn7 vdda m7_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c32 m7_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c33 rn7 vdda m7_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c33 m7_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c34 rn7 vdda m7_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c34 m7_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c35 rn7 vdda m7_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c35 m7_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c36 rn7 vdda m7_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c36 m7_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c37 rn7 vdda m7_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c37 m7_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c38 rn7 vdda m7_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c38 m7_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c39 rn7 vdda m7_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c39 m7_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c40 rn7 vdda m7_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c40 m7_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c41 rn7 vdda m7_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c41 m7_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c42 rn7 vdda m7_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c42 m7_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c43 rn7 vdda m7_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c43 m7_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c44 rn7 vdda m7_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c44 m7_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c45 rn7 vdda m7_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c45 m7_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c46 rn7 vdda m7_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c46 m7_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c47 rn7 vdda m7_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c47 m7_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c48 rn7 vdda m7_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c48 m7_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c49 rn7 vdda m7_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c49 m7_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c50 rn7 vdda m7_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c50 m7_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c51 rn7 vdda m7_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c51 m7_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c52 rn7 vdda m7_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c52 m7_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c53 rn7 vdda m7_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c53 m7_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c54 rn7 vdda m7_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c54 m7_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c55 rn7 vdda m7_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c55 m7_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c56 rn7 vdda m7_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c56 m7_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c57 rn7 vdda m7_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c57 m7_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c58 rn7 vdda m7_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c58 m7_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c59 rn7 vdda m7_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c59 m7_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c60 rn7 vdda m7_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c60 m7_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c61 rn7 vdda m7_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c61 m7_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c62 rn7 vdda m7_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c62 m7_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa7_c63 rn7 vdda m7_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr7_c63 m7_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c0 rn8 vdda m8_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c0 m8_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c1 rn8 vdda m8_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c1 m8_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c2 rn8 vdda m8_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c2 m8_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c3 rn8 vdda m8_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c3 m8_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c4 rn8 vdda m8_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c4 m8_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c5 rn8 vdda m8_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c5 m8_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c6 rn8 vdda m8_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c6 m8_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c7 rn8 vdda m8_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c7 m8_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c8 rn8 vdda m8_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c8 m8_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c9 rn8 vdda m8_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c9 m8_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c10 rn8 vdda m8_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c10 m8_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c11 rn8 vdda m8_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c11 m8_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c12 rn8 vdda m8_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c12 m8_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c13 rn8 vdda m8_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c13 m8_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c14 rn8 vdda m8_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c14 m8_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c15 rn8 vdda m8_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c15 m8_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c16 rn8 vdda m8_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c16 m8_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c17 rn8 vdda m8_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c17 m8_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c18 rn8 vdda m8_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c18 m8_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c19 rn8 vdda m8_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c19 m8_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c20 rn8 vdda m8_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c20 m8_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c21 rn8 vdda m8_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c21 m8_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c22 rn8 vdda m8_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c22 m8_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c23 rn8 vdda m8_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c23 m8_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c24 rn8 vdda m8_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c24 m8_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c25 rn8 vdda m8_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c25 m8_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c26 rn8 vdda m8_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c26 m8_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c27 rn8 vdda m8_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c27 m8_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c28 rn8 vdda m8_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c28 m8_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c29 rn8 vdda m8_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c29 m8_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c30 rn8 vdda m8_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c30 m8_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c31 rn8 vdda m8_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c31 m8_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c32 rn8 vdda m8_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c32 m8_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c33 rn8 vdda m8_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c33 m8_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c34 rn8 vdda m8_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c34 m8_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c35 rn8 vdda m8_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c35 m8_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c36 rn8 vdda m8_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c36 m8_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c37 rn8 vdda m8_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c37 m8_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c38 rn8 vdda m8_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c38 m8_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c39 rn8 vdda m8_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c39 m8_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c40 rn8 vdda m8_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c40 m8_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c41 rn8 vdda m8_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c41 m8_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c42 rn8 vdda m8_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c42 m8_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c43 rn8 vdda m8_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c43 m8_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c44 rn8 vdda m8_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c44 m8_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c45 rn8 vdda m8_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c45 m8_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c46 rn8 vdda m8_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c46 m8_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c47 rn8 vdda m8_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c47 m8_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c48 rn8 vdda m8_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c48 m8_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c49 rn8 vdda m8_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c49 m8_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c50 rn8 vdda m8_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c50 m8_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c51 rn8 vdda m8_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c51 m8_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c52 rn8 vdda m8_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c52 m8_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c53 rn8 vdda m8_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c53 m8_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c54 rn8 vdda m8_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c54 m8_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c55 rn8 vdda m8_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c55 m8_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c56 rn8 vdda m8_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c56 m8_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c57 rn8 vdda m8_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c57 m8_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c58 rn8 vdda m8_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c58 m8_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c59 rn8 vdda m8_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c59 m8_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c60 rn8 vdda m8_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c60 m8_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c61 rn8 vdda m8_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c61 m8_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c62 rn8 vdda m8_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c62 m8_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa8_c63 rn8 vdda m8_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr8_c63 m8_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c0 rp0 vdda m9_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c0 m9_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c1 rp0 vdda m9_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c1 m9_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c2 rp0 vdda m9_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c2 m9_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c3 rp0 vdda m9_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c3 m9_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c4 rp0 vdda m9_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c4 m9_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c5 rp0 vdda m9_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c5 m9_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c6 rp0 vdda m9_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c6 m9_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c7 rp0 vdda m9_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c7 m9_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c8 rp0 vdda m9_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c8 m9_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c9 rp0 vdda m9_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c9 m9_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c10 rp0 vdda m9_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c10 m9_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c11 rp0 vdda m9_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c11 m9_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c12 rp0 vdda m9_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c12 m9_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c13 rp0 vdda m9_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c13 m9_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c14 rp0 vdda m9_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c14 m9_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c15 rp0 vdda m9_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c15 m9_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c16 rp0 vdda m9_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c16 m9_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c17 rp0 vdda m9_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c17 m9_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c18 rp0 vdda m9_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c18 m9_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c19 rp0 vdda m9_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c19 m9_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c20 rp0 vdda m9_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c20 m9_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c21 rp0 vdda m9_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c21 m9_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c22 rp0 vdda m9_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c22 m9_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c23 rp0 vdda m9_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c23 m9_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c24 rp0 vdda m9_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c24 m9_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c25 rp0 vdda m9_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c25 m9_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c26 rp0 vdda m9_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c26 m9_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c27 rp0 vdda m9_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c27 m9_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c28 rp0 vdda m9_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c28 m9_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c29 rp0 vdda m9_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c29 m9_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c30 rp0 vdda m9_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c30 m9_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c31 rp0 vdda m9_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c31 m9_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c32 rp0 vdda m9_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c32 m9_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c33 rp0 vdda m9_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c33 m9_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c34 rp0 vdda m9_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c34 m9_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c35 rp0 vdda m9_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c35 m9_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c36 rp0 vdda m9_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c36 m9_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c37 rp0 vdda m9_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c37 m9_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c38 rp0 vdda m9_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c38 m9_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c39 rp0 vdda m9_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c39 m9_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c40 rp0 vdda m9_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c40 m9_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c41 rp0 vdda m9_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c41 m9_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c42 rp0 vdda m9_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c42 m9_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c43 rp0 vdda m9_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c43 m9_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c44 rp0 vdda m9_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c44 m9_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c45 rp0 vdda m9_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c45 m9_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c46 rp0 vdda m9_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c46 m9_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c47 rp0 vdda m9_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c47 m9_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c48 rp0 vdda m9_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c48 m9_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c49 rp0 vdda m9_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c49 m9_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c50 rp0 vdda m9_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c50 m9_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c51 rp0 vdda m9_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c51 m9_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c52 rp0 vdda m9_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c52 m9_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c53 rp0 vdda m9_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c53 m9_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c54 rp0 vdda m9_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c54 m9_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c55 rp0 vdda m9_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c55 m9_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c56 rp0 vdda m9_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c56 m9_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c57 rp0 vdda m9_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c57 m9_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c58 rp0 vdda m9_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c58 m9_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c59 rp0 vdda m9_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c59 m9_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c60 rp0 vdda m9_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c60 m9_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c61 rp0 vdda m9_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c61 m9_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c62 rp0 vdda m9_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c62 m9_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa9_c63 rp0 vdda m9_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr9_c63 m9_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c0 rp1 vdda m10_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c0 m10_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c1 rp1 vdda m10_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c1 m10_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c2 rp1 vdda m10_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c2 m10_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c3 rp1 vdda m10_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c3 m10_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c4 rp1 vdda m10_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c4 m10_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c5 rp1 vdda m10_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c5 m10_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c6 rp1 vdda m10_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c6 m10_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c7 rp1 vdda m10_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c7 m10_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c8 rp1 vdda m10_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c8 m10_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c9 rp1 vdda m10_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c9 m10_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c10 rp1 vdda m10_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c10 m10_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c11 rp1 vdda m10_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c11 m10_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c12 rp1 vdda m10_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c12 m10_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c13 rp1 vdda m10_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c13 m10_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c14 rp1 vdda m10_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c14 m10_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c15 rp1 vdda m10_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c15 m10_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c16 rp1 vdda m10_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c16 m10_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c17 rp1 vdda m10_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c17 m10_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c18 rp1 vdda m10_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c18 m10_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c19 rp1 vdda m10_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c19 m10_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c20 rp1 vdda m10_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c20 m10_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c21 rp1 vdda m10_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c21 m10_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c22 rp1 vdda m10_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c22 m10_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c23 rp1 vdda m10_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c23 m10_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c24 rp1 vdda m10_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c24 m10_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c25 rp1 vdda m10_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c25 m10_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c26 rp1 vdda m10_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c26 m10_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c27 rp1 vdda m10_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c27 m10_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c28 rp1 vdda m10_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c28 m10_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c29 rp1 vdda m10_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c29 m10_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c30 rp1 vdda m10_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c30 m10_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c31 rp1 vdda m10_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c31 m10_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c32 rp1 vdda m10_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c32 m10_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c33 rp1 vdda m10_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c33 m10_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c34 rp1 vdda m10_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c34 m10_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c35 rp1 vdda m10_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c35 m10_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c36 rp1 vdda m10_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c36 m10_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c37 rp1 vdda m10_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c37 m10_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c38 rp1 vdda m10_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c38 m10_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c39 rp1 vdda m10_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c39 m10_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c40 rp1 vdda m10_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c40 m10_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c41 rp1 vdda m10_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c41 m10_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c42 rp1 vdda m10_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c42 m10_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c43 rp1 vdda m10_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c43 m10_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c44 rp1 vdda m10_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c44 m10_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c45 rp1 vdda m10_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c45 m10_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c46 rp1 vdda m10_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c46 m10_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c47 rp1 vdda m10_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c47 m10_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c48 rp1 vdda m10_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c48 m10_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c49 rp1 vdda m10_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c49 m10_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c50 rp1 vdda m10_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c50 m10_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c51 rp1 vdda m10_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c51 m10_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c52 rp1 vdda m10_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c52 m10_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c53 rp1 vdda m10_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c53 m10_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c54 rp1 vdda m10_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c54 m10_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c55 rp1 vdda m10_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c55 m10_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c56 rp1 vdda m10_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c56 m10_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c57 rp1 vdda m10_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c57 m10_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c58 rp1 vdda m10_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c58 m10_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c59 rp1 vdda m10_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c59 m10_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c60 rp1 vdda m10_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c60 m10_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c61 rp1 vdda m10_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c61 m10_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c62 rp1 vdda m10_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c62 m10_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa10_c63 rp1 vdda m10_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr10_c63 m10_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c0 rp2 vdda m11_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c0 m11_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c1 rp2 vdda m11_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c1 m11_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c2 rp2 vdda m11_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c2 m11_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c3 rp2 vdda m11_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c3 m11_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c4 rp2 vdda m11_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c4 m11_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c5 rp2 vdda m11_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c5 m11_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c6 rp2 vdda m11_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c6 m11_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c7 rp2 vdda m11_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c7 m11_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c8 rp2 vdda m11_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c8 m11_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c9 rp2 vdda m11_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c9 m11_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c10 rp2 vdda m11_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c10 m11_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c11 rp2 vdda m11_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c11 m11_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c12 rp2 vdda m11_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c12 m11_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c13 rp2 vdda m11_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c13 m11_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c14 rp2 vdda m11_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c14 m11_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c15 rp2 vdda m11_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c15 m11_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c16 rp2 vdda m11_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c16 m11_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c17 rp2 vdda m11_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c17 m11_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c18 rp2 vdda m11_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c18 m11_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c19 rp2 vdda m11_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c19 m11_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c20 rp2 vdda m11_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c20 m11_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c21 rp2 vdda m11_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c21 m11_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c22 rp2 vdda m11_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c22 m11_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c23 rp2 vdda m11_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c23 m11_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c24 rp2 vdda m11_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c24 m11_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c25 rp2 vdda m11_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c25 m11_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c26 rp2 vdda m11_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c26 m11_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c27 rp2 vdda m11_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c27 m11_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c28 rp2 vdda m11_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c28 m11_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c29 rp2 vdda m11_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c29 m11_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c30 rp2 vdda m11_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c30 m11_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c31 rp2 vdda m11_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c31 m11_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c32 rp2 vdda m11_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c32 m11_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c33 rp2 vdda m11_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c33 m11_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c34 rp2 vdda m11_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c34 m11_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c35 rp2 vdda m11_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c35 m11_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c36 rp2 vdda m11_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c36 m11_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c37 rp2 vdda m11_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c37 m11_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c38 rp2 vdda m11_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c38 m11_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c39 rp2 vdda m11_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c39 m11_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c40 rp2 vdda m11_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c40 m11_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c41 rp2 vdda m11_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c41 m11_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c42 rp2 vdda m11_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c42 m11_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c43 rp2 vdda m11_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c43 m11_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c44 rp2 vdda m11_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c44 m11_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c45 rp2 vdda m11_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c45 m11_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c46 rp2 vdda m11_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c46 m11_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c47 rp2 vdda m11_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c47 m11_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c48 rp2 vdda m11_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c48 m11_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c49 rp2 vdda m11_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c49 m11_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c50 rp2 vdda m11_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c50 m11_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c51 rp2 vdda m11_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c51 m11_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c52 rp2 vdda m11_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c52 m11_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c53 rp2 vdda m11_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c53 m11_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c54 rp2 vdda m11_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c54 m11_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c55 rp2 vdda m11_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c55 m11_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c56 rp2 vdda m11_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c56 m11_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c57 rp2 vdda m11_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c57 m11_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c58 rp2 vdda m11_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c58 m11_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c59 rp2 vdda m11_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c59 m11_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c60 rp2 vdda m11_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c60 m11_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c61 rp2 vdda m11_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c61 m11_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c62 rp2 vdda m11_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c62 m11_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa11_c63 rp2 vdda m11_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr11_c63 m11_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c0 rp3 vdda m12_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c0 m12_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c1 rp3 vdda m12_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c1 m12_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c2 rp3 vdda m12_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c2 m12_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c3 rp3 vdda m12_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c3 m12_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c4 rp3 vdda m12_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c4 m12_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c5 rp3 vdda m12_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c5 m12_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c6 rp3 vdda m12_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c6 m12_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c7 rp3 vdda m12_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c7 m12_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c8 rp3 vdda m12_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c8 m12_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c9 rp3 vdda m12_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c9 m12_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c10 rp3 vdda m12_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c10 m12_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c11 rp3 vdda m12_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c11 m12_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c12 rp3 vdda m12_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c12 m12_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c13 rp3 vdda m12_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c13 m12_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c14 rp3 vdda m12_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c14 m12_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c15 rp3 vdda m12_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c15 m12_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c16 rp3 vdda m12_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c16 m12_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c17 rp3 vdda m12_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c17 m12_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c18 rp3 vdda m12_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c18 m12_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c19 rp3 vdda m12_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c19 m12_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c20 rp3 vdda m12_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c20 m12_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c21 rp3 vdda m12_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c21 m12_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c22 rp3 vdda m12_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c22 m12_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c23 rp3 vdda m12_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c23 m12_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c24 rp3 vdda m12_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c24 m12_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c25 rp3 vdda m12_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c25 m12_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c26 rp3 vdda m12_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c26 m12_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c27 rp3 vdda m12_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c27 m12_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c28 rp3 vdda m12_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c28 m12_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c29 rp3 vdda m12_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c29 m12_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c30 rp3 vdda m12_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c30 m12_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c31 rp3 vdda m12_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c31 m12_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c32 rp3 vdda m12_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c32 m12_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c33 rp3 vdda m12_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c33 m12_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c34 rp3 vdda m12_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c34 m12_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c35 rp3 vdda m12_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c35 m12_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c36 rp3 vdda m12_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c36 m12_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c37 rp3 vdda m12_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c37 m12_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c38 rp3 vdda m12_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c38 m12_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c39 rp3 vdda m12_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c39 m12_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c40 rp3 vdda m12_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c40 m12_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c41 rp3 vdda m12_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c41 m12_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c42 rp3 vdda m12_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c42 m12_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c43 rp3 vdda m12_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c43 m12_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c44 rp3 vdda m12_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c44 m12_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c45 rp3 vdda m12_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c45 m12_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c46 rp3 vdda m12_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c46 m12_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c47 rp3 vdda m12_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c47 m12_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c48 rp3 vdda m12_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c48 m12_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c49 rp3 vdda m12_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c49 m12_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c50 rp3 vdda m12_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c50 m12_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c51 rp3 vdda m12_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c51 m12_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c52 rp3 vdda m12_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c52 m12_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c53 rp3 vdda m12_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c53 m12_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c54 rp3 vdda m12_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c54 m12_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c55 rp3 vdda m12_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c55 m12_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c56 rp3 vdda m12_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c56 m12_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c57 rp3 vdda m12_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c57 m12_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c58 rp3 vdda m12_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c58 m12_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c59 rp3 vdda m12_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c59 m12_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c60 rp3 vdda m12_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c60 m12_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c61 rp3 vdda m12_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c61 m12_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c62 rp3 vdda m12_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c62 m12_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa12_c63 rp3 vdda m12_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr12_c63 m12_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c0 rp4 vdda m13_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c0 m13_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c1 rp4 vdda m13_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c1 m13_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c2 rp4 vdda m13_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c2 m13_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c3 rp4 vdda m13_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c3 m13_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c4 rp4 vdda m13_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c4 m13_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c5 rp4 vdda m13_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c5 m13_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c6 rp4 vdda m13_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c6 m13_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c7 rp4 vdda m13_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c7 m13_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c8 rp4 vdda m13_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c8 m13_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c9 rp4 vdda m13_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c9 m13_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c10 rp4 vdda m13_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c10 m13_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c11 rp4 vdda m13_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c11 m13_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c12 rp4 vdda m13_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c12 m13_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c13 rp4 vdda m13_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c13 m13_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c14 rp4 vdda m13_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c14 m13_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c15 rp4 vdda m13_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c15 m13_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c16 rp4 vdda m13_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c16 m13_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c17 rp4 vdda m13_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c17 m13_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c18 rp4 vdda m13_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c18 m13_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c19 rp4 vdda m13_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c19 m13_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c20 rp4 vdda m13_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c20 m13_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c21 rp4 vdda m13_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c21 m13_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c22 rp4 vdda m13_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c22 m13_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c23 rp4 vdda m13_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c23 m13_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c24 rp4 vdda m13_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c24 m13_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c25 rp4 vdda m13_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c25 m13_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c26 rp4 vdda m13_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c26 m13_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c27 rp4 vdda m13_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c27 m13_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c28 rp4 vdda m13_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c28 m13_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c29 rp4 vdda m13_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c29 m13_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c30 rp4 vdda m13_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c30 m13_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c31 rp4 vdda m13_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c31 m13_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c32 rp4 vdda m13_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c32 m13_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c33 rp4 vdda m13_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c33 m13_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c34 rp4 vdda m13_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c34 m13_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c35 rp4 vdda m13_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c35 m13_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c36 rp4 vdda m13_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c36 m13_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c37 rp4 vdda m13_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c37 m13_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c38 rp4 vdda m13_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c38 m13_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c39 rp4 vdda m13_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c39 m13_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c40 rp4 vdda m13_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c40 m13_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c41 rp4 vdda m13_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c41 m13_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c42 rp4 vdda m13_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c42 m13_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c43 rp4 vdda m13_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c43 m13_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c44 rp4 vdda m13_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c44 m13_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c45 rp4 vdda m13_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c45 m13_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c46 rp4 vdda m13_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c46 m13_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c47 rp4 vdda m13_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c47 m13_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c48 rp4 vdda m13_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c48 m13_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c49 rp4 vdda m13_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c49 m13_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c50 rp4 vdda m13_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c50 m13_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c51 rp4 vdda m13_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c51 m13_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c52 rp4 vdda m13_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c52 m13_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c53 rp4 vdda m13_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c53 m13_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c54 rp4 vdda m13_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c54 m13_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c55 rp4 vdda m13_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c55 m13_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c56 rp4 vdda m13_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c56 m13_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c57 rp4 vdda m13_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c57 m13_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c58 rp4 vdda m13_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c58 m13_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c59 rp4 vdda m13_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c59 m13_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c60 rp4 vdda m13_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c60 m13_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c61 rp4 vdda m13_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c61 m13_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c62 rp4 vdda m13_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c62 m13_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa13_c63 rp4 vdda m13_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr13_c63 m13_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c0 rp5 vdda m14_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c0 m14_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c1 rp5 vdda m14_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c1 m14_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c2 rp5 vdda m14_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c2 m14_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c3 rp5 vdda m14_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c3 m14_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c4 rp5 vdda m14_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c4 m14_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c5 rp5 vdda m14_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c5 m14_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c6 rp5 vdda m14_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c6 m14_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c7 rp5 vdda m14_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c7 m14_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c8 rp5 vdda m14_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c8 m14_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c9 rp5 vdda m14_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c9 m14_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c10 rp5 vdda m14_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c10 m14_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c11 rp5 vdda m14_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c11 m14_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c12 rp5 vdda m14_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c12 m14_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c13 rp5 vdda m14_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c13 m14_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c14 rp5 vdda m14_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c14 m14_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c15 rp5 vdda m14_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c15 m14_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c16 rp5 vdda m14_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c16 m14_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c17 rp5 vdda m14_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c17 m14_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c18 rp5 vdda m14_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c18 m14_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c19 rp5 vdda m14_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c19 m14_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c20 rp5 vdda m14_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c20 m14_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c21 rp5 vdda m14_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c21 m14_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c22 rp5 vdda m14_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c22 m14_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c23 rp5 vdda m14_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c23 m14_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c24 rp5 vdda m14_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c24 m14_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c25 rp5 vdda m14_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c25 m14_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c26 rp5 vdda m14_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c26 m14_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c27 rp5 vdda m14_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c27 m14_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c28 rp5 vdda m14_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c28 m14_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c29 rp5 vdda m14_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c29 m14_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c30 rp5 vdda m14_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c30 m14_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c31 rp5 vdda m14_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c31 m14_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c32 rp5 vdda m14_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c32 m14_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c33 rp5 vdda m14_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c33 m14_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c34 rp5 vdda m14_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c34 m14_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c35 rp5 vdda m14_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c35 m14_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c36 rp5 vdda m14_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c36 m14_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c37 rp5 vdda m14_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c37 m14_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c38 rp5 vdda m14_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c38 m14_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c39 rp5 vdda m14_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c39 m14_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c40 rp5 vdda m14_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c40 m14_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c41 rp5 vdda m14_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c41 m14_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c42 rp5 vdda m14_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c42 m14_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c43 rp5 vdda m14_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c43 m14_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c44 rp5 vdda m14_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c44 m14_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c45 rp5 vdda m14_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c45 m14_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c46 rp5 vdda m14_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c46 m14_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c47 rp5 vdda m14_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c47 m14_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c48 rp5 vdda m14_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c48 m14_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c49 rp5 vdda m14_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c49 m14_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c50 rp5 vdda m14_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c50 m14_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c51 rp5 vdda m14_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c51 m14_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c52 rp5 vdda m14_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c52 m14_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c53 rp5 vdda m14_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c53 m14_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c54 rp5 vdda m14_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c54 m14_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c55 rp5 vdda m14_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c55 m14_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c56 rp5 vdda m14_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c56 m14_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c57 rp5 vdda m14_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c57 m14_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c58 rp5 vdda m14_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c58 m14_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c59 rp5 vdda m14_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c59 m14_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c60 rp5 vdda m14_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c60 m14_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c61 rp5 vdda m14_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c61 m14_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c62 rp5 vdda m14_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c62 m14_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa14_c63 rp5 vdda m14_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr14_c63 m14_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c0 rp6 vdda m15_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c0 m15_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c1 rp6 vdda m15_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c1 m15_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c2 rp6 vdda m15_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c2 m15_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c3 rp6 vdda m15_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c3 m15_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c4 rp6 vdda m15_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c4 m15_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c5 rp6 vdda m15_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c5 m15_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c6 rp6 vdda m15_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c6 m15_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c7 rp6 vdda m15_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c7 m15_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c8 rp6 vdda m15_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c8 m15_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c9 rp6 vdda m15_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c9 m15_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c10 rp6 vdda m15_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c10 m15_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c11 rp6 vdda m15_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c11 m15_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c12 rp6 vdda m15_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c12 m15_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c13 rp6 vdda m15_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c13 m15_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c14 rp6 vdda m15_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c14 m15_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c15 rp6 vdda m15_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c15 m15_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c16 rp6 vdda m15_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c16 m15_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c17 rp6 vdda m15_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c17 m15_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c18 rp6 vdda m15_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c18 m15_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c19 rp6 vdda m15_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c19 m15_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c20 rp6 vdda m15_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c20 m15_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c21 rp6 vdda m15_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c21 m15_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c22 rp6 vdda m15_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c22 m15_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c23 rp6 vdda m15_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c23 m15_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c24 rp6 vdda m15_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c24 m15_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c25 rp6 vdda m15_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c25 m15_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c26 rp6 vdda m15_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c26 m15_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c27 rp6 vdda m15_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c27 m15_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c28 rp6 vdda m15_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c28 m15_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c29 rp6 vdda m15_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c29 m15_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c30 rp6 vdda m15_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c30 m15_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c31 rp6 vdda m15_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c31 m15_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c32 rp6 vdda m15_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c32 m15_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c33 rp6 vdda m15_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c33 m15_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c34 rp6 vdda m15_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c34 m15_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c35 rp6 vdda m15_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c35 m15_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c36 rp6 vdda m15_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c36 m15_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c37 rp6 vdda m15_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c37 m15_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c38 rp6 vdda m15_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c38 m15_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c39 rp6 vdda m15_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c39 m15_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c40 rp6 vdda m15_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c40 m15_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c41 rp6 vdda m15_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c41 m15_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c42 rp6 vdda m15_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c42 m15_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c43 rp6 vdda m15_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c43 m15_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c44 rp6 vdda m15_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c44 m15_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c45 rp6 vdda m15_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c45 m15_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c46 rp6 vdda m15_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c46 m15_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c47 rp6 vdda m15_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c47 m15_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c48 rp6 vdda m15_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c48 m15_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c49 rp6 vdda m15_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c49 m15_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c50 rp6 vdda m15_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c50 m15_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c51 rp6 vdda m15_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c51 m15_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c52 rp6 vdda m15_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c52 m15_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c53 rp6 vdda m15_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c53 m15_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c54 rp6 vdda m15_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c54 m15_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c55 rp6 vdda m15_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c55 m15_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c56 rp6 vdda m15_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c56 m15_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c57 rp6 vdda m15_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c57 m15_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c58 rp6 vdda m15_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c58 m15_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c59 rp6 vdda m15_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c59 m15_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c60 rp6 vdda m15_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c60 m15_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c61 rp6 vdda m15_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c61 m15_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c62 rp6 vdda m15_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c62 m15_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa15_c63 rp6 vdda m15_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr15_c63 m15_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c0 rp7 vdda m16_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c0 m16_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c1 rp7 vdda m16_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c1 m16_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c2 rp7 vdda m16_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c2 m16_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c3 rp7 vdda m16_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c3 m16_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c4 rp7 vdda m16_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c4 m16_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c5 rp7 vdda m16_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c5 m16_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c6 rp7 vdda m16_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c6 m16_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c7 rp7 vdda m16_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c7 m16_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c8 rp7 vdda m16_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c8 m16_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c9 rp7 vdda m16_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c9 m16_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c10 rp7 vdda m16_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c10 m16_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c11 rp7 vdda m16_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c11 m16_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c12 rp7 vdda m16_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c12 m16_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c13 rp7 vdda m16_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c13 m16_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c14 rp7 vdda m16_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c14 m16_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c15 rp7 vdda m16_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c15 m16_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c16 rp7 vdda m16_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c16 m16_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c17 rp7 vdda m16_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c17 m16_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c18 rp7 vdda m16_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c18 m16_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c19 rp7 vdda m16_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c19 m16_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c20 rp7 vdda m16_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c20 m16_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c21 rp7 vdda m16_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c21 m16_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c22 rp7 vdda m16_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c22 m16_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c23 rp7 vdda m16_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c23 m16_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c24 rp7 vdda m16_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c24 m16_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c25 rp7 vdda m16_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c25 m16_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c26 rp7 vdda m16_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c26 m16_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c27 rp7 vdda m16_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c27 m16_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c28 rp7 vdda m16_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c28 m16_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c29 rp7 vdda m16_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c29 m16_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c30 rp7 vdda m16_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c30 m16_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c31 rp7 vdda m16_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c31 m16_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c32 rp7 vdda m16_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c32 m16_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c33 rp7 vdda m16_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c33 m16_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c34 rp7 vdda m16_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c34 m16_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c35 rp7 vdda m16_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c35 m16_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c36 rp7 vdda m16_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c36 m16_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c37 rp7 vdda m16_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c37 m16_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c38 rp7 vdda m16_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c38 m16_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c39 rp7 vdda m16_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c39 m16_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c40 rp7 vdda m16_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c40 m16_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c41 rp7 vdda m16_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c41 m16_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c42 rp7 vdda m16_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c42 m16_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c43 rp7 vdda m16_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c43 m16_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c44 rp7 vdda m16_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c44 m16_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c45 rp7 vdda m16_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c45 m16_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c46 rp7 vdda m16_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c46 m16_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c47 rp7 vdda m16_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c47 m16_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c48 rp7 vdda m16_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c48 m16_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c49 rp7 vdda m16_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c49 m16_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c50 rp7 vdda m16_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c50 m16_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c51 rp7 vdda m16_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c51 m16_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c52 rp7 vdda m16_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c52 m16_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c53 rp7 vdda m16_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c53 m16_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c54 rp7 vdda m16_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c54 m16_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c55 rp7 vdda m16_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c55 m16_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c56 rp7 vdda m16_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c56 m16_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c57 rp7 vdda m16_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c57 m16_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c58 rp7 vdda m16_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c58 m16_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c59 rp7 vdda m16_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c59 m16_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c60 rp7 vdda m16_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c60 m16_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c61 rp7 vdda m16_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c61 m16_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c62 rp7 vdda m16_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c62 m16_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa16_c63 rp7 vdda m16_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr16_c63 m16_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c0 rp8 vdda m17_c0 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c0 m17_c0 c0 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c1 rp8 vdda m17_c1 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c1 m17_c1 c1 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c2 rp8 vdda m17_c2 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c2 m17_c2 c2 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c3 rp8 vdda m17_c3 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c3 m17_c3 c3 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c4 rp8 vdda m17_c4 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c4 m17_c4 c4 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c5 rp8 vdda m17_c5 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c5 m17_c5 c5 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c6 rp8 vdda m17_c6 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c6 m17_c6 c6 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c7 rp8 vdda m17_c7 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c7 m17_c7 c7 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c8 rp8 vdda m17_c8 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c8 m17_c8 c8 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c9 rp8 vdda m17_c9 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c9 m17_c9 c9 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c10 rp8 vdda m17_c10 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c10 m17_c10 c10 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c11 rp8 vdda m17_c11 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c11 m17_c11 c11 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c12 rp8 vdda m17_c12 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c12 m17_c12 c12 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c13 rp8 vdda m17_c13 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c13 m17_c13 c13 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c14 rp8 vdda m17_c14 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c14 m17_c14 c14 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c15 rp8 vdda m17_c15 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c15 m17_c15 c15 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c16 rp8 vdda m17_c16 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c16 m17_c16 c16 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c17 rp8 vdda m17_c17 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c17 m17_c17 c17 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c18 rp8 vdda m17_c18 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c18 m17_c18 c18 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c19 rp8 vdda m17_c19 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c19 m17_c19 c19 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c20 rp8 vdda m17_c20 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c20 m17_c20 c20 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c21 rp8 vdda m17_c21 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c21 m17_c21 c21 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c22 rp8 vdda m17_c22 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c22 m17_c22 c22 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c23 rp8 vdda m17_c23 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c23 m17_c23 c23 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c24 rp8 vdda m17_c24 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c24 m17_c24 c24 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c25 rp8 vdda m17_c25 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c25 m17_c25 c25 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c26 rp8 vdda m17_c26 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c26 m17_c26 c26 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c27 rp8 vdda m17_c27 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c27 m17_c27 c27 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c28 rp8 vdda m17_c28 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c28 m17_c28 c28 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c29 rp8 vdda m17_c29 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c29 m17_c29 c29 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c30 rp8 vdda m17_c30 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c30 m17_c30 c30 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c31 rp8 vdda m17_c31 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c31 m17_c31 c31 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c32 rp8 vdda m17_c32 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c32 m17_c32 c32 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c33 rp8 vdda m17_c33 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c33 m17_c33 c33 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c34 rp8 vdda m17_c34 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c34 m17_c34 c34 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c35 rp8 vdda m17_c35 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c35 m17_c35 c35 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c36 rp8 vdda m17_c36 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c36 m17_c36 c36 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c37 rp8 vdda m17_c37 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c37 m17_c37 c37 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c38 rp8 vdda m17_c38 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c38 m17_c38 c38 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c39 rp8 vdda m17_c39 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c39 m17_c39 c39 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c40 rp8 vdda m17_c40 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c40 m17_c40 c40 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c41 rp8 vdda m17_c41 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c41 m17_c41 c41 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c42 rp8 vdda m17_c42 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c42 m17_c42 c42 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c43 rp8 vdda m17_c43 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c43 m17_c43 c43 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c44 rp8 vdda m17_c44 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c44 m17_c44 c44 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c45 rp8 vdda m17_c45 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c45 m17_c45 c45 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c46 rp8 vdda m17_c46 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c46 m17_c46 c46 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c47 rp8 vdda m17_c47 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c47 m17_c47 c47 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c48 rp8 vdda m17_c48 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c48 m17_c48 c48 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c49 rp8 vdda m17_c49 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c49 m17_c49 c49 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c50 rp8 vdda m17_c50 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c50 m17_c50 c50 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c51 rp8 vdda m17_c51 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c51 m17_c51 c51 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c52 rp8 vdda m17_c52 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c52 m17_c52 c52 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c53 rp8 vdda m17_c53 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c53 m17_c53 c53 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c54 rp8 vdda m17_c54 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c54 m17_c54 c54 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c55 rp8 vdda m17_c55 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c55 m17_c55 c55 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c56 rp8 vdda m17_c56 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c56 m17_c56 c56 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c57 rp8 vdda m17_c57 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c57 m17_c57 c57 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c58 rp8 vdda m17_c58 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c58 m17_c58 c58 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c59 rp8 vdda m17_c59 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c59 m17_c59 c59 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c60 rp8 vdda m17_c60 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c60 m17_c60 c60 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c61 rp8 vdda m17_c61 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c61 m17_c61 c61 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c62 rp8 vdda m17_c62 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c62 m17_c62 c62 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+Xa17_c63 rp8 vdda m17_c63 vss sky130_fd_pr__nfet_g5v0d10v5 w=3 l=0.5
+Xr17_c63 m17_c63 c63 sky130_fd_pr_reram__reram_cell area_ox=0.0676
+.ends
+.end

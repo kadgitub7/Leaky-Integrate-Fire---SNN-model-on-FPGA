@@ -1,0 +1,39 @@
+Class fxcore:  Merged 256 devices.
+Class fxcore:  Merged 256 devices.
+
+Subcircuit summary:
+Circuit 1: fxcore                          |Circuit 2: fxcore                          
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (252)              |sky130_fd_pr__pfet_01v8 (252)              
+sky130_fd_pr__cap_mim_m3_1 (42)            |sky130_fd_pr__cap_mim_m3_1 (42)            
+sky130_fd_pr__nfet_01v8 (290)              |sky130_fd_pr__nfet_01v8 (290)              
+Number of devices: 584                     |Number of devices: 584                     
+Number of nets: 237                        |Number of nets: 237                        
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: fxcore                          |Circuit 2: fxcore                          
+-------------------------------------------|-------------------------------------------
+ecg1                                       |ecg1                                       
+ecg0                                       |ecg0                                       
+f7                                         |f7                                         
+f4                                         |f4                                         
+trig                                       |trig                                       
+go                                         |go                                         
+en                                         |en                                         
+f2                                         |f2                                         
+f5                                         |f5                                         
+f1                                         |f1                                         
+f6                                         |f6                                         
+f3                                         |f3                                         
+f0                                         |f0                                         
+vss                                        |vss                                        
+vcm                                        |vcm                                        
+vdd                                        |vdd                                        
+vb                                         |vb                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes fxcore and fxcore are equivalent.
+Circuits match uniquely.

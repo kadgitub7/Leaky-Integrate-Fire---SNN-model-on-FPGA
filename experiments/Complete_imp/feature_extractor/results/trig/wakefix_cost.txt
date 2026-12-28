@@ -1,0 +1,4 @@
+tt before [96.19 99.17 15.28 87.54 19.61] | after [96.08 99.33 13.15 85.08 15.69] | after, common level as designed [95.97 99.43 12.92 83.16  9.31] | after, centres moved 3 mV [96.21 99.16 15.39 87.94 20.34]
+ss before [94.86 99.61  0.22 69.58  2.45] | after [95.67 99.58 12.36 78.19  0.98] | after, common level as designed [95.91 99.48 12.92 82.36  3.68] | after, centres moved 3 mV [95.83 99.52 12.81 81.07  0.74]
+ff before [88.36 89.13 51.01 97.51  0.25] | after [96.27 98.84 25.17 90.4  19.12] | after, common level as designed [95.74 99.44 15.06 80.38  0.74] | after, centres moved 3 mV [96.26 98.52 33.15 92.01 21.81]
+bias factor only: [(0.75, np.float64(95.98)), (0.8, np.float64(96.15)), (0.85, np.float64(96.26)), (0.9, np.float64(96.31)), (1.0, np.float64(96.13)), (1.1, np.float64(95.87))]

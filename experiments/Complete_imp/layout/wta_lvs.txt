@@ -1,0 +1,36 @@
+
+Cell wta disconnected node: pb
+
+Subcircuit summary:
+Circuit 1: wta                             |Circuit 2: wta                             
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8_lvt (10)           |sky130_fd_pr__pfet_01v8_lvt (10)           
+sky130_fd_pr__nfet_01v8_lvt (10)           |sky130_fd_pr__nfet_01v8_lvt (10)           
+sky130_fd_pr__nfet_01v8 (31)               |sky130_fd_pr__nfet_01v8 (31)               
+sky130_fd_pr__pfet_01v8 (35)               |sky130_fd_pr__pfet_01v8 (35)               
+Number of devices: 86                      |Number of devices: 86                      
+Number of nets: 49                         |Number of nets: 49                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: wta                             |Circuit 2: wta                             
+-------------------------------------------|-------------------------------------------
+o4                                         |o4                                         
+o2                                         |o2                                         
+o0                                         |o0                                         
+nb                                         |nb                                         
+vss                                        |vss                                        
+i0                                         |i0                                         
+i1                                         |i1                                         
+i2                                         |i2                                         
+i3                                         |i3                                         
+i4                                         |i4                                         
+o1                                         |o1                                         
+vdd                                        |vdd                                        
+o3                                         |o3                                         
+(no matching pin)                          |pb                                         
+---------------------------------------------------------------------------------------
+Cell pin lists for wta and wta altered to match.
+Circuits match uniquely.

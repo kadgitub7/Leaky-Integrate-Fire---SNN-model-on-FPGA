@@ -1,0 +1,31 @@
+
+Cell fdly_u1 disconnected node: vb
+Class fdly_u1:  Merged 1 devices.
+Class fdly_u1:  Merged 1 devices.
+
+Cell fdly_u1 disconnected node: vb
+
+Subcircuit summary:
+Circuit 1: fdly_u1                         |Circuit 2: fdly_u1                         
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__cap_mim_m3_1 (1)             |sky130_fd_pr__cap_mim_m3_1 (1)             
+sky130_fd_pr__pfet_01v8 (6)                |sky130_fd_pr__pfet_01v8 (6)                
+sky130_fd_pr__nfet_01v8 (6)                |sky130_fd_pr__nfet_01v8 (6)                
+Number of devices: 13                      |Number of devices: 13                      
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: fdly_u1                         |Circuit 2: fdly_u1                         
+-------------------------------------------|-------------------------------------------
+st                                         |st                                         
+pv                                         |pv                                         
+vdd                                        |vdd                                        
+vss                                        |vss                                        
+q                                          |q                                          
+(no matching pin)                          |vb                                         
+---------------------------------------------------------------------------------------
+Cell pin lists for fdly_u1 and fdly_u1 altered to match.
+Circuits match uniquely.

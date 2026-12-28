@@ -8,6 +8,10 @@
 **All SPICE files require:** `.option scale=1.0u`
 
 
+> ## STATUS (2026-12-27): final test done
+>
+> The complete netlist, your detector included, ran in one simulation for four beats, and the front end ran on one random window of every DS2 record: one trigger per beat, none false. The amplifier and trigger constants of the model are now fitted on DS1 only and the classifier is retrained. Nothing changes for the detector team. Results: `feature_extractor/README.md`.
+
 > ## STATUS (2026-12-26): closed, the R-peak detector is connected
 >
 > `rpeak_detector_v9` (final version of 25 December, gain 114) drives the extractor inside `ecg_system`; there is no `trig` pin any more. The classifier is retrained on its trigger times. **What this means for the detector team:** `fe9`, `rpeak_detector_v9`, `bias9` and `iref9` are used as a frozen copy (`feature_extractor/spice/rpeak_chip_v9_snapshot_2026-12-25.spice`). Any change in gain or trigger timing needs a refit of the model and retraining, so say so first. The extractor is busy for 120 ms after FIRE and ignores a second FIRE in that time. Still wanted: `iref9` trim codes in order, and no false pulses in the first 3 s after power-up. The 24 December notes below are history where they differ.

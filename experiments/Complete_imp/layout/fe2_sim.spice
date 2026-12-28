@@ -1,0 +1,699 @@
+.subckt fe2 inp inn out por rs vb vdd vss
+X2 lp la vdd vdd sky130_fd_pr__pfet_01v8 w=6u l=6u mult=2
+X3 ha ha vdd vdd sky130_fd_pr__pfet_01v8 w=6u l=6u mult=2
+X4 hi_mn bh vdd vss sky130_fd_pr__nfet_01v8 w=0.5u l=0.5u
+X5 hi ha vdd vdd sky130_fd_pr__pfet_01v8 w=6u l=6u mult=2
+X6 ip_mn por vss vss sky130_fd_pr__nfet_01v8 w=0.5u l=0.5u
+X8 gi_mp lo gl vdd sky130_fd_pr__pfet_01v8 w=2u l=0.5u
+X9 mn mn out out sky130_fd_pr__pfet_01v8 w=0.42u l=10u
+X10 lp lp lt vss sky130_fd_pr__nfet_01v8 w=4u l=6u mult=2
+X11 rsb rs vss vss sky130_fd_pr__nfet_01v8 w=0.5u l=0.5u
+X14 out x vdd vdd sky130_fd_pr__pfet_01v8 w=6.82u l=3u mult=22
+X15 vm vr vss vss sky130_fd_pr__nfet_01v8 w=0.42u l=99u
+X18 ht vb vss vss sky130_fd_pr__nfet_01v8 w=0.42u l=20u
+X22 ga ga vdd vdd sky130_fd_pr__pfet_01v8 w=6u l=6u mult=2
+X24 gi_mp gl vss vdd sky130_fd_pr__pfet_01v8 w=1u l=0.5u
+X27 gt vb vss vss sky130_fd_pr__nfet_01v8 w=0.42u l=20u
+X30 vdd x x vdd sky130_fd_pr__pfet_01v8 w=6.82u l=3u mult=22
+X31 gt lp lo vss sky130_fd_pr__nfet_01v8 w=5.335u l=4u mult=3
+X32 pb vb vss vss sky130_fd_pr__nfet_01v8 w=0.42u l=20u
+X35 tl ip x vss sky130_fd_pr__nfet_01v8 w=6.665u l=10u mult=9
+X36 ha vr ht vss sky130_fd_pr__nfet_01v8 w=5.335u l=4u mult=3
+X37 hi_mn hi vss vss sky130_fd_pr__nfet_01v8 w=0.5u l=0.5u
+X38 por pb vdd vdd sky130_fd_pr__pfet_01v8 w=0.42u l=60u
+X40 gn_m rn rs vss sky130_fd_pr__nfet_01v8 w=1u l=0.5u
+X41 out im tl vss sky130_fd_pr__nfet_01v8 w=6.665u l=10u mult=9
+X50 gi_mn lo vss vss sky130_fd_pr__nfet_01v8 w=0.5u l=0.5u
+X51 im mn mn im sky130_fd_pr__pfet_01v8 w=0.42u l=10u
+X53 bh hi hi_mn vss sky130_fd_pr__nfet_01v8 w=0.5u l=0.5u
+X54 lt vb lt2 vss sky130_fd_pr__nfet_01v8 w=0.42u l=20u
+X60 rsb rs vdd vdd sky130_fd_pr__pfet_01v8 w=2u l=0.5u
+X63 hi_mp hi vdd vdd sky130_fd_pr__pfet_01v8 w=2u l=0.5u
+X66 pb pb vdd vdd sky130_fd_pr__pfet_01v8 w=0.42u l=20u
+X70 la out lt vss sky130_fd_pr__nfet_01v8 w=4u l=6u mult=2
+X78 rn bh vss vss sky130_fd_pr__nfet_01v8 w=0.5u l=0.5u
+X94 rs gl vdd vdd sky130_fd_pr__pfet_01v8 w=2u l=0.5u
+X101 lo ga vdd vdd sky130_fd_pr__pfet_01v8 w=6u l=6u mult=2
+X102 ip_mp por rp vdd sky130_fd_pr__pfet_01v8 w=2u l=0.5u
+X112 mt rsb vr vss sky130_fd_pr__nfet_01v8 w=1u l=0.5u
+X120 gi_mp lo vdd vdd sky130_fd_pr__pfet_01v8 w=2u l=0.5u
+X134 ip_mp por vdd vdd sky130_fd_pr__pfet_01v8 w=2u l=0.5u
+X147 hi lp ht vss sky130_fd_pr__nfet_01v8 w=1u l=4u
+X149 hi_mp bh vss vdd sky130_fd_pr__pfet_01v8 w=1u l=0.5u
+X150 tl vb vss vss sky130_fd_pr__nfet_01v8 w=7u l=4u mult=2
+X151 ip_mn rp vdd vss sky130_fd_pr__nfet_01v8 w=0.5u l=0.5u
+X152 mt rs out vss sky130_fd_pr__nfet_01v8 w=1u l=0.5u
+X160 lt2 vb vss vss sky130_fd_pr__nfet_01v8 w=0.42u l=20u
+X169 gj_m bh rn vdd sky130_fd_pr__pfet_01v8 w=4u l=0.5u
+X176 gi_mn gl vdd vss sky130_fd_pr__nfet_01v8 w=0.5u l=0.5u
+X185 bh hi hi_mp vdd sky130_fd_pr__pfet_01v8 w=2u l=0.5u
+X187 vdd pb vr vdd sky130_fd_pr__pfet_01v8 w=0.42u l=20u
+X188 rn rp vss vss sky130_fd_pr__nfet_01v8 w=0.5u l=0.5u
+X193 ga vr gt vss sky130_fd_pr__nfet_01v8 w=1u l=4u
+X196 ip_mp rp vss vdd sky130_fd_pr__pfet_01v8 w=1u l=0.5u
+X202 ip_mn por rp vss sky130_fd_pr__nfet_01v8 w=0.5u l=0.5u
+X205 gn_m gl vss vss sky130_fd_pr__nfet_01v8 w=1u l=0.5u
+X208 mp mp vr vr sky130_fd_pr__pfet_01v8 w=0.42u l=10u
+X209 ip rs vr vr sky130_fd_pr__nfet_01v8 w=0.42u l=0.5u
+X212 gi_mn lo gl vss sky130_fd_pr__nfet_01v8 w=0.5u l=0.5u
+X215 rs rn vdd vdd sky130_fd_pr__pfet_01v8 w=2u l=0.5u
+X216 ip mp mp ip sky130_fd_pr__pfet_01v8 w=0.42u l=10u
+X219 im rs mt vr sky130_fd_pr__nfet_01v8 w=0.42u l=0.5u
+X221 la la vdd vdd sky130_fd_pr__pfet_01v8 w=6u l=6u mult=2
+X231 gj_m rp vdd vdd sky130_fd_pr__pfet_01v8 w=4u l=0.5u
+X240 vm vr vr vss sky130_fd_pr__nfet_01v8 w=0.42u l=99u
+X0 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X1 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X7 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X12 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X13 vr vss sky130_fd_pr__cap_mim_m3_1 w=24.905 l=24.905
+X19 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X20 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X23 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X25 vr vss sky130_fd_pr__cap_mim_m3_1 w=24.905 l=24.905
+X26 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X28 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X29 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X33 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X34 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X42 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X43 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X46 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X47 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X55 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X56 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X57 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X58 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X59 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X61 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X62 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X64 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X67 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X68 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X71 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X72 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X76 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X77 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X80 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X84 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X85 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X86 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X91 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X92 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X95 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X96 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X98 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X99 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X104 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X105 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X108 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X109 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X110 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X113 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X117 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X118 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X122 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X123 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X125 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X126 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X128 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X129 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X135 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X136 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X137 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X138 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X139 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X140 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X141 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X142 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X143 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X154 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X155 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X157 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X158 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X159 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X161 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X162 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X163 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X165 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X168 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X172 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X173 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X174 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X175 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X181 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X184 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X186 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X189 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X190 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X194 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X195 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X197 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X199 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X200 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X201 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X203 hi vss sky130_fd_pr__cap_mim_m3_1 w=22 l=22
+X204 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X206 ip vr sky130_fd_pr__cap_mim_m3_1 w=6.955 l=6.955
+X207 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X210 por vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X213 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X214 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X217 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X220 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X222 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X223 lo vss sky130_fd_pr__cap_mim_m3_1 w=22 l=22
+X226 vr vss sky130_fd_pr__cap_mim_m3_1 w=24.905 l=24.905
+X227 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X228 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X229 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X233 lp vss sky130_fd_pr__cap_mim_m3_1 w=23.175 l=23.175
+X236 ip inp sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+X237 vr vss sky130_fd_pr__cap_mim_m3_1 w=24.905 l=24.905
+X241 im out sky130_fd_pr__cap_mim_m3_1 w=6.76 l=6.76
+X242 im inn sky130_fd_pr__cap_mim_m3_1 w=23.85 l=23.85
+Cw0 im ip 4.1302f
+Cw1 im vr 0.9012f
+Cw2 im x 0.2987f
+Cw3 im la 0.2427f
+Cw4 ha im 0.2439f
+Cw5 im lp 0.5043f
+Cw6 ga im 0.0353f
+Cw7 hi im 0.8266f
+Cw8 im lo 0.3314f
+Cw9 im rp 0.0356f
+Cw10 bh im 0.0357f
+Cw11 im rn 0.1069f
+Cw12 gl im 0.0421f
+Cw13 im rsb 0.0355f
+Cw14 im pb 0.0366f
+Cw15 im mn 1.9978f
+Cw16 im mp 0.0031f
+Cw17 im tl 6.5358f
+Cw18 ht im 0.3201f
+Cw19 gt im 0.2760f
+Cw20 im lt 0.2701f
+Cw21 gn_m im 0.0015f
+Cw22 im mt 0.1600f
+Cw23 im vm 0.0821f
+Cw24 im vdd 0.2371f
+Cw25 im out 6.7068f
+Cw26 im por 0.1653f
+Cw27 im rs 0.4447f
+Cw28 im vb 0.0882f
+Cw29 im inp 0.1860f
+Cw30 im inn 87.6761f
+Cw31 ip vr 1.5244f
+Cw32 ip x 5.9922f
+Cw33 ip la 0.2399f
+Cw34 ha ip 0.2438f
+Cw35 ip lp 0.5054f
+Cw36 ga ip 0.0354f
+Cw37 hi ip 0.3136f
+Cw38 ip lo 0.3448f
+Cw39 ip rp 0.0358f
+Cw40 bh ip 0.0359f
+Cw41 ip rn 0.1071f
+Cw42 gl ip 0.0419f
+Cw43 gi_mp ip 0.0010f
+Cw44 ip rsb 0.0355f
+Cw45 ip pb 0.0353f
+Cw46 ip mn 0.0877f
+Cw47 ip mp 2.0353f
+Cw48 ip tl 6.6447f
+Cw49 ht ip 0.3125f
+Cw50 gt ip 0.2759f
+Cw51 ip lt 0.2699f
+Cw52 gn_m ip 0.0025f
+Cw53 ip mt 0.4530f
+Cw54 ip vm 0.0821f
+Cw55 ip vdd 0.1310f
+Cw56 ip out 0.9846f
+Cw57 ip por 0.0931f
+Cw58 ip rs 0.4558f
+Cw59 ip vb 0.1032f
+Cw60 inp ip 87.6661f
+Cw61 inn ip 0.2090f
+Cw62 vr x 0.0426f
+Cw63 la vr 0.1247f
+Cw64 ha vr 1.7613f
+Cw65 lp vr 0.6182f
+Cw66 ga vr 0.3330f
+Cw67 hi vr 0.1263f
+Cw68 lo vr 0.3220f
+Cw69 rp vr 0.0771f
+Cw70 bh vr 0.0771f
+Cw71 rn vr 0.1393f
+Cw72 gl vr 0.0830f
+Cw73 rsb vr 0.6792f
+Cw74 pb vr 0.1742f
+Cw75 mn vr 0.0426f
+Cw76 mp vr 2.0649f
+Cw77 tl vr 0.0153f
+Cw78 ht vr 1.8010f
+Cw79 gt vr 0.4419f
+Cw80 lt vr 0.1943f
+Cw81 gn_m vr 0.1906f
+Cw82 mt vr 0.7630f
+Cw83 ip_mn vr 0.0659f
+Cw84 hi_mn vr 0.0063f
+Cw85 gi_mn vr 0.0046f
+Cw86 lt2 vr 0.0140f
+Cw87 vm vr 0.3577f
+Cw88 vdd vr 1.7936f
+Cw89 out vr 0.9325f
+Cw90 por vr 0.2855f
+Cw91 rs vr 0.7785f
+Cw92 vb vr 0.1589f
+Cw93 inp vr 0.0116f
+Cw94 la x 3.3265f
+Cw95 ha x 0.0897f
+Cw96 lp x 0.0973f
+Cw97 ga x 0.0744f
+Cw98 hi x 0.1270f
+Cw99 lo x 0.1250f
+Cw100 rp x 0.1145f
+Cw101 bh x 0.1119f
+Cw102 rn x 0.1166f
+Cw103 gl x 2.0592f
+Cw104 rsb x 0.0590f
+Cw105 pb x 0.0488f
+Cw106 tl x 0.8159f
+Cw107 ht x 0.0036f
+Cw108 gt x 0.0017f
+Cw109 vdd x 89.9780f
+Cw110 out x 35.0239f
+Cw111 por x 0.0479f
+Cw112 rs x 0.0416f
+Cw113 vb x 1.8404f
+Cw114 ha la 3.6515f
+Cw115 la lp 29.6586f
+Cw116 ga la 0.3150f
+Cw117 hi la 0.1249f
+Cw118 la lo 0.4740f
+Cw119 la rp 0.3371f
+Cw120 bh la 0.0742f
+Cw121 gj_m la 0.0012f
+Cw122 la rn 0.0926f
+Cw123 gl la 0.2877f
+Cw124 la rsb 0.0481f
+Cw125 la pb 0.0482f
+Cw126 la tl 21.2957f
+Cw127 ht la 0.0483f
+Cw128 gt la 0.0488f
+Cw129 la lt 30.2762f
+Cw130 la vdd 9.2309f
+Cw131 la out 10.9037f
+Cw132 la por 0.0355f
+Cw133 la rs 0.0422f
+Cw134 la vb 0.0610f
+Cw135 ha lp 28.1070f
+Cw136 ga ha 3.4817f
+Cw137 ha hi 28.2250f
+Cw138 ha lo 0.1592f
+Cw139 ha rp 0.2618f
+Cw140 bh ha 0.0736f
+Cw141 ha rn 0.0926f
+Cw142 gl ha 0.0586f
+Cw143 ha rsb 0.0582f
+Cw144 ha pb 0.0590f
+Cw145 ha mn 0.0017f
+Cw146 ha mp 0.0017f
+Cw147 ha tl 0.4165f
+Cw148 ha ht 26.2928f
+Cw149 gt ha 28.5756f
+Cw150 ha lt 0.0018f
+Cw151 ha vdd 7.6297f
+Cw152 ha out 0.5276f
+Cw153 ha por 0.0356f
+Cw154 ha rs 0.0426f
+Cw155 ha vb 0.0542f
+Cw156 ga lp 0.2576f
+Cw157 hi lp 23.5593f
+Cw158 lo lp 37.9210f
+Cw159 lp rp 0.2565f
+Cw160 bh lp 4.9977f
+Cw161 lp rn 0.0716f
+Cw162 gl lp 0.0753f
+Cw163 lp rsb 0.1721f
+Cw164 lp pb 0.1139f
+Cw165 lp mn 0.0015f
+Cw166 lp mp 0.0015f
+Cw167 lp tl 0.4176f
+Cw168 ht lp 2.3335f
+Cw169 gt lp 28.2190f
+Cw170 lp lt 3.3968f
+Cw171 gn_m lp 0.0388f
+Cw172 lp mt 0.0446f
+Cw173 lp vdd 2.7551f
+Cw174 lp out 6.2800f
+Cw175 lp por 29.4166f
+Cw176 lp rs 0.1147f
+Cw177 lp vb 0.0886f
+Cw178 ga hi 26.8105f
+Cw179 ga lo 26.9823f
+Cw180 ga rp 0.7028f
+Cw181 bh ga 0.0935f
+Cw182 ga rn 0.1730f
+Cw183 ga gl 0.2497f
+Cw184 ga rsb 0.0231f
+Cw185 ga pb 0.1671f
+Cw186 ga mn 0.0023f
+Cw187 ga mp 0.0023f
+Cw188 ga ht 0.0206f
+Cw189 ga gt 2.9149f
+Cw190 ga lt 0.0460f
+Cw191 ga gn_m 0.0387f
+Cw192 ga mt 0.0426f
+Cw193 ga ip_mn 0.0013f
+Cw194 ga vdd 7.6382f
+Cw195 ga out 0.1846f
+Cw196 ga por 3.9762f
+Cw197 ga rs 3.8640f
+Cw198 ga vb 0.0352f
+Cw199 hi lo 0.6931f
+Cw200 hi rp 3.0459f
+Cw201 bh hi 4.0080f
+Cw202 hi rn 0.0958f
+Cw203 gl hi 0.0597f
+Cw204 hi ip_mp 0.0438f
+Cw205 hi hi_mp 0.7415f
+Cw206 hi rsb 0.0589f
+Cw207 hi pb 0.0702f
+Cw208 hi mn 0.0020f
+Cw209 hi mp 0.0020f
+Cw210 hi ht 0.8115f
+Cw211 gt hi 3.8904f
+Cw212 hi lt 0.0427f
+Cw213 gn_m hi 0.0387f
+Cw214 hi mt 0.0430f
+Cw215 hi ip_mn 0.0386f
+Cw216 hi hi_mn 1.5461f
+Cw217 hi vdd 3.4548f
+Cw218 hi out 10.0113f
+Cw219 hi por 0.3270f
+Cw220 hi rs 0.0864f
+Cw221 hi vb 0.0352f
+Cw222 hi inp 0.2202f
+Cw223 hi inn 0.2305f
+Cw224 lo rp 25.8602f
+Cw225 bh lo 8.4378f
+Cw226 lo rn 0.4698f
+Cw227 gl lo 3.1859f
+Cw228 ip_mp lo 0.0318f
+Cw229 hi_mp lo 0.0425f
+Cw230 gi_mp lo 0.9672f
+Cw231 lo rsb 0.0781f
+Cw232 lo pb 0.3242f
+Cw233 lo mn 0.0026f
+Cw234 lo mp 0.0026f
+Cw235 lo tl 0.4167f
+Cw236 ht lo 1.1740f
+Cw237 gt lo 0.5531f
+Cw238 lo lt 26.9441f
+Cw239 gn_m lo 0.0388f
+Cw240 lo mt 0.0425f
+Cw241 ip_mn lo 0.0478f
+Cw242 hi_mn lo 0.0592f
+Cw243 gi_mn lo 2.6785f
+Cw244 lo vm 0.0014f
+Cw245 lo vdd 10.9306f
+Cw246 lo out 17.3520f
+Cw247 lo por 0.2419f
+Cw248 lo rs 0.1311f
+Cw249 lo vb 3.8670f
+Cw250 bh rp 30.7451f
+Cw251 gj_m rp 0.8863f
+Cw252 rn rp 4.5003f
+Cw253 gl rp 0.0857f
+Cw254 ip_mp rp 0.5375f
+Cw255 hi_mp rp 0.0240f
+Cw256 gi_mp rp 0.0264f
+Cw257 rp rsb 0.0710f
+Cw258 pb rp 0.0730f
+Cw259 mn rp 0.0031f
+Cw260 mp rp 0.0031f
+Cw261 ht rp 0.0459f
+Cw262 gt rp 0.4409f
+Cw263 lt rp 0.0464f
+Cw264 gn_m rp 0.0387f
+Cw265 mt rp 0.0425f
+Cw266 ip_mn rp 1.8771f
+Cw267 hi_mn rp 0.0494f
+Cw268 gi_mn rp 0.0466f
+Cw269 rp vdd 7.4511f
+Cw270 out rp 0.1809f
+Cw271 por rp 12.7509f
+Cw272 rp rs 0.1559f
+Cw273 rp vb 0.0357f
+Cw274 bh gj_m 0.9782f
+Cw275 bh rn 35.1247f
+Cw276 bh gl 0.4697f
+Cw277 bh ip_mp 0.0493f
+Cw278 bh hi_mp 0.6531f
+Cw279 bh gi_mp 0.0293f
+Cw280 bh rsb 0.1468f
+Cw281 bh pb 0.0764f
+Cw282 bh mn 0.0036f
+Cw283 bh mp 0.0036f
+Cw284 bh ht 0.0520f
+Cw285 bh gt 0.1066f
+Cw286 bh lt 0.0467f
+Cw287 bh gn_m 0.0387f
+Cw288 bh mt 0.0425f
+Cw289 bh ip_mn 0.0477f
+Cw290 bh hi_mn 2.2048f
+Cw291 bh gi_mn 0.0466f
+Cw292 bh vm 0.0011f
+Cw293 bh vdd 7.0495f
+Cw294 bh out 0.1818f
+Cw295 bh por 0.1932f
+Cw296 bh rs 0.1827f
+Cw297 bh vb 0.2739f
+Cw298 gj_m rn 0.5557f
+Cw299 gj_m vdd 0.6406f
+Cw300 gl rn 2.7593f
+Cw301 ip_mp rn 0.0346f
+Cw302 hi_mp rn 0.0331f
+Cw303 gi_mp rn 0.0452f
+Cw304 rn rsb 0.0514f
+Cw305 pb rn 0.2802f
+Cw306 mn rn 0.0504f
+Cw307 mp rn 0.0504f
+Cw308 ht rn 0.0503f
+Cw309 gt rn 0.0524f
+Cw310 lt rn 0.0352f
+Cw311 gn_m rn 0.2360f
+Cw312 mt rn 0.0212f
+Cw313 ip_mn rn 0.0308f
+Cw314 hi_mn rn 0.0308f
+Cw315 gi_mn rn 0.0308f
+Cw316 rn vdd 3.0073f
+Cw317 out rn 0.2594f
+Cw318 por rn 0.1474f
+Cw319 rn rs 8.9636f
+Cw320 rn vb 0.0448f
+Cw321 gl ip_mp 0.0512f
+Cw322 gl hi_mp 0.0497f
+Cw323 gi_mp gl 0.7690f
+Cw324 gl rsb 0.5941f
+Cw325 gl pb 3.2071f
+Cw326 gl ht 0.0625f
+Cw327 gl gt 0.0646f
+Cw328 gl lt 0.0417f
+Cw329 gl gn_m 0.3708f
+Cw330 gl mt 0.0881f
+Cw331 gl ip_mn 0.0467f
+Cw332 gl hi_mn 0.0467f
+Cw333 gi_mn gl 0.6967f
+Cw334 gl vdd 1.1434f
+Cw335 gl out 1.0306f
+Cw336 gl por 0.1016f
+Cw337 gl rs 5.4748f
+Cw338 gl vb 0.0513f
+Cw339 hi_mp ip_mp 1.2605f
+Cw340 gi_mp ip_mp 0.0593f
+Cw341 ip_mp rsb 0.6257f
+Cw342 ip_mp pb 0.0581f
+Cw343 ip_mp vdd 0.3763f
+Cw344 ip_mp out 0.7037f
+Cw345 ip_mp por 0.5259f
+Cw346 ip_mp rs 0.0347f
+Cw347 gi_mp hi_mp 1.1240f
+Cw348 hi_mp rsb 0.0305f
+Cw349 hi_mp pb 0.0545f
+Cw350 hi_mp vdd 0.3763f
+Cw351 hi_mp out 0.1096f
+Cw352 hi_mp por 0.0348f
+Cw353 hi_mp rs 0.0304f
+Cw354 gi_mp rsb 0.0353f
+Cw355 gi_mp pb 0.0582f
+Cw356 gi_mp vdd 0.3762f
+Cw357 gi_mp out 0.1025f
+Cw358 gi_mp por 0.0361f
+Cw359 gi_mp rs 0.0404f
+Cw360 pb rsb 3.4350f
+Cw361 ht rsb 4.7441f
+Cw362 gt rsb 1.4376f
+Cw363 lt rsb 0.0448f
+Cw364 gn_m rsb 0.0387f
+Cw365 mt rsb 2.0773f
+Cw366 ip_mn rsb 0.0467f
+Cw367 hi_mn rsb 0.0467f
+Cw368 gi_mn rsb 0.0505f
+Cw369 rsb vdd 0.3801f
+Cw370 out rsb 0.3143f
+Cw371 por rsb 0.0436f
+Cw372 rs rsb 3.6608f
+Cw373 rsb vb 0.1076f
+Cw374 mn pb 0.0031f
+Cw375 ht pb 0.0297f
+Cw376 gt pb 0.1234f
+Cw377 lt pb 6.8448f
+Cw378 gn_m pb 0.0387f
+Cw379 mt pb 0.0499f
+Cw380 ip_mn pb 0.0477f
+Cw381 hi_mn pb 0.0470f
+Cw382 gi_mn pb 0.0480f
+Cw383 lt2 pb 0.3990f
+Cw384 pb vm 0.0042f
+Cw385 pb vdd 10.3439f
+Cw386 out pb 5.4786f
+Cw387 pb por 1.0368f
+Cw388 pb rs 0.0922f
+Cw389 pb vb 6.7054f
+Cw390 mn mp 2.0647f
+Cw391 mn vdd 0.0010f
+Cw392 mn out 2.5562f
+Cw393 mp tl 0.0020f
+Cw394 mp out 0.0840f
+Cw395 ht tl 0.4686f
+Cw396 gt tl 0.4167f
+Cw397 lt tl 0.4166f
+Cw398 hi_mn tl 0.0018f
+Cw399 out tl 1.1448f
+Cw400 tl vb 1.2954f
+Cw401 gt ht 4.7429f
+Cw402 ht lt 1.3394f
+Cw403 gn_m ht 0.0387f
+Cw404 ht mt 0.5583f
+Cw405 ht ip_mn 0.0386f
+Cw406 hi_mn ht 0.0400f
+Cw407 gi_mn ht 0.0466f
+Cw408 ht lt2 0.0604f
+Cw409 ht vdd 0.0503f
+Cw410 ht out 12.8550f
+Cw411 ht por 0.0274f
+Cw412 ht rs 0.0506f
+Cw413 ht vb 0.4137f
+Cw414 gt lt 0.1472f
+Cw415 gn_m gt 0.0387f
+Cw416 gt mt 0.0430f
+Cw417 gt ip_mn 0.0400f
+Cw418 gt hi_mn 0.0534f
+Cw419 gi_mn gt 0.0587f
+Cw420 gt lt2 0.0599f
+Cw421 gt vm 0.3425f
+Cw422 gt vdd 0.0611f
+Cw423 gt out 0.1398f
+Cw424 gt por 0.1492f
+Cw425 gt rs 0.0526f
+Cw426 gt vb 1.7301f
+Cw427 gn_m lt 0.0388f
+Cw428 lt mt 0.1094f
+Cw429 ip_mn lt 0.0478f
+Cw430 hi_mn lt 0.0471f
+Cw431 gi_mn lt 0.0481f
+Cw432 lt lt2 0.0243f
+Cw433 lt vm 8.6811f
+Cw434 lt vdd 0.0464f
+Cw435 lt out 0.9880f
+Cw436 lt por 0.0461f
+Cw437 lt rs 0.0399f
+Cw438 lt vb 2.9780f
+Cw439 gn_m mt 0.0757f
+Cw440 gn_m vm 0.3160f
+Cw441 gn_m vdd 0.0387f
+Cw442 gn_m out 0.4770f
+Cw443 gn_m por 0.0387f
+Cw444 gn_m rs 0.1648f
+Cw445 gn_m vb 0.0387f
+Cw446 mt vm 0.8059f
+Cw447 mt vdd 0.1550f
+Cw448 mt out 0.8061f
+Cw449 mt por 0.0425f
+Cw450 mt rs 2.1612f
+Cw451 mt vb 0.6386f
+Cw452 inp mt 0.0016f
+Cw453 hi_mn ip_mn 0.0654f
+Cw454 ip_mn vm 0.1790f
+Cw455 ip_mn vdd 0.1329f
+Cw456 ip_mn por 1.8845f
+Cw457 ip_mn rs 0.0308f
+Cw458 ip_mn vb 0.0477f
+Cw459 gi_mn hi_mn 0.0723f
+Cw460 hi_mn vm 0.1409f
+Cw461 hi_mn vdd 0.1553f
+Cw462 hi_mn rs 0.0308f
+Cw463 hi_mn vb 0.0470f
+Cw464 gi_mn vm 0.1236f
+Cw465 gi_mn vdd 0.4570f
+Cw466 gi_mn rs 0.0308f
+Cw467 gi_mn vb 0.0506f
+Cw468 lt2 vm 0.9086f
+Cw469 lt2 vb 0.1850f
+Cw470 vb vm 1.8315f
+Cw471 out vdd 32.9726f
+Cw472 por vdd 15.2288f
+Cw473 rs vdd 4.3014f
+Cw474 vb vdd 0.0362f
+Cw475 inp vdd 0.0039f
+Cw476 out por 0.4668f
+Cw477 out rs 0.5834f
+Cw478 out vb 0.1328f
+Cw479 por rs 6.1819f
+Cw480 por vb 0.0353f
+Cw481 rs vb 0.0612f
+Cw482 inp rs 0.0017f
+Cw483 inn inp 3.1578f
+Cw484 inn vss 187.1600f
+Cw485 inp vss 189.2000f
+Cw486 vb vss 34.9725f
+Cw487 rs vss 5.6188f
+Cw488 por vss 108.1250f
+Cw489 out vss 66.8757f
+Cw490 vdd vss 269.5400f
+Cw491 vm vss 27.2657f
+Cw492 lt2 vss 7.7656f
+Cw493 gi_mn vss 1.3590f
+Cw494 hi_mn vss 1.1854f
+Cw495 ip_mn vss 1.1440f
+Cw496 mt vss 4.5989f
+Cw497 gn_m vss 1.8306f
+Cw498 lt vss 7.2756f
+Cw499 gt vss 8.8990f
+Cw500 ht vss 10.0612f
+Cw501 tl vss 54.6686f
+Cw502 mp vss 8.4462f
+Cw503 mn vss 5.6218f
+Cw504 pb vss 20.4048f
+Cw505 rsb vss 5.9437f
+Cw506 gi_mp vss 2.2612f
+Cw507 hi_mp vss 1.8586f
+Cw508 ip_mp vss 1.4984f
+Cw509 gl vss 3.7360f
+Cw510 rn vss 16.6273f
+Cw511 gj_m vss 0.3163f
+Cw512 bh vss 5.9980f
+Cw513 rp vss 5.9204f
+Cw514 lo vss 46.3390f
+Cw515 hi vss 63.1195f
+Cw516 ga vss 8.4184f
+Cw517 lp vss 172.2481f
+Cw518 ha vss 10.0739f
+Cw519 la vss 15.7762f
+Cw520 vss x 49.3423f
+Cw521 vr vss 330.5285f
+Cw522 ip vss 250.5900f
+Cw523 im vss 280.5800f
+.ends

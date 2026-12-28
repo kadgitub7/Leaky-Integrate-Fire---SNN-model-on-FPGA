@@ -1,0 +1,30 @@
+Class fe9:  Merged 203 devices.
+Class fe9:  Merged 203 devices.
+
+Subcircuit summary:
+Circuit 1: fe9                             |Circuit 2: fe9                             
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__cap_mim_m3_1 (9)             |sky130_fd_pr__cap_mim_m3_1 (9)             
+sky130_fd_pr__nfet_01v8 (36)               |sky130_fd_pr__nfet_01v8 (36)               
+sky130_fd_pr__pfet_01v8 (29)               |sky130_fd_pr__pfet_01v8 (29)               
+Number of devices: 74                      |Number of devices: 74                      
+Number of nets: 42                         |Number of nets: 42                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: fe9                             |Circuit 2: fe9                             
+-------------------------------------------|-------------------------------------------
+vb                                         |vb                                         
+inp                                        |inp                                        
+inn                                        |inn                                        
+ecg                                        |ecg                                        
+rs                                         |rs                                         
+vdd                                        |vdd                                        
+vss                                        |vss                                        
+por                                        |por                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes fe9 and fe9 are equivalent.
+Circuits match uniquely.

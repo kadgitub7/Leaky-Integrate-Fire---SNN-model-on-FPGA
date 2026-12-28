@@ -1,0 +1,15 @@
+cor_105_912_tt_az stopped at 0.44874117 with step 0.03m
+cor_105_912_tt_az stopped at 0.448741311 with step 0.021m
+cor_105_912_tt_az stopped at 0.448741356 with step 0.027m
+cor_105_912_tt_az stopped at 0.448741712 with step 0.012m
+cor_105_912_tt_az stopped at 0.448740701 with step 0.039m
+Traceback (most recent call last):
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\corner.py", line 56, in <module>
+    else: go(A[1],A[2],float(A[3]),float(A[4]))
+          ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\corner.py", line 51, in go
+    tag=f'cor_{k}_{t0:.0f}_{co}{TG}'+os.environ.get('TAG',''); w=time.time(); d=runt(tag,n,T,timeout=5*3600); t=d[:,0]; C={q:d[:,j+1] for j,q in enumerate(SV)}; up=lambda x,l:t[1:][(x[1:]>l)&(x[:-1]<=l)&(t[1:]>.05)]; g_=up(C['v(go)'],v/2); tr=up(C['v(trig)'],v/2); st={q:np.array([np.interp(x+2e-5,t,C[q]) for x in g_]) for q in SV}; pw=[-np.trapezoid(C[q],t)/t[-1]*v*1e9 for q in ('i(vdd)','i(vd1)','i(vdf)','i(vdt)')]
+                                                                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\fx.py", line 24, in runt
+    raise RuntimeError(name+' never finished')
+RuntimeError: cor_105_912_tt_az never finished

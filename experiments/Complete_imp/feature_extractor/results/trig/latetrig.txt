@@ -1,0 +1,7 @@
+comparator shift:gain 0:1            DS2 beats 49578: missed 0.00%, >15 ms late 0.00%, within 1 ms of typical 99.6% | worst 100 0.0% 103 0.0% 105 0.0% 111 0.0% 113 0.0% 117 0.0%
+comparator shift:gain -2:1           DS2 beats 49578: missed 0.21%, >15 ms late 1.22%, within 1 ms of typical 98.0% | worst 111 22.5% 222 3.4% 210 1.4% 232 1.2% 228 0.9% 233 0.8%
+comparator shift:gain -4:1           DS2 beats 49578: missed 0.51%, >15 ms late 2.20%, within 1 ms of typical 96.7% | worst 111 42.5% 222 7.4% 232 3.7% 210 2.2% 200 1.3% 233 1.3%
+comparator shift:gain -4:.9          DS2 beats 49578: missed 1.01%, >15 ms late 2.85%, within 1 ms of typical 95.3% | worst 111 57.5% 222 12.4% 232 6.9% 210 3.1% 228 2.1% 200 1.8%
+comparator shift:gain 0:1            DS2 beats 49578: missed 0.00%, >15 ms late 0.00%, within 1 ms of typical 99.6% | worst 100 0.0% 103 0.0% 105 0.0% 111 0.0% 113 0.0% 117 0.0%
+comparator shift:gain slowcorner=-4:.7 DS2 beats 49578: missed 4.28%, >15 ms late 3.85%, within 1 ms of typical 90.5% | worst 111 84.7% 222 29.2% 232 28.4% 121 16.5% 228 8.5% 210 7.2%
+comparator shift:gain slowlow=-4:.64 DS2 beats 49578: missed 6.99%, >15 ms late 4.02%, within 1 ms of typical 87.6% | worst 111 92.0% 232 44.0% 222 37.0% 121 35.2% 117 20.5% 228 13.5%

@@ -1,0 +1,66 @@
+* NGSPICE file created from fdly_d2.ext - technology: sky130B
+
+.subckt fdly_d2 st q pv vdd vss
+X0 q d b_k vdd sky130_fd_pr__pfet_01v8 l=0.5 w=2 as=0.59 ps=4.59 ad=0.59 pd=4.59
+X1 vdd q b_j vss sky130_fd_pr__nfet_01v8 l=0.5 w=0.5 as=0.1475 ps=1.59 ad=0.1475 pd=1.59
+X2 x pv vdd vdd sky130_fd_pr__pfet_01v8 l=40 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X3 d x vss vss sky130_fd_pr__nfet_01v8 l=20 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X4 q d b_j vss sky130_fd_pr__nfet_01v8 l=0.5 w=0.5 as=0.1475 ps=1.59 ad=0.1475 pd=1.59
+X5 x vss sky130_fd_pr__cap_mim_m3_1 w=23.915 l=23.915
+X6 sb st vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=0.42 as=0.1239 ps=1.43 ad=0.1239 pd=1.43
+X7 b_k d vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=2 as=0.59 ps=4.59 ad=0.59 pd=4.59
+X8 b_j d vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=0.5 as=0.1475 ps=1.59 ad=0.1475 pd=1.59
+X9 x vss sky130_fd_pr__cap_mim_m3_1 w=23.915 l=23.915
+X10 d pv vdd vdd sky130_fd_pr__pfet_01v8 l=20 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X11 vss q b_k vdd sky130_fd_pr__pfet_01v8 l=0.5 w=1 as=0.295 ps=2.59 ad=0.295 pd=2.59
+X12 x sb vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=0.42 as=0.1239 ps=1.43 ad=0.1239 pd=1.43
+X13 x pv vdd vdd sky130_fd_pr__pfet_01v8 l=40 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X14 x vss sky130_fd_pr__cap_mim_m3_1 w=23.915 l=23.915
+X15 sb st vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=1 as=0.295 ps=2.59 ad=0.295 pd=2.59
+X16 x vss sky130_fd_pr__cap_mim_m3_1 w=23.915 l=23.915
+C0 d b_k 0.5266f
+C1 d sb 0.17859f
+C2 d x 0.16756f
+C3 d b_j 0.42211f
+C4 d vdd 4.68169f
+C5 d q 4.48934f
+C6 d st 0.08941f
+C7 d pv 1.46964f
+C8 b_k sb 0.43619f
+C9 b_k x 0
+C10 b_k vdd 0.43538f
+C11 b_k q 0.53925f
+C12 b_k st 0.0477f
+C13 b_k pv 0.47375f
+C14 sb x 0.41843f
+C15 sb b_j 0.06028f
+C16 sb vdd 1.37991f
+C17 sb q 1.82037f
+C18 sb st 4.59625f
+C19 sb pv 0.12371f
+C20 x b_j 0.02817f
+C21 x vdd 0.49079f
+C22 x q 0.03901f
+C23 x st 0.20444f
+C24 x pv 0.29156f
+C25 b_j vdd 0.13428f
+C26 b_j q 0.62062f
+C27 b_j st 0.30013f
+C28 b_j pv 0.00246f
+C29 vdd q 1.86802f
+C30 vdd st 0.38612f
+C31 vdd pv 15.4091f
+C32 q st 1.02209f
+C33 q pv 0.14028f
+C34 st pv 0.12352f
+C35 pv vss 21.2572f
+C36 st vss 3.52702f
+C37 q vss 1.55232f
+C38 vdd vss 29.6093f
+C39 b_j vss 0.85139f
+C40 x vss 0.26373p
+C41 sb vss 2.60379f
+C42 b_k vss 0.78034f
+C43 d vss 7.05665f
+.ends
+

@@ -1,0 +1,9 @@
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+      1 WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=10240]
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Cell pin lists for fdly_d3 and fdly_d3 altered to match.
+lvs.txt:Circuits match uniquely.
+lvs.txt:Number of devices: 13                      |Number of devices: 13                      
+lvs.txt:Number of nets: 10                         |Number of nets: 10                         

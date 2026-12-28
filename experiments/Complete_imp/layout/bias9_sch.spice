@@ -1,0 +1,37 @@
+* schematic of bias9 as drawn
+.subckt bias9 vb vref vg vdd vss
+Xp1_0 pb pb vdd vdd sky130_fd_pr__pfet_01v8 w=0.42 l=20
+Xp2_0 vg pb vdd vdd sky130_fd_pr__pfet_01v8 w=0.42 l=20
+Xr_0 vg vg vref vss sky130_fd_pr__nfet_01v8 w=4 l=2
+Xt1_0 pb vb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=20
+Xv1_0 vref vref v1 vss sky130_fd_pr__nfet_01v8 w=0.42 l=99.9
+Xv2_0 v1 vref v2 vss sky130_fd_pr__nfet_01v8 w=0.42 l=99.9
+Xv3_0 v2 vref v3 vss sky130_fd_pr__nfet_01v8 w=0.42 l=99.9
+Xv4_0 v3 vref v4 vss sky130_fd_pr__nfet_01v8 w=0.42 l=99.9
+Xv5_0 v4 vref vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=99.9
+Xc1_0 vref vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+Xc1_1 vref vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+Xc1_2 vref vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+Xc1_3 vref vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+Xc2_0 vg vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+Xc2_1 vg vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+Xc2_2 vg vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+Xc2_3 vg vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+Xc3_0 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xc3_1 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xc3_2 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xc3_3 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xc3_4 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xc3_5 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xc3_6 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xc3_7 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xc3_8 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xc3_9 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xc3_10 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xc3_11 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xc3_12 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xc3_13 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xc3_14 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+Xc3_15 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+.ends
+.end

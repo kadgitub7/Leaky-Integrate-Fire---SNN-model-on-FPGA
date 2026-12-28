@@ -1,0 +1,77 @@
+* NGSPICE file created from bias9.ext - technology: sky130B
+
+.subckt bias9 vb vref vg vdd vss
+X0 pb pb vdd vdd sky130_fd_pr__pfet_01v8 l=20 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X1 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X2 v1 vref v2 vss sky130_fd_pr__nfet_01v8 l=99.9 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X3 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X4 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X5 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X6 vref vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+X7 vg vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+X8 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X9 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X10 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X11 vref vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+X12 vg vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+X13 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X14 vref vref v1 vss sky130_fd_pr__nfet_01v8 l=99.9 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X15 v4 vref vss vss sky130_fd_pr__nfet_01v8 l=99.9 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X16 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X17 v2 vref v3 vss sky130_fd_pr__nfet_01v8 l=99.9 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X18 vref vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+X19 v3 vref v4 vss sky130_fd_pr__nfet_01v8 l=99.9 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X20 vref vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+X21 vg vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+X22 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X23 vg pb vdd vdd sky130_fd_pr__pfet_01v8 l=20 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X24 vg vss sky130_fd_pr__cap_mim_m3_1 w=15.705 l=15.705
+X25 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X26 vg vg vref vss sky130_fd_pr__nfet_01v8 l=2 w=4 as=1.16 ps=8.58 ad=1.16 pd=8.58
+X27 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X28 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X29 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X30 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+X31 pb vb vss vss sky130_fd_pr__nfet_01v8 l=20 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X32 vb vss sky130_fd_pr__cap_mim_m3_1 w=24.86 l=24.86
+C0 pb v1 3.12787f
+C1 pb v2 0
+C2 pb vdd 3.03912f
+C3 pb vg 5.34473f
+C4 pb vref 0.44747f
+C5 pb vb 2.09008f
+C6 v1 v2 0.07043f
+C7 v1 v3 0.00126f
+C8 v1 vdd 0
+C9 v1 vg 0.26569f
+C10 v1 vref 6.79182f
+C11 v1 vb 0.63522f
+C12 v2 v3 0.2078f
+C13 v2 v4 0.00126f
+C14 v2 vg 0
+C15 v2 vref 6.95445f
+C16 v2 vb 0.62212f
+C17 v3 v4 0.20844f
+C18 v3 vg 0.00684f
+C19 v3 vref 6.8027f
+C20 v3 vb 0.24992f
+C21 v4 vg 0.04512f
+C22 v4 vref 6.16068f
+C23 v4 vb 0.19025f
+C24 vdd vg 4.7781f
+C25 vdd vref 0.03615f
+C26 vdd vb 0.03146f
+C27 vg vref 18.9809f
+C28 vg vb 14.5775f
+C29 vref vb 1.07138f
+C30 vb vss 0.91913p
+C31 vref vss 0.24876p
+C32 vg vss 0.10403p
+C33 vdd vss 7.96898f
+C34 v4 vss 8.52469f
+C35 v3 vss 6.70074f
+C36 v2 vss 6.77894f
+C37 v1 vss 7.31244f
+C38 pb vss 7.56304f
+.ends
+
