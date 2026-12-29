@@ -1,0 +1,12 @@
+beats 16 bias rows mV 161.9 162.0 (design 150)
+  F1: slope 1.771 (design 1.636), bends [] mV, left-out error 0.53 mV
+  F4: slope 1.027 (design 2.198), bends [('l', 172)] mV, left-out error 5.94 mV
+  F2: slope 1.310 (design 1.229), bends [('r', -37)] mV, left-out error 0.45 mV
+  F5: slope 3.055 (design 2.838), bends [('r', 34)] mV, left-out error 20.37 mV
+  F6: slope 1.785 (design 1.701), bends [] mV, left-out error 0.34 mV
+  F3: slope 0.026 (design 0.524), bends [('r', -293), ('r', -17)] mV, left-out error 0.76 mV
+  F7: slope 0.035 (design 0.515), bends [('r', -286)] mV, left-out error 1.40 mV
+  F8: slope 0.556 (design 0.537), bends [('r', 138)] mV, left-out error 0.77 mV
+neurons: rest 1.79 mV rms, ideal amplifier 2.95 | loop gain 940, offset -0.28 mV
+layer 2, neuron outputs as measured, nothing fitted: rest 0.22 uA rms, with the old cell 14.63
+class currents on the calibration beats: mean error [-0.08  0.07  0.09  0.11  0.22] rms 0.33 uA

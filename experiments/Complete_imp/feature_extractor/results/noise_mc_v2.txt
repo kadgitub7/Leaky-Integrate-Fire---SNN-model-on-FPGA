@@ -1,0 +1,4 @@
+weights weights_v2 | neuron output noise 0.63 to 0.88 mV
+noise as simulated: class currents 0.25 uA rms without common part | decisions flipped 0.122 % (margin below 2 uA: 8.8 % of 699, above 5 uA: 0.0000 %) | accuracy 96.13 -> 96.14 96.13 96.14
+noise twice: class currents 0.50 uA rms without common part | decisions flipped 0.225 % (margin below 2 uA: 16.3 % of 699, above 5 uA: 0.0000 %) | accuracy 96.13 -> 96.16 96.14 96.13
+noise four times: class currents 1.00 uA rms without common part | decisions flipped 0.439 % (margin below 2 uA: 27.6 % of 699, above 5 uA: 0.0007 %) | accuracy 96.13 -> 96.12 96.16 96.10

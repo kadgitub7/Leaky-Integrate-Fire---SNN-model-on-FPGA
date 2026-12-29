@@ -1,0 +1,13 @@
+DS2 [acc N S V] typical model [95.17 98.91 36.37 86.8 ]
+ff beats 28 | FIRE minus model, ms: median -1.01, 10-90 % -526.07 to 1.29, more than 30 ms: ['210:0', '222:0', '222:1', '228:0', '228:0']
+   F1: gain 0.939 shift -2.0 mV, scatter 0.6 mV, circuit - model mean -1.5 rms 1.9
+   F4: gain 0.935 shift +2.9 mV, scatter 5.1 mV, circuit - model mean +3.5 rms 6.4
+   F2: gain 0.935 shift -2.8 mV, scatter 1.0 mV, circuit - model mean -2.1 rms 2.9
+   F5: gain 0.957 shift -0.2 mV, scatter 2.6 mV, circuit - model mean -0.2 rms 2.7
+   F6: gain 0.813 shift -0.3 mV, scatter 3.8 mV, circuit - model mean +2.8 rms 6.8
+   F3: gain 0.936 shift -13.0 mV, scatter 10.4 mV, circuit - model mean -13.8 rms 17.6
+   F7: gain 0.870 shift +6.1 mV, scatter 11.0 mV, circuit - model mean +13.0 rms 19.4
+   F8: gain 0.929 shift -2.8 mV, scatter 9.9 mV, circuit - model mean -14.0 rms 17.7
+   DS2 with this gain and shift [95.27 99.05 38.88 86.55] | with the scatter as well [95.23 98.97 39.37 86.43]
+   DS2 [acc N S V F], front end and classifier as it was in this corner, triggers as typical [77.2  76.92 66.52 96.64  0.26] | pin shift mV [-21, -17, -21, -23, -15, -21, -23, -6] bias factor 0.86
+   DS2 [acc N S V F], front end and classifier with the matched reference in this corner, triggers as typical [95.49 97.42 74.26 90.51 19.59] | pin shift mV [0, 7, 0, -2, 6, 0, -2, 15] bias factor 0.78

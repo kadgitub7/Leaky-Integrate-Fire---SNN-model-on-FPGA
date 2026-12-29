@@ -1,0 +1,15 @@
+"""transistor-level DS2 accuracy and class results of the retrained weights (weights_v2) from their own random sample (smpv2.py, clsfast.py, recheck.py), same method as est.py, cmpnet.py and cmpclass.py: refitted model on every beat plus the weighted difference seen on the sample. usage: WTS=weights_v2 estw.py"""
+import os,numpy as np; os.environ['WTS']='weights_v2'; os.environ.setdefault('TRIG','first')
+from recheck import final
+from est import cp
+a=np.load('results/all_DS2_weights_v2.npz'); m=np.load('results/smp_DS2w.npz'); N=49579; M=len(a['y']); y=a['y']; P=a['I'].argmax(1); acc=((P==y)&(y>=0)).sum()/N*100; NH=round(M*.05); NL=M-NH
+o=final('DS2w'); q=np.argsort(o['pos']); o={k:v[q] for k,v in o.items()}; n=len(o['pos']); w,low,lab=m['w'][o['pos']],m['low'][o['pos']],o['lab']; assert (y[o['id']]==lab).all(); md=P[o['id']]; d=o['dec']; ok=~np.isnan(o['E']); e=d==md; iL,iH=np.where(~low)[0],np.where(low)[0]; r=np.random.default_rng(1)
+print(f'beats {n} of {len(m["w"])}, records {len(np.unique(a["rec"][o["id"]]))}, failed {(~ok).sum()}, not one line high {(d<0).sum()}')
+for s,k in (('ordinary beats',~low),('close decisions',low)): print(f'{s}: same class as the refitted model {e[k].sum()} of {k.sum()} (95 % limits {cp(e[k].sum(),k.sum())[0]:.1f} to {cp(e[k].sum(),k.sum())[1]:.1f} %) | right: transistors {(d==lab)[k].sum()}, model {(md==lab)[k].sum()}')
+print(f'same class over all beats, weighted {100*(.95*e[~low].mean()+.05*e[low].mean()):.2f} %')
+g=((d==lab)*1.-(md==lab))*(lab>=0); est=lambda i:100*(NL*g[i][~low[i]].mean()+NH*g[i][low[i]].mean())/N; e0=est(np.arange(n)); draw=lambda:np.r_[r.choice(iL,len(iL)),r.choice(iH,len(iH))]; b=[est(draw()) for _ in range(4000)]
+print(f'accuracy: model {acc:.2f} %, difference {e0:+.2f}, transistor level {acc+e0:.2f} % ({acc+np.percentile(b,2.5):.2f} to {acc+np.percentile(b,97.5):.2f}, sampling only)'); u=cp((~e)[~low].sum(),(~low).sum())[1]; print(f'worst case, every unseen disagreement an extra error: {acc-u*.95:.1f} %')
+print(f"energy per classification {np.average(o['E'][ok],weights=w[ok]):.2f} nJ weighted, largest {np.nanmax(o['E']):.2f} | answer {np.nanmean(o['ts']):.3f} us after go, largest {np.nanmax(o['ts']):.3f}")
+for c,s in enumerate('NSVF'):      # differences in both strata, weighted
+    hit=((d==c)&(lab==c))*1.-((md==c)&(lab==c)); fp=((d==c)&(lab!=c))*1.-((md==c)&(lab!=c)); T,F,K=((P==c)&(y==c)).sum(),((P==c)&(y!=c)).sum(),(y==c).sum(); S=lambda x,i:NL*x[i][~low[i]].mean()+NH*x[i][low[i]].mean(); f=lambda i:(100*(T+S(hit,i))/K,100*(T+S(hit,i))/(T+F+S(hit,i)+S(fp,i))); b=np.percentile([f(draw()) for _ in range(4000)],[2.5,97.5],axis=0); x=f(np.arange(n)); print(f'  {s} (triggered beats): recall model {100*T/K:.1f} -> {x[0]:.1f} ({b[0][0]:.1f} to {b[1][0]:.1f}), precision model {100*T/(T+F):.1f} -> {x[1]:.1f} ({b[0][1]:.1f} to {b[1][1]:.1f})')
+for i in np.where(~e)[0]: s=np.sort(o['I'][i])*1e6; print('  differs: beat',o['id'][i],'record',a['rec'][o['id'][i]],'annotated','NSVFQ'[lab[i]],'model','NSVFQ'[md[i]],'transistors','NSVFQ-'[d[i]],'close' if low[i] else 'ORDINARY','margin uA %.2f'%(s[-1]-s[-2]))

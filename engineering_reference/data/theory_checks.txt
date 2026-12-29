@@ -1,0 +1,25 @@
+fe9 OTA dc gain at 0.393 V 180.4 range over 0.25-0.6 V 106.6 186.5
+  Cin 33.90 pF Cf 79.5 fF, ideal ratio 426, closed loop 115.0
+  with 44 fF of wiring across Cf: 100.0
+fe2 OTA dc gain at 0.393 V 178.5 range over 0.25-0.6 V 91.1 186.6
+  Cin 28.89 pF Cf 148.2 fF, ideal ratio 195, closed loop 88.2
+delay cell 1.436 pF: C vb / I = 13.3 ms, model fitted to transistors 14.3 ms
+delay cell 4.785 pF: C vb / I = 44.4 ms, model fitted to transistors 45.8 ms
+delay cell 6.317 pF: C vb / I = 58.6 ms, model fitted to transistors 60.0 ms
+ring period: 21.5 ms from 2.32 pF fitted 23.7
+RR ramp: 0.173 V/s from I/3 on 61.5 pF, fitted 0.178
+high-pass: slew 0.652 V/s x 6 pF = 3.94 pA; mirror 3 x L65 in series 3.28 pA; corner 1.40 Hz
+kT/C noise 1 pF at 37 C 65 uV, 2 pF 46
+average weight 0.0625
+P [0 1 2 3 9] Q sample [100 103 105 111 113 117 121 123 200 202 210 212 213 214 219 221 222 228
+ 231 232 233 234]
+record 232 rows N S V F, columns N S V F Q none [[394, 1, 0, 0, 0, 1], [876, 493, 7, 0, 0, 3], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
+record 213 rows N S V F, columns N S V F Q none [[2601, 0, 2, 29, 0, 0], [14, 0, 14, 0, 0, 0], [4, 0, 215, 0, 0, 1], [166, 0, 123, 71, 0, 2]]
+record 233 rows N S V F, columns N S V F Q none [[2211, 0, 4, 10, 0, 0], [6, 0, 0, 1, 0, 0], [190, 0, 603, 34, 0, 1], [8, 0, 1, 2, 0, 0]]
+record 222 rows N S V F, columns N S V F Q none [[2182, 61, 3, 0, 0, 22], [70, 137, 2, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
+record 210 rows N S V F, columns N S V F Q none [[2402, 1, 1, 0, 0, 12], [6, 0, 5, 0, 0, 11], [25, 7, 126, 0, 0, 36], [6, 0, 1, 0, 0, 3]]
+record 200 rows N S V F, columns N S V F Q none [[1738, 1, 0, 0, 0, 0], [30, 0, 0, 0, 0, 0], [74, 13, 736, 0, 0, 0], [1, 0, 0, 0, 0, 1]]
+S recall without 232: 174 of 455 = 38.2 %
+F recall without 213: 2 of 26
+N-only answer accuracy 89.02
+232 median RR by class {'N': 1.875, 'S': 0.732} share of S beats whose previous beat was also S 0.799

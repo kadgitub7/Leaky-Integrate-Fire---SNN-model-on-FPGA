@@ -1,0 +1,22 @@
+
+DS2 weights of 26 December: accuracy 95.17 % of 49579 beats, kappa 0.753, j-kappa 0.753
+  N: beats 44137, recall 98.18, precision 97.34, specificity 78.21, F1 97.76 | called N S V F Q missed [43334, 328, 332, 73, 0, 70]
+  S: beats 1834, recall 51.69, precision 72.53, specificity 99.25, F1 60.36 | called N S V F Q missed [784, 948, 81, 3, 0, 18]
+  V: beats 3213, recall 88.24, precision 82.73, specificity 98.72, F1 85.39 | called N S V F Q missed [261, 31, 2835, 34, 0, 52]
+  F: beats 388, recall 17.53, precision 38.20, specificity 99.78, F1 24.03 | called N S V F Q missed [137, 0, 177, 68, 0, 6]
+  Q: beats 7, recall 0.00, precision 0.00, specificity 100.00, F1 0.00 | called N S V F Q missed [4, 0, 2, 0, 0, 1]
+  macro F1 of N S V F 0.669
+
+DS2 weights_v2: accuracy 95.14 % of 49579 beats, kappa 0.732, j-kappa 0.732
+  N: beats 44137, recall 98.97, precision 96.37, specificity 69.74, F1 97.65 | called N S V F Q missed [43684, 175, 171, 37, 0, 70]
+  S: beats 1834, recall 33.97, precision 76.63, specificity 99.60, F1 47.07 | called N S V F Q missed [1137, 623, 55, 1, 0, 18]
+  V: beats 3213, recall 86.87, precision 88.97, specificity 99.25, F1 87.91 | called N S V F Q missed [314, 15, 2791, 41, 0, 52]
+  F: beats 388, recall 18.56, precision 47.68, specificity 99.84, F1 26.72 | called N S V F Q missed [191, 0, 119, 72, 0, 6]
+  Q: beats 7, recall 0.00, precision 0.00, specificity 100.00, F1 0.00 | called N S V F Q missed [5, 0, 1, 0, 0, 1]
+  macro F1 of N S V F 0.648
+
+decisions changed 864 of 49579 | 95 % interval if other patients were drawn: before (np.float64(92.6), np.float64(97.7)) now (np.float64(91.3), np.float64(98.2))
+records better 14 worse 5 | largest changes, points: [(232, np.float64(-17.0)), (214, np.float64(3.77)), (123, np.float64(3.17)), (219, np.float64(2.05)), (231, np.float64(1.66)), (222, np.float64(1.55)), (213, np.float64(1.08)), (202, np.float64(0.71))]
+before: record 232 S found 760 of 1376, other records 188 of 440 | triggered beats without record 232: accuracy 96.58 %
+now: record 232 S found 459 of 1376, other records 164 of 440 | triggered beats without record 232: accuracy 97.18 %
+margin between the two largest currents, uA: 5 % below 4.49 , median 22.36

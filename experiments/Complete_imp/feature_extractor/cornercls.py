@@ -8,7 +8,7 @@ def cur(n,x,b,sc=1.):      # currents with every bias level scaled by b
     gp,gn,g2=n.conduct(); x=torch.cat([torch.tensor(x),torch.full((len(x),1),N_.XB*b)],1)*N_.KX; I=N_.lin3(x,gp)+N_.lin3(-x,gn); gc=(gp+gn).sum(0); gr=g2[:-1].sum(1); leak=1/gr/(1/gr+N_.RF+1/gc)/(gc*N_.RF); h=(torch.where(I>0,I,-leak*I)*N_.RF).clamp(max=.75)
     return N_.lin3(torch.cat([h,torch.full((len(x),1),N_.HB*b)],1),g2).detach().numpy()
 def load():
-    z=np.load(f'{R_}/weights.npz'); n=Chip(0); n.w1.data=torch.tensor(z['w1']); n.w2.data=torch.tensor(z['w2']); return n,*iface()
+    z=np.load(f"{R_}/{os.environ.get('WTS','weights')}.npz"); n=Chip(0); n.w1.data=torch.tensor(z['w1']); n.w2.data=torch.tensor(z['w2']); return n,*iface()
 B=lambda v:(v+.002)/.302
 L=lambda p:''.join('NSVFQ-'[i] for i in p)
 if __name__=='__main__':

@@ -1,0 +1,20 @@
+
+DS1 weights of 26 December: accuracy 95.61 % of 50889 beats, kappa 0.753, j-kappa 0.699
+  N: beats 45742, recall 98.45, precision 97.45, specificity 77.13, F1 97.95 | called N S V F Q missed [45034, 128, 410, 3, 0, 167]
+  S: beats 943, recall 18.13, precision 54.63, specificity 99.72, F1 27.23 | called N S V F Q missed [658, 171, 61, 0, 0, 53]
+  V: beats 3783, recall 89.66, precision 84.27, specificity 98.66, F1 86.89 | called N S V F Q missed [329, 14, 3392, 6, 0, 42]
+  F: beats 413, recall 14.53, precision 86.96, specificity 99.98, F1 24.90 | called N S V F Q missed [190, 0, 158, 60, 0, 5]
+  Q: beats 8, recall 0.00, precision 0.00, specificity 100.00, F1 0.00 | called N S V F Q missed [0, 0, 4, 0, 0, 4]
+  macro F1 of N S V F 0.592
+
+DS1 weights_v2: accuracy 95.62 % of 50889 beats, kappa 0.743, j-kappa 0.688
+  N: beats 45742, recall 98.89, precision 96.91, specificity 71.94, F1 97.89 | called N S V F Q missed [45232, 87, 253, 3, 0, 167]
+  S: beats 943, recall 12.62, precision 54.84, specificity 99.80, F1 20.52 | called N S V F Q missed [716, 119, 55, 0, 0, 53]
+  V: beats 3783, recall 85.91, precision 89.07, specificity 99.15, F1 87.46 | called N S V F Q missed [466, 11, 3250, 14, 0, 42]
+  F: beats 413, recall 14.29, precision 77.63, specificity 99.97, F1 24.13 | called N S V F Q missed [262, 0, 87, 59, 0, 5]
+  Q: beats 8, recall 0.00, precision 0.00, specificity 100.00, F1 0.00 | called N S V F Q missed [0, 0, 4, 0, 0, 4]
+  macro F1 of N S V F 0.575
+
+decisions changed 516 of 50889 | 95 % interval if other patients were drawn: before (np.float64(94.1), np.float64(98.0)) now (np.float64(94.1), np.float64(98.0))
+records better 7 worse 10 | largest changes, points: [(203, np.float64(4.08)), (223, np.float64(-3.12)), (201, np.float64(1.95)), (215, np.float64(-0.98)), (209, np.float64(-0.97)), (109, np.float64(0.91)), (207, np.float64(-0.6)), (220, np.float64(-0.54))]
+margin between the two largest currents, uA: 5 % below 8.06 , median 23.34

@@ -1,0 +1,21 @@
+Retraining on DS1 with the refitted transistor model (28 December 2026). Written before the comparison was run.
+Compared on held-out DS1 patients (4 folds, 4 partitions, 10 simulated chips each, all scored with the refitted model):
+  old   weights trained with net.py, as the frozen weights were
+  1.3   weights trained with the refitted model, everything else as before (default)
+  1.0, 1.8   the same with less / more simulated chip error in training
+Rules
+ 1. Retrained weights are adopted only if "1.3" (or the option chosen under 2) has a higher mean chip accuracy than "old" over the 4 partitions and its j-kappa is not lower by more than 1 point.
+ 2. 1.0 or 1.8 replaces 1.3 only if its mean chip accuracy is higher by more than 0.10 points and it is higher in at least 3 of 4 partitions.
+ 3. Final training: all DS1 patients, seed 42, once. Before DS2, the new weights are checked on transistors with DS1 beats; the constants of the model may be refitted on DS1 if they moved.
+ 4. DS2 is scored once with the frozen new weights, then the ten chips of chips2.py (same draws). That result stays, whatever it is; the figures of the old weights stay in the documents.
+Nothing about class weighting is changed.
+
+Outcome of the comparison (results/retrain_heldout.txt): 1.3 against old +0.27 points chip accuracy (0.00, 0.39, 0.21, 0.45 per partition), j-kappa -0.37: adopted (rule 1). 1.8 is only 0.07 better than 1.3, 1.0 is worse: 1.3 stays (rule 2). Known price on held-out patients: V recall -5.4 points, V precision +4.7 points.
+
+Transistor check on DS1 before DS2 (28 December, 48 beats: 19 ordinary, 29 close decisions; rule 3): same class as the model on 47 of 48 (all 19 ordinary, 28 of 29 close; the one that differs has two currents within 0.4 uA). One beat was repeated with fine steps (recheck.py). Energy mean 7.09 nJ, largest 8.18 nJ. Constants refitted on 16 beats with the new weights (clsmodel_v2.npz) change 5 of 50975 DS1 decisions: the constants did not move, clsmodel.npz stays.
+Found by this check: inputs outside the range of the 16 calibration beats (4.5 % of DS1 beats, mostly F8) are held constant by the model, the circuit goes on; on 3 such beats the current error is 6.5 uA rms, against 0.44 uA inside. Straight continuation changes 0.04 points of DS1 accuracy (t_ends.py).
+Decided before DS2 is opened: the DS2 headline is the frozen model with constant ends; straight continuation is reported next to it as a sensitivity only.
+
+DS2 result (28 December, scored once): 95.14 % nominal (old weights 95.17), ten chips 94.48 % mean, 93.69 % worst (93.93, 92.98; all ten better), S recall 33.97 % (51.69), V precision 88.97 % (82.73). Adopted under rule 1; the result stays. Sample for transistors: smp_DS2w.npz, 176 ordinary and 110 close beats, fixed before the first run (sha256 74fda3965c33945b).
+
+DS2 beats on transistors with the retrained weights (28 December, 286 beats): ordinary 176 of 176, close 104 of 110 as the model; estimated accuracy 95.19 % (95.00 to 95.37, sampling only), 7.00 nJ. 13 doubtful beats repeated with fine steps under the rule of recheck.py: 4 without a single high line got one, the other 9 kept their class. Netlist: spice/ecg_system_weights_v2.spice.

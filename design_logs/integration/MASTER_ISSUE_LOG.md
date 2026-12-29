@@ -1,9 +1,37 @@
 # Master Issue Log — Full Analog ECG Classifier Integration
 **Created:** 2026-11-14
 **Status:** Active remediation
-**Current (2026-12-27):** final version, trained and calibrated on DS1 only: DS2 95.17% nominal (model, all beats), 95.26% with the classifier on transistors (random sample), 94.42% mean of 10 simulated chips, 18.8 nJ per beat. The complete netlist ran in one simulation for one beat each of N, S, V and F. See FINAL-TEST-2026-12-27.
+**Current (2026-12-28):** corners simulated, netlist corrected (section CORNERS-LAYOUT-2026-12-28); blocks laid out; the complete reference is in `engineering_reference/`. Not ready for fabrication.
+**Headline results (netlist of 2026-12-27):** final version, trained and calibrated on DS1 only: DS2 95.17% nominal (model, all beats), 95.26% with the classifier on transistors (random sample), 94.42% mean of 10 simulated chips, 18.8 nJ per beat. The complete netlist ran in one simulation for one beat each of N, S, V and F. See FINAL-TEST-2026-12-27.
 **Baseline (2026-12-23):** classifier_v2, `experiments/Complete_imp/classifier_v2/README.md`. DS2 with Python features: 92.53% nominal chip, 92.8% mean over 40 simulated chips (worst 89.4%). The 93% target is narrowly missed.
 **Withdrawn:** every earlier accuracy for the analog classifier (94.93%, 94.25%, 94.71%, 94.70%). See AUDIT-2026-12-23 below.
+
+---
+
+## CORNERS-LAYOUT-2026-12-28: slow and fast corners, netlist correction, first layout
+
+Accounts: `experiments/Complete_imp/feature_extractor/README.md` (corners), `experiments/Complete_imp/layout/README.md` (layout), `engineering_reference/` (everything).
+
+| ID | Problem | Status |
+|---|---|---|
+| CL-01 | Fast corner: DS2 falls to 77.2% (model with measured corner effects). The classifier's switch-on kicks its reference and the floating feature nodes by different amounts | FIXED: matched hold path for the reference (4.7 pF). Fast 95.49%, slow 95.17% with typical triggers, typical 95.19%. With the refitted corner models: fast 94.56% (retrained weights 95.53), slow 95.24% (95.00) |
+| CL-02 | Slow corner: P-wave memory read through switches that hardly conduct at 830 mV (21 MOhm); feature 5 moves by up to 135 mV, S recall 0% | FIXED: low-threshold NFET read switches (`fswl`) |
+| CL-03 | Slow corner with 830 mV: the R-peak detector finds small beats 35 to 78 ms late or not at all; 2,268 to 3,603 of 49,579 beats missed in the model, DS2 90.5 to 87.2% | OPEN, detector team's block. Their trim code 6 was found at 0.9 V; at 830 mV the best code is 9 |
+| CL-04 | Fast corner energy: about 36 nJ per beat, classifier 12.8 to 13.8 nJ | OPEN: both energy goals missed in this corner |
+| CL-05 | Solver artefact: charge tolerance 1e-14 froze whole branches in corner runs | FIXED: 1e-15, every run checked with `chkrun.py` |
+| CL-06 | First drawing of the extractor loses 10 to 19% of the small features to wiring and lengthens the delays | OPEN: second drawing from compact cells |
+| CL-07 | Amplifier `fe9` lost gain in the first drawing (113 to 99) | FIXED: shields and smaller drawn feedback capacitor, 112.4 extracted |
+| CL-08 | Headline results belong to the netlist before the correction | DONE: 286 DS2 beats repeated: 95.17% (94.67 to 95.67; before 95.26), ordinary beats 176 of 176 as the model, close ones 73 of 110 (before 88), 6.92 nJ. DS1 47 of 48 unchanged. Complete runs: all four beats give the same answers as before (N, S, V, V; 3 of 4 as annotated), 6.82 to 7.79 nJ |
+| CL-09 | Literature check: EKGNet (BioCAS 2023, 65 nm) is a fabricated ADC-free chain from amplifier to class | NOTED: "first fully analog ECG classifier" and similar claims must not be used |
+| CL-10 | The transistors give class N 2.3 uA (corrected netlist 3.3 uA) less current than the model, so close decisions move from N to S, V or F. S recall about 53% instead of 37%, V precision 81 instead of 87% (estimated from 286 beats); accuracy unchanged | FIXED in the model (`clsmodel.py`): bias level 144 instead of 150 mV, measured input curves, measured cell current (the access transistor weakens above 250 mV), loop gain. Fitted on 16 DS1 beats and a cell sweep. Same class as the transistors in 284 of 286 DS2 beats (before 249) and 48 of 48 DS1 beats |
+| CL-11 | With the refitted model and the same weights DS2 is 95.17% again, S recall 51.7% (36.4), V precision 82.7% (89.0), F recall 17.5%. The S gain is mostly record 232; without it accuracy falls from 97.14 to 96.58%. Ten chips: 93.93% mean, 92.98% worst (94.42, 93.63) | DONE: retrained on DS1 with the refitted model (`train2.py`, `results/weights_v2.npz`); held-out DS1 patients, chips: +0.27 points accuracy, V recall -5.4, V precision +4.7. DS1 beats on transistors: 47 of 48 as the model, 7.09 nJ. DS2 scored once: 95.14% nominal (95.17 before), ten chips 94.48% mean, 93.69% worst (93.93, 92.98), all ten better. S recall 34.0% (51.7), nearly all in record 232; V precision 89.0% (82.7). 286 DS2 beats on transistors: 95.19% (95.00 to 95.37), ordinary 176 of 176 and close 104 of 110 as the model, 7.00 nJ. Netlist `spice/ecg_system_weights_v2.spice` |
+| CL-12 | `net.py` gives a neuron's offset the gain RF*G-1; the circuit has 1+RF*G (`t_neuoff.py`) | FIXED in `chips2.py` (0.05 points); fixed in the new training (`train2.py`) |
+| CL-13 | Wire resistance of the drawn arrays never checked | CHECKED (`t_wirer.py`): at most 5.5 mV, in the long columns of layer 2; 2 of 3,000 decisions change. Make those columns wider in the next layout |
+| CL-14 | Noise of the classifier never simulated | CHECKED (`t_noise.py`): neuron outputs 0.6 to 0.9 mV, class current 0.26 uA; 0.12% of the decisions flip, accuracy unchanged |
+| CL-15 | A SKY130 ReRAM array was reported with +-10 uS, the design assumes 3.87 uS | OPEN RISK (`t_spread.py`): fine up to about 6 uS; at 10 uS the mean chip loses 2 points and V recall ranges from 25 to 96% |
+| CL-16 | Chips differ from each other | PROPOSED (`t_calib.py`): reprogramming the five output bias cells after 8 test inputs recovers about half of the loss in the model; needs test access |
+| CL-17 | Classifier model fitted only in the typical corner; first corner runs with coarse time steps stopped or put a row in a wrong state, and the corner sample had an impossible starting state (F8 and `z_b2` apart) | FIXED: fine steps in `probecls.py`, consistent sample in `cornersmp.py`; corner models agree with the transistors on 28 of 28 windows in both corners (`corscore.py`). The faulty first results are kept in `results/coarse_corner/` |
+| CL-18 | Slow corner: feature 5 still jumps at wake-up when the stored P-wave level is above about 400 mV (42 mV at 415, 226 mV at 442) | OPEN, small: fewer than 0.1% of beats |
 
 ---
 
@@ -457,9 +485,9 @@ The classifier was redesigned and retrained as `classifier_v2`. The old netlist 
 
 1. DONE 2026-12-24: features, integration and accuracy with the circuit's own features (section INTEGRATION-2026-12-24).
 2. DONE 2026-12-26: real R-peak trigger connected, retrained and scored (section INTEGRATION-2026-12-26).
-3. Whole chain in the slow and fast corners; trim storage for the detector (INT-15).
+3. DONE 2026-12-28: front end and classifier in the slow and fast corners. Left: slow corner with low supply (CL-03), trim storage (INT-15), corners with mismatch.
 4. S recall (INT-07).
-5. Row/column drivers for programming the array (2.4-3.3 V), layout and extracted simulation.
+5. Row/column drivers for programming the array (2.4-3.3 V). Layout: blocks drawn 2026-12-28; extractor to be drawn again, then assembly and extracted simulation.
 
 ---
 
@@ -503,3 +531,4 @@ The classifier was redesigned and retrained as `classifier_v2`. The old netlist 
 | 2026-12-24 | INT-01 to INT-04, INT-09 | Five circuit faults found by transistor-level end-to-end runs and fixed | see INTEGRATION-2026-12-24 |
 | 2026-12-26 | INT-06, INT-11 to INT-14 | R-peak detector v9 joined, gain 114, new sample times, retrained on DS1 | DS2 95.26% nominal, 94.46% over 10 simulated chips |
 | 2026-12-27 | FT-01 to FT-06 | Final test: DS1-only calibration, complete netlist in one simulation, all DS2 beats, random transistor samples | DS2 95.17% nominal, 95.26% transistor-level classifier, 94.42% over 10 chips, 18.8 nJ per beat |
+| 2026-12-28 | CL-01 to CL-09 | Corners simulated, reference hold and P-wave switches corrected, blocks laid out, engineering reference written | Fast 77.2 to 95.5%, slow 93.9 to 95.2% (typical triggers); slow with low supply still open |

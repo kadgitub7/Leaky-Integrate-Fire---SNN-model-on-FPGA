@@ -1,0 +1,20 @@
+DS2: failed 0, not one line high 0 | same as model: ordinary 176 of 176 (limits 97.9 to 100.0), close 88 of 110 (limits 71.3 to 87.0), weighted 99.00 %
+   right among close: transistors 49, model 47 | accuracy 95.17 +0.09 = 95.26 % (94.90 to 95.62) | energy 6.90 nJ, max 9.68 | answer 2.564 us, max 2.566
+DS2n: failed 1, not one line high 0 | same as model: ordinary 176 of 176 (limits 97.9 to 100.0), close 73 of 110 (limits 56.7 to 75.1), weighted 98.32 %
+   right among close: transistors 47, model 47 | accuracy 95.17 +0.00 = 95.17 % (94.67 to 95.67) | energy 6.92 nJ, max 9.67 | answer 2.564 us, max 2.566
+old against new netlist: same decision 271 of 286, ordinary 176 of 176, close 95 of 110 | changed beats: right before 8, right now 6
+  beat 20382 record 202 annotated N model N before N now S margin uA before 0.21 now 0.53
+  beat 38100 record 222 annotated N model N before N now S margin uA before 0.43 now 0.48
+  beat 37874 record 222 annotated N model N before N now S margin uA before 0.77 now 0.31
+  beat 42753 record 232 annotated S model N before N now S margin uA before 0.64 now 0.30
+  beat 14674 record 123 annotated N model N before N now S margin uA before 0.40 now 0.48
+  beat 29046 record 213 annotated N model N before N now F margin uA before 0.75 now 0.12
+  beat 44737 record 233 annotated V model N before N now V margin uA before 0.49 now 0.59
+  beat 32429 record 219 annotated N model N before N now V margin uA before 0.22 now 1.83
+  beat 43103 record 232 annotated S model N before N now S margin uA before 0.35 now 0.63
+  beat 42266 record 232 annotated S model N before N now S margin uA before 0.57 now 0.44
+  beat 29528 record 214 annotated N model N before N now V margin uA before 1.61 now 0.07
+  beat 14449 record 123 annotated N model N before N now S margin uA before 0.36 now 0.55
+  beat 37621 record 222 annotated S model N before N now S margin uA before 0.30 now 0.59
+  beat 26179 record 213 annotated F model N before N now V margin uA before 0.87 now 0.13
+  beat 43057 record 232 annotated S model N before N now S margin uA before 0.92 now 0.12

@@ -1,0 +1,20 @@
+open placeholders: set()
+grep: input file 'build/log_all.txt' is also the output
+open placeholders: set()
+ Command failed
+At line:2 char:455
++ ... $t in $d.TablesOfContents){$t.UpdatePageNumbers()}; $d.Save(); $d.Exp ...
++                                                         ~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], COMException
+    + FullyQualifiedErrorId : System.Runtime.InteropServices.COMException
+A_Master_Engineering_Reference.docx Word hung, stopped ['25372'] trying again
+A_Master_Engineering_Reference.docx Word hung, stopped ['19508'] trying again
+B_System_Architecture.docx pages 9 
+C_Circuit_and_Netlist.docx pages 24 
+D_Verification_and_Results.docx pages 30 
+E_Paper_Guide.docx pages 14 
+F_Discrepancies_and_Open_Issues.docx pages 13 
+
+real	12m49.625s
+user	0m0.476s
+sys	0m0.634s

@@ -1,3 +1,9 @@
+> **Current work in this repository: a fully analog ECG beat classifier in SKY130** (simulation only, no chip yet). It takes 1.8 V and two ECG leads and gives one of five beat classes.
+> - Start here: [engineering_reference/](engineering_reference/README.md) (`A_Master_Engineering_Reference`, Word and PDF)
+> - Design files: [experiments/Complete_imp/feature_extractor/](experiments/Complete_imp/feature_extractor/README.md) and [experiments/Complete_imp/layout/](experiments/Complete_imp/layout/README.md)
+>
+> The text below describes the digital neuron the project began with.
+
 # Leaky Integrate-and-Fire Neuron on FPGA
 
 A digital implementation of the Leaky Integrate-and-Fire (LIF) spiking neuron model written in Verilog, targeting the Basys 3 FPGA board.

@@ -12,15 +12,17 @@ def pairs(co):
         for b in range(len(X)): S.append(X[b]); W.append(B[np.argmin(abs(B[:,b,3]-X[b,3])),b]); D.append(d[b]); G.append(f'{k}:{b}')
     return np.array(S),np.array(W),np.array(D),G
 if __name__=='__main__':
+    COS=sys.argv[1:]      # kept here: an import below changes sys.argv
     z=np.load(f'{R_}/weights.npz'); c,h=iface(); n=Chip(0); n.w1.data=torch.tensor(z['w1']); n.w2.data=torch.tensor(z['w2']); X,y,r=feat(g.DS2); from exp3 import missed; M=missed(g.DS2)
     def a(X): p=predict(n,prep(X,c,h)); return stats(np.r_[p,np.full(len(M),9)],np.r_[y,M])[[0,1,2,3]].round(2)
     print('DS2 [acc N S V] typical model',a(X),flush=True)
     from cornercls import cur,prepb,B; from train import KS,KO,CK; from clsys import DC
+    REFMOVE=dict(tt=-3.4e-3,ss=7.6e-3,ff=-26.5e-3)      # with the matched reference the classifier compares with its own node vrh, which moves by this much at wake-up (t_kick.py); the stored pin voltages are measured from the outside reference vref
     def wake(co,tag):      # pin shift of the corner beyond the typical one the model was trained with, and the bias factor, from the transistor classifier runs
-        q=np.load(f'{R_}/clscor_{co}{tag}.npz'); k=np.isfinite(q['X'][:,0]); H=q['V'][k,:8]-q['V'][k,8:9]; b={('ff','_fix'):.2347,('ss','_fix'):.326,('tt','_fix'):.2907}.get((co,tag)); return np.median(q['X'][k]-(DC if tag else 0)-(H+KO+KS*(H-CK)),0),(b/.302 if b else B(q['V'][k][0,8]))
+        q=np.load(f'{R_}/clscor_{co}{tag}.npz'); k=np.isfinite(q['X'][:,0]); H=q['V'][k,:8]-q['V'][k,8:9]; b={('ff','_fix'):.2347,('ss','_fix'):.326,('tt','_fix'):.2907}.get((co,tag)); return np.median(q['X'][k]-((DC+REFMOVE[co]) if tag else 0)-(H+KO+KS*(H-CK)),0),(b/.302 if b else B(q['V'][k][0,8]))
     def full(co,X,y,M,tag):
         d,b=wake(co,tag); p=np.concatenate([cur(n,prepb(x+d,c,h,b),b).argmax(1) for x in np.array_split(X,8)]); return stats(np.r_[p,np.full(len(M),9)],np.r_[y,M])[[0,1,2,3,4]].round(2)
-    for co in sys.argv[1:]:
+    for co in COS:
         S,W,D,G=pairs(co); ok=abs(D)<.03; print(co,'beats',len(S),'| FIRE minus model, ms: median %.2f, 10-90 %% %.2f to %.2f, more than 30 ms: %s'%(np.median(D)*1e3,*np.percentile(D*1e3,[10,90]),[G[i] for i in np.flatnonzero(~ok)])); S,W=S[ok],W[ok]
         g_=np.array([np.polyfit(W[:,j],S[:,j],1) for j in range(8)]); e=S-(W*g_[:,0]+g_[:,1])
         for j in range(8): print(f'   {NMS[j]}: gain {g_[j,0]:.3f} shift {g_[j,1]*1e3:+.1f} mV, scatter {e[:,j].std()*1e3:.1f} mV, circuit - model mean {(S-W)[:,j].mean()*1e3:+.1f} rms {np.sqrt(((S-W)[:,j]**2).mean())*1e3:.1f}')

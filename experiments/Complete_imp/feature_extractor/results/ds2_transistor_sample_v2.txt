@@ -1,0 +1,17 @@
+beats 286 of 286, records 22, failed 2, not one line high 0
+ordinary beats: same class as the refitted model 176 of 176 (95 % limits 97.9 to 100.0 %) | right: transistors 172, model 172
+close decisions: same class as the refitted model 104 of 110 (95 % limits 88.5 to 98.0 %) | right: transistors 54, model 53
+same class over all beats, weighted 99.73 %
+accuracy: model 95.14 %, difference +0.05, transistor level 95.19 % (95.00 to 95.37, sampling only)
+worst case, every unseen disagreement an extra error: 93.2 %
+energy per classification 7.00 nJ weighted, largest 9.68 | answer 2.564 us after go, largest 2.566
+  N (triggered beats): recall model 99.1 -> 99.2 (99.1 to 99.4), precision model 96.3 -> 96.3 (96.2 to 96.5)
+  S (triggered beats): recall model 34.3 -> 33.1 (28.1 to 36.8), precision model 76.3 -> 77.9 (73.4 to 83.7)
+  V (triggered beats): recall model 88.3 -> 88.3 (88.3 to 88.3), precision model 86.9 -> 86.3 (85.2 to 86.9)
+  F (triggered beats): recall model 18.8 -> 18.8 (18.8 to 18.8), precision model 47.4 -> 47.4 (32.8 to 85.3)
+  differs: beat 42167 record 232 annotated S model S transistors V close margin uA 1.06
+  differs: beat 42276 record 232 annotated S model N transistors S close margin uA 0.13
+  differs: beat 43025 record 232 annotated S model S transistors N close margin uA 0.20
+  differs: beat 5110 record 105 annotated N model F transistors N close margin uA 0.54
+  differs: beat 45531 record 233 annotated V model N transistors F close margin uA 0.01
+  differs: beat 37129 record 222 annotated N model S transistors N close margin uA 0.20

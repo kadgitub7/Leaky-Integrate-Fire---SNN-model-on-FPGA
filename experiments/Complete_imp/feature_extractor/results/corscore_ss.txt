@@ -1,0 +1,7 @@
+ss corner model against transistors, beats not used for the fit: same class 28 of 28 | current error uA rms 0.33, without common part 0.15, mean per class [0.15 0.23 0.31 0.16 0.24] | beats with an input outside the calibrated range 1 | energy nJ mean 4.96 max 5.83
+   triggers as typical, weights: accuracy 95.24 | recall N S V F 99.10 37.51 86.87 0.00 | precision 96.39 78.81 87.82 0.00 | missed 147 of 49579
+   triggers as typical, weights_v2: accuracy 95.00 | recall N S V F 99.37 26.39 85.78 0.00 | precision 95.71 80.40 91.81 0.00 | missed 147 of 49579
+   triggers of slowcorner, weights: accuracy 90.33 | recall N S V F 93.56 43.08 84.10 0.00 | precision 97.42 62.45 73.87 0.00 | missed 2268 of 49579
+   triggers of slowcorner, weights_v2: accuracy 90.70 | recall N S V F 94.24 38.00 83.22 0.00 | precision 96.92 70.05 78.69 0.00 | missed 2268 of 49579
+   triggers of slowlow, weights: accuracy 87.10 | recall N S V F 90.46 34.35 81.82 0.00 | precision 97.54 48.28 70.35 0.00 | missed 3603 of 49566
+   triggers of slowlow, weights_v2: accuracy 87.80 | recall N S V F 91.26 35.71 80.89 0.00 | precision 97.23 57.71 76.11 0.00 | missed 3603 of 49566

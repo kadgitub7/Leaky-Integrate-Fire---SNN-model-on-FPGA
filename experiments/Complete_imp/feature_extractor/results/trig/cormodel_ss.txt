@@ -1,0 +1,16 @@
+DS2 [acc N S V] typical model [95.17 98.91 36.37 86.8 ]
+cor_213_251_ss.npz captures 1 beats 2 left out
+ss beats 27 | FIRE minus model, ms: median -1.07, 10-90 % -567.25 to 0.30, more than 30 ms: ['111:0', '210:0', '222:0', '222:1', '228:0', '228:0']
+   F1: gain 1.063 shift -0.8 mV, scatter 0.4 mV, circuit - model mean -1.4 rms 1.8
+   F4: gain 1.104 shift +10.9 mV, scatter 6.1 mV, circuit - model mean +9.6 rms 11.7
+   F2: gain 1.053 shift -1.3 mV, scatter 0.8 mV, circuit - model mean -1.9 rms 2.5
+   F5: gain 0.987 shift -0.4 mV, scatter 1.3 mV, circuit - model mean -0.4 rms 1.4
+   F6: gain 0.853 shift -2.3 mV, scatter 2.3 mV, circuit - model mean -0.0 rms 4.6
+   F3: gain 0.953 shift -21.9 mV, scatter 28.1 mV, circuit - model mean -22.6 rms 36.1
+   F7: gain 0.959 shift -13.3 mV, scatter 12.6 mV, circuit - model mean -11.0 rms 17.0
+   F8: gain 0.531 shift +33.6 mV, scatter 8.9 mV, circuit - model mean -40.7 rms 49.4
+   DS2 with this gain and shift [95.42 98.89 46.73 87.18] | with the scatter as well [95.24 98.82 43.08 87.49]
+   DS2 [acc N S V F], front end and classifier as it was in this corner, triggers as typical [93.9  99.5   0.   82.07  0.52] | pin shift mV [10, 8, 10, 135, 7, 11, 12, 2] bias factor 1.05
+   DS2 [acc N S V F], front end and classifier with the matched reference in this corner, triggers as typical [95.17 99.16 34.84 86.43  0.26] | pin shift mV [0, 2, 0, 1, -2, 2, 2, -7] bias factor 1.08
+   the same with the triggers of set slowcorner: missed 2268 of 49579 ('before', array([8.906e+01, 9.418e+01, 5.000e-02, 8.049e+01, 2.600e-01])) ('fixed', array([90.48, 93.64, 46.18, 83.54,  0.  ]))
+   the same with the triggers of set slowlow: missed 3603 of 49566 ('before', array([86.15, 91.04,  0.16, 78.65,  0.26])) ('fixed', array([87.24, 90.39, 40.79, 81.23,  0.  ]))

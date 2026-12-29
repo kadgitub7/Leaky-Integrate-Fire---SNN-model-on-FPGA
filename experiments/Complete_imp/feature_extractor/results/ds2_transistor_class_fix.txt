@@ -1,0 +1,12 @@
+DS2
+   N recall 99.1 -> 98.7 (98.5 to 99.0), precision 96.4 -> 97.0 (96.7 to 97.3)
+   S recall 36.7 -> 46.7 (40.5 to 54.1), precision 73.9 -> 75.1 (67.7 to 83.0)
+   V recall 88.2 -> 88.9 (88.2 to 90.4), precision 87.2 -> 82.7 (79.7 to 85.5)
+   F recall 19.1 -> 19.1 (19.1 to 19.1), precision 48.0 -> 41.8 (33.2 to 48.0)
+   close beats annotated S: 48 right by transistors 23 by model 15 | others called S by transistors 11 by model 9
+DS2n
+   N recall 99.1 -> 98.3 (97.9 to 98.7), precision 96.4 -> 97.3 (96.9 to 97.7)
+   S recall 36.7 -> 52.9 (45.4 to 61.5), precision 73.9 -> 70.9 (62.8 to 79.5)
+   V recall 88.2 -> 89.7 (88.2 to 91.8), precision 87.2 -> 81.2 (77.8 to 84.4)
+   F recall 19.1 -> 19.1 (19.1 to 19.1), precision 48.0 -> 37.0 (27.6 to 48.0)
+   close beats annotated S: 48 right by transistors 28 by model 15 | others called S by transistors 16 by model 9

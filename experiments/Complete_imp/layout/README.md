@@ -31,7 +31,7 @@ Not drawn: the classifier's drivers and neurons (resistors) and the converter (n
 |---|---|---|---|
 | `fe9` gain | 112.7 | 99.4 in the first drawing, 112.4 now | the first drawing had 44 fF of wiring across the 77 fF feedback capacitor. Fixed: grounded shields beside the sensitive wires, capacitors redrawn smaller by what is left |
 | `fe9` 60 Hz common-mode rejection | 54.7 dB | 59.8 dB | fine |
-| `fe2` gain, rejection | 64.6, 67.9 dB | 62.8 (-2.8%), 72.2 dB | fine, gain error inside the tolerance |
+| `fe2` gain, rejection | 64.6, 67.9 dB | 62.8 (-2.8%), 72.2 dB | fine, gain error inside the tolerance (the 64.6 belongs to this bench, which loads the output with 6 pF; with the real 0.7 pF load the schematic gives 96 at 10 Hz) |
 | Delay cells drawn on their own | | -0.23 to +0.42%; pause cell +1.8% (10 us, no effect) | fine |
 | ReRAM arrays | assumed 500 fF per row, 100 to 300 fF per column | 52 to 55 and 14 to 49 fF | the assumption was pessimistic |
 | Classifier with extracted arrays and decision circuit | | same answer in 16 of 16 DS1 beats, currents within 0.26%, +0.07 nJ, answer after 2.56 us | fine |

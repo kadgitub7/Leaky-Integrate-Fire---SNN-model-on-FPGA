@@ -1,0 +1,8 @@
+weights weights_v2 | as designed: mean 95.70 worst 95.07
+0.1 % of cells stuck open (0.1 uS): mean 95.71 worst 95.07 | stuck on (40 uS, end of the measured cell range): mean 95.71 worst 95.17
+0.5 % of cells stuck open (0.1 uS): mean 95.62 worst 95.05 | stuck on (40 uS, end of the measured cell range): mean 95.42 worst 93.72
+1.0 % of cells stuck open (0.1 uS): mean 95.51 worst 94.23 | stuck on (40 uS, end of the measured cell range): mean 95.25 worst 92.22
+2.5 % of cells stuck open (0.1 uS): mean 95.56 worst 94.63 | stuck on (40 uS, end of the measured cell range): mean 94.45 worst 90.05
+all formed cells lose 10 %: mean 95.68 worst 95.03
+all formed cells lose 20 %: mean 95.65 worst 94.95
+all formed cells lose 30 %: mean 95.63 worst 94.87

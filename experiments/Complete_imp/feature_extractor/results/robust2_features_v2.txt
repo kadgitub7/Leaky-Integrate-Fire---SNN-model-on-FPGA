@@ -1,0 +1,4 @@
+weights weights_v2 | as designed: mean 95.70 worst 95.07
+error of 2 % of the range on every feature: random per beat mean 95.68 worst 95.12 | fixed offset per chip mean 95.70 worst 95.20 | gain error mean 95.67 worst 94.98
+error of 5 % of the range on every feature: random per beat mean 95.30 worst 94.23 | fixed offset per chip mean 95.42 worst 93.67 | gain error mean 95.67 worst 94.88
+error of 10 % of the range on every feature: random per beat mean 91.86 worst 87.45 | fixed offset per chip mean 91.37 worst 66.82 | gain error mean 95.63 worst 94.88

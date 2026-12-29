@@ -1,0 +1,4 @@
+output bias cells as trained, uS [ 6.7  0.1  2.2  0.1 10.3]
+spread 3.87 uS, not calibrated: accuracy mean 95.77 sd 0.29 worst 95.12 | recall S 12 (2 to 31), V 85 (69 to 94) | mean error of the class currents 2.45 uA rms
+spread 3.87 uS, 8 test inputs: accuracy mean 95.98 sd 0.17 worst 95.62 | recall S 14 (6 to 29), V 87 (78 to 92) | mean error of the class currents 0.99 uA rms
+spread 3.87 uS, 64 test inputs: accuracy mean 95.93 sd 0.19 worst 95.37 | recall S 15 (6 to 29), V 86 (73 to 91) | mean error of the class currents 0.91 uA rms

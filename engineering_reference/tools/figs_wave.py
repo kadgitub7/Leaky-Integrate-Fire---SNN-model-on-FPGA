@@ -1,0 +1,47 @@
+"""Waveforms of the complete-netlist runs (results/rec/mono_*_tt_final.npz). python figs_wave.py"""
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from figs_data import *
+def load(n): z=np.load(os.path.join(R,'rec',f'mono_{n}_tt_final.npz')); d=z['d']; k={str(q)[2:-1].replace('x1.','') :i+1 for i,q in enumerate(z['q'])}; return d[:,0]*1e3,{a:d[:,i] for a,i in k.items()}
+def edge(t,v,h=.45): i=np.where((v[1:]>h)&(v[:-1]<=h))[0]; return t[i+1]
+RUN=dict(N='221_624',S='232_145',V='228_1424',F='213_1429')
+def panel(a,name): a.text(-.005,.5,name,transform=a.transAxes,ha='right',va='center',fontsize=8); a.set_yticks([]); a.tick_params(length=0,labelsize=7.5); a.spines['left'].set_visible(False); a.spines['bottom'].set_color('#ddd')
+def rpeak():
+    t,v=load(RUN['V']); f0=edge(t,v['trig'])[0]; x=t-f0; m=(x>-50)&(x<60); f,A=plt.subplots(5,1,figsize=(6.6,4.9),sharex=True,gridspec_kw=dict(height_ratios=[1.7,1.6,.5,.5,.5],hspace=.16)); a=A[0]; a.plot(x[m],v['ecg1'][m]*1e3,color=S1,lw=1.8); panel(a,'amplifier\noutput ecg'); a.text(2,v['ecg1'][m].max()*1e3-8,f"{v['ecg1'][m].max()*1e3:.0f} mV",fontsize=7.5,color=MUT)
+    a=A[1]; a.plot(x[m],v['d_e'][m]*1e3,color=S1,lw=1.8,label='energy e'); a.plot(x[m],v['d_vth'][m]*1e3,color=S2,lw=1.6,label='threshold vth'); a.plot(x[m],v['d_ph'][m]*1e3,color=S3,lw=1.4,label='held peak ph'); panel(a,'detection\nsignals'); a.legend(frameon=False,fontsize=7.5,loc='lower right',bbox_to_anchor=(1.0,.0),ncol=1)
+    for a,k,n in zip(A[2:],('d_arm','trig','d_win'),('ARM','FIRE','WIN')): a.fill_between(x[m],0,v[k][m],color='#9dc8f7',lw=0); a.plot(x[m],v[k][m],color=S1,lw=1.2); a.set_ylim(-.08,1.0); panel(a,n)
+    for a in A: a.axvline(0,color='#999',lw=.8,ls=':')
+    A[-1].set_xlabel('time after FIRE, ms   (record 228, ventricular beat, complete netlist)'); save(f,'wave_detector')
+def timing():
+    t,v=load(RUN['V']); f0=edge(t,v['trig'])[0]; g=edge(t,v['go'])[0]; x=t-f0; m=(x>-50)&(x<137); P=[('ecg1','lead 1',1),('ecg2','lead 2',1),('trig','FIRE',0),('xfx.busy','busy',0),('xfx.ck','ring clock',0),('xfx.e0','follower e0',1),('f7','F8 (R)',1),('f6','F7 (R+14 → R+60)',1),('f4','F6 (R+120)',1),('f3','F5 (P wave)',1),('go','go',0),('y2','class V',0)]; f,A=plt.subplots(len(P),1,figsize=(6.8,7),sharex=True,gridspec_kw=dict(height_ratios=[1.3 if q[2] else .55 for q in P],hspace=.12))
+    for a,(k,n,an) in zip(A,P):
+        y=v[k][m]
+        if an: a.plot(x[m],y*1e3,color=S1,lw=1.6); lo,hi=np.interp([.012,.988] if k=='f3' else [0,1],np.linspace(0,1,len(y)),np.sort(y))*1e3; a.set_ylim(lo-.12*(hi-lo),hi+.12*(hi-lo)); a.text(1.005,.5,f'{lo:.0f} to\n{hi:.0f} mV',transform=a.transAxes,fontsize=6.8,color=MUT,va='center')
+        else: a.fill_between(x[m],0,y,color='#9dc8f7',lw=0); a.plot(x[m],y,color=S1,lw=1.1); a.set_ylim(-.05*y.max(),1.12*y.max())
+        panel(a,n)
+        for q in (0,14.3,60.1,g-f0): a.axvline(q,color=S2,lw=.8,ls=':')
+    for q,s in ((0,'FIRE'),(14.3,'+14'),(60.1,'+60'),(g-f0,f'+{g-f0:.0f} ms')): A[0].text(q,1.05,s,transform=A[0].get_xaxis_transform(),ha='center',fontsize=7.5,color=MUT)
+    A[-1].set_xlabel('time after FIRE, ms   (record 228, ventricular beat, complete netlist)'); save(f,'wave_timing')
+def answer():
+    t,v=load(RUN['V']); g=edge(t,v['go'])[0]; x=(t-g)*1e3; m=(x>-.5)&(x<4); f,A=plt.subplots(5,1,figsize=(6.6,4.4),sharex=True,gridspec_kw=dict(height_ratios=[.6,.6,.9,1.3,.8],hspace=.18))
+    for a,k,n in zip(A,('go','en'),('go','enable en')): a.plot(x[m],v[k][m],color=S1,lw=1.5); a.set_ylim(-.1,2); panel(a,n)
+    a=A[2]; a.plot(x[m],v['xcls.vdd'][m],color=S1,lw=1.5); panel(a,'switched\nsupply vdd'); a.set_ylim(-.1,2)
+    a=A[3]
+    for k,c,n in (('f7',S1,'F8'),('f5',S2,'F3'),('f6',S3,'F7')): a.plot(x[m],(v[k][m]-v['vcm'][m])*1e3,color=c,lw=1.5); a.text(4.05,(v[k][m][-1]-v['vcm'][m][-1])*1e3,n,fontsize=7.5,va='center')
+    panel(a,'features\nfrom vcm'); a=A[4]
+    for i,c in zip(range(5),'NSVFQ'): a.plot(x[m],v[f'y{i}'][m],color=S2 if c=='V' else G,lw=1.6 if c=='V' else 1.1)
+    panel(a,'class lines'); a.set_ylim(-.1,2); a.text(2.62,.75,'V rises 2.55 µs after go',fontsize=7.5,color=MUT); A[-1].set_xlabel('time after go, µs   (record 228, complete netlist)'); save(f,'wave_answer')
+def four():
+    f,A=plt.subplots(2,4,figsize=(6.9,3.3),gridspec_kw=dict(height_ratios=[1,1.1]))
+    fit={'N':([-14.8,-1.7,-14.5,-9.7,-23.5,-4.4,-38.2,145.],[-12.5,3.1,-10,3.4,-15.4,-3.5,-29.8,149.1]),'S':([-41.6,6.5,-112.3,-12,-1.7,12.7,16.1,70.6],[-34.5,.3,-107.8,-2.1,5,-2.2,17.8,67.6]),'V':([-51.4,41.9,-74,-12.3,-78.7,137.2,-214.6,255.8],[-49.4,40.8,-71.1,6.3,-80.7,120.4,-237,244.5]),'F':([-12.4,-.8,-11,18.5,-87.8,45.1,-243.7,292.2],[-3.1,-16.2,-5.8,20.2,-105.2,17.2,-311.9,274.7])}
+    for j,c in enumerate('NSVF'):
+        t,v=load(RUN[c]); f0=edge(t,v['trig'])[0]; x=t-f0; m=(x>-50)&(x<135); a=A[0,j]; a.plot(x[m],v['ecg1'][m]*1e3,color=S1,lw=1.3); a.axvline(0,color=S2,lw=.8,ls=':'); a.set_title(f"{RUN[c].split('_')[0]}: {c} → {dict(N='N',S='S',V='V',F='V')[c]}",loc='left',fontsize=9,fontweight='bold'); a.set_ylim(30,680); a.tick_params(length=0,labelsize=6.5); a.set_xlabel('ms after FIRE',fontsize=7); [a.spines[s].set_color('#ccc') for s in a.spines]
+        a=A[1,j]; o=[CIRC.index(k) for k in FN]; s=np.array(fit[c][0])[o]; w=np.array(fit[c][1])[o]; a.barh(np.arange(8)-.19,s,.36,color=S1); a.barh(np.arange(8)+.19,w,.36,color=G); a.set_yticks(range(8),FN if j==0 else ['']*8,fontsize=7); a.set_ylim(7.6,-.6); a.set_xlim(-330,330); a.axvline(0,color='#999',lw=.7); a.tick_params(length=0,labelsize=6.5); a.set_xlabel('mV from vcm',fontsize=7); [a.spines[s].set_color('#ccc') for s in a.spines]
+    A[0,0].set_ylabel('lead 1, mV',fontsize=7.5); f.legend([plt.Rectangle((0,0),1,1,color=S1),plt.Rectangle((0,0),1,1,color=G)],['complete netlist','circuit model'],ncol=2,frameon=False,loc='lower center',fontsize=7.5); f.tight_layout(rect=(0,.05,1,1)); save(f,'wave_four_beats')
+def rrpart():
+    t,v=load(RUN['S']); f0=edge(t,v['trig'])[0]; x=t-f0; m=(x>-30)&(x<15); f,A=plt.subplots(4,1,figsize=(6.4,3.6),sharex=True,gridspec_kw=dict(hspace=.18,height_ratios=[.5,1,1,1]))
+    a=A[0]; a.plot(x[m],v['xfx.busy'][m],color=S1,lw=1.2); panel(a,'busy'); 
+    for a,(ks,n) in zip(A[1:],(((('xfx.rm',S1,'ramp rm'),),'interval\nramp'),((('xfx.rr',S1,'rr'),('xfx.em',S2,'average em')),'held interval\nand average'),((('f2',S1,'F2'),('f0',S2,'F1')),'F1, F2'))):
+        for k,c,l in ks: a.plot(x[m],v[k][m]*1e3,color=c,lw=1.6); a.text(15.2,v[k][m][-1]*1e3,f'{l}\n{v[k][m][-1]*1e3:.0f} mV',fontsize=7,va='center')
+        panel(a,n)
+    A[-1].set_xlabel('time after FIRE, ms   (record 232, early atrial beat, complete netlist)'); save(f,'wave_interval')
+if __name__=='__main__':
+    for g in (rpeak,timing,answer,four,rrpart): g()

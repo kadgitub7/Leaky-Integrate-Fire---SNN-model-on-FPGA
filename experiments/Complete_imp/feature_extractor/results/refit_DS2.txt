@@ -1,0 +1,20 @@
+
+DS2 old model: accuracy 95.17 % of 49579 beats, kappa 0.735
+  N: beats 44137, recall 98.91, precision 96.46, specificity 70.60, F1 97.67 | called N S V F Q missed [43655, 206, 167, 39, 0, 70]
+  S: beats 1834, recall 36.37, precision 74.69, specificity 99.53, F1 48.92 | called N S V F Q missed [1098, 667, 50, 1, 0, 18]
+  V: beats 3213, recall 86.80, precision 89.02, specificity 99.26, F1 87.90 | called N S V F Q missed [314, 20, 2789, 38, 0, 52]
+  F: beats 388, recall 18.81, precision 48.34, specificity 99.84, F1 27.09 | called N S V F Q missed [183, 0, 126, 73, 0, 6]
+  Q: beats 7, recall 0.00, precision 0.00, specificity 100.00, F1 0.00 | called N S V F Q missed [5, 0, 1, 0, 0, 1]
+  macro F1 of N S V F 0.654
+
+DS2 refitted model: accuracy 95.17 % of 49579 beats, kappa 0.753
+  N: beats 44137, recall 98.18, precision 97.34, specificity 78.21, F1 97.76 | called N S V F Q missed [43334, 328, 332, 73, 0, 70]
+  S: beats 1834, recall 51.69, precision 72.53, specificity 99.25, F1 60.36 | called N S V F Q missed [784, 948, 81, 3, 0, 18]
+  V: beats 3213, recall 88.24, precision 82.73, specificity 98.72, F1 85.39 | called N S V F Q missed [261, 31, 2835, 34, 0, 52]
+  F: beats 388, recall 17.53, precision 38.20, specificity 99.78, F1 24.03 | called N S V F Q missed [137, 0, 177, 68, 0, 6]
+  Q: beats 7, recall 0.00, precision 0.00, specificity 100.00, F1 0.00 | called N S V F Q missed [4, 0, 2, 0, 0, 1]
+  macro F1 of N S V F 0.669
+
+decisions changed 827 of 49579
+records with the largest change, points: [(232, np.float64(15.08)), (214, np.float64(-3.77)), (123, np.float64(-2.97)), (219, np.float64(-1.77)), (222, np.float64(-1.26)), (213, np.float64(-1.17)), (231, np.float64(-0.96)), (202, np.float64(-0.85))]
+95 % interval if other patients were drawn (triggered beats) 92.6 to 97.7

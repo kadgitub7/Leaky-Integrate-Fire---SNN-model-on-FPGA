@@ -1,0 +1,6 @@
+tt before beats 5 | model = transistors 5 | different: [] | transistors right 4 | normal beats called S or V 0 of 1 | energy mean 7.27 nJ
+tt _fix beats 5 | model = transistors 5 | different: [] | transistors right 4 | normal beats called S or V 0 of 1 | energy mean 7.32 nJ
+ss before beats 28 | model = transistors 28 | different: [] | transistors right 24 | normal beats called S or V 0 of 22 | energy mean 5.66 nJ
+ss _fix beats 28 | model = transistors 28 | different: [] | transistors right 25 | normal beats called S or V 0 of 22 | energy mean 4.96 nJ
+ff before beats 13 | model = transistors 13 | different: [] | transistors right 10 | normal beats called S or V 2 of 10 | energy mean 13.17 nJ
+ff _fix beats 17 | model = transistors 15 | different: [(np.str_('cor_214_1264_ff:0'), 'N', 'V', '1.5 uA apart'), (np.str_('cor_219_1322_ff:0'), 'N', 'V', '0.4 uA apart')] | transistors right 14 | normal beats called S or V 2 of 12 | energy mean 13.09 nJ
