@@ -1,0 +1,2 @@
+v10 offset ratios v10/v9 {'gate': 1.04, 'avg': 1.17, 'pm': 1.25, 'hp': 1.42} sigma mV {'oc': 1.41, 'on': 1.69, 'oh': 1.36}
+effective gain 103 floor 18 mV, 100 chips: Se>=99.4 85%, PPV>=99 98%, both 84% | Se mean 99.55 p5 99.32 min 99.25 | PPV mean 99.47 p5 99.22 min 98.72 | within 1 ms (trimmed) mean 94.2 p5 91.2 min 88.4

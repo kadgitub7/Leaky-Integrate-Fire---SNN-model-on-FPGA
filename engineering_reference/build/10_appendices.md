@@ -10,53 +10,69 @@ Table: Subcircuits of the final netlist
 | `smt` | 3–10 | Schmitt trigger | 13 | 6 | 0 | 0 |
 | `nor2` | 11–16 | NOR gate (detector team) | 6 | 4 | 0 | 0 |
 | `nand2` | 17–22 | NAND gate | 11 | 4 | 0 | 0 |
-| `inv` | 23–26 | Inverter | 17 | 2 | 0 | 0 |
-| `fe9` | 27–83 | Lead 1 amplifier with follower and reset | 1 | 68 | 9 | 66,940 |
-| `fe2` | 84–137 | Lead 2 amplifier | 1 | 65 | 9 | 61,966 |
-| `ota5` | 139–144 | Five-transistor OTA | 2 | 4 | 0 | 0 |
-| `ota5h` | 145–150 | same, amplitude path | 3 | 4 | 0 | 0 |
-| `ota5m` | 151–156 | same, re-trigger comparison | 1 | 4 | 0 | 0 |
-| `otaz` | 157–162 | same, auto-zeroed slope comparator | 1 | 4 | 0 | 0 |
-| `otal` | 163–168 | same, slope sensor | 1 | 4 | 0 | 0 |
-| `sinvz` | 169–173 | Current-starved inverter | 1 | 3 | 0 | 0 |
-| `bias9` | 174–187 | Bias levels of the detector | 1 | 9 | 3 | 11,997 |
-| `ota5c` | 188–193 | same, gate comparator | 1 | 4 | 0 | 0 |
-| `ota5v` | 194–199 | same, threshold | 2 | 4 | 0 | 0 |
-| `ota5g` | 200–205 | same, high-pass and inverter stages | 4 | 4 | 0 | 0 |
-| `sinv` | 206–210 | Current-starved inverter | 6 | 3 | 0 | 0 |
-| `tgate` | 211–214 | Transmission gate | 4 | 2 | 0 | 0 |
-| `rpeak_detector_v9` | 215–344 | R-peak detector | 1 | 266 | 14 | 49,333 |
-| `fi` | 346–349 | Inverter | 77 | 2 | 0 | 0 |
-| `fnor` | 350–355 | NOR gate | 5 | 4 | 0 | 0 |
-| `fnand` | 356–361 | NAND gate | 13 | 4 | 0 | 0 |
-| `fsmt` | 362–369 | Schmitt trigger | 8 | 6 | 0 | 0 |
-| `fsw` | 371–374 | CMOS switch | 79 | 2 | 0 | 0 |
-| `fswb` | 376–379 | CMOS switch, larger | 1 | 2 | 0 | 0 |
-| `fswl` | 381–384 | Low-threshold NFET switch | 11 | 2 | 0 | 0 |
-| `ftsw` | 386–390 | Switch with dummies | 6 | 5 | 0 | 0 |
-| `frs` | 392–394 | Reset switch of a top plate | 6 | 1 | 0 | 0 |
-| `fdly` | 396–404 | Delay cell | 8 | 12 | 1 | 0 |
-| `fdff` | 406–415 | D flip-flop | 10 | 16 | 0 | 0 |
-| `fxcore` | 416–627 | Feature extractor | 1 | 542 | 42 | 124,205 |
-| `halver` | 629–701 | 1.8 V to 0.88 V converter | 1 | 63 | 7 | 100,005 |
-| `iref9` | 702–798 | Current reference | 1 | 95 | 0 | 0 |
-| `rram` | 800–802 | ReRAM equation (behavioural) | 1,477 | 0 | 0 | 0 |
-| `rowdrv` | 803–813 | Row driver | 18 | 7 | 1 | 150 |
-| `buf8` | 814–824 | Buffer for the 1 to 2 pF features | 4 | 7 | 1 | 100 |
-| `buf16` | 825–835 | Buffer for the larger features | 4 | 7 | 1 | 100 |
-| `neuron` | 836–846 | Neuron with ReLU | 64 | 6 | 1 | 50 |
-| `rect` | 847–864 | Rectifier for F4 | 1 | 12 | 2 | 250 |
-| `sink` | 865–874 | Output column amplifier | 5 | 7 | 1 | 200 |
-| `vcmbuf` | 875–881 | Buffer for the column voltage | 1 | 5 | 0 | 0 |
-| `biasgen` | 882–892 | Bias of the classifier | 1 | 7 | 1 | 500 |
-| `wta` | 893–980 | Winner-take-all, one-hot output | 1 | 86 | 0 | 0 |
-| `latch` | 981–994 | Output latch | 5 | 12 | 0 | 0 |
-| `seq` | 995–1039 | Sequencer | 1 | 34 | 4 | 3,551 |
-| `cell` | 1040–1043 | 1T1R cell | 1,477 | 1 | 0 | 0 |
-| `classifier` | 1044–2984 | Complete classifier | 1 | 2,297 | 104 | 16,350 |
-| `ecg_system` | 2985–2998 | Top level | 0 | 3,408 | 188 | 430,797 |
+| `inv` | 23–26 | Inverter | 19 | 2 | 0 | 0 |
+| `fe9` | 27–98 | Lead 1 amplifier with follower and reset | 1 | 84 | 9 | 66,940 |
+| `fe2` | 99–167 | Lead 2 amplifier | 1 | 81 | 9 | 61,966 |
+| `ota5` | 169–174 | Five-transistor OTA | 0 | 4 | 0 | 0 |
+| `ota5h` | 175–180 | same, amplitude path | 0 | 4 | 0 | 0 |
+| `ota5m` | 181–186 | same, re-trigger comparison | 0 | 4 | 0 | 0 |
+| `otaz` | 187–192 | same, auto-zeroed slope comparator | 0 | 4 | 0 | 0 |
+| `otal` | 193–198 | same, slope sensor | 0 | 4 | 0 | 0 |
+| `sinvz` | 199–203 | Current-starved inverter | 1 | 3 | 0 | 0 |
+| `bias9` | 204–217 | Bias levels of the detector | 1 | 9 | 3 | 11,997 |
+| `ota5c` | 218–223 | same, gate comparator | 0 | 4 | 0 | 0 |
+| `ota5v` | 224–229 | same, threshold | 0 | 4 | 0 | 0 |
+| `ota5g` | 230–235 | same, high-pass and inverter stages | 0 | 4 | 0 | 0 |
+| `sinv` | 236–240 | Current-starved inverter | 6 | 3 | 0 | 0 |
+| `tgate` | 241–244 | Transmission gate | 4 | 2 | 0 | 0 |
+| `ota5g_1` | 245–258 | v10 amplifier with low-threshold loads: high-pass | 1 | 12 | 0 | 0 |
+| `ota5g_2` | 259–270 | v10 amplifier with low-threshold loads: rectifier, positive half | 1 | 10 | 0 | 0 |
+| `ota5g_3` | 271–282 | v10 amplifier with low-threshold loads: rectifier, inverting half | 1 | 10 | 0 | 0 |
+| `ota5g_4` | 283–294 | v10 amplifier with low-threshold loads: rectifier, load of the inverting half | 1 | 10 | 0 | 0 |
+| `ota5_5` | 295–300 | v10 amplifier with low-threshold loads: peak detector | 1 | 4 | 0 | 0 |
+| `ota5_6` | 301–316 | v10 amplifier with low-threshold loads: peak detector, follower | 1 | 14 | 0 | 0 |
+| `ota5v_7` | 317–340 | v10 amplifier with low-threshold loads: threshold | 1 | 22 | 0 | 0 |
+| `ota5v_8` | 341–364 | v10 amplifier with low-threshold loads: threshold | 1 | 22 | 0 | 0 |
+| `ota5c_9` | 365–372 | v10 amplifier with low-threshold loads: gate comparator | 1 | 6 | 0 | 0 |
+| `otal_10` | 373–378 | v10 amplifier with low-threshold loads: slope sensor | 1 | 4 | 0 | 0 |
+| `otaz_11` | 379–384 | v10 amplifier with low-threshold loads: slope comparator | 1 | 4 | 0 | 0 |
+| `ota5m_13` | 385–392 | v10 amplifier with low-threshold loads: re-trigger comparison | 1 | 6 | 0 | 0 |
+| `ota5h_14` | 393–416 | v10 amplifier with low-threshold loads: amplitude path | 1 | 22 | 0 | 0 |
+| `ota5h_15` | 417–430 | v10 amplifier with low-threshold loads: amplitude path | 1 | 12 | 0 | 0 |
+| `ota5h_16` | 431–444 | v10 amplifier with low-threshold loads: amplitude path | 1 | 12 | 0 | 0 |
+| `rpeak_detector_v10` | 445–574 | R-peak detector | 1 | 376 | 14 | 49,333 |
+| `fi` | 576–579 | Inverter | 77 | 2 | 0 | 0 |
+| `fnor` | 580–585 | NOR gate | 5 | 4 | 0 | 0 |
+| `fnand` | 586–591 | NAND gate | 13 | 4 | 0 | 0 |
+| `fsmt` | 592–599 | Schmitt trigger | 8 | 6 | 0 | 0 |
+| `fsw` | 601–604 | CMOS switch | 39 | 2 | 0 | 0 |
+| `fsws` | 605–608 | CMOS switch, low-threshold PFET | 40 | 2 | 0 | 0 |
+| `fswb` | 610–613 | CMOS switch, larger | 1 | 2 | 0 | 0 |
+| `fswl` | 615–618 | Low-threshold NFET switch | 11 | 2 | 0 | 0 |
+| `ftsw` | 620–624 | Switch with dummies | 6 | 5 | 0 | 0 |
+| `frs` | 626–628 | Reset switch of a top plate | 6 | 1 | 0 | 0 |
+| `fdly` | 630–638 | Delay cell | 8 | 12 | 1 | 0 |
+| `fdff` | 640–649 | D flip-flop | 10 | 16 | 0 | 0 |
+| `fxcore` | 650–861 | Feature extractor | 1 | 542 | 42 | 124,205 |
+| `halver` | 863–935 | 1.8 V to 0.88 V converter | 1 | 63 | 7 | 100,005 |
+| `iref9` | 936–1032 | Current reference | 1 | 95 | 0 | 0 |
+| `rram` | 1034–1036 | ReRAM equation (behavioural) | 1,477 | 0 | 0 | 0 |
+| `rowdrv` | 1037–1047 | Row driver | 18 | 7 | 1 | 150 |
+| `buf8` | 1048–1058 | Buffer for the 1 to 2 pF features | 4 | 7 | 1 | 100 |
+| `buf16` | 1059–1069 | Buffer for the larger features | 4 | 7 | 1 | 100 |
+| `neuron` | 1070–1080 | Neuron with ReLU | 64 | 6 | 1 | 50 |
+| `rect` | 1081–1098 | Rectifier for F4 | 1 | 12 | 2 | 250 |
+| `sink` | 1099–1108 | Output column amplifier | 5 | 7 | 1 | 200 |
+| `vcmbuf` | 1109–1115 | Buffer for the column voltage | 1 | 5 | 0 | 0 |
+| `biasgen` | 1116–1126 | Bias of the classifier | 1 | 7 | 1 | 500 |
+| `wta` | 1127–1214 | Winner-take-all, one-hot output | 1 | 86 | 0 | 0 |
+| `latch` | 1215–1228 | Output latch | 5 | 12 | 0 | 0 |
+| `seq` | 1229–1273 | Sequencer | 1 | 34 | 4 | 3,551 |
+| `cell` | 1274–1277 | 1T1R cell | 1,477 | 1 | 0 | 0 |
+| `classifier` | 1278–3218 | Complete classifier | 1 | 2,297 | 104 | 16,350 |
+| `ecg_system` | 3219–3232 | Top level | 0 | 3,550 | 188 | 430,797 |
 
-**Totals of the system:** 3,408 transistors, of which 1,477 are access transistors of the arrays; 188 MIM capacitors with 0.431 mm²; 346 poly resistors; 1,477 ReRAM cells. No ideal source is left inside; the only external elements are the 1.8 V supply, the two leads and the 20 nF capacitor.
+**Totals of the system:** 3,550 transistors, of which 1,477 are access transistors of the arrays; 188 MIM capacitors with 0.431 mm²; 346 poly resistors; 1,477 ReRAM cells. No ideal source is left inside; the only external elements are the 1.8 V supply, the two leads and the 20 nF capacitor.
 
 ## Appendix B. Transistor dimensions of the main blocks
 
@@ -71,13 +87,13 @@ Table: Transistor sizes in `fe9` (lead 1 amplifier with follower and reset)
 | pfet_01v8 | 0.42 | 10 | 1 | XRpa, XRpb, XRna, XRnb |
 | pfet_01v8 | 0.42 | 60 | 1 | XPt |
 | nfet_01v8 | 4 | 6 | 2 | XLa, XLb |
-| pfet_01v8 | 6 | 6 | 2 | XLc, XLd, XHc, XHd, XGc, XGd |
-| nfet_01v8 | 5.33333 | 4 | 3 | XHa, XGb |
-| nfet_01v8 | 1 | 4 | 1 | XHb, XGa |
+| pfet_01v8_lvt | 0.42 | 90 | 1 | XLca, XLcb, XLcc, XLda, XLdb, XLdc, XHca, XHcb, XHcc, XHda, XHdb, XHdc, XGca, XGcb … (18 in total) |
+| nfet_01v8 | 1 | 4 | 1 | XHa, XGa |
+| nfet_01v8 | 5.33333 | 4 | 3 | XHb, XGb |
 | nfet_01v8 | 0.42 | 0.5 | 1 | XSp, XSn |
 | nfet_01v8 | 1 | 0.5 | 1 | XSo, XSk |
 | nfet_01v8 | 6.66667 | 10 | 9 | XM1, XM2 |
-| pfet_01v8 | 6.81818 | 3 | 11 | XM3a, XM3b, XM4a, XM4b |
+| pfet_01v8_lvt | 5 | 30 | 5 | XM3aa, XM3ab, XM3ac, XM4aa, XM4ab, XM4ac |
 | nfet_01v8 | 5.6 | 4 | 4 | XMt |
 | nfet_01v8 | 6.66667 | 0.5 | 15 | XMF, XMG |
 | nfet_01v8 | 6.72 | 4 | 1 | XMFt |
@@ -91,13 +107,13 @@ Table: Transistor sizes in `fe2` (lead 2 amplifier)
 | pfet_01v8 | 0.42 | 10 | 1 | XRpa, XRpb, XRna, XRnb |
 | pfet_01v8 | 0.42 | 60 | 1 | XPt |
 | nfet_01v8 | 4 | 6 | 2 | XLa, XLb |
-| pfet_01v8 | 6 | 6 | 2 | XLc, XLd, XHc, XHd, XGc, XGd |
-| nfet_01v8 | 5.33333 | 4 | 3 | XHa, XGb |
-| nfet_01v8 | 1 | 4 | 1 | XHb, XGa |
+| pfet_01v8_lvt | 0.42 | 90 | 1 | XLca, XLcb, XLcc, XLda, XLdb, XLdc, XHca, XHcb, XHcc, XHda, XHdb, XHdc, XGca, XGcb … (18 in total) |
+| nfet_01v8 | 1 | 4 | 1 | XHa, XGa |
+| nfet_01v8 | 5.33333 | 4 | 3 | XHb, XGb |
 | nfet_01v8 | 0.42 | 0.5 | 1 | XSp, XSn |
 | nfet_01v8 | 1 | 0.5 | 1 | XSo, XSk |
 | nfet_01v8 | 6.66667 | 10 | 9 | XM1, XM2 |
-| pfet_01v8 | 6.81818 | 3 | 11 | XM3a, XM3b, XM4a, XM4b |
+| pfet_01v8_lvt | 5 | 30 | 5 | XM3aa, XM3ab, XM3ac, XM4aa, XM4ab, XM4ac |
 | nfet_01v8 | 7 | 4 | 2 | XMt |
 
 Table: Transistor sizes in `bias9` (bias levels of the detector)
@@ -272,17 +288,17 @@ Table: MIM capacitors
 | `fe2` | 22 × 22 | 0.98 | XHk (hi vss); XGk (lo vss) |
 | `bias9` | 31.6 × 31.6 | 2.02 | XC1 (vref vss); XC2 (vg vss) |
 | `bias9` | 100 × 100 | 20.08 | XC3 (vb vss) |
-| `rpeak_detector_v9` | 70.7 × 70.7 | 10.05 | XC1 (h ecg); XC12 (w ecg) |
-| `rpeak_detector_v9` | 22 × 22 | 0.98 | XC2 (p vss); XC3 (n vss) |
-| `rpeak_detector_v9` | 122.5 × 122.5 | 30.11 | XC4 (ph vss) |
-| `rpeak_detector_v9` | 100 × 100 | 20.08 | XC5 (vth vss) |
-| `rpeak_detector_v9` | 44.7 × 44.7 | 4.03 | XC6 (d ecg) |
-| `rpeak_detector_v9` | 31.6 × 31.6 | 2.02 | XC9 (d s); XC14 (cw vss) |
-| `rpeak_detector_v9` | 50 × 50 | 5.04 | XC11 (cz vss) |
-| `rpeak_detector_v9` | 36.7 × 36.7 | 2.72 | XC10 (ct vss) |
-| `rpeak_detector_v9` | 63.2 × 63.2 | 8.04 | XC7 (cr vss) |
-| `rpeak_detector_v9` | 32 × 32 | 2.07 | XC8 (r3 vss) |
-| `rpeak_detector_v9` | 22.4 × 22.4 | 1.02 | XC13 (q vss) |
+| `rpeak_detector_v10` | 70.7 × 70.7 | 10.05 | XC1 (h ecg); XC12 (w ecg) |
+| `rpeak_detector_v10` | 22 × 22 | 0.98 | XC2 (p vss); XC3 (n vss) |
+| `rpeak_detector_v10` | 122.5 × 122.5 | 30.11 | XC4 (ph vss) |
+| `rpeak_detector_v10` | 100 × 100 | 20.08 | XC5 (vth vss) |
+| `rpeak_detector_v10` | 44.7 × 44.7 | 4.03 | XC6 (d ecg) |
+| `rpeak_detector_v10` | 31.6 × 31.6 | 2.02 | XC9 (d s); XC14 (cw vss) |
+| `rpeak_detector_v10` | 50 × 50 | 5.04 | XC11 (cz vss) |
+| `rpeak_detector_v10` | 36.7 × 36.7 | 2.72 | XC10 (ct vss) |
+| `rpeak_detector_v10` | 63.2 × 63.2 | 8.04 | XC7 (cr vss) |
+| `rpeak_detector_v10` | 32 × 32 | 2.07 | XC8 (r3 vss) |
+| `rpeak_detector_v10` | 22.4 × 22.4 | 1.02 | XC13 (q vss) |
 | `fxcore` | 50 × 50 | 5.04 | Xbv (vh 0) |
 | `fxcore` | 158.11 × 158.11 | 50.12 | Xbc (vcm 0) |
 | `fxcore` | 54.77 × 54.77 | 6.04 | Xh0 (ecg0 h0); Xh1 (ecg1 h1); Xl02 (f7 0); Xl12 (g1 0) |
@@ -306,10 +322,10 @@ Table: MIM capacitors
 | `sink` | 14.14 × 14.14 | 0.41 | XC (g 0) |
 | `biasgen` | 22.36 × 22.36 | 1.02 | XB (pb vdd) |
 | `seq` | 10 × 10 | 0.21 | XE (g2 e) |
-| `seq` | 51.48 × 51.48 | 5.34 | XD1 (d1b 0) |
-| `seq` | 25.5 × 25.5 | 1.32 | XD2 (d2 0) |
-| `seq` | 12.25 × 12.25 | 0.31 | XD3 (d3 0) |
-| `classifier` | 44.72 × 44.72 | 4.03 | Xvcm (vcm 0) |
+| `seq` | 51.48 × 51.48 | 5.34 | XCD1 (d1b 0) |
+| `seq` | 25.5 × 25.5 | 1.32 | XCD2 (d2 0) |
+| `seq` | 12.25 × 12.25 | 0.31 | XCD3 (d3 0) |
+| `classifier` | 44.72 × 44.72 | 4.03 | XCvcm (vcm 0) |
 | `classifier` | 48.48 × 48.48 | 4.74 | Xcvr (vrh 0) |
 
 ## Appendix D. Bias voltages and currents
@@ -430,6 +446,7 @@ Table: Scripts in `FX/`
 | `chkcls.py` | refitted classifier model against transistor runs it has not seen |
 | `chkrun.py` | sanity of front-end runs |
 | `clscor.py` | the classifier in the corner of its front end |
+| `clscorcmp.py` | corner model of the classifier against the transistors, on the front-end windows with the final blocks (clscor.py, TAG=\_v10) |
 | `clsfast.py` | full transistor classifier (1477 ReRAM cells, sequencer, regulator-free supply) on many beats in one simulator process |
 | `clsmodel.py` | refitted model of the transistor classifier (netlist of 28 December, typical corner) |
 | `clsys.py` | classifier\_v2 with its input stage adapted to the switched-capacitor features (the crossbars, neurons, WTA and sequencer are … |
@@ -444,6 +461,7 @@ Table: Scripts in `FX/`
 | `corner.py` | the front end in the slow and fast corners, transistor level |
 | `cornercls.py` | classifier model with the two corner effects of the input stage |
 | `cornersmp.py` | the 16 DS1 calibration beats as the front end of a slow or fast corner would deliver them |
+| `corpairs.py` | gain, shift and scatter of the front end in each corner from the corner.py windows with the final blocks (circuit minus model … |
 | `corscore.py` | DS2 in the slow or fast corner with the refitted classifier model of that corner (clsmodel\_<co>.npz from DS1 beats) |
 | `curerr.py` | what the measured error of the class currents (transistors minus model, no annotation used) does to every DS2 beat, for the … |
 | `det.py` | the detector team's R-peak detector (snapshot of 25 December) in this folder's netlists |
@@ -455,7 +473,12 @@ Table: Scripts in `FX/`
 | `exp2.py` | feature-extractor variants, scored on held-out DS1 patients |
 | `exp3.py` | real R-peak triggers |
 | `exp4.py` | held-out DS1 patients (4 folds) |
+| `exp5.py` | does class weighting find more S and F beats? held-out DS1 patients only (4 folds x partitions), refitted circuit model, 6 … |
+| `exp6.py` | network size and need for every feature, judged on held-out DS1 patients only (4 folds x partitions |
+| `exp7.py` | issue O1 |
+| `exp8.py` | the same network and training on other feature sets |
 | `export.py` | writes the complete system as one netlist, spice/ecg\_system.spice |
+| `export_v10.py` | the complete system of 29 December |
 | `fe2.py` | second lead's amplifier |
 | `fitamp.py` | (no description in the file; helper or early test) |
 | `fitamp2.py` | fit of the amplifier model (stray input capacitance, feedback capacitor, bandwidth) to the transistor end-to-end runs, both leads |
@@ -476,9 +499,12 @@ Table: Scripts in `FX/`
 | `look_full.py` | (no description in the file; helper or early test) |
 | `look_sys.py` | detector signals of a system run around given times |
 | `mkfe.py` | builds results/smp\_FE.npz |
+| `mmfe.py` | own random threshold shift for every single transistor of a netlist, hierarchy and node names unchanged |
+| `mmsum.py` | front end with mismatch (corner.py, MM=1..) |
 | `mono.py` | THE COMPLETE SYSTEM IN ONE SIMULATION |
 | `net_stats.py` | scores without torch |
 | `perrec.py` | which patients gain or lose between two trigger choices (held-out DS1 predictions kept by exp3.py) |
+| `pexdiff.py` | drawn front end against the schematic one, same beats |
 | `pick.py` | random beats for transistor-level runs, a few per class N S V F, from different patients where possible (no look at any result) |
 | `pick22.py` | one random annotated beat from every record of a set (seed fixed beforehand, no look at any result), as a window for the … |
 | `pick_sys.py` | start time and length for a system run of the beat that begins near the annotated peak R |
@@ -495,6 +521,7 @@ Table: Scripts in `FX/`
 | `score_chips.py` | DS2 with the frozen weights on simulated chips |
 | `scorecls.py` | every beat of a patient set through the refitted classifier model, weights frozen as trained on 26 December |
 | `scorev2.py` | every beat of a patient set through the refitted classifier model |
+| `sel_ds1.py` | issue O5 |
 | `smpv2.py` | beats for the transistor check of the retrained weights, drawn before any is simulated |
 | `stageerr.py` | which stage of the classifier makes the class currents differ from the model |
 | `sum_sys.py` | table of all full-chain transistor beats with the real detector (runsys.sh, runcls\_sys.sh, cmp\_sys.py) -> results/sys\_table.txt |
@@ -502,14 +529,19 @@ Table: Scripts in `FX/`
 | `sumexp4.py` | held-out DS1 comparison of exp4.py, folds of a partition pooled |
 | `t_calib.py` | calibration per chip, simulated |
 | `t_chip.py` | FIRE of the transistor chain against the detector team's model time (without our constant T\_CHIP), per front-end run |
+| `t_clscmp.py` | where the drawn classifier differs from the schematic |
 | `t_clscorner.py` | why does the classifier answer differently in a corner? the same held feature voltages with one condition changed at a time |
+| `t_clspex.py` | the whole classifier as drawn (cls10 |
 | `t_code2.py` | current of the real bias reference for all 16 trim codes at a corner and at the supply the converter really delivers there … |
 | `t_conv.py` | power converter complete and unforced |
+| `t_delay.py` | what a constant delay of FIRE costs |
 | `t_detset.py` | settled voltages of every internal node of the R-peak detector and its bias cell with a quiet input (operating point), used as … |
 | `t_div.py` | start-up divider alone |
+| `t_drawnscore.py` | what the wiring of the drawn classifier costs over all beats |
 | `t_ends.py` | what the classifier model does with inputs outside the range of its 16 calibration beats |
 | `t_fe.py` | front-end amplifier of the frontend team (fe9) on real ECG, against the linear twin |
 | `t_fx.py` | feature extractor alone (transistors) on real ECG |
+| `t_icnodes.py` | do all start values of the complete bench (results/trig/dry.spice) belong to nodes of the exported netlist? |
 | `t_idle.py` | standby current of the complete classifier (go low), 1.8 V and 0.88 V applied at t = 0. |
 | `t_if.py` | what the classifier's wake-up does to the floating feature nodes (4-column classifier, real hold capacitors) |
 | `t_kick.py` | wake-up of the classifier's input stage alone (arrays, neurons and decision left out |
@@ -518,17 +550,23 @@ Table: Scripts in `FX/`
 | `t_lvt.py` | P-wave memory switch (fswb, 4/0.5) with the normal or the low-threshold NFET |
 | `t_mirror.py` | currents set by the shared mirror (DC), old small devices against the enlarged ones |
 | `t_miss.py` | triggers against annotated beats |
+| `t_mmts.py` | are the feature changes of the mismatch chips explained by their timer speed? The model evaluates the same beat (record 221) … |
 | `t_neuoff.py` | output shift of the transistor neuron for a small input offset, against the total conductance on its column |
 | `t_noise.py` | thermal and flicker noise of the classifier blocks (typical corner, 37 C, 1 Hz to 1 GHz), each with its real load |
+| `t_noise_fe.py` | noise of the extractor (issue O11), typical corner, 37 C |
 | `t_pr.py` | pseudo-resistor I-V (two back-to-back diode PFETs, L=10 W=0.42, as in fe9) and follower / OTA curves of the frontend amplifier |
 | `t_quick.py` | (no description in the file; helper or early test) |
 | `t_race.py` | token ring of the P-wave memory over 24 clocks of 2 ms, driven through the real clock gates |
+| `t_rails.py` | supply rails inside the drawn classifier (cls11) |
 | `t_refcode.py` | front-end bias voltage against the 16 trim codes of the team's bias reference (typical corner, converter output voltage) |
 | `t_refset.py` | settled internal voltages of the bias reference at the converter's output voltage, started from zero |
 | `t_ring.py` | P-wave memory clock and token ring of the extractor alone, at the corner's own supply and bias |
 | `t_ripple.py` | does the converter's ripple trigger the R-peak detector? the detector alone, driven by the supply, bias line and lead-1 … |
 | `t_robust2.py` | what the chip tolerates, with the refitted classifier model (repeat of classifier\_v2/t\_robust.py) |
+| `t_rsup.py` | how much resistance the 1.8 V line and the ground of the classifier may have (issue O13) |
 | `t_spread.py` | accuracy against the ReRAM spread, refitted classifier model, 6000 random DS1 beats, 20 chips per line with all other chip … |
+| `t_start.py` | front end (both amplifiers, detector, extractor) from zero volts |
+| `t_sw.py` | sampling switch of the extractor |
 | `t_tol.py` | (no description in the file; helper or early test) |
 | `t_trig.py` | FIRE edges of the joint transistor runs against the detector team's model times (both from the start of the record), ms |
 | `t_var.py` | (no description in the file; helper or early test) |
@@ -536,6 +574,7 @@ Table: Scripts in `FX/`
 | `t_wakecheck.py` | does the model with pin shift, moved reference and bias factor give the transistor classifier's answers, beat by beat? Uses … |
 | `t_wire.py` | fixed gain loss of the features by the wiring of the drawn extractor (../layout, coup.py) with the frozen weights, on DS1 only |
 | `t_wirer.py` | voltage drop in the wires of the two ReRAM arrays, from the drawn geometry (layout/genarr.py), and what it does to currents … |
+| `t_wtadbg.py` | inside the decision circuit of the drawn classifier |
 | `table.py` | table of the transistor-level end-to-end beats |
 | `tol.py` | how the final weights react to errors of the feature extractor (no retraining |
 | `train.py` | Final weights for the analog features |
@@ -577,7 +616,7 @@ Table: Scripts in `CL/`
 | `t_latch.py` | output latch |
 | `t_mc.py` | Monte Carlo on the behavioural twin |
 | `t_mccheck.py` | are the current errors the model draws (ReRAM spread excluded) as large as those in the transistor-level mismatch runs? |
-| `t_prog.py` | Can the cell be SET, RESET and tuned to a target through the high-voltage access transistor? Dynamic model, 1 us pulses. |
+| `t_prog.py` | Can the cell be SET, RESET and tuned to a target through the high-voltage access transistor? Dynamic model, 1 us pulses |
 | `t_rect.py` | rectified input channel (F4) |
 | `t_ref.py` | two-transistor reference |
 | `t_reram.py` | (no description in the file; helper or early test) |
@@ -594,14 +633,29 @@ Table: Scripts in `CL/`
 Table: Scripts in `LAY/`
 | Script | Purpose (from the first lines of the file, shortened) |
 |---|---|
+| `_qs.py` | fast connectivity check of a .mag drawing without Magic |
+| `antenna.py` | antenna rule on the drawing (Magic's own command reported nothing even for a layout made wrong on purpose) |
+| `assemble.py` | the feature extractor drawn as an assembly (second drawing) |
+| `assemble_cls.py` | the classifier drawn as an assembly |
+| `assemble_core.py` | the connected core of the chip |
+| `assemble_shift.py` | copy one drawing into another, mirrored or not (from assemble.py) |
+| `cmpwire.py` | wiring load of the feature capacitors and delay nodes |
+| `complete.py` | independent check of the drawings |
 | `coup.py` | wiring on the storage nodes of a block |
-| `floorplan.py` | floorplan of the chip from the drawn blocks (solid) and estimates for the blocks not drawn yet (hatched) |
+| `couple.py` | coupling from switching lines onto quiet analog nodes in an extracted block, largest first, and as millivolts on the quiet … |
+| `flatcheck.py` | quick connectivity check of the assembled core without Magic |
+| `floorplan.py` | picture of the drawn and connected core (assemble\_core.py) |
 | `genarr.py` | ReRAM crossbar with one 5 V access transistor per cell (w 3, l 0.5), from the cells of the netlist |
 | `genlay.py` | draws a block of spice/ecg\_system.spice as SKY130 layout (Magic .mag) and writes the schematic for LVS. How |
 | `pex.py` | extracted netlist of a block for ngspice |
+| `pinreach.py` | which way out has every pin of a block? The metal 3 line under the pin label is extended to the upper or lower edge of the block |
+| `quickshort.py` | fast connectivity check of a .mag drawing without Magic |
 | `shot.py` | (no description in the file; helper or early test) |
+| `sys_cls.py` | the whole classifier as drawn (cls10 |
 | `sys_pex.py` | puts the extracted blocks (devices as drawn + wiring capacitance) into a system netlist |
 | `t_cls.py` | classifier with extracted decision circuit and array wiring against the schematic, on DS1 beats that were already run as … |
+| `t_elec.py` | drawn amplifiers (extracted wiring) behind real electrodes |
+| `t_esd.py` | pad protection on the electrode inputs (issue O14) |
 | `t_pex.py` | blocks with their extracted wiring against the schematic |
 
 ## Appendix I. Commands
@@ -746,4 +800,20 @@ Table: Abbreviations
 [22] E. Bloomer, I. Didin, C.-Y. Lin, and S. Shah, "Ising-ReRAM: A low power Ising machine ReRAM crossbar for NP problems," arXiv:2603.12415, 2026. [arxiv.org/abs/2603.12415](https://arxiv.org/abs/2603.12415) (preprint)
 
 [23] SkyWater PDK Authors, "SKY130 ReRAM process design kit library," documentation. [sky130-fd-pr-reram.readthedocs.io](https://sky130-fd-pr-reram.readthedocs.io)
+
+[24] C. Ye, B. V. K. Vijaya Kumar, and M. T. Coimbra, "Heartbeat classification using morphological and dynamic features of ECG signals," *IEEE Trans. Biomed. Eng.*, vol. 59, no. 10, pp. 2930–2941, 2012. (from the reference list of [30])
+
+[25] Z. Zhang, J. Dong, X. Luo, et al., "Heartbeat classification using disease-specific feature selection," *Comput. Biol. Med.*, vol. 46, pp. 79–89, 2014. (from [30])
+
+[26] C.-C. Lin and C.-M. Yang, "Heartbeat classification using normalized RR intervals and morphological features," *Math. Probl. Eng.*, vol. 2014, 2014. (from [31])
+
+[27] C. Herry, M. Frasch, A. Seely, and H. Wu, "Heart beat classification from single-lead ECG using the synchrosqueezing transform," *Physiol. Meas.*, vol. 38, no. 2, p. 171, 2017. (from [30])
+
+[28] S. Chen et al., "Heartbeat classification using projected and dynamic features of ECG signal," *Biomed. Signal Process. Control*, vol. 31, pp. 165–173, 2017. (from [30])
+
+[29] G. Garcia, G. Moreira, D. Menotti, and E. Luz, "Inter-patient ECG heartbeat classification with temporal VCG optimized by PSO," *Sci. Rep.*, vol. 7, 10543, 2017. (from [31])
+
+[30] C. Tan, L. Zhang, H.-T. Wu, and T. Qian, "A novel feature representation for single-channel heartbeat classification based on adaptive Fourier decomposition," arXiv:1906.07361, 2019. [arxiv.org/abs/1906.07361](https://arxiv.org/abs/1906.07361)
+
+[31] S. Mousavi, F. Afghah, and U. R. Acharya, "Inter- and intra-patient ECG heartbeat classification for arrhythmia detection: a sequence to sequence deep learning approach," arXiv:1812.07421, 2018. [arxiv.org/abs/1812.07421](https://arxiv.org/abs/1812.07421)
 

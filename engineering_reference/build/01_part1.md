@@ -27,8 +27,8 @@ Table: Goals and what was reached
 |---|---|---|---|
 | Only analog SKY130 circuits in the signal path | project owner | Yes, with two clocks for sequencing (1.6) and a behavioural ReRAM equation | Yes, with these two remarks |
 | 94 to 95 % on DS2 with the analog circuit | project owner | 95.17 % nominal; 95.14 % nominal with the retrained weights; ten chips 93.93 % before and 94.48 % after the retraining (modelled) | Yes for the nominal chip and the mean chip with the retrained weights; single chips go down to 93.69 % |
-| Whole system 20 to 30 nJ per beat | project owner | 18.8 nJ mean; 1.8 % of beats exceed 30 nJ | Yes |
-| Classifier below 10 nJ per beat | project owner | 7.0 nJ typical, **12.8 to 13.8 nJ in the fast corner** | Typical only |
+| Whole system 20 to 30 nJ per beat | project owner | 18.8 nJ mean; 1.8 % of beats exceed 30 nJ. Slow corner about 16, **fast corner about 37 nJ** | Typical and slow: yes. Fast: no |
+| Classifier below 10 nJ per beat | project owner | 7.0 nJ typical, **13.1 nJ mean in the fast corner** (accepted by the owner while the total stays in 20 to 30 nJ, which it does not in that corner) | Typical only |
 | Inputs only 1.8 V and the ECG | project owner | Yes; one 20 nF capacitor off chip; trim pins set by hand | Yes, with these two remarks |
 | V recall 90 % | early goal, later relaxed to 80 % | 86.8 % | Relaxed goal reached |
 
@@ -52,7 +52,7 @@ A correct one-line description is therefore: *a clock-sequenced, fully analog si
 
 ![The complete system as built in the netlist. Blue: analog front end. Orange: trigger. Green: classifier. Grey: supply and bias](../figures/system_block.png)
 
-Table: Instances of the top level (`NET:2985`)
+Table: Instances of the top level (`NET:3219`)
 | Instance | Subcircuit | Task | Supply |
 |---|---|---|---|
 | `Xconv` | `halver` | Makes 0.88 V from 1.8 V | 1.8 V |
@@ -60,7 +60,7 @@ Table: Instances of the top level (`NET:2985`)
 | `Xfe1` | `fe9` | Lead 1 amplifier | 0.88 V |
 | `Xfe2` | `fe2` | Lead 2 amplifier | 0.88 V |
 | `Xdb` | `bias9` | Extra bias levels for the detector | 0.88 V |
-| `Xdet` | `rpeak_detector_v9` | Finds the R peak | 0.88 V |
+| `Xdet` | `rpeak_detector_v10` | Finds the R peak | 0.88 V |
 | `Xfx` | `fxcore` | Eight features and all sequencing before `go` | 0.88 V |
 | `Xcls` | `classifier` | Input stage, crossbars, decision, sequencer | 1.8 V (switched), 0.88 V for the `go` input |
 

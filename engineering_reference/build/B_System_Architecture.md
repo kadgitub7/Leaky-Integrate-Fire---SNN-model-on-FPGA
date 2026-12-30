@@ -19,36 +19,37 @@ Table: Key figures (typical corner, simulated)
 | Ten simulated chips, refitted model | 93.93 % mean, 92.98 % worst (old model 94.42 and 93.63) |
 | Retrained weights (28 December) | 95.14 % nominal, 95.19 % estimated from 286 transistor beats, 94.48 % chip mean, 93.69 % worst; recall N/S/V/F 98.97 / 33.97 / 86.87 / 18.56 % |
 | Energy, power | 18.8 nJ per beat, 23.5 nW |
-| Devices | 3,408 transistors, 1,477 ReRAM cells |
+| Devices | 3,550 transistors, 1,477 ReRAM cells |
 
 ## 2. Subsystems
 
 Table: Subsystems
 | Subsystem | Implementation | Verification | Status |
 |---|---|---|---|
-| Lead 1 amplifier | `fe9`, NET 27–83, instance Xfe1; 68 transistors, gain 113, 0.6–178 Hz | Detector team runs in corners; all front-end runs; layout extraction | Final, transistor level; drawn |
-| Lead 2 amplifier | `fe2`, NET 84–137, instance Xfe2; gain 96 at 10 Hz | All front-end runs; gain checked for this document | Final, transistor level; drawn |
-| Detector bias | `bias9`, NET 174–187, instance Xdb | Inside detector runs | Final, transistor level; drawn |
-| R-peak detector | `rpeak_detector_v9`, NET 215–344, instance Xdet; 266 transistors | 163 beats transistors, about 100,600 beats model, 100 simulated chips | Final; slow corner at 830 mV unsolved |
-| High-pass and followers | in `fxcore`, NET 416–627 | Fit to transistor runs, 0.06–1.5 mV rms | Final, transistor level; drawing must be redone |
-| Delay timers | `fdly`, NET 396–404, Xd1–Xd4 | Corners, 8 mismatch chips, extraction | Final; needs trim in corners |
+| Lead 1 amplifier | `fe9_10` (low-threshold loads), instance Xfe1 | Runs in corners; all front-end runs; drawing simulated with its wiring | Final, transistor level; drawn |
+| Lead 2 amplifier | `fe2_10`, instance Xfe2 | All front-end runs; drawing simulated with its wiring | Final, transistor level; drawn |
+| Detector bias | `bias9`, NET 204–217, instance Xdb | Inside detector runs | Final, transistor level; drawn |
+| R-peak detector | `rpeak_detector_v10`, instance Xdet | 28 of 28 beats of 12 records in the slow corner; 100 simulated chips; 45 front-end windows in three corners | Final; 16 of 100 simulated chips miss one of two limits; drawn |
+| High-pass and followers | in `fxcore` | Fit to transistor runs, 0.06–1.5 mV rms; noise 19.8 µV | Final, transistor level; drawn |
+| Delay timers | `fdly`, Xd1–Xd4 | Corners, mismatch chips (2 % spread), drawing simulated | Final; needs trim in corners; drawn |
 | RR timer, F1, F2 | in `fxcore`: Xt1–Xt9, Xte | 49 beats transistors; all beats model | Final |
 | R amplitude features F3, F4, F8 | in `fxcore`: Xl01–Xl18, Xen0, Xen1 | 49 beats transistors; all beats model | Final |
 | P-wave memory F5 | in `fxcore`: Xc1–Xc5, Xr0–Xr9, Xw/Xv/Xx, X55–X58 | 49 beats; token ring test; switch test | Final; read switches changed 28 December |
 | F6, F7 samples | in `fxcore`: X61, X62, X71–X74 | 49 beats transistors | Final |
-| Current reference | `iref9`, NET 702–798, instance Xref | Corners, 16 trim codes | Final; storage of trim missing |
-| Converter 1.8 to 0.88 V | `halver`, NET 629–701, instance Xconv; 20 nF off chip | Start-up in corners; efficiency | Final, transistor level; not drawn |
+| Current reference | `iref9` (drawing `iref10`), instance Xref | Corners, 16 trim codes | Final; drawn; trim storage simulated |
+| Converter 1.8 to 0.88 V | `halver`, instance Xconv; 20 nF off chip | Start-up and efficiency in corners with the trimmed code | Final, transistor level; drawn |
 | Classifier input stage | `buf8`, `buf16`, `rowdrv`, `rect` | Wake-up tests; 286 beats | Final; reference hold added 28 December |
 | Crossbar layer 1 | 9 × 64 pairs = 1,152 cells `cell` | 286 beats; layout | Access transistor real, ReRAM behavioural |
 | Crossbar layer 2 | 65 × 5 = 325 cells | same | same |
-| ReRAM device | `rram`, NET 800: PDK read equation | Against PDK equation 0.011 %; set, reset, read disturb of one cell | Behavioural; not measured |
-| Neurons | `neuron`, NET 836, 64 instances | 286 beats, corners, 8 mismatch chips (earlier weights) | Final, transistor level; not drawn |
+| ReRAM device | `rram`, NET 1034: PDK read equation | Against PDK equation 0.011 %; set, reset, read disturb of one cell | Behavioural; not measured |
+| Neurons | `neuron`, 64 instances | 286 beats, corners, 8 mismatch chips (earlier weights) | Final, transistor level; drawn |
 | Output stage and decision | `sink` × 5, `wta`, `latch` × 5 | Corners, 16 mismatch chips, extraction of `wta` | Final, transistor level |
-| Sequencer | `seq`, NET 995–1039 | Corners | Final, transistor level |
-| Weights | `weights.npz`, SHA bc3c52d1 | Trained on DS1 only, seed 42 | Final, frozen |
-| ReRAM programming | none | One cell only | Not designed |
-| Trim storage, test modes, pads, ESD | none | none | Not designed |
-| Top-level layout | Floor plan only | none | Not started |
+| Sequencer | `seq`, NET 1229–1273 | Corners | Final, transistor level |
+| Weights | `weights_v2.npz`, SHA 22902d58 (adopted 28 December); before: `weights.npz`, SHA bc3c52d1 | Trained on DS1 only, seed 42 | Final, frozen |
+| ReRAM programming | `programming/ckt.py`, `prog.py` | 811 of 811 cells in three corners, 12 of 12 beats after writing, assumed spread | Designed, simulated; cells drawn, not assembled |
+| Trim storage | ReRAM pairs with latch, `programming/` | 160 of 160 bits with mismatch, three corners | Designed, simulated |
+| Test modes, pads | Pad diodes simulated only | none | Not designed |
+| Top-level layout | `core13`: all blocks wired, 1173 × 2798 µm, without pads and programming circuit | Design rules 0 errors, netlist unique, second comparison with the system netlist, antenna rule | Core drawn; not ready for fabrication |
 
 ## 3. Signal flow and timing
 
@@ -104,13 +105,13 @@ Layer 1: nine row pairs × 64 columns, signed weights on two cells. The neuron h
 
 ## 7. Supply and bias
 
-A switched-capacitor converter makes 879 mV from 1.8 V at 74.7 % efficiency. One reference of 95 pA sets all currents and times of the front end. It needs a 4-bit trim in process corners; the storage of these bits is not designed.
+A switched-capacitor converter makes 879 mV from 1.8 V at 74.7 % efficiency. One reference of 95 pA sets all currents and times of the front end. It needs a 4-bit trim in process corners. The bits can be stored in ReRAM pairs (simulated); how a tester finds the right code is only proposed.
 
 ![Energy of an average beat](../figures/energy_breakdown.png)
 
 ## 8. Limits of this architecture
 
-- About half of the S beats and four of five F beats are missed.
-- In the slow corner at 830 mV the detector loses 4 to 7 % of the beats.
-- The ReRAM is the PDK's equation. Programming circuits do not exist.
-- Only blocks are drawn. The design is not ready for fabrication.
+- Two of three S beats and four of five F beats are missed with the adopted (retrained) weights.
+- In the fast corner (45 °C, 1.98 V) a beat costs about 37 nJ, more than the goal of 30 nJ.
+- The ReRAM is the PDK's equation. The programming circuit is simulated, its cells are drawn, but it is not assembled; forming is not modelled.
+- The core is drawn and wired, but pads, the programming circuit and signoff are missing. The design is not ready for fabrication.

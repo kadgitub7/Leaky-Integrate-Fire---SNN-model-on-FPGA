@@ -1,7 +1,7 @@
 """ReRAM crossbar with one 5 V access transistor per cell (w 3, l 0.5), from the cells of the netlist: rows on metal 2, columns on metal 1, ReRAM between the two, gates as continuous poly lines on vdda.
 Cell pitch 1.2 x 3.3 um; two neighbouring columns share the row contact. usage: genarr.py layer(1|2)  -> layout/xbar<layer>.*"""
 import sys; from genlay import *
-def arr(layer):
+def arr(layer,ret=False):
     M=Mag(); C=[l.split() for l in open(SRC) if re.match(r'X[cd]\S+ \S+ \S+ vdda cell',l)]; L1=[w for w in C if re.fullmatch(r'c\d+',w[2])]; C=L1 if layer==1 else [w for w in C if w not in L1]
     rows=list(dict.fromkeys(w[1] for w in C)); cols=list(dict.fromkeys(w[2] for w in C)); have={(w[1],w[2]):w[0] for w in C}; name=f'xbar{layer}'; P,H=2.4,3.3; nr=len(rows); top=nr*H; xs={}; sch=[]; tapx=[]; x=0.
     for k in range(0,len(cols)+len(cols)%2,2):
@@ -27,6 +27,8 @@ def arr(layer):
     # gate strap on metal 1 above the columns (columns end at the top row)
     for c in cols: a=X(c,.76); M.b('metal1',a-.13,top+.65,a+.13,top+1.35)
     for s in range(len(tapx)-1): lo=min([X(c,.76) for c in cols if tapx[s]<X(c,.76)<tapx[s+1]]); hi=max([X(c,.76) for c in cols if tapx[s]<X(c,.76)<tapx[s+1]]); M.b('metal1',lo-.13,top+1.,hi+.13,top+1.35); M.b('via1',lo-.13,top+1.05,lo+.13,top+1.31)
-    M.b('metal2',0,top+1.,W,top+1.36); M.lab.append(('metal2',.3,top+1.18,'vdda')); pins=['vss']+rows+cols+['vdda']; M.np=len(pins); M.write(f'{HERE}/{name}.mag',name)
+    M.b('metal2',0,top+1.,W,top+1.36); M.lab.append(('metal2',.3,top+1.18,'vdda')); pins=['vss']+rows+cols+['vdda']; M.np=len(pins)
+    if ret: return M,sch,rows,cols,X,top,H,tapx
+    M.write(f'{HERE}/{name}.mag',name)
     open(f'{HERE}/{name}_sch.spice','w').write(f"* {name}\n.subckt sky130_fd_pr_reram__reram_cell TE BE area_ox=0\n.ends\n.subckt {name} {' '.join(pins)}\n"+'\n'.join(sch)+'\n.ends\n.end\n'); print(name,nr,'rows',len(cols),'columns',len(C),'cells',f'{W:.0f} x {top+2.9:.0f} um = {W*(top+2.9):.0f} um2')
-arr(int(sys.argv[1]))
+if __name__=='__main__': arr(int(sys.argv[1]))

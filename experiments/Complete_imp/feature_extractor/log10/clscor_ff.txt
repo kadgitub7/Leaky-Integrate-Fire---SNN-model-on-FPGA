@@ -1,0 +1,17 @@
+cor_105_912_ff_v10:0 repeated: -1 -> 0
+cor_111_1175_ff_v10:0 repeated: -1 -> 0
+cor_121_527_ff_v10:0 repeated: -1 -> 0
+cor_213_1429_ff_v10:0 repeated: 2 -> 2
+cor_221_624_ff_v10:1 repeated: -1 -> 2
+cor_222_1328_ff_v10:1 repeated: -1 -> 1
+ff cor_105_912_ff_v10:0 annotated N answer N 12.94 nJ, 2.36 us, currents uA [44.1 18.  20.2 22.4 13.3]
+ff cor_111_1175_ff_v10:0 annotated N answer N 12.88 nJ, 2.36 us, currents uA [35.8 19.9 21.6 13.4 11.9]
+ff cor_121_527_ff_v10:0 annotated N answer N 12.77 nJ, 2.36 us, currents uA [34.4 17.1 15.9 14.  10.2]
+ff cor_213_1429_ff_v10:0 annotated F answer V 13.62 nJ, 2.36 us, currents uA [47.4 26.9 58.1 58.2 25.3]
+ff cor_213_251_ff_v10:0 annotated N answer N 13.14 nJ, 2.40 us, currents uA [39.8 18.4 26.4 34.5 16. ]
+ff cor_221_542_ff_v10:0 annotated N answer N 12.95 nJ, 2.37 us, currents uA [37.2 24.2 18.6 17.  13. ]
+ff cor_221_624_ff_v10:0 annotated N answer N 12.87 nJ, 2.40 us, currents uA [36.8 23.5 18.  14.5 12.2]
+ff cor_221_624_ff_v10:1 annotated V answer V 13.25 nJ, 2.36 us, currents uA [28.4 27.4 46.8 21.2 18. ]
+ff cor_222_1328_ff_v10:0 annotated N answer N 13.13 nJ, 2.40 us, currents uA [57.  21.5 23.6 30.2 17.9]
+ff cor_222_1328_ff_v10:1 annotated S answer S 12.99 nJ, 2.36 us, currents uA [27.6 30.5 24.7 14.  14.1]
+ff cor_234_468_ff_v10:0 annotated N answer N 12.94 nJ, 2.37 us, currents uA [44.2 18.3 18.4 23.6 13.1]

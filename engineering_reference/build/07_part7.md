@@ -337,6 +337,45 @@ These are calculations with assumed distributions. **They are not measurements o
 
 ### 22.7 Process corners
 
+**Result with the final blocks (29 December).** The new detector v10 removes the largest corner loss. DS2, all beats, retrained weights unchanged, **modelled** with the measured gain and shift of every feature, the refitted classifier of the corner, and the triggers of the corner's own detector:
+
+Table: DS2 in the corners, final blocks, %
+| Corner | Accuracy | N | S | V | F | With the old detector |
+|---|--:|--:|--:|--:|--:|--:|
+| Slow, 37 °C, 1.71 V | **94.98** | 99.39 | 25.1 | 85.9 | 0.0 | 87.80 to 90.70 |
+| Typical, 37 °C, 1.80 V | **95.14** | 98.97 | 34.0 | 86.9 | 18.6 | 95.14 |
+| Fast, 45 °C, 1.98 V | **95.00** | 97.49 | 57.5 | 89.2 | 39.2 | 95.53 |
+
+**What it rests on (measured in simulation).** The complete front end on transistors ran 25 windows in the slow, 9 or more in the typical and 9 or more in the fast corner. Every beat was found and none was false, apart from the second FIRE on the split QRS of record 111, which the design expects.
+
+Table: Front end with the final blocks, medians
+| | Slow | Typical | Fast |
+|---|--:|--:|--:|
+| Beats evaluated | 28 | 11 | 11 |
+| FIRE minus model | −1.3 ms | −0.7 ms | −2.0 ms |
+| Largest single difference | −7.4 ms (record 121) | – | −12.4 ms (record 121) |
+| `go` after FIRE | 124.8 ms | 121.5 ms | 117.4 ms |
+| Front-end power | 11.4 to 11.5 nW | 11.4 to 11.5 nW | 17.1 to 17.5 nW |
+| Gain of F8 / F6 / F7 against the model | 0.91 / 0.80 / 0.90 | 1.03 / 0.91 / 0.94 | 1.06 / 0.74 / 0.74 |
+
+**Classifier on transistors in the corners** (the held voltages of these windows, retrained weights, no window was used to fit a model):
+
+Table: Classifier on transistors against the model of its corner (**measured**)
+| | Slow | Typical | Fast |
+|---|--:|--:|--:|
+| Beats | 28 | 11 | 11 |
+| Answered | 28 | 11 | 11 |
+| Same class as the model | 28 | 11 | 10 |
+| Same class as the annotation | 25 | 10 | 10 |
+| Error of the class currents, without the part common to all classes, rms | 0.25 µA | 0.23 µA | 0.27 µA |
+| Energy per classification, mean | 4.98 nJ | 6.92 nJ | 13.04 nJ |
+
+The one difference is a tie between V and F with a margin of 0.17 µA. *Source: `FX/clscor.py`, `FX/clscorcmp.py`, `RES/clscor_v10.txt`.*
+
+The slow corner still finds no F beat. The three conditions use matched trim; cross corners (sf, fs) and mismatch at the same time were not tested. *Source: `RES/trig/cormodel_*_v10.txt`, `RES/corscore_ss_v10.txt`, `RES/corscore_ff_v10.txt`, `FX/corpairs.py`.*
+
+**The rest of this section is the history up to 28 December, with the earlier detector.**
+
 The front end was trimmed in each corner as a tester would do it: reference code 8 typical, 9 slow, 4 fast; 15, 13 and 24 mirror legs for the delays.
 
 Table: Corner conditions
@@ -397,7 +436,7 @@ The fast corner with the weights of 26 December is 0.9 points worse than the old
 
 *Sources: `FX/cornersmp.py`, `FX/probecls.py`, `FX/fitcls.py`, `FX/corscore.py`; `RES/refit_fit_ss.txt`, `RES/refit_fit_ff.txt`, `RES/corscore_ss.txt`, `RES/corscore_ff.txt`, `RES/probe_ssb5_*.npz`.*
 
-**Reading.** The fast corner was broken before the correction and works after it. The slow corner with its low supply loses 4 to 7 % of the beats in the detector. That is unsolved (Section 23.13). **The design cannot be called robust over process, voltage and temperature**: three conditions were tested, each with matched trim, without cross corners and without mismatch at the same time.
+**Reading.** The fast corner was broken before the correction and works after it. With the old detector the slow corner with its low supply lost 4 to 7 % of the beats; detector v10 solved this on 29 December (top of this section). **The design cannot be called robust over process, voltage and temperature**: three conditions were tested, each with matched trim, without cross corners and without mismatch at the same time.
 
 ### 22.8 Refitted classifier model
 
@@ -535,7 +574,7 @@ Sources: `FX/train2.py`, `FX/exp4.py`, `FX/sumexp4.py`, `FX/scorev2.py`, `FX/smp
 
 ### 22.10 Calibration of single chips (proposed)
 
-The ten chips of Section 22.6 differ partly because device errors add a constant current to each class. Five cells can correct this part: the output bias cells of layer 2, one per class. **Proposed procedure:** the tester applies a few known feature voltages, measures the five class currents, compares their means with the design values and reprograms these five cells, twice. No new block is needed in the array, but the chip needs test access to the feature nodes and class currents and, like every weight, the programming circuit that does not exist yet.
+The ten chips of Section 22.6 differ partly because device errors add a constant current to each class. Five cells can correct this part: the output bias cells of layer 2, one per class. **Proposed procedure:** the tester applies a few known feature voltages, measures the five class currents, compares their means with the design values and reprograms these five cells, twice. No new block is needed in the array, but the chip needs test access to the feature nodes and class currents and, like every weight, the programming circuit of Section 13.4.
 
 Table: Calibration in the model (refitted model, weights of 28 December, 6,000 DS1 beats, 20 chips, the same draws in every line)
 | ReRAM spread | Calibration | Accuracy, mean (SD) | Worst chip | S recall, range | V recall, range | Mean error of the class currents |
@@ -549,6 +588,30 @@ Table: Calibration in the model (refitted model, weights of 28 December, 6,000 D
 *Source: `FX/t_calib.py`, `RES/calib_v2_a.txt`, `RES/calib_v2_b.txt`. Training patients: read the differences.* With the assumed spread the calibration recovers about half of what the chip errors cost (without any chip error the model reaches 96.12 % on the same beats). The difference between 8 and 64 test inputs is not significant. With 10 µS it helps less, because one bias cell can move its class by 5.8 µA at most. For such a spread the network has to be trained with that spread as well.
 
 **Status:** a calculation, not part of the design and not contained in any DS2 result.
+
+### 22.11 Mismatch of the complete front end (29 December)
+
+Six chips were simulated on transistors: both amplifiers, detector and extractor, final blocks, typical corner. Each of the 710 transistors got its own threshold error from the PDK mismatch model. Every chip first settled in its own quiet state and then processed the same normal beat of record 221 (**measured** in simulation).
+
+Table: Six front ends with mismatch against the one without, same beat
+| Quantity | Result |
+|---|---|
+| Beat found | 6 of 6 |
+| FIRE, change | −0.1 to +0.1 ms |
+| `go` after FIRE | 120.2 to 125.9 ms (121.5 without mismatch), spread 1.6 % |
+| Front-end power | 11.1 to 11.8 nW |
+| Change of F1, F2, F3, F4, rms | 0.8, 0.9, 3.1, 1.0 mV |
+| Change of F5, F6, F7, F8, rms | 2.1, 1.3, **8.2**, 5.3 mV |
+
+F7 changes most, because its sample lies on a slope: the timer spread explains part of it. The errors left after that are 0.7 to 6.4 mV rms. **For F3, F7 and F8 they are 3 to 21 times larger than the ten-chip score had assumed** (3.1, 6.4 and 5.3 mV instead of 1.0, 0.3 and 1.5 mV). The score was therefore repeated with the measured values, same ten chips, same frozen weights:
+
+Table: Ten simulated chips, DS2, retrained weights (**modelled**)
+| Errors of the features | Accuracy, mean (worst) | S recall, mean and range | V recall, mean and range |
+|---|--:|--:|--:|
+| As assumed on 28 December | 94.48 % (93.69) | 28.9 %, 9 to 79 % | 86.2 %, 78 to 89 % |
+| **As measured on six chips** | **94.48 % (93.70)** | 29.1 %, 8 to 81 % | 86.2 %, 79 to 89 % |
+
+Nothing changes, because these three features span hundreds of millivolts. *Limits:* six chips give the spread only within about ±30 %, one beat cannot separate an offset from a gain error, and corners were not combined with mismatch. *Source: `FX/mmfe.py`, `FX/mmsum.py`, `RES/mmsum6.txt`, `RES/ds2_chips_v2_mm.txt`.*
 
 ## Chapter 23. Failure analysis
 
@@ -709,7 +772,7 @@ The netlist `top_level_classifier_circuit.spice` was reported with 94.70 % accur
 5. to 6. **Reason.** The start-up transistor delivered less voltage than the reference needs.
 7. **Implementation defect.**
 8. to 9. **Solved:** a start-up follower at three fifths of the input, switched off by the reference once it runs. Starts within 1 to 3 s at 1.71 V and above.
-10. **Rest.** At 1.62 V and 32 °C no start within 2 s. The complete netlist was never started from 0 V. False triggers occur in the first 3 s.
+10. **Rest.** At 1.62 V and 32 °C no start within 2 s. The front end was later started from 0 V as a whole (Section 18.3). False triggers occur in the first 3 s.
 
 **In simulation** wrong initial conditions caused several false alarms: false FIREs at time zero, drifting nodes, and wrong averages at batch borders. All runs now start from settled states.
 
@@ -726,9 +789,9 @@ The netlist `top_level_classifier_circuit.spice` was reported with 94.70 % accur
 7. **Circuit defect.**
 8. **Investigated.** Compensation constants per corner (would need calibration), stronger followers, sampling the reference.
 9. **Decision.** Sample the reference on 4.7 pF as well, load it like a feature, and use low-threshold read switches. Fast: 77.2 → 95.5 %. Slow: 93.9 → 95.2 % with typical triggers.
-10. **Rest.** F8 in the slow corner has a gain of only 0.53 because tall R waves run into the supply.
+10. **Rest.** F8 in the slow corner had a gain of only 0.53 because tall R waves ran into the supply. With the final blocks the gain is 0.91.
 
-**The detector at low supply (slow corner).** At 830 mV the detector is late by 35 to 78 ms on five of six beats of record 111, while it is right at 879 mV with the same transistors and at 830 mV with typical ones. A model with a shifted, weaker gate comparator reproduces this and predicts 4.3 to 7.0 % missed and about 4 % late beats on DS2. Category: circuit limit of the detector at low supply. **Open**: it belongs to the detector team. Possible remedies are a higher converter output, a comparator with less headroom, or a narrower supply specification.
+**The detector at low supply (slow corner).** At 830 mV the detector is late by 35 to 78 ms on five of six beats of record 111, while it is right at 879 mV with the same transistors and at 830 mV with typical ones. A model with a shifted, weaker gate comparator reproduces this and predicts 4.3 to 7.0 % missed and about 4 % late beats on DS2. Category: circuit limit of the detector at low supply. **Solved on 29 December** by detector v10 (Section 11.5): in the slow corner it finds 28 of 28 beats of 12 records, and the modelled DS2 accuracy rises from 87.8 to 90.7 % to 94.98 %.
 
 ### 23.14 Bias trimming
 
@@ -757,10 +820,11 @@ Table: Simulation artefacts found, and how to avoid them
 - **Remembering instead of predicting** for the P wave.
 - **Switching the classifier off** for 99.9997 % of the time.
 - **Two models of everything**, transistor and mathematical, compared on random samples.
+- **Checking a drawing by simulation.** The four most serious layout faults, a missing buffer and coupling from the enable line, the strobe line and a latch, passed the rule check and the netlist comparison (Section 28.4).
 
 ### 24.2 What failed
 
-- Predicting beats; differential pairs for features; a linear regulator for the 0.9 V supply; correlation with Python as a quality goal; trusting a script's accuracy without simulating the netlist.
+- Predicting beats; differential pairs for features; a linear regulator for the 0.9 V supply; correlation with Python as a quality goal; trusting a script's accuracy without simulating the netlist; comparing a drawing with a schematic written by the same script; trusting a checking tool that was never shown a wrong layout.
 
 ### 24.3 Why simpler circuits stayed
 
@@ -771,7 +835,7 @@ A capacitor does not drift, has no offset and needs no bias. The delay cell with
 Table: Rejected improvements
 | Idea | Gain | Cost | Decision |
 |---|---|---|---|
-| 128 hidden neurons | +0.3 points | twice the cells and energy | no |
+| 128 hidden neurons | +0.3 points at first; +0.2 on DS1 patients, within the scatter (Section 8.4) | twice the cells and energy | no |
 | 12 features | +0.4 points (software) | four more circuits | no |
 | Differential second layer | none | twice the cells | no |
 | Class weighting | S and F recall | −0.5 to −0.8 points of accuracy | no |

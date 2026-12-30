@@ -1,1 +1,8 @@
-C_Circuit_and_Netlist C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\engineering_reference\C_Circuit_and_Netlist.docx figures 0 tables 74 
+Traceback (most recent call last):
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\engineering_reference\tools\make_rest.py", line 38, in <module>
+    for k in sys.argv[1:] or 'BCDEFX': globals()[k]()
+                                       ~~~~~~~~~~~~^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\engineering_reference\tools\make_rest.py", line 19, in C
+    d=j[n]; f=d['flat']; mos=sum(v for k,v in f.items() if 'fet' in k and 'units' not in k); par=[f"{k} ({v['instances'][n]})" for k,v in j.items() if n in v['instances']]; s+=f"### {n}: {t.DESC[n]}\n\nTable: `{n}`\n| Item | Value |\n|---|---|\n| Netlist | `NET`, lines {d['lines'][0]}–{d['lines'][1]} |\n| Used by | {', '.join(par) or 'top level'} |\n| Pins | `{' '.join(d['pins'][:32])}`{' …' if len(d['pins'])>32 else ''} |\n| Contains | {', '.join(f'{k} ({v})' for k,v in d['instances'].items()) or 'devices only'} |\n| Devices, all levels | {mos:,} transistors, {f.get('cap_mim_m3_1',0)} MIM capacitors ({f.get('cap_area_um2',0):,.0f} µm²), {f.get('res_xhigh_po_0p69',0)} poly resistors, {f.get('ReRAM cell',0):,} ReRAM |\n| Equation | {eq} |\n| Tests | {test} |\n| Explained in | {sec} |\n\n"
+      ~^^^
+KeyError: 'rpeak_detector_v9'

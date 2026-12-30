@@ -1,0 +1,10 @@
+tt_v10_pex beats 2 | FIRE minus model, ms: median 1.92, 10-90 % 1.61 to 2.23, more than 30 ms: []
+   F1: gain 0.939 shift -5.2 mV, scatter 0.0 mV, circuit - model mean -4.8 rms 4.8
+   F4: gain 0.718 shift +4.3 mV, scatter 0.0 mV, circuit - model mean +5.1 rms 5.5
+   F2: gain 0.915 shift -5.6 mV, scatter 0.0 mV, circuit - model mean -4.7 rms 4.7
+   F5: gain 0.966 shift -1.1 mV, scatter 0.0 mV, circuit - model mean -1.4 rms 1.4
+   F6: gain 0.745 shift -4.1 mV, scatter 0.0 mV, circuit - model mean +11.2 rms 16.0
+   F3: gain 1.134 shift +13.4 mV, scatter 0.0 mV, circuit - model mean +13.8 rms 13.9
+   F7: gain 0.875 shift -12.0 mV, scatter 0.0 mV, circuit - model mean +5.5 rms 18.4
+   F8: gain 1.046 shift -3.9 mV, scatter 0.0 mV, circuit - model mean +6.3 rms 6.7
+   FIRE minus model per beat, ms: 213:0 2.3 221:0 1.5

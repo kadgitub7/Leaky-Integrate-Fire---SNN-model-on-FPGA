@@ -1,0 +1,4 @@
+DS1 without dip   acc 95.62 | recall N S V F 98.9 12.6 85.9 14.3 | precision S V F 54.8 89.1 77.6
+DS1 with dip, seed 0: beats with more than 5 mV 10.2 % | acc 95.63 | recall 98.9 12.6 85.9 13.6 | precision 55.1 89.2 76.7 | decisions changed 0.06 %
+DS1 with dip, seed 1: beats with more than 5 mV 10.1 % | acc 95.64 | recall 98.9 12.6 85.9 15.3 | precision 55.1 89.2 79.7 | decisions changed 0.06 %
+DS1 with dip, seed 2: beats with more than 5 mV 10.2 % | acc 95.62 | recall 98.9 12.5 85.9 13.8 | precision 54.9 89.0 77.0 | decisions changed 0.06 %

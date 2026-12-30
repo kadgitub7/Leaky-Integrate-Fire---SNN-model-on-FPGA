@@ -1,0 +1,14 @@
+DS1 typical: accuracy 95.62 | recall N S V F 98.9 12.6 85.9 14.3 | precision S V F 54.8 89.1 77.6
+DS1 sf gain and shift: accuracy 95.28 | recall N S V F 99.1 9.8 80.7 2.9 | precision S V F 57.5 91.3 40.0
+DS1 sf gain, shift and scatter: accuracy 95.25 | recall N S V F 99.0 10.3 80.6 5.3 | precision S V F 56.1 90.8 59.5
+DS1 fs gain and shift: accuracy 95.49 | recall N S V F 98.9 15.4 84.8 3.9 | precision S V F 57.8 89.5 50.0
+DS1 fs gain, shift and scatter: accuracy 95.50 | recall N S V F 98.9 15.5 84.8 5.1 | precision S V F 57.3 89.4 55.3
+DS1 tt gain and shift: accuracy 95.58 | recall N S V F 98.9 13.7 85.7 7.7 | precision S V F 56.3 89.9 58.2
+DS1 tt gain, shift and scatter: accuracy 95.54 | recall N S V F 98.9 14.1 85.0 10.2 | precision S V F 55.4 89.8 67.7
+DS2 typical: accuracy 95.14 | recall N S V F 99.0 34.0 86.9 18.6 | precision S V F 76.6 89.0 47.7
+DS2 sf gain and shift: accuracy 95.02 | recall N S V F 99.2 26.9 86.1 11.3 | precision S V F 78.3 92.1 39.6
+DS2 sf gain, shift and scatter: accuracy 94.93 | recall N S V F 99.2 26.4 86.1 13.7 | precision S V F 77.1 90.8 40.2
+DS2 fs gain and shift: accuracy 95.16 | recall N S V F 98.8 41.1 86.8 7.0 | precision S V F 73.6 90.0 20.9
+DS2 fs gain, shift and scatter: accuracy 95.16 | recall N S V F 98.8 41.2 86.9 9.0 | precision S V F 73.0 89.6 26.7
+DS2 tt gain and shift: accuracy 95.14 | recall N S V F 98.8 37.7 87.1 14.4 | precision S V F 73.0 90.3 34.6
+DS2 tt gain, shift and scatter: accuracy 95.11 | recall N S V F 98.8 37.7 87.1 13.7 | precision S V F 72.5 89.8 36.6

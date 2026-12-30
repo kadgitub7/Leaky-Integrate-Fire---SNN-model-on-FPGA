@@ -44,9 +44,9 @@ Without a transistor every cell is always connected. Programming one cell would 
 Table: Cell parameters
 | Item | Value | Source |
 |---|---|---|
-| Access transistor | `nfet_g5v0d10v5`, 5 V device, 3/0.5 µm | `NET:1040` |
+| Access transistor | `nfet_g5v0d10v5`, 5 V device, 3/0.5 µm | `NET:1278` |
 | On-resistance | 1.62 kΩ (**measured**, `CL/t_reram.py`) | `CL/net.py` |
-| ReRAM equation | $I=6.14\cdot10^{-5}\,e^{-(5-T_f)/0.2751}\,\sinh(V/0.43)$ | `NET:800` |
+| ReRAM equation | $I=6.14\cdot10^{-5}\,e^{-(5-T_f)/0.2751}\,\sinh(V/0.43)$ | `NET:1034` |
 | State variable | $T_f$ in nm, one constant per cell | netlist parameter |
 | Conductance range used | 1 to 40 µS formed, 0.1 µS unformed | `CL/net.py` |
 
@@ -69,19 +69,40 @@ This is **the only behavioural line of the netlist**. In the original Verilog-A 
 ### 13.3 Modes
 
 - **Read/compute:** simulated.
-- **Set and reset of one cell:** simulated with the dynamic PDK model. The gate voltage of the access transistor sets the conductance reached (table).
-- **Forming, verify, and all drivers:** the circuits are **not designed**. Voltages of 2.4 to 3.3 V, decoders and a verify amplifier are needed. The 5 V access transistor was chosen because a 1.8 V device would not survive them.
+- **Set and reset:** simulated with the dynamic PDK model, on single cells, on a 3 × 2 array with its switches, and as a write-and-verify run of all 811 formed cells.
+- **Circuit:** designed at transistor level on 29 December, about 6,400 transistors, almost all 5 V devices. Not drawn. Source `experiments/Complete_imp/programming/`.
+- **Forming:** not modelled. The PDK equations contain no forming step.
 
-Table: Programming one cell through its 3/0.5 µm access transistor (dynamic PDK model)
-| Set: gate / bit line | Conductance after set | Reset: gate / source line | Conductance after reset |
-|---|--:|---|--:|
-| 1.7 / 2.4 V | 99.3 µS | 2.5 / 2.6 V | 99.3 µS (reset fails) |
-| 1.7 / 2.4 V | 99.3 µS | 3.3 / 3.0 V | 38.5 µS |
-| 1.3 / 2.4 V | 32.3 µS | 3.3 / 3.3 V | 27.6 µS |
-| 1.1 / 2.4 V | 10.7 µS | 3.3 / 2.6 V | 0.33 µS |
-| 1.0 / 2.4 V | 4.2 µS | 3.3 / 2.8 V | 0.32 µS |
+### 13.4 Programming circuit (29 December)
 
-*Source: `CL/results/reram.txt`.* The table shows that strongly formed cells are hard to reset through this transistor. Weights should therefore be approached from below, by raising the gate voltage in steps.
+The arrays see up to 2.8 V while programming. The 1.8 V and 0.88 V circuits must not.
+
+- **Isolation.** A native 5 V NFET (four times 10/0.9 µm) lies between every row amplifier and its row line, inside the feedback loop. It conducts with 1.8 V on its gate, 110 to 243 Ω (Calculated from the device model), so no voltage above 1.8 V is needed in use.
+- **Selection.** Two shift registers (69 columns, 83 rows) choose one cell. Bus switches connect the selected row and column to tester pads and hold all other rows and columns at the unselected level.
+- **Voltages come from the tester** through the pads VPP, VWL, VREG, RS, RU and CS. In normal use the chip runs from 1.8 V alone.
+- **Order of switching on.** PROG rises together with VPP. In the wrong order 2.2 V reach the amplifiers, in the right order at most 0.18 V (Simulated).
+
+**Procedure per cell.** SET with 1 µs, row 2.8 V, gate 3.6 V. Read. If the cell did not switch on, repeat with 4.0 V. Then RESET pulses of 1 µs with the gate at 3.3 V and a column voltage rising from 0.7 V in 20 mV steps, with a read after every pulse, until the conductance is within 3 % of the target.
+
+Table: Write-and-verify of all 811 cells (Simulated). Assumed: 5 % spread of the field strength between cells, 0.5 log-normal spread of the filament speed between pulses, 1 % read error
+| Corner | Cells reached | Error, rms | Pulses, median / 99 % | Peak current SET / RESET | Energy, all cells |
+|---|--:|--:|--:|--:|--:|
+| Typical | 811 | 0.295 µS (2.6 %) | 74 / 193 | 492 / 338 µA | 9.8 µJ |
+| Slow | 811 | 0.286 µS (2.5 %) | 76 / 256 | 441 / 322 µA | 10.9 µJ |
+| Fast | 811 | 0.296 µS (2.5 %) | 73 / 194 | 544 / 334 µA | 9.7 µJ |
+| Typical, twice the field spread | **809** | 0.307 µS (2.6 %) | 71 / 256 | 492 / 415 µA | 10.7 µJ |
+
+The error is small beside the 3.87 µS relaxation that training assumes. It says nothing about relaxation itself. **None of the three spreads comes from a measurement of SKY130 cells.**
+
+Table: Checks of the programming circuit (Simulated)
+| Check | Result |
+|---|---|
+| Four cells of the 3 × 2 array that are not addressed, three corners | Change 0.0000 % |
+| Classifier with the circuit attached, 12 DS1 beats | Same decisions (12 of 12); currents within 0.10 µA; energy 0.03 to 0.08 nJ lower |
+| Idle power added | 0.06 nW typical; 0.26 nW fast corner, 45 °C |
+| Trim bits: ReRAM pair and latch, random mismatch | 160 of 160 bits correct in three corners, within 36 ns, at most 0.10 V on a cell |
+
+**Correction.** Until 28 December this section said that strongly set cells are hard to RESET (99 µS to only 38.5 µS). That was an error of the simulation script: the run had stopped during the fast part of the RESET, and the last value reached was reported as the result. With a completed run the same pulse ends at 0.32 µS. An independent integration of the equations confirms it. A RESET with only 2.5 V on the gate does fail, as stated before.
 
 ## Chapter 14. Crossbar mathematics
 
@@ -165,7 +186,7 @@ Weights are not quantised. The smallest formed value is 1 µS, the largest 40 µ
 
 ### 16.1 Input stage
 
-Each feature drives gates only. A row driver (`rowdrv`, `NET:803`) is an inverting amplifier: pair 100/1 µm, tail 8/1, class-AB-like output 12/0.5 (P) and 8/0.5 (N). It compares the feature with the level that a resistor string derives from the reference. Two of them make $+v$ and $-v$. All resistors are high-resistance poly in units of 50 kΩ.
+Each feature drives gates only. A row driver (`rowdrv`, `NET:1037`) is an inverting amplifier: pair 100/1 µm, tail 8/1, class-AB-like output 12/0.5 (P) and 8/0.5 (N). It compares the feature with the level that a resistor string derives from the reference. Two of them make $+v$ and $-v$. All resistors are high-resistance poly in units of 50 kΩ.
 
 **A special problem** is that the feature capacitors hold only 1 to 8 pF. When the input transistors of a powered-down amplifier wake up, their channels take charge. The first version moved the features by 35 to 75 mV. Smaller input pairs and dummy PFETs that move in the opposite direction reduced the effect to the values of Section 7.4.
 
@@ -173,23 +194,23 @@ Each feature drives gates only. A row driver (`rowdrv`, `NET:803`) is an inverti
 
 ![Neuron: amplifier with 40 kΩ feedback and a one-sided output](../figures/ckt_neuron.png)
 
-`neuron` (`NET:836`) keeps the column at $V_{CM}$ and turns its current into a voltage. The output PFET can only pull up. When the column current has the wrong sign, the output stays at $V_{CM}$. So the ReLU costs no extra device. The pair is 32/1 µm, the feedback resistor 40 kΩ, the compensation 100 fF. 64 copies exist.
+`neuron` (`NET:1070`) keeps the column at $V_{CM}$ and turns its current into a voltage. The output PFET can only pull up. When the column current has the wrong sign, the output stays at $V_{CM}$. So the ReLU costs no extra device. The pair is 32/1 µm, the feedback resistor 40 kΩ, the compensation 100 fF. 64 copies exist.
 
 ### 16.3 Output stage and decision
 
 ![Decision circuit for one class](../figures/ckt_wta.png)
 
-`sink` (`NET:865`) holds each output column at $V_{CM}$ and copies its current 2:1. `wta` compares the five copies. It follows the winner-take-all principle of Lazzaro et al. [14]: all branches share one node and one tail current. The class with the largest current takes the tail; the others lose it. Inverters and a priority chain V–S–F–Q–N turn this into exactly one high line. The priority matters only for exact ties.
+`sink` (`NET:1099`) holds each output column at $V_{CM}$ and copies its current 2:1. `wta` compares the five copies. It follows the winner-take-all principle of Lazzaro et al. [14]: all branches share one node and one tail current. The class with the largest current takes the tail; the others lose it. Inverters and a priority chain V–S–F–Q–N turn this into exactly one high line. The priority decides when the two largest currents are closer than about 0.14 µA (**measured** on the schematic): both count as winners then.
 
 ### 16.4 Reference and bias of the classifier
 
-- `biasgen` (`NET:882`): constant-gm bias with a poly resistor.
+- `biasgen` (`NET:1116`): constant-gm bias with a poly resistor.
 - `vcmbuf`: holds $V_{CM}$ = 0.302 V against the return current of the arrays.
 - **Hold capacitor (28 December):** `Xsvr`, `Xcvr` (4.7 pF) and `Xduv` keep the reference `vcm` of the front end as charge during the classification. Reference and features now see the same kind of kick at wake-up. Section 23.13.
 
 ### 16.5 Sequence
 
-Table: Sequencer (`seq`, `NET:995`)
+Table: Sequencer (`seq`, `NET:1229`)
 | Step | Time after `go` | Action |
 |---|---|---|
 | 1 | 0 | Set enable, power gate (PFET 1000/0.15 µm) opens |
@@ -198,6 +219,19 @@ Table: Sequencer (`seq`, `NET:995`)
 | 4 | 2.67 µs | Enable falls, supply switched off; latches stay powered |
 
 ![Answer lines and supply current of the classifier in the complete netlist](../figures/wave_answer.png)
+
+**Start input.** `go` comes from a small inverter of the extractor (1/0.5 and 0.42/0.5 µm) at 0.88 V and has to charge about 0.48 pF of wiring. Its edge takes 0.3 µs in the fast, 1.9 µs in the typical and 8.8 µs in the slow corner (10 to 90 %, **measured** in simulation). The start pulse of the sequencer is made from the edge itself and needs a fast one. Since 30 December two inverters at the input (`Q0a` to `Q0d`) sharpen the edge; Section 23.17 describes why.
+
+Table: Time from `go` to the stored answer, real driver and wire (**measured**)
+| Corner | Time |
+|---|--:|
+| Fast | 2.62 µs |
+| Typical | 4.24 µs |
+| `fs` / `sf` | 3.75 / 6.37 µs |
+| Slow | 10.4 µs |
+| Slow, 20 °C | 17.2 µs |
+
+The times are counted from the beginning of the edge at the driver and contain the slow rise of the wire. They do not matter against the 120 ms before `go`. The table of steps above belongs to an ideal edge.
 
 The energy is $E=\int 1.8\,\text{V}\cdot i\,dt=6.6$ to $8.2$ nJ, that is about 1.4 mA for 2.7 µs.
 
@@ -218,7 +252,7 @@ Table: Non-ideal effects
 | Wire resistance (IR drop) | Calculated for every cell from the drawn arrays | 17.4: at most 5.5 mV, 2 of 3,000 decisions change |
 | Wire capacitance | Assumed 500 fF per row; extracted 52 to 55 fF | Uncritical |
 | Read disturb | One cell, dynamic PDK model | Negligible |
-| Programming | One cell set and reset, dynamic PDK model; drivers **not designed** | Open |
+| Programming | Circuit designed; all 811 cells written in the model, three corners | 13.4; forming and real spread open |
 | Drift | Uneven loss of conductance in the model | 17.2: up to 60 % loss costs 0.4 points |
 | Retention over time, temperature of the ReRAM, RTN | **Discussed only** | Open |
 | Transistor and resistor noise of the classifier | Noise simulation of every block, then all DS1 beats | 17.5: 0.12 % of the decisions flip |
@@ -238,6 +272,17 @@ Table: Effect of the conductance spread (refitted model, weights of 28 December,
 | 14 µS | 85.78 % (13.8) | 46.23 % | 0 to 90 % | 57 %, 6 to 99 % |
 
 *Source: `FX/t_spread.py`, `RES/spread_v2.txt`. Training patients: read the differences, not the absolute values.* **Up to about 6 µS the chip works with a small loss. At 10 µS the mean loses 2 points and V recall becomes a matter of luck; at 14 µS some chips fail.** If the figure of Bloomer et al. is one standard deviation, the present design does not cover it without calibration or retraining with a larger spread.
+
+**Can training with a larger spread help? (29 December.)** The network was trained with three assumed spreads and scored on held-out DS1 patients, two partitions, ten chips each (**modelled**):
+
+Table: Training spread against real spread, accuracy mean (worst chip), %
+| Trained with | Real 3.87 µS | Real 6 µS | Real 10 µS | S recall at 3.87 µS |
+|---|--:|--:|--:|--:|
+| 5.03 µS (adopted), partition 1 / 2 | 93.82 (93.05) / 94.19 (93.36) | 93.59 (92.30) / 93.67 (92.01) | 91.78 (87.73) / 89.07 (82.04) | 3 / 9 % |
+| 10 µS | 93.89 (93.22) / 94.14 (93.70) | 93.63 (92.63) / 93.93 (93.06) | 92.95 (91.59) / 93.28 (91.79) | 0 / 0 % |
+| 13 µS | 93.64 (92.71) / 93.86 (93.16) | 93.35 (92.29) / 93.61 (92.52) | 92.77 (91.29) / 92.89 (91.25) | 0 / 0 % |
+
+Training with 10 µS recovers 1 to 4 points if the cells really spread by 10 µS, and costs no accuracy if they do not. The price is S recall, which falls to zero. **Decision:** the adopted weights stay, because the real spread is unknown and S recall is already the weak point. If measurements show 8 µS or more, retraining is the remedy; the circuit does not change. *Source: `FX/exp7.py`, `RES/exp7.txt`.*
 
 Uneven drift is much less harmful. If every formed cell loses its own random share between 0 and 20, 40 or 60 % of its conductance, the mean is 95.72, 95.62 and 95.35 %.
 
@@ -269,7 +314,17 @@ Table: Effect of the wire resistance (calculated from the layout geometry, weigh
 | Three times the length | 0.81 / 0.85 / 15.6 mV | 1.21 µA rms | 7 of 3,000 |
 | As drawn, 500 squares more in every wire | 8.3 / 1.4 / 12.6 mV | 1.44 µA rms | 4 of 3,000 |
 
-The accuracy on these beats does not change (96.27 to 96.33 %). The arrays are therefore small enough. Almost all of the effect comes from the five long columns of layer 2, 217 µm on narrow metal 1; making them wider or using a second metal costs nothing and should be done in the next layout pass. **Not included:** contact and via resistance, and the wires between the blocks, which are not routed yet; the last line of the table is a margin for them. *Source: `FX/t_wirer.py`, `RES/wirer_v2.txt`.*
+The accuracy on these beats does not change (96.27 to 96.33 %). The arrays are therefore small enough. Almost all of the effect comes from the five long columns of layer 2, 217 µm on narrow metal 1; making them wider or using a second metal costs nothing. **Not included:** contact and via resistance; the last line of the table is a margin for them. The supply rails were simulated separately (next table).
+
+Table: Resistance of the supply, transistor classifier, 6 beats, 3 of them with a margin below 0.6 µA (**measured** in simulation)
+| Case | Same decision | Largest change of a class current | Largest loss of margin | Energy |
+|---|--:|--:|--:|--:|
+| No resistance | – | – | – | 7.03 nJ |
+| Rails as drawn, 12 to 27 Ω per group | 6 of 6 | 0.08 µA | 0.04 µA | 6.93 nJ |
+| Three times the drawn rails | 6 of 6 | 0.18 µA | 0.13 µA | 6.75 nJ |
+| 50 Ω and 5 nH outside the chip | 6 of 6 | 1.28 µA | 0.56 µA | 6.04 nJ |
+
+ *Source: `FX/t_wirer.py`, `RES/wirer_v2.txt`.*
 
 ### 17.5 Noise of the classifier
 
@@ -285,4 +340,19 @@ Table: Noise of the classifier blocks (**measured** in simulation)
 
 Fresh noise of this size was then drawn for all 50,618 DS1 beats, for both rows of every channel, all neurons and all class currents; the thermal noise of the ReRAM cells was added. The class currents move by 0.25 µA rms. **0.12 % of the decisions flip**, only those with a margin below 5 µA, and the accuracy stays the same (96.13 against 96.13 to 96.14 % of the triggered beats). With four times the noise 0.44 % flip. Noise is about ten times smaller than the offsets and does not limit this classifier.
 
-**Not included:** noise of the decision circuit itself, of the timers and followers in the front end, and random telegraph noise of the cells. *Source: `FX/t_noise.py`, `RES/noise_mc_v2.txt`.*
+**Decision circuit.** Its noise was estimated, not simulated: about 6 nA per device at 10 MHz bandwidth and at most 20 nA in total (**calculated**), against 0.25 µA from the class currents.
+
+**Front end (29 December).** Followers, common level, delay cells and the RR timer were simulated in the same way (typical corner, 0.05 Hz to 10 kHz or more).
+
+Table: Noise of the front end behind the amplifiers (**measured** in simulation)
+| Block | Noise, rms | For comparison |
+|---|--:|---|
+| High-pass and signal follower | 19.8 µV | features swing ±53 to ±291 mV |
+| Follower of the common level | 18.7 µV | same |
+| Delays to 14, 60 and 120 ms | 0.008, 0.025, 0.033 ms per cell | detector jitter is about 1 ms |
+| RR timer after 0.8 s | 0.018 mV | 145 mV |
+| kT/C of one sample on 1 to 6 pF | 65 to 27 µV (**theoretical**) | |
+
+Together this is below 0.15 mV on every feature. Noise of this and larger size was drawn for all DS1 beats and the retrained network. At 0.15 mV 0.015 % of the decisions flip, at 1 mV 0.14 % and at 2 mV 0.26 %; the accuracy stays at 96.1 % in all cases. The noise of the electrodes and amplifiers (11 µV at the input, about 1.2 mV after the amplifier) is much larger and is already part of every score in this document.
+
+**Not included:** random telegraph noise of the cells. *Source: `FX/t_noise.py`, `RES/noise_mc_v2.txt`, `FX/t_noise_fe.py`, `RES/noise_fe.txt`.*

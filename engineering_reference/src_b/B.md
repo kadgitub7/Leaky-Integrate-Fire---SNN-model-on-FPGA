@@ -16,7 +16,7 @@ Table: Key figures (typical corner, simulated)
 | Ten simulated chips, refitted model | 93.93 % mean, 92.98 % worst (old model 94.42 and 93.63) |
 | Retrained weights (28 December) | 95.14 % nominal, 95.19 % estimated from 286 transistor beats, 94.48 % chip mean, 93.69 % worst; recall N/S/V/F 98.97 / 33.97 / 86.87 / 18.56 % |
 | Energy, power | 18.8 nJ per beat, 23.5 nW |
-| Devices | 3,408 transistors, 1,477 ReRAM cells |
+| Devices | 3,554 transistors, 1,477 ReRAM cells |
 
 ## 2. Subsystems
 
@@ -51,13 +51,13 @@ Layer 1: nine row pairs × 64 columns, signed weights on two cells. The neuron h
 
 ## 7. Supply and bias
 
-A switched-capacitor converter makes 879 mV from 1.8 V at 74.7 % efficiency. One reference of 95 pA sets all currents and times of the front end. It needs a 4-bit trim in process corners; the storage of these bits is not designed.
+A switched-capacitor converter makes 879 mV from 1.8 V at 74.7 % efficiency. One reference of 95 pA sets all currents and times of the front end. It needs a 4-bit trim in process corners. The bits can be stored in ReRAM pairs (simulated); how a tester finds the right code is only proposed.
 
 ![Energy of an average beat](../figures/energy_breakdown.png)
 
 ## 8. Limits of this architecture
 
-- About half of the S beats and four of five F beats are missed.
-- In the slow corner at 830 mV the detector loses 4 to 7 % of the beats.
-- The ReRAM is the PDK's equation. Programming circuits do not exist.
-- Only blocks are drawn. The design is not ready for fabrication.
+- Two of three S beats and four of five F beats are missed with the adopted (retrained) weights.
+- In the fast corner (1.98 V) a beat costs about 37 nJ, more than the goal of 30 nJ.
+- The ReRAM is the PDK's equation. The programming circuit is simulated, its cells are drawn, but it is not assembled; forming is not modelled.
+- The core is drawn and wired, but pads, the programming circuit and signoff are missing. The design is not ready for fabrication.

@@ -1,0 +1,13 @@
+held-out DS1 patients, mean over partitions: accuracy nominal (simulated chips), j-kappa, recall of S and V; difference in accuracy to h64 per partition
+h32          partitions 2: accuracy 94.22 (94.09) j-kappa 54.1 (53.1) S 3.7 (3.7) V 71.5 (67.5) | chips minus h64 [np.float64(0.26), np.float64(0.06)]
+h64          partitions 2: accuracy 94.20 (93.93) j-kappa 53.9 (51.8) S 4.9 (5.9) V 74.0 (66.6) | chips minus h64 [np.float64(0.0), np.float64(0.0)]
+h96          partitions 2: accuracy 94.17 (93.86) j-kappa 53.3 (54.1) S 5.3 (6.8) V 71.5 (74.5) | chips minus h64 [np.float64(0.39), np.float64(-0.55)]
+h128         partitions 2: accuracy 94.38 (94.08) j-kappa 55.0 (54.9) S 5.3 (5.3) V 74.4 (74.2) | chips minus h64 [np.float64(-0.03), np.float64(0.33)]
+without F1   partitions 2: accuracy 94.17 (93.99) j-kappa 51.4 (50.2) S 0.8 (1.5) V 72.6 (66.9) | chips minus h64 [np.float64(0.24), np.float64(-0.12)]
+without F4   partitions 2: accuracy 93.82 (93.31) j-kappa 51.0 (48.0) S 5.0 (6.9) V 67.3 (58.8) | chips minus h64 [np.float64(-0.66), np.float64(-0.6)]
+without F2   partitions 2: accuracy 94.14 (93.78) j-kappa 53.7 (50.9) S 4.5 (5.9) V 73.3 (64.1) | chips minus h64 [np.float64(-0.21), np.float64(-0.09)]
+without F5   partitions 2: accuracy 94.41 (94.30) j-kappa 57.9 (55.3) S 5.3 (6.0) V 78.3 (71.6) | chips minus h64 [np.float64(0.53), np.float64(0.2)]
+without F6   partitions 2: accuracy 92.79 (92.66) j-kappa 44.7 (43.6) S 3.9 (5.1) V 55.5 (50.5) | chips minus h64 [np.float64(-0.99), np.float64(-1.55)]
+without F3   partitions 2: accuracy 93.24 (93.00) j-kappa 50.3 (47.8) S 4.2 (5.4) V 72.6 (63.8) | chips minus h64 [np.float64(-0.19), np.float64(-1.68)]
+without F7   partitions 2: accuracy 94.31 (94.05) j-kappa 54.1 (52.3) S 4.2 (6.3) V 73.4 (65.9) | chips minus h64 [np.float64(0.25), np.float64(-0.02)]
+without F8   partitions 2: accuracy 94.40 (94.00) j-kappa 54.9 (52.2) S 6.0 (6.9) V 74.5 (65.8) | chips minus h64 [np.float64(0.08), np.float64(0.04)]

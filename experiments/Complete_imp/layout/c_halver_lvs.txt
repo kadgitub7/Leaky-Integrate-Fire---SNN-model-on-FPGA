@@ -1,0 +1,29 @@
+Class c_halver:  Merged 167 devices.
+Class c_halver:  Merged 167 devices.
+
+Subcircuit summary:
+Circuit 1: c_halver                        |Circuit 2: c_halver                        
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (5)                |sky130_fd_pr__pfet_01v8 (5)                
+sky130_fd_pr__cap_mim_m3_1 (4)             |sky130_fd_pr__cap_mim_m3_1 (4)             
+sky130_fd_pr__nfet_01v8 (30)               |sky130_fd_pr__nfet_01v8 (30)               
+sky130_fd_pr__pfet_01v8_hvt (21)           |sky130_fd_pr__pfet_01v8_hvt (21)           
+sky130_fd_pr__nfet_05v0_nvt (1)            |sky130_fd_pr__nfet_05v0_nvt (1)            
+Number of devices: 61                      |Number of devices: 61                      
+Number of nets: 37                         |Number of nets: 37                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: c_halver                        |Circuit 2: c_halver                        
+-------------------------------------------|-------------------------------------------
+vc                                         |vc                                         
+vb                                         |vb                                         
+vin                                        |vin                                        
+out                                        |out                                        
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes c_halver and c_halver are equivalent.
+Circuits match uniquely.

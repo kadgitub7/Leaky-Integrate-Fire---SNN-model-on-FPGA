@@ -12,51 +12,67 @@ Table: Subcircuits of the final netlist
 | `smt` | 3–10 | Schmitt trigger | 13 | 6 | 0 | 0 |
 | `nor2` | 11–16 | NOR gate (detector team) | 6 | 4 | 0 | 0 |
 | `nand2` | 17–22 | NAND gate | 11 | 4 | 0 | 0 |
-| `inv` | 23–26 | Inverter | 17 | 2 | 0 | 0 |
-| `fe9` | 27–83 | Lead 1 amplifier with follower and reset | 1 | 68 | 9 | 66,940 |
-| `fe2` | 84–137 | Lead 2 amplifier | 1 | 65 | 9 | 61,966 |
-| `ota5` | 139–144 | Five-transistor OTA | 2 | 4 | 0 | 0 |
-| `ota5h` | 145–150 | same, amplitude path | 3 | 4 | 0 | 0 |
-| `ota5m` | 151–156 | same, re-trigger comparison | 1 | 4 | 0 | 0 |
-| `otaz` | 157–162 | same, auto-zeroed slope comparator | 1 | 4 | 0 | 0 |
-| `otal` | 163–168 | same, slope sensor | 1 | 4 | 0 | 0 |
-| `sinvz` | 169–173 | Current-starved inverter | 1 | 3 | 0 | 0 |
-| `bias9` | 174–187 | Bias levels of the detector | 1 | 9 | 3 | 11,997 |
-| `ota5c` | 188–193 | same, gate comparator | 1 | 4 | 0 | 0 |
-| `ota5v` | 194–199 | same, threshold | 2 | 4 | 0 | 0 |
-| `ota5g` | 200–205 | same, high-pass and inverter stages | 4 | 4 | 0 | 0 |
-| `sinv` | 206–210 | Current-starved inverter | 6 | 3 | 0 | 0 |
-| `tgate` | 211–214 | Transmission gate | 4 | 2 | 0 | 0 |
-| `rpeak_detector_v9` | 215–344 | R-peak detector | 1 | 266 | 14 | 49,333 |
-| `fi` | 346–349 | Inverter | 77 | 2 | 0 | 0 |
-| `fnor` | 350–355 | NOR gate | 5 | 4 | 0 | 0 |
-| `fnand` | 356–361 | NAND gate | 13 | 4 | 0 | 0 |
-| `fsmt` | 362–369 | Schmitt trigger | 8 | 6 | 0 | 0 |
-| `fsw` | 371–374 | CMOS switch | 79 | 2 | 0 | 0 |
-| `fswb` | 376–379 | CMOS switch, larger | 1 | 2 | 0 | 0 |
-| `fswl` | 381–384 | Low-threshold NFET switch | 11 | 2 | 0 | 0 |
-| `ftsw` | 386–390 | Switch with dummies | 6 | 5 | 0 | 0 |
-| `frs` | 392–394 | Reset switch of a top plate | 6 | 1 | 0 | 0 |
-| `fdly` | 396–404 | Delay cell | 8 | 12 | 1 | 0 |
-| `fdff` | 406–415 | D flip-flop | 10 | 16 | 0 | 0 |
-| `fxcore` | 416–627 | Feature extractor | 1 | 542 | 42 | 124,205 |
-| `halver` | 629–701 | 1.8 V to 0.88 V converter | 1 | 63 | 7 | 100,005 |
-| `iref9` | 702–798 | Current reference | 1 | 95 | 0 | 0 |
-| `rram` | 800–802 | ReRAM equation (behavioural) | 1,477 | 0 | 0 | 0 |
-| `rowdrv` | 803–813 | Row driver | 18 | 7 | 1 | 150 |
-| `buf8` | 814–824 | Buffer for the 1 to 2 pF features | 4 | 7 | 1 | 100 |
-| `buf16` | 825–835 | Buffer for the larger features | 4 | 7 | 1 | 100 |
-| `neuron` | 836–846 | Neuron with ReLU | 64 | 6 | 1 | 50 |
-| `rect` | 847–864 | Rectifier for F4 | 1 | 12 | 2 | 250 |
-| `sink` | 865–874 | Output column amplifier | 5 | 7 | 1 | 200 |
-| `vcmbuf` | 875–881 | Buffer for the column voltage | 1 | 5 | 0 | 0 |
-| `biasgen` | 882–892 | Bias of the classifier | 1 | 7 | 1 | 500 |
-| `wta` | 893–980 | Winner-take-all, one-hot output | 1 | 86 | 0 | 0 |
-| `latch` | 981–994 | Output latch | 5 | 12 | 0 | 0 |
-| `seq` | 995–1039 | Sequencer | 1 | 34 | 4 | 3,551 |
-| `cell` | 1040–1043 | 1T1R cell | 1,477 | 1 | 0 | 0 |
-| `classifier` | 1044–2984 | Complete classifier | 1 | 2,297 | 104 | 16,350 |
-| `ecg_system` | 2985–2998 | Top level | 0 | 3,408 | 188 | 430,797 |
+| `inv` | 23–26 | Inverter | 19 | 2 | 0 | 0 |
+| `fe9` | 27–98 | Lead 1 amplifier with follower and reset | 1 | 84 | 9 | 66,940 |
+| `fe2` | 99–167 | Lead 2 amplifier | 1 | 81 | 9 | 61,966 |
+| `ota5` | 169–174 | Five-transistor OTA | 0 | 4 | 0 | 0 |
+| `ota5h` | 175–180 | same, amplitude path | 0 | 4 | 0 | 0 |
+| `ota5m` | 181–186 | same, re-trigger comparison | 0 | 4 | 0 | 0 |
+| `otaz` | 187–192 | same, auto-zeroed slope comparator | 0 | 4 | 0 | 0 |
+| `otal` | 193–198 | same, slope sensor | 0 | 4 | 0 | 0 |
+| `sinvz` | 199–203 | Current-starved inverter | 1 | 3 | 0 | 0 |
+| `bias9` | 204–217 | Bias levels of the detector | 1 | 9 | 3 | 11,997 |
+| `ota5c` | 218–223 | same, gate comparator | 0 | 4 | 0 | 0 |
+| `ota5v` | 224–229 | same, threshold | 0 | 4 | 0 | 0 |
+| `ota5g` | 230–235 | same, high-pass and inverter stages | 0 | 4 | 0 | 0 |
+| `sinv` | 236–240 | Current-starved inverter | 6 | 3 | 0 | 0 |
+| `tgate` | 241–244 | Transmission gate | 4 | 2 | 0 | 0 |
+| `ota5g_1` | 245–258 | v10 amplifier with low-threshold loads: high-pass | 1 | 12 | 0 | 0 |
+| `ota5g_2` | 259–270 | v10 amplifier with low-threshold loads: rectifier, positive half | 1 | 10 | 0 | 0 |
+| `ota5g_3` | 271–282 | v10 amplifier with low-threshold loads: rectifier, inverting half | 1 | 10 | 0 | 0 |
+| `ota5g_4` | 283–294 | v10 amplifier with low-threshold loads: rectifier, load of the inverting half | 1 | 10 | 0 | 0 |
+| `ota5_5` | 295–300 | v10 amplifier with low-threshold loads: peak detector | 1 | 4 | 0 | 0 |
+| `ota5_6` | 301–316 | v10 amplifier with low-threshold loads: peak detector, follower | 1 | 14 | 0 | 0 |
+| `ota5v_7` | 317–340 | v10 amplifier with low-threshold loads: threshold | 1 | 22 | 0 | 0 |
+| `ota5v_8` | 341–364 | v10 amplifier with low-threshold loads: threshold | 1 | 22 | 0 | 0 |
+| `ota5c_9` | 365–372 | v10 amplifier with low-threshold loads: gate comparator | 1 | 6 | 0 | 0 |
+| `otal_10` | 373–378 | v10 amplifier with low-threshold loads: slope sensor | 1 | 4 | 0 | 0 |
+| `otaz_11` | 379–384 | v10 amplifier with low-threshold loads: slope comparator | 1 | 4 | 0 | 0 |
+| `ota5m_13` | 385–392 | v10 amplifier with low-threshold loads: re-trigger comparison | 1 | 6 | 0 | 0 |
+| `ota5h_14` | 393–416 | v10 amplifier with low-threshold loads: amplitude path | 1 | 22 | 0 | 0 |
+| `ota5h_15` | 417–430 | v10 amplifier with low-threshold loads: amplitude path | 1 | 12 | 0 | 0 |
+| `ota5h_16` | 431–444 | v10 amplifier with low-threshold loads: amplitude path | 1 | 12 | 0 | 0 |
+| `rpeak_detector_v10` | 445–574 | R-peak detector | 1 | 376 | 14 | 49,333 |
+| `fi` | 576–579 | Inverter | 77 | 2 | 0 | 0 |
+| `fnor` | 580–585 | NOR gate | 5 | 4 | 0 | 0 |
+| `fnand` | 586–591 | NAND gate | 13 | 4 | 0 | 0 |
+| `fsmt` | 592–599 | Schmitt trigger | 8 | 6 | 0 | 0 |
+| `fsw` | 601–604 | CMOS switch | 39 | 2 | 0 | 0 |
+| `fsws` | 605–608 | CMOS switch, low-threshold PFET | 40 | 2 | 0 | 0 |
+| `fswb` | 610–613 | CMOS switch, larger | 1 | 2 | 0 | 0 |
+| `fswl` | 615–618 | Low-threshold NFET switch | 11 | 2 | 0 | 0 |
+| `ftsw` | 620–624 | Switch with dummies | 6 | 5 | 0 | 0 |
+| `frs` | 626–628 | Reset switch of a top plate | 6 | 1 | 0 | 0 |
+| `fdly` | 630–638 | Delay cell | 8 | 12 | 1 | 0 |
+| `fdff` | 640–649 | D flip-flop | 10 | 16 | 0 | 0 |
+| `fxcore` | 650–861 | Feature extractor | 1 | 542 | 42 | 124,205 |
+| `halver` | 863–935 | 1.8 V to 0.88 V converter | 1 | 63 | 7 | 100,005 |
+| `iref9` | 936–1032 | Current reference | 1 | 95 | 0 | 0 |
+| `rram` | 1034–1036 | ReRAM equation (behavioural) | 1,477 | 0 | 0 | 0 |
+| `rowdrv` | 1037–1047 | Row driver | 18 | 7 | 1 | 150 |
+| `buf8` | 1048–1058 | Buffer for the 1 to 2 pF features | 4 | 7 | 1 | 100 |
+| `buf16` | 1059–1069 | Buffer for the larger features | 4 | 7 | 1 | 100 |
+| `neuron` | 1070–1080 | Neuron with ReLU | 64 | 6 | 1 | 50 |
+| `rect` | 1081–1098 | Rectifier for F4 | 1 | 12 | 2 | 250 |
+| `sink` | 1099–1108 | Output column amplifier | 5 | 7 | 1 | 200 |
+| `vcmbuf` | 1109–1115 | Buffer for the column voltage | 1 | 5 | 0 | 0 |
+| `biasgen` | 1116–1126 | Bias of the classifier | 1 | 7 | 1 | 500 |
+| `wta` | 1127–1214 | Winner-take-all, one-hot output | 1 | 86 | 0 | 0 |
+| `latch` | 1215–1228 | Output latch | 5 | 12 | 0 | 0 |
+| `seq` | 1229–1273 | Sequencer | 1 | 34 | 4 | 3,551 |
+| `cell` | 1274–1277 | 1T1R cell | 1,477 | 1 | 0 | 0 |
+| `classifier` | 1278–3218 | Complete classifier | 1 | 2,297 | 104 | 16,350 |
+| `ecg_system` | 3219–3232 | Top level | 0 | 3,550 | 188 | 430,797 |
 
 ## 2. Circuit cards
 
@@ -67,11 +83,11 @@ Every card gives location, pins, parts, equation and test. Drawings and explanat
 Table: `fe9`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 27–83 |
+| Netlist | `NET`, lines 27–98 |
 | Used by | ecg_system (1) |
 | Pins | `inp inn ecg por rs vb vdd vss` |
-| Contains | smt (3), nor2 (1), nand2 (1), inv (1) |
-| Devices, all levels | 68 transistors, 9 MIM capacitors (66,940 µm²), 0 poly resistors, 0 ReRAM |
+| Contains | smt (3), inv (2), nor2 (1), nand2 (1) |
+| Devices, all levels | 84 transistors, 9 MIM capacitors (66,940 µm²), 0 poly resistors, 0 ReRAM |
 | Equation | $G=(C_{in}/C_f)/(1+(C_{in}/C_f+1+C_p/C_f)/A)$ |
 | Tests | `FX/t_fe.py`, `FX/fitamp2.py`, `LAY/t_pex.py fe` |
 | Explained in | 9.3 |
@@ -81,11 +97,11 @@ Table: `fe9`
 Table: `fe2`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 84–137 |
+| Netlist | `NET`, lines 99–167 |
 | Used by | ecg_system (1) |
 | Pins | `inp inn out por rs vb vdd vss` |
-| Contains | smt (3), nor2 (1), nand2 (1), inv (1) |
-| Devices, all levels | 65 transistors, 9 MIM capacitors (61,966 µm²), 0 poly resistors, 0 ReRAM |
+| Contains | smt (3), inv (2), nor2 (1), nand2 (1) |
+| Devices, all levels | 81 transistors, 9 MIM capacitors (61,966 µm²), 0 poly resistors, 0 ReRAM |
 | Equation | same |
 | Tests | `FX/fe2.py`, `LAY/t_pex.py fe2` |
 | Explained in | 9.4 |
@@ -95,7 +111,7 @@ Table: `fe2`
 Table: `bias9`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 174–187 |
+| Netlist | `NET`, lines 204–217 |
 | Used by | ecg_system (1) |
 | Pins | `vb vref vg vdd vss` |
 | Contains | devices only |
@@ -104,18 +120,18 @@ Table: `bias9`
 | Tests | Detector runs |
 | Explained in | 11.1 |
 
-### rpeak_detector_v9: R-peak detector
+### rpeak_detector_v10: R-peak detector
 
-Table: `rpeak_detector_v9`
+Table: `rpeak_detector_v10`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 215–344 |
+| Netlist | `NET`, lines 445–574 |
 | Used by | ecg_system (1) |
 | Pins | `ecg fire refr win vref vg vb vdd vss h p n e e0 ph vth s gate sp arm w ew q rw cz d az clr` |
-| Contains | ota5g (4), ota5 (2), ota5v (2), ota5c (1), sinv (6), smt (7), inv (15), otal (1), otaz (1), sinvz (1), nand2 (9), nor2 (4), tgate (4), ota5h (3), ota5m (1) |
-| Devices, all levels | 266 transistors, 14 MIM capacitors (49,333 µm²), 0 poly resistors, 0 ReRAM |
+| Contains | ota5g_1 (1), ota5g_2 (1), ota5g_3 (1), ota5g_4 (1), ota5_5 (1), ota5_6 (1), ota5v_7 (1), ota5v_8 (1), ota5c_9 (1), sinv (6), smt (7), inv (15), otal_10 (1), otaz_11 (1), sinvz (1), nand2 (9), nor2 (4), tgate (4), ota5h_14 (1), ota5h_15 (1), ota5h_16 (1), ota5m_13 (1) |
+| Devices, all levels | 376 transistors, 14 MIM capacitors (49,333 µm²), 0 poly resistors, 0 ReRAM |
 | Equation | Gate $e>v_{th}$, then change of slope sign |
-| Tests | `DET/16_all_records.py`, `FX/t_trig.py`, `FX/t_ripple.py` |
+| Tests | `DET/16_all_records.py` (v9 behaviour), `DET10/`, `FX/t_trig.py`, `FX/t_ripple.py` |
 | Explained in | 11 |
 
 ### fdly: Delay cell
@@ -123,7 +139,7 @@ Table: `rpeak_detector_v9`
 Table: `fdly`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 396–404 |
+| Netlist | `NET`, lines 630–638 |
 | Used by | fxcore (8) |
 | Pins | `st q vb pv vdd` |
 | Contains | fi (1), fsmt (1) |
@@ -137,10 +153,10 @@ Table: `fdly`
 Table: `fdff`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 406–415 |
+| Netlist | `NET`, lines 640–649 |
 | Used by | fxcore (10) |
 | Pins | `d q qb c cb vdd` |
-| Contains | fsw (4), fi (4) |
+| Contains | fsws (4), fi (4) |
 | Devices, all levels | 16 transistors, 0 MIM capacitors (0 µm²), 0 poly resistors, 0 ReRAM |
 | Equation | Two latches, rising edge |
 | Tests | `FX/t_ring.py`, `FX/t_race.py` |
@@ -151,8 +167,8 @@ Table: `fdff`
 Table: `fsw`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 371–374 |
-| Used by | ftsw (2), fdff (4), fxcore (27) |
+| Netlist | `NET`, lines 601–604 |
+| Used by | ftsw (2), fxcore (27) |
 | Pins | `a y s sb vdd` |
 | Contains | devices only |
 | Devices, all levels | 2 transistors, 0 MIM capacitors (0 µm²), 0 poly resistors, 0 ReRAM |
@@ -160,12 +176,26 @@ Table: `fsw`
 | Tests | `FX/t_leak.py` |
 | Explained in | 9.8 |
 
+### fsws: CMOS switch, low-threshold PFET
+
+Table: `fsws`
+| Item | Value |
+|---|---|
+| Netlist | `NET`, lines 605–608 |
+| Used by | fdff (4) |
+| Pins | `a y s sb vdd` |
+| Contains | devices only |
+| Devices, all levels | 2 transistors, 0 MIM capacitors (0 µm²), 0 poly resistors, 0 ReRAM |
+| Equation | As `fsw`; low-threshold PFET 0.42/1 µm, so that the switch still conducts at 830 mV |
+| Tests | `FX/t_sw.py`, corner windows |
+| Explained in | 9, 11.5 |
+
 ### fswl: Low-threshold NFET switch
 
 Table: `fswl`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 381–384 |
+| Netlist | `NET`, lines 615–618 |
 | Used by | fxcore (11) |
 | Pins | `a y s sb vdd` |
 | Contains | devices only |
@@ -179,7 +209,7 @@ Table: `fswl`
 Table: `ftsw`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 386–390 |
+| Netlist | `NET`, lines 620–624 |
 | Used by | fxcore (6) |
 | Pins | `a y s sb vcm vdd` |
 | Contains | fsw (2) |
@@ -193,7 +223,7 @@ Table: `ftsw`
 Table: `fxcore`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 416–627 |
+| Netlist | `NET`, lines 650–861 |
 | Used by | ecg_system (1) |
 | Pins | `ecg0 ecg1 trig go f0 f1 f2 f3 f4 f5 f6 f7 vcm vb vdd en` |
 | Contains | fnor (5), fi (29), fdly (8), fnand (13), ftsw (6), frs (6), fswb (1), fsw (27), fdff (10), fswl (11) |
@@ -207,7 +237,7 @@ Table: `fxcore`
 Table: `halver`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 629–701 |
+| Netlist | `NET`, lines 863–935 |
 | Used by | ecg_system (1) |
 | Pins | `vin out vb vc` |
 | Contains | devices only |
@@ -221,7 +251,7 @@ Table: `halver`
 Table: `iref9`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 702–798 |
+| Netlist | `NET`, lines 936–1032 |
 | Used by | ecg_system (1) |
 | Pins | `out su b0 b1 b2 b3 vdd vss` |
 | Contains | devices only |
@@ -235,7 +265,7 @@ Table: `iref9`
 Table: `rram`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 800–802 |
+| Netlist | `NET`, lines 1034–1036 |
 | Used by | cell (1) |
 | Pins | `te be` |
 | Contains | devices only |
@@ -249,7 +279,7 @@ Table: `rram`
 Table: `cell`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 1040–1043 |
+| Netlist | `NET`, lines 1274–1277 |
 | Used by | classifier (1477) |
 | Pins | `row col g` |
 | Contains | rram (1) |
@@ -263,7 +293,7 @@ Table: `cell`
 Table: `rowdrv`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 803–813 |
+| Netlist | `NET`, lines 1037–1047 |
 | Used by | classifier (18) |
 | Pins | `inp inn out pb vdd` |
 | Contains | devices only |
@@ -277,7 +307,7 @@ Table: `rowdrv`
 Table: `buf8`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 814–824 |
+| Netlist | `NET`, lines 1048–1058 |
 | Used by | classifier (4) |
 | Pins | `inp inn out pb vdd` |
 | Contains | devices only |
@@ -291,7 +321,7 @@ Table: `buf8`
 Table: `buf16`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 825–835 |
+| Netlist | `NET`, lines 1059–1069 |
 | Used by | classifier (4) |
 | Pins | `inp inn out pb vdd` |
 | Contains | devices only |
@@ -305,7 +335,7 @@ Table: `buf16`
 Table: `rect`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 847–864 |
+| Netlist | `NET`, lines 1081–1098 |
 | Used by | classifier (1) |
 | Pins | `col vcm out pb vdd` |
 | Contains | devices only |
@@ -319,7 +349,7 @@ Table: `rect`
 Table: `neuron`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 836–846 |
+| Netlist | `NET`, lines 1070–1080 |
 | Used by | classifier (64) |
 | Pins | `col vcm out pb vdd` |
 | Contains | devices only |
@@ -333,7 +363,7 @@ Table: `neuron`
 Table: `sink`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 865–874 |
+| Netlist | `NET`, lines 1099–1108 |
 | Used by | classifier (5) |
 | Pins | `col vcm out pb vdd` |
 | Contains | devices only |
@@ -347,7 +377,7 @@ Table: `sink`
 Table: `vcmbuf`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 875–881 |
+| Netlist | `NET`, lines 1109–1115 |
 | Used by | classifier (1) |
 | Pins | `ref out pb vdd` |
 | Contains | devices only |
@@ -361,7 +391,7 @@ Table: `vcmbuf`
 Table: `biasgen`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 882–892 |
+| Netlist | `NET`, lines 1116–1126 |
 | Used by | classifier (1) |
 | Pins | `pb nb vdd` |
 | Contains | devices only |
@@ -375,7 +405,7 @@ Table: `biasgen`
 Table: `wta`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 893–980 |
+| Netlist | `NET`, lines 1127–1214 |
 | Used by | classifier (1) |
 | Pins | `i0 i1 i2 i3 i4 o0 o1 o2 o3 o4 pb nb vdd` |
 | Contains | devices only |
@@ -389,7 +419,7 @@ Table: `wta`
 Table: `latch`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 981–994 |
+| Netlist | `NET`, lines 1215–1228 |
 | Used by | classifier (5) |
 | Pins | `d stb q vdda` |
 | Contains | devices only |
@@ -403,7 +433,7 @@ Table: `latch`
 Table: `seq`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 995–1039 |
+| Netlist | `NET`, lines 1229–1273 |
 | Used by | classifier (1) |
 | Pins | `go en stb vdd09 vdda` |
 | Contains | devices only |
@@ -417,7 +447,7 @@ Table: `seq`
 Table: `classifier`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 1044–2984 |
+| Netlist | `NET`, lines 1278–3218 |
 | Used by | ecg_system (1) |
 | Pins | `f0 f1 f2 f3 f4 f5 f6 f7 vref go en y0 y1 y2 y3 y4 vdd09 vdda` |
 | Contains | seq (1), biasgen (1), vcmbuf (1), buf16 (4), rowdrv (18), buf8 (4), rect (1), cell (1477), neuron (64), sink (5), wta (1), latch (5) |
@@ -431,11 +461,11 @@ Table: `classifier`
 Table: `ecg_system`
 | Item | Value |
 |---|---|
-| Netlist | `NET`, lines 2985–2998 |
+| Netlist | `NET`, lines 3219–3232 |
 | Used by | top level |
 | Pins | `in1p in1n in2p in2n y0 y1 y2 y3 y4 vdda` |
-| Contains | halver (1), iref9 (1), fe9 (1), fe2 (1), bias9 (1), rpeak_detector_v9 (1), fxcore (1), classifier (1) |
-| Devices, all levels | 3,408 transistors, 188 MIM capacitors (430,797 µm²), 346 poly resistors, 1,477 ReRAM |
+| Contains | halver (1), iref9 (1), fe9 (1), fe2 (1), bias9 (1), rpeak_detector_v10 (1), fxcore (1), classifier (1) |
+| Devices, all levels | 3,550 transistors, 188 MIM capacitors (430,797 µm²), 346 poly resistors, 1,477 ReRAM |
 | Equation | Complete chain |
 | Tests | `FX/mono.py`, `FX/anamono.py` |
 | Explained in | 18, 22.5 |
@@ -476,13 +506,13 @@ Table: Transistor sizes in `fe9` (lead 1 amplifier with follower and reset)
 | pfet_01v8 | 0.42 | 10 | 1 | XRpa, XRpb, XRna, XRnb |
 | pfet_01v8 | 0.42 | 60 | 1 | XPt |
 | nfet_01v8 | 4 | 6 | 2 | XLa, XLb |
-| pfet_01v8 | 6 | 6 | 2 | XLc, XLd, XHc, XHd, XGc, XGd |
-| nfet_01v8 | 5.33333 | 4 | 3 | XHa, XGb |
-| nfet_01v8 | 1 | 4 | 1 | XHb, XGa |
+| pfet_01v8_lvt | 0.42 | 90 | 1 | XLca, XLcb, XLcc, XLda, XLdb, XLdc, XHca, XHcb, XHcc, XHda, XHdb, XHdc, XGca, XGcb … (18 in total) |
+| nfet_01v8 | 1 | 4 | 1 | XHa, XGa |
+| nfet_01v8 | 5.33333 | 4 | 3 | XHb, XGb |
 | nfet_01v8 | 0.42 | 0.5 | 1 | XSp, XSn |
 | nfet_01v8 | 1 | 0.5 | 1 | XSo, XSk |
 | nfet_01v8 | 6.66667 | 10 | 9 | XM1, XM2 |
-| pfet_01v8 | 6.81818 | 3 | 11 | XM3a, XM3b, XM4a, XM4b |
+| pfet_01v8_lvt | 5 | 30 | 5 | XM3aa, XM3ab, XM3ac, XM4aa, XM4ab, XM4ac |
 | nfet_01v8 | 5.6 | 4 | 4 | XMt |
 | nfet_01v8 | 6.66667 | 0.5 | 15 | XMF, XMG |
 | nfet_01v8 | 6.72 | 4 | 1 | XMFt |
@@ -496,13 +526,13 @@ Table: Transistor sizes in `fe2` (lead 2 amplifier)
 | pfet_01v8 | 0.42 | 10 | 1 | XRpa, XRpb, XRna, XRnb |
 | pfet_01v8 | 0.42 | 60 | 1 | XPt |
 | nfet_01v8 | 4 | 6 | 2 | XLa, XLb |
-| pfet_01v8 | 6 | 6 | 2 | XLc, XLd, XHc, XHd, XGc, XGd |
-| nfet_01v8 | 5.33333 | 4 | 3 | XHa, XGb |
-| nfet_01v8 | 1 | 4 | 1 | XHb, XGa |
+| pfet_01v8_lvt | 0.42 | 90 | 1 | XLca, XLcb, XLcc, XLda, XLdb, XLdc, XHca, XHcb, XHcc, XHda, XHdb, XHdc, XGca, XGcb … (18 in total) |
+| nfet_01v8 | 1 | 4 | 1 | XHa, XGa |
+| nfet_01v8 | 5.33333 | 4 | 3 | XHb, XGb |
 | nfet_01v8 | 0.42 | 0.5 | 1 | XSp, XSn |
 | nfet_01v8 | 1 | 0.5 | 1 | XSo, XSk |
 | nfet_01v8 | 6.66667 | 10 | 9 | XM1, XM2 |
-| pfet_01v8 | 6.81818 | 3 | 11 | XM3a, XM3b, XM4a, XM4b |
+| pfet_01v8_lvt | 5 | 30 | 5 | XM3aa, XM3ab, XM3ac, XM4aa, XM4ab, XM4ac |
 | nfet_01v8 | 7 | 4 | 2 | XMt |
 
 Table: Transistor sizes in `ota5` (five-transistor ota)
@@ -582,14 +612,105 @@ Table: Transistor sizes in `tgate` (transmission gate)
 | nfet_01v8 | 1 | 0.5 | 1 | XMn |
 | pfet_01v8 | 2 | 0.5 | 1 | XMp |
 
-Table: Transistor sizes in `rpeak_detector_v9` (R-peak detector)
+Table: Transistor sizes in `ota5g_1` (v10 amplifier with low-threshold loads: high-pass)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 5 | 40 | 2 | XM1, XM2 |
+| pfet_01v8_lvt | 0.7 | 90 | 1 | XM3a, XM3b, XM3c, XM3d, XM3e, XM4a, XM4b, XM4c, XM4d, XM4e |
+
+Table: Transistor sizes in `ota5g_2` (v10 amplifier with low-threshold loads: rectifier, positive half)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 5 | 40 | 2 | XM1, XM2 |
+| pfet_01v8_lvt | 1.2 | 90 | 1 | XM3a, XM3b, XM3c, XM3d, XM4a, XM4b, XM4c, XM4d |
+
+Table: Transistor sizes in `ota5g_3` (v10 amplifier with low-threshold loads: rectifier, inverting half)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 5 | 40 | 2 | XM1, XM2 |
+| pfet_01v8_lvt | 1.2 | 90 | 1 | XM3a, XM3b, XM3c, XM3d, XM4a, XM4b, XM4c, XM4d |
+
+Table: Transistor sizes in `ota5g_4` (v10 amplifier with low-threshold loads: rectifier, load of the inverting half)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 5 | 40 | 2 | XM1, XM2 |
+| pfet_01v8_lvt | 1.2 | 90 | 1 | XM3a, XM3b, XM3c, XM3d, XM4a, XM4b, XM4c, XM4d |
+
+Table: Transistor sizes in `ota5_5` (v10 amplifier with low-threshold loads: peak detector)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 6 | 12 | 2 | XM1, XM2 |
+| pfet_01v8_lvt | 3 | 90 | 1 | XM3a, XM4a |
+
+Table: Transistor sizes in `ota5_6` (v10 amplifier with low-threshold loads: peak detector, follower)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 6 | 12 | 2 | XM1, XM2 |
+| pfet_01v8_lvt | 0.42 | 90 | 1 | XM3a, XM3b, XM3c, XM3d, XM3e, XM3f, XM4a, XM4b, XM4c, XM4d, XM4e, XM4f |
+
+Table: Transistor sizes in `ota5v_7` (v10 amplifier with low-threshold loads: threshold)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 6 | 24 | 4 | XM1, XM2 |
+| pfet_01v8_lvt | 1 | 90 | 1 | XM3a, XM3b, XM3c, XM3d, XM3e, XM3f, XM3g, XM3h, XM3i, XM3j, XM4a, XM4b, XM4c, XM4d … (20 in total) |
+
+Table: Transistor sizes in `ota5v_8` (v10 amplifier with low-threshold loads: threshold)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 6 | 24 | 4 | XM1, XM2 |
+| pfet_01v8_lvt | 1 | 90 | 1 | XM3a, XM3b, XM3c, XM3d, XM3e, XM3f, XM3g, XM3h, XM3i, XM3j, XM4a, XM4b, XM4c, XM4d … (20 in total) |
+
+Table: Transistor sizes in `ota5c_9` (v10 amplifier with low-threshold loads: gate comparator)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 6.8 | 8.5 | 5 | XM1, XM2 |
+| pfet_01v8_lvt | 4 | 80 | 1 | XM3a, XM3b, XM4a, XM4b |
+
+Table: Transistor sizes in `otal_10` (v10 amplifier with low-threshold loads: slope sensor)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 4 | 6 | 2 | XM1, XM2 |
+| pfet_01v8_lvt | 2 | 30 | 1 | XM3a, XM4a |
+
+Table: Transistor sizes in `otaz_11` (v10 amplifier with low-threshold loads: slope comparator)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 4 | 4 | 1 | XM1, XM2 |
+| pfet_01v8_lvt | 2 | 40 | 1 | XM3a, XM4a |
+
+Table: Transistor sizes in `ota5m_13` (v10 amplifier with low-threshold loads: re-trigger comparison)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 5.33333 | 12 | 3 | XM1 |
+| nfet_01v8 | 5 | 12 | 2 | XM2 |
+| pfet_01v8_lvt | 1 | 90 | 1 | XM3a, XM3b, XM4a, XM4b |
+
+Table: Transistor sizes in `ota5h_14` (v10 amplifier with low-threshold loads: amplitude path)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 5 | 20 | 1 | XM1, XM2 |
+| pfet_01v8_lvt | 0.42 | 90 | 1 | XM3a, XM3b, XM3c, XM3d, XM3e, XM3f, XM3g, XM3h, XM3i, XM3j, XM4a, XM4b, XM4c, XM4d … (20 in total) |
+
+Table: Transistor sizes in `ota5h_15` (v10 amplifier with low-threshold loads: amplitude path)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 5 | 20 | 1 | XM1, XM2 |
+| pfet_01v8_lvt | 0.42 | 60 | 1 | XM3a, XM3b, XM3c, XM3d, XM3e, XM4a, XM4b, XM4c, XM4d, XM4e |
+
+Table: Transistor sizes in `ota5h_16` (v10 amplifier with low-threshold loads: amplitude path)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 5 | 20 | 1 | XM1, XM2 |
+| pfet_01v8_lvt | 0.42 | 60 | 1 | XM3a, XM3b, XM3c, XM3d, XM3e, XM4a, XM4b, XM4c, XM4d, XM4e |
+
+Table: Transistor sizes in `rpeak_detector_v10` (R-peak detector)
 | Model | W | L | × | Instances |
 |---|--:|--:|--:|---|
 | nfet_01v8 | 0.42 | 25.5 | 1 | XT1 |
-| nfet_01v8 | 0.42 | 20 | 1 | XT2, XT3, XT4 |
+| nfet_01v8 | 0.42 | 10 | 1 | XT2, XT3, XT4, XT18, XT19 |
 | nfet_01v8 | 6 | 12 | 4 | XM5a, XM5b, XM6a, XM6b |
 | nfet_01v8 | 0.42 | 5 | 1 | XT5, XT6, XT7, XT20 |
-| nfet_01v8 | 6.92727 | 12 | 11 | XM7a |
+| nfet_01v8 | 6 | 12 | 13 | XM7a |
 | nfet_01v8 | 4 | 10 | 1 | XT8 |
 | nfet_01v8 | 2 | 1 | 1 | XMd |
 | nfet_01v8 | 0.42 | 55.7 | 1 | XT9, XT9b, XT9c |
@@ -597,7 +718,7 @@ Table: Transistor sizes in `rpeak_detector_v9` (R-peak detector)
 | nfet_01v8 | 0.42 | 60.1 | 1 | XT10 |
 | nfet_01v8 | 0.42 | 48.1 | 1 | XT11 |
 | nfet_01v8 | 1 | 0.5 | 1 | XS1, XSt, XS6 |
-| nfet_01v8 | 2.5 | 2 | 1 | XT12 |
+| nfet_01v8 | 5 | 2 | 1 | XT12 |
 | nfet_01v8 | 3 | 2 | 1 | XT13 |
 | nfet_01v8 | 5.3 | 2 | 1 | XMr |
 | nfet_01v8 | 5 | 1 | 2 | XMc1 |
@@ -610,7 +731,6 @@ Table: Transistor sizes in `rpeak_detector_v9` (R-peak detector)
 | nfet_01v8 | 0.42 | 22 | 1 | XT22 |
 | nfet_01v8 | 0.42 | 88 | 1 | XT17, XT17b, XT17c, XT17d |
 | nfet_01v8 | 0.42 | 80 | 1 | XT23 |
-| nfet_01v8 | 0.42 | 10 | 1 | XT18, XT19 |
 | nfet_01v8 | 6 | 12 | 2 | XM8a, XM8b |
 | nfet_01v8 | 3 | 0.5 | 1 | XS5 |
 | nfet_01v8 | 1 | 4 | 1 | XT21 |
@@ -642,6 +762,12 @@ Table: Transistor sizes in `fsmt` (schmitt trigger)
 | nfet_01v8 | 0.5 | 0.5 | 1 | X4, X5, X6 |
 
 Table: Transistor sizes in `fsw` (CMOS switch)
+| Model | W | L | × | Instances |
+|---|--:|--:|--:|---|
+| nfet_01v8 | 0.42 | 0.5 | 1 | Xn |
+| pfet_01v8_lvt | 0.42 | 1 | 1 | Xp |
+
+Table: Transistor sizes in `fsws` (CMOS switch, low-threshold PFET)
 | Model | W | L | × | Instances |
 |---|--:|--:|--:|---|
 | nfet_01v8 | 0.42 | 0.5 | 1 | Xn |
@@ -878,17 +1004,17 @@ Table: MIM capacitors
 | `fe2` | 22 × 22 | 0.98 | XHk (hi vss); XGk (lo vss) |
 | `bias9` | 31.6 × 31.6 | 2.02 | XC1 (vref vss); XC2 (vg vss) |
 | `bias9` | 100 × 100 | 20.08 | XC3 (vb vss) |
-| `rpeak_detector_v9` | 70.7 × 70.7 | 10.05 | XC1 (h ecg); XC12 (w ecg) |
-| `rpeak_detector_v9` | 22 × 22 | 0.98 | XC2 (p vss); XC3 (n vss) |
-| `rpeak_detector_v9` | 122.5 × 122.5 | 30.11 | XC4 (ph vss) |
-| `rpeak_detector_v9` | 100 × 100 | 20.08 | XC5 (vth vss) |
-| `rpeak_detector_v9` | 44.7 × 44.7 | 4.03 | XC6 (d ecg) |
-| `rpeak_detector_v9` | 31.6 × 31.6 | 2.02 | XC9 (d s); XC14 (cw vss) |
-| `rpeak_detector_v9` | 50 × 50 | 5.04 | XC11 (cz vss) |
-| `rpeak_detector_v9` | 36.7 × 36.7 | 2.72 | XC10 (ct vss) |
-| `rpeak_detector_v9` | 63.2 × 63.2 | 8.04 | XC7 (cr vss) |
-| `rpeak_detector_v9` | 32 × 32 | 2.07 | XC8 (r3 vss) |
-| `rpeak_detector_v9` | 22.4 × 22.4 | 1.02 | XC13 (q vss) |
+| `rpeak_detector_v10` | 70.7 × 70.7 | 10.05 | XC1 (h ecg); XC12 (w ecg) |
+| `rpeak_detector_v10` | 22 × 22 | 0.98 | XC2 (p vss); XC3 (n vss) |
+| `rpeak_detector_v10` | 122.5 × 122.5 | 30.11 | XC4 (ph vss) |
+| `rpeak_detector_v10` | 100 × 100 | 20.08 | XC5 (vth vss) |
+| `rpeak_detector_v10` | 44.7 × 44.7 | 4.03 | XC6 (d ecg) |
+| `rpeak_detector_v10` | 31.6 × 31.6 | 2.02 | XC9 (d s); XC14 (cw vss) |
+| `rpeak_detector_v10` | 50 × 50 | 5.04 | XC11 (cz vss) |
+| `rpeak_detector_v10` | 36.7 × 36.7 | 2.72 | XC10 (ct vss) |
+| `rpeak_detector_v10` | 63.2 × 63.2 | 8.04 | XC7 (cr vss) |
+| `rpeak_detector_v10` | 32 × 32 | 2.07 | XC8 (r3 vss) |
+| `rpeak_detector_v10` | 22.4 × 22.4 | 1.02 | XC13 (q vss) |
 | `fxcore` | 50 × 50 | 5.04 | Xbv (vh 0) |
 | `fxcore` | 158.11 × 158.11 | 50.12 | Xbc (vcm 0) |
 | `fxcore` | 54.77 × 54.77 | 6.04 | Xh0 (ecg0 h0); Xh1 (ecg1 h1); Xl02 (f7 0); Xl12 (g1 0) |
@@ -912,8 +1038,8 @@ Table: MIM capacitors
 | `sink` | 14.14 × 14.14 | 0.41 | XC (g 0) |
 | `biasgen` | 22.36 × 22.36 | 1.02 | XB (pb vdd) |
 | `seq` | 10 × 10 | 0.21 | XE (g2 e) |
-| `seq` | 51.48 × 51.48 | 5.34 | XD1 (d1b 0) |
-| `seq` | 25.5 × 25.5 | 1.32 | XD2 (d2 0) |
-| `seq` | 12.25 × 12.25 | 0.31 | XD3 (d3 0) |
-| `classifier` | 44.72 × 44.72 | 4.03 | Xvcm (vcm 0) |
+| `seq` | 51.48 × 51.48 | 5.34 | XCD1 (d1b 0) |
+| `seq` | 25.5 × 25.5 | 1.32 | XCD2 (d2 0) |
+| `seq` | 12.25 × 12.25 | 0.31 | XCD3 (d3 0) |
+| `classifier` | 44.72 × 44.72 | 4.03 | XCvcm (vcm 0) |
 | `classifier` | 48.48 × 48.48 | 4.74 | Xcvr (vrh 0) |

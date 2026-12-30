@@ -1,0 +1,53 @@
+* NGSPICE file created from c_neuron.ext - technology: sky130B
+
+.subckt c_neuron col vcm out pb vdd vss
+X0 d1 d1 vss vss sky130_fd_pr__nfet_01v8 l=8 w=2 as=0.58 ps=4.58 ad=0.58 pd=4.58
+X1 z out sky130_fd_pr__cap_mim_m3_1 w=7.07 l=7.07
+X2 g vcm tl vdd sky130_fd_pr__pfet_01v8 l=1 w=32 as=9.28 ps=64.58 ad=9.28 pd=64.58
+X3 out g vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=10 as=2.95 ps=20.59 ad=2.95 pd=20.59
+X4 out col vss sky130_fd_pr__res_xhigh_po_0p69 l=13.66
+X5 d1 col tl vdd sky130_fd_pr__pfet_01v8 l=1 w=32 as=9.28 ps=64.58 ad=9.28 pd=64.58
+X6 tl pb vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=4 as=1.16 ps=8.58 ad=1.16 pd=8.58
+X7 g z vss sky130_fd_pr__res_xhigh_po_0p69 l=1.24
+X8 g d1 vss vss sky130_fd_pr__nfet_01v8 l=8 w=2 as=0.58 ps=4.58 ad=0.58 pd=4.58
+C0 tl d1 6.4029f
+C1 tl g 1.87526f
+C2 tl vdd 8.32712f
+C3 tl col 1.84129f
+C4 tl vcm 2.06019f
+C5 tl out 0.03131f
+C6 tl pb 0.51421f
+C7 d1 g 2.58205f
+C8 d1 vdd 0.96617f
+C9 d1 col 3.10277f
+C10 d1 vcm 0.01663f
+C11 d1 out 0.08827f
+C12 d1 pb 0.01538f
+C13 g z 0.42965f
+C14 g vdd 4.62479f
+C15 g col 0.25958f
+C16 g vcm 1.93993f
+C17 g out 3.46614f
+C18 g pb 0.01885f
+C19 z col 0.04216f
+C20 z out 5.9301f
+C21 vdd col 0.11901f
+C22 vdd vcm 0.13432f
+C23 vdd out 2.98996f
+C24 vdd pb 0.59918f
+C25 col vcm 0.02103f
+C26 col out 1.90516f
+C27 col pb 0
+C28 vcm out 0.01448f
+C29 vcm pb 0.01394f
+C30 out pb 0.00665f
+C31 pb vss 0.32573f
+C32 out vss 3.79187f
+C33 vcm vss 0.31435f
+C34 col vss 2.55452f
+C35 vdd vss 36.6012f
+C36 z vss 3.04127f
+C37 g vss 4.51672f
+C38 d1 vss 4.62193f
+.ends
+

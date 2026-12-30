@@ -47,7 +47,7 @@ Part 2 lists statements that contradict each other and how the contradiction was
 - **Historical statement:** Diode-clamp ReLU, current mode; spiking neurons in the first network
 - **Latest evidence:** ReLU made by a one-sided neuron output, 40 kΩ
 - **Final interpretation:** ReLU is right, the circuit is different
-- **Source:** NET 836; CL/net.py
+- **Source:** NET 1070; CL/net.py
 - **State:** Resolved
 
 ### D6. Network
@@ -63,7 +63,7 @@ Part 2 lists statements that contradict each other and how the contradiction was
 - **Historical statement:** "Transistor-level ReRAM", "first foundry ReRAM classifier"
 - **Latest evidence:** Behavioural source with the PDK read equation; real access transistors
 - **Final interpretation:** Must be called behavioural
-- **Source:** NET 800; CL/results/reram.txt
+- **Source:** NET 1034; CL/results/reram.txt
 - **State:** Resolved
 
 ### D8. What was simulated together
@@ -111,7 +111,7 @@ Part 2 lists statements that contradict each other and how the contradiction was
 - **Historical statement:** Netlist comment: 10 pF, 0.5 Hz
 - **Latest evidence:** 6 pF, 1.4 Hz
 - **Final interpretation:** Comment is outdated, devices are right
-- **Source:** NET 427
+- **Source:** NET 661
 - **State:** Resolved, comment not changed
 
 ### D14. Name of F6
@@ -210,41 +210,67 @@ Part 2 lists statements that contradict each other and how the contradiction was
 - **Source:** RES/corscore_ff.txt
 - **State:** Resolved
 
+### D26. Fast corner, converter and total
+
+- **Historical statement:** 57 % efficiency, about 36 nJ per beat
+- **Latest evidence:** 63.3 % at 23.2 nW load, about 57 % at the real load; about 37 nJ per beat
+- **Final interpretation:** The earlier run used the untrimmed bias code (clock 2,155 instead of 1,945 Hz); front-end power is now that of the final blocks
+- **Source:** FX/log10/conv10_ff.txt
+- **State:** Resolved
+
+### D27. Programming circuit attached to the classifier
+
+- **Historical statement:** 6 beats, 0.08 µA
+- **Latest evidence:** 12 beats, 0.10 µA
+- **Final interpretation:** A second set of six beats was run later
+- **Source:** experiments/Complete_imp/programming/log
+- **State:** Resolved
+
+### D28. Drawn classifier equals the netlist
+
+- **Historical statement:** netgen: match unique
+- **Latest evidence:** A buffer was missing in the drawing and in the schematic the script wrote
+- **Final interpretation:** Both sides came from the same script; an independent comparison was added
+- **Source:** LAY/complete.py
+- **State:** Resolved
+
+### D29. Antenna rule
+
+- **Historical statement:** Magic: no violation
+- **Latest evidence:** 17 gates above the limit, 4 trim pins
+- **Final interpretation:** Magic's command reported nothing even for a wrong test layout; own check used
+- **Source:** LAY/antenna.py
+- **State:** Resolved
+
 ## 3. Open issues
 
 Table: Open issues, risk high
 | No | Kind | Issue | Consequence | Needed |
 |---|---|---|---|---|
-| O1 | Missing evidence | No measured ReRAM statistics of SKY130 used; spread from another process | Calculated: harmless up to about 6 µS; at 10 µS the mean chip loses 2 points and V recall varies from 25 to 96 % | Data of Didin et al. or own test structures; repeat ten chips |
-| O2 | Not designed | Programming drivers, selection, verify loop | Weights cannot be written | Circuit design |
-| O3 | Circuit | Detector misses or delays small beats at 830 mV in the slow corner | 4 to 7 % of beats lost, DS2 87 to 90 % | Comparator change, higher supply, or narrower specification |
-| O4 | Layout | Extractor drawing loses 10 to 19 % of small features, delays off | Not usable | Second drawing from compact cells |
-| O5 | Method | Feature set and network size chosen with DS2 in view | Possible optimistic bias | Repeat on DS1 folds; second database |
-| O6 | Performance | S recall 51.7 % (42.7 % without record 232), with the retrained weights 34.0 % (37.3 %); F recall 17.5 and 18.6 % | Not usable for these classes | Class weighting chosen on DS1; new rhythm feature; more data |
+| O1 | Missing evidence | No measured ReRAM statistics of SKY130 used; spread from another process | Calculated: harmless up to about 6 µS; at 10 µS the mean chip loses 2 points and V recall varies from 25 to 96 % | Data of Didin et al. or own test structures; if the real spread is 8 µS or more, retrain with it (tested on DS1: recovers 1 to 4 points, S recall falls to zero) |
+| O6 | Performance | S recall 51.7 % (42.7 % without record 232), with the retrained weights 34.0 % (37.3 %); F recall 17.5 and 18.6 % | Not usable for these classes | Class weighting tested on held-out DS1 on 29 December: no useful gain (Section 25.2a of A). Needs a new rhythm feature or more patients |
+| O29 | Missing work | Pads with protection, assembly of the programming circuit, density fill, signoff with the foundry deck | No tape-out | Standard work |
 
 Table: Open issues, risk medium
 | No | Kind | Issue | Consequence | Needed |
 |---|---|---|---|---|
+| O2 | Partly closed 29 December | Programming circuit and procedure designed and simulated (Section 13.4 of A); forming is not in the PDK model, spread assumed; cells drawn, not assembled | Yield of forming and writing unknown | Test structures; layout |
+| O5 | Mostly closed 29 December | Feature set and network size chosen with DS2 in view | Repeated on DS1 patients only: network size irrelevant between 32 and 128; the sets found there are not better in the network (Section 8.4 of A). DS2 was still looked at several times | One test on a second database |
 | O7 | Performance | S recall between 7 and 86 % over ten chips (retrained 9 to 79 %); mean accuracy 93.93 %, retrained 94.48 %, worst 93.69 % | Chips behave differently | Calibration of five bias cells per chip: recovers about half of the loss in the model (Section 22.10); needs test access and programming |
-| O8 | Not designed | Storage and measurement of trim codes | Detector needs trim in corners | Tester procedure, fuses or ReRAM bits |
+| O8 | Partly closed 29 December | Trim codes can be stored in ReRAM pairs with a latch (160 of 160 bits correct with mismatch, three corners); the measurement of the right code is still a proposal | Detector needs trim in corners | Tester procedure; connection to the trim pins |
 | O9 | Missing evidence | Complete netlist never started from 0 V | Start-up of the whole chip unproven | Start-up run in corners |
-| O10 | Missing evidence | Complete netlist: only single beats, typical corner | No statistics, no sequence of beats | Several beats, corners |
-| O11 | Missing evidence | Noise of front-end followers, timers and of the decision circuit not simulated (classifier blocks done, harmless, Section 17.5) | Unknown extra errors at close decisions | Noise analysis |
-| O12 | Missing evidence | No mismatch in the complete front end | Offsets may add | Monte Carlo of the front end |
-| O13 | Missing evidence | Resistance of the supply and of the wires between blocks (arrays calculated, harmless, Section 17.4) | Voltage drop at 1.4 mA pulses unknown | Routing, then extraction with resistance |
-| O14 | Missing evidence | Electrode impedance, protection diodes, motion | Input behaviour unknown | Electrode model, ESD design |
+| O10 | Partly closed 29 December | Complete netlist in one run: only single beats, typical corner | Front end: 45 windows in three corners with the final blocks; classifier in the corners. Not in one run | Several beats of the whole netlist |
+| O14 | Mostly closed 29 December | Electrode impedance, protection diodes, motion | Electrode models and pad diodes simulated, harmless with short wires (Section 28.3 of A). The third electrode for the body potential is not designed; motion not tested | Bias electrode circuit |
 | O18 | Unverified | Numbers marked † in the literature tables | Secondary sources | Read the originals |
 | O22 | Claim | Priority ("first") claims; EKGNet [15] already has an ADC-free chain on silicon | Not defensible | Systematic search before any claim |
 
 Table: Open issues, risk low
 | No | Kind | Issue | Consequence | Needed |
 |---|---|---|---|---|
-| O15 | Circuit | R amplitude (F8) compressed in the slow corner, gain 0.53 | Changes F8, small effect on accuracy | More headroom in the follower |
-| O16 | Circuit | Fast corner: about 36 nJ per beat, classifier 13 nJ | Energy goals missed there | Lower classifier bias in fast corner |
+| O16 | Decision needed | Fast corner (45 °C, 1.98 V): classifier 13.1 nJ, complete system about 37 nJ per beat with the final blocks | The project owner accepted 13.1 nJ on condition that the total stays within 20 to 30 nJ. In this corner it does not | Owner accepts, or slower converter clock for fast chips |
 | O19 | Unverified | Volume and pages of reference [18]; the Crossref record also has only the early-access pages 1 to 12 | Incomplete citation | Check at the publisher |
 | O20 | Missing file | Scripts of two early detector studies were in a temporary folder and are lost | Results cannot be reproduced | None; do not cite them |
 | O21 | Unverified | Why complete runs differ from the model by up to 30 mV | Unknown error source | Runs with one condition changed at a time |
-| O23 | Documentation | F6 name and high-pass comment outdated (the repository README now points to this reference) | Confusion | Edit |
 | O26 | Modelling | The refitted model holds inputs constant outside the range of its 16 calibration beats (3.2 % of DS2 beats) | Current errors of several µA on unusual beats; at most 0.14 points of accuracy | Calibration beats at the ends of the input range (DS1) |
 | O27 | Circuit | Slow corner: F5 jumps by 40 to 230 mV at the wake-up when the stored P-wave level is above about 400 mV | Fewer than 0.1 % of beats | Higher gate voltage or a complementary read switch |
 
@@ -258,70 +284,134 @@ Table: Open issues, risk low
 Table: Remaining work, highest risk first
 | Priority | Topic | State today | Why it is a risk | What must be done |
 |--:|---|---|---|---|
-| 1 | ReRAM device statistics | PDK equation; spread borrowed | If the real spread is 10 µS instead of 3.9, the mean chip loses 2 points and V recall varies from 25 to 96 % (Section 17.2) | Measured SKY130 data in training and chips; own test structures |
-| 2 | ReRAM programming | One cell simulated | No weights without it | Drivers for 2.4 to 3.3 V, selection, verify loop, isolation from the 1.8 V circuits |
-| 3 | Slow corner, low supply | Detector late or blind on small beats | 4 to 7 % of beats lost | New comparator, higher internal supply, or ±3 % input specification |
-| 4 | Extractor layout | First drawing loses 10 to 19 % of small features and changes delays | Not usable as drawn | Second drawing from compact cells (28.4) |
-| 5 | Trim | Pins set by hand | Detector needs it in every corner | Measurement method on the tester, storage, procedure |
-| 6 | Start-up of the complete chip | Blocks only | Mutual dependence of clock, reference and supply | Simulation from 0 V in all corners |
-| 7 | Mismatch of the whole system | Parts only | Errors may add | Monte Carlo of the front end with the detector; statistics in the model |
-| 8 | Electrodes and input protection | Ideal voltage sources | Impedance, polarisation, ESD diodes with leakage above the femtoampere level of the amplifier | Electrode model; protection design; leakage test |
-| 9 | Noise | Amplifier input and classifier blocks simulated; classifier noise is harmless (17.5) | Small currents in the front end mean slow, noisy nodes | Noise simulation of followers, timers, comparators |
-| 10 | Supply routing, wire resistance | Arrays calculated and harmless (17.4); supply not analysed | 1.4 mA pulses on the classifier supply | Power grid, voltage drop, decoupling |
-| 11 | Temperature | 37 and 45 °C mostly | Storage and skin range 20 to 45 °C | Sweep with fixed trim |
-| 12 | Long-term stability | – | Drift of ReRAM, bias stress | Retention data; recalibration plan |
-| 13 | Full-system test | 4 beats | – | Several beats, artefacts, power cycles |
+| 1 | ReRAM device statistics | PDK equation; spread borrowed from another process | If the real spread is 10 µS instead of 3.9, the mean chip loses 2 points and V recall varies widely (Section 17.2) | Measured SKY130 data in training and in the chip model; own test structures |
+| 2 | ReRAM forming and writing | Circuit and procedure simulated in three corners (Section 13.4), cells drawn | Forming is not in the PDK model | Test structures for forming, spread, endurance; assembly of the drawing |
+| 3 | S and F beats | 34 and 19 % recall | Not usable for these classes; not better than most published work | Longer rhythm memory, more patients (Section 29.1) |
+| 4 | Generalisation | One database, looked at several times | DS2 results may be slightly optimistic | One single test on a second database |
+| 5 | Pads, protection, density, signoff | Pad diodes simulated; rest missing | No tape-out without them | Standard work with the foundry deck |
+| 6 | Trim | Codes found per corner; storage in ReRAM simulated | The way to find the code on a tester is only proposed | Measurement method, connection to the pins |
+| 7 | Mismatch and corners together | Mismatch of front end, classifier and detector is in the ten-chip model, typical corner only | Errors may add in the slow corner | Mismatch runs in the corners |
+| 8 | Fast corner | 13.1 nJ per classification, about 38 nJ per beat | Goal of 30 nJ missed at 1.98 V and 45 °C | Slower converter clock in this corner |
+| 9 | Electrode interface | Third electrode for the body potential not designed | Common level undefined without it | Bias electrode; short wires or a shield |
+| 10 | Long-term stability | – | Drift of ReRAM, bias stress | Retention data; recalibration plan |
 
 ### 28.2 What is done for each topic of the brief
 
 Table: Topic status
 | Topic | Status |
 |---|---|
-| Slow and fast corner end to end | Front end and classifier on transistors, DS2 in the corner model; **not** the complete netlist in one run |
-| Bias trimming | Codes found per corner; mechanism missing |
-| Monte Carlo mismatch | Classifier 8 chips on transistors; extractor 8; detector 100 (model); system 10 (model) |
-| Layout | 0.88 V blocks, arrays and decision circuit drawn; no assembly |
-| Parasitic extraction | Capacitance of drawn blocks; no resistance |
-| Power distribution | Not started |
-| Crossbar layout | Drawn, rule-checked |
-| Programming circuitry | Not started |
-| Device characterisation | Not started |
-| Startup robustness | Converter and reference alone |
+| Slow and fast corner end to end | Front end with the final blocks: 25 windows slow, 9 typical, 9 fast, all beats found; classifier in the corners; DS2 in the corner model |
+| Bias trimming | Codes per corner; storage simulated; procedure on the tester proposed |
+| Monte Carlo mismatch | Classifier 8 chips, extractor 8, complete front end 6 (transistors); detector 100, system 10 (model) |
+| Layout | All blocks drawn and connected, rules and netlist checked |
+| Parasitic extraction | Capacitance of all blocks, simulated; resistance of the classifier lines and rails |
+| Power distribution | Rails drawn and simulated; 20 Ω allowed outside the chip |
+| Programming circuitry | Designed, simulated, cells drawn, not assembled |
+| Device characterisation | Not started (needs silicon) |
+| Startup robustness | Converter and reference alone; front end from 0 V (Section 18.3) |
 | Temperature | Detector 25 to 45 °C, converter 20 to 45 °C, classifier 0 to 50 °C (earlier weights) |
-| Supply variation | ±5 % together with corners; detector 0.81 to 0.99 V |
-| Noise | 11 µV at the input; classifier blocks simulated |
+| Supply variation | ±5 % together with corners |
+| Noise | Input, amplifiers, extractor, timers, classifier and decision circuit simulated |
 | Long-term stability | Read disturb only |
-| Input interface | Assumed ideal |
+| Input interface | Electrode models, pad diodes simulated; body electrode not designed |
 
-### 28.3 Input assumptions
+### 28.3 Input: electrodes, protection, body potential
 
-The simulations assume two differential leads with 0.3 V common level and negligible source impedance. Dry electrodes have impedances of 0.1 to several MΩ (**theoretical**, typical textbook range). With 34 pF input capacitance the corner is far above 150 Hz (4.7 kHz at 1 MΩ, **calculated**), so attenuation is small, but noise and motion are not modelled. Mains hum of 50 µV reduces the share of triggers within 1 ms to 62.6 % (**modelled**).
+The DS2 scores assume two differential leads with 0.3 V common level and negligible source impedance. On 29 December the drawn amplifiers (with extracted wiring) were simulated behind electrode models. Every input also has 5 pF for pad and protection.
+
+Table: Amplifiers behind electrodes (**measured** in simulation, typical corner)
+| Electrodes | Lead 1: gain, rejection of 60 Hz | Lead 2: gain, rejection of 60 Hz |
+|---|---|---|
+| Ideal sources | 112.1, 60.7 dB | 60.7, 79.1 dB |
+| Gel, 51 kΩ with 47 nF, both sides equal | 112.1, 60.7 dB | 60.7, 79.1 dB |
+| Dry, 1 MΩ with 10 nF, both sides equal | 112.1, 60.7 dB | 60.7, 79.1 dB |
+| 0.62 MΩ with 4.7 nF in one side only | 112.1, 56.3 dB | 60.7, 71.8 dB |
+| The same with 100 pF of cable per lead | 112.1, **36.1 dB** | 60.7, 49.2 dB |
+| Unequal, with 300 mV electrode offset | 112.1, 56.3 dB | 60.7, 71.8 dB |
+
+*Lead 2 has a 6 pF load in this bench; see Section 9.4 for its gain in the system.*
+
+- **The signal is not attenuated** and an electrode offset of 300 mV does nothing, because the input is a capacitor.
+- **Mains hum is rejected by the amplifier only if the wires are short.** With 100 pF of cable and unequal electrodes the rejection falls to 36 dB. This is the usual consequence of unequal impedance into a finite input capacitance, not a fault of this amplifier. A patch has wires of a few centimetres; a design with cables needs a shield or a driven third electrode.
+- **Body potential.** The chip needs the body at about 0.3 V. A third electrode, tied to a 0.3 V level through a resistor, must provide it. This circuit is **not designed**; for a recorder of two leads it is the usual solution.
+- **Pad protection (proposed).** One diode to ground and one to 1.8 V, 200 µm² each. With the PDK diode models the pair leaks 1.1 pA at 37 °C, 2.4 pA at 45 °C and 9 pA at 60 °C and has 0.34 pF (**measured** in simulation, `LAY/t_esd.py`). At 1 MΩ this makes less than 10 µV of constant voltage, which the input capacitor blocks. The femtoampere nodes of the amplifier lie behind this capacitor and never see the pad. Whether diodes of this size survive a discharge test cannot be simulated with the PDK.
+- **Motion** is contained only in so far as the recordings contain it. Mains hum of 50 µV at the input reduces the share of triggers within 1 ms to 62.6 % (**modelled**).
+
+*Source: `LAY/t_elec.py`, `LAY/log_elec.txt`.*
 
 ### 28.4 Layout status
 
-![Floor plan with the areas of the drawn blocks](../figures/floorplan.png)
+**Every block of the system netlist is drawn, and the blocks are wired to one core of 1173 × 2798 µm (3.28 mm²).** The core has 0 design rule errors (Magic, full rule set), its netlist matches uniquely (netgen), and no antenna violation remains inside it. With pads and the programming circuit the chip would measure about 1.43 × 3.06 mm (4.4 mm², **estimated**).
 
-Table: Drawn blocks
-| Block | Area | Rule check | Schematic match | Effect of wiring |
-|---|--:|---|---|---|
-| `fe9` | 0.163 mm² | clean | yes | Gain 112.7 → 99.4 → **112.4** after redrawing with shields |
-| `fe2` | 0.133 mm² | clean | yes | −2.8 % gain |
-| `fxcore` | 0.645 mm² | clean | yes | **Loses 10 to 19 % of features; delays +43 % on the smallest capacitor. Must be redrawn** |
-| Detector | 0.298 mm² | clean | yes | not evaluated end to end |
-| `iref9`, `bias9` | 0.054, 0.026 mm² | clean | yes | – |
-| Crossbars | 0.005 + 0.002 mm² | clean | yes | 52 to 55 fF per row, 14 to 49 fF per column (500 and 100 to 300 assumed) |
-| `wta` | 0.012 mm² | clean | yes | same decision in 16 of 16 beats |
-| Converter, classifier amplifiers | – | not drawn | – | – |
+![Connected core as drawn; hatched parts are estimates](../figures/floorplan.png)
 
-Drawn so far: 1.34 mm². Estimated chip: 2.66 mm² (**estimated**, `LAY/README.md`). "Clean" refers to the Magic rule deck, "match" to Netgen. A foundry sign-off deck was not used.
+Table: Drawn blocks, 29 December (**measured** on the drawing)
+| Block | Size, µm | Area, mm² | Devices |
+|---|---|--:|--:|
+| Classifier with both arrays (`cls14`) | 758 × 1444 | 1.094 | 4,085 |
+| Feature extractor (`fxcore11`) | 488 × 1307 | 0.637 | 584 |
+| R-peak detector (`rpeak_detector_v10`) | 613 × 732 | 0.449 | 389 |
+| Amplifier lead 1 (`fe9_10`) | 328 × 535 | 0.175 | – |
+| Amplifier lead 2 (`fe2_10`) | 321 × 506 | 0.162 | – |
+| Converter (`c_halver`) | 193 × 754 | 0.146 | – |
+| Bias reference, bias cell, three unit diodes | 272 × 199, 182 × 143, 46 × 7 | 0.080 | – |
+
+**How the drawing is checked.** The netlist comparison only proves that the drawing equals the schematic that the *drawing script* wrote. This was not enough (first fault below). There are now four checks:
+
+1. Magic: design rules.
+2. netgen: drawing against the script's schematic.
+3. `complete.py`: the script's schematic against the system netlist, read by separate code. For the core: 2,038 transistor groups, 185 capacitors, 9.9 mm of resistors and all 1,477 ReRAM cells with their row and column agree. Two capacitors are extra and several are drawn smaller, all on purpose, to make up for wiring.
+4. Simulation of the drawing with its wiring capacitance, and for the classifier with the resistance of the long lines.
+
+Table: Faults that only these checks found
+| Fault | Found by | Effect | Correction |
+|---|---|---|---|
+| Two parts with the same name; the drawing script dropped a buffer from the drawing and from its schematic | Simulation of the drawing | Drawn classifier did not work, although the netlist comparison passed | Unique names; `complete.py` |
+| Groups with ground only through the substrate | Review | Undefined ground resistance | Metal ground to every group |
+| Supply rails of the classifier 1.6 µm wide over 1.4 mm | Calculation | About 42 Ω | 5 µm on two metals on both sides: 12 to 27 Ω |
+| **Feature lines beside the enable line inside four groups** | Simulation of the drawing | Held features moved by up to 19 mV and the reference by 10 mV at the wake-up; 1 of 4 beats decided differently (the strobe fault below was present too) | Empty and grounded tracks on both sides of every held node: coupling 18 fF → 1.4 to 3.2 fF |
+| **Strobe line beside the bias line of the decision circuit** (109 fF) | Simulation of the drawing, 8 beats | The right class was found, but the strobe edge disturbed the bias and the latch stored V: 2 of 8 beats wrong, one of them with a margin of 2.5 µA | Strobe and start line moved to the other side of the wiring channel, between grounded lines |
+| **Latch of class N beside the mirror of class V's current input** (11 fF) | Simulation of the corrected drawing, 8 beats | When N won, its latch pushed the current of V from 42 to 53 µA while the strobe was still open, and V was stored: 2 of 8 beats wrong | Latches in a block of their own; the ten class lines between grounded lines; `couple.py` lists every remaining coupling from switching to quiet lines |
+| 17 gates with too much metal (antenna rule) | `antenna.py` | Gate damage during manufacture possible | A small n+ tie-down with substrate contact at each; all on logic nets, none on a femtoampere node |
+
+Magic's own antenna command reported no violation even for a layout that was made wrong on purpose. The check was therefore written new and tested on that layout. The four trim pins still exceed the limit; the diodes of their pads will take care of them.
+
+**What the wiring does to the front end** (two DS1 or DS2 windows, all blocks extracted, plus 0.15 fF/µm for the wires between the blocks, **measured** in simulation):
+
+- Every beat is found. FIRE comes 2.3 and 3.1 ms later than without wiring.
+- The features change by −4.0 (F1), −2.8 (F4), −3.3 (F2), −1.5 (F5), +0.5 (F6), +1.4 (F3), −8.1 (F7) and +2.7 mV (F8) on average.
+- Power rises from 11.4 to 12.1 and 12.6 nW.
+- In the model with frozen weights this costs nothing: DS1 95.73 % (95.62 without), DS2 95.28 % (95.14). **Modelled**, from two windows; DS2 was only scored, nothing was chosen with it.
+
+**What the wiring does to the classifier** (`cls14`, extracted capacitance and the resistance of the long lines, 12 beats of DS1 training patients, chosen before with many close decisions, **measured** in simulation):
+
+Table: Drawn classifier against the schematic, same held voltages, typical corner
+| Quantity | Schematic | Drawn |
+|---|--:|--:|
+| Stored class is the one with the largest current | 12 of 12 | 12 of 12 |
+| Same class as the schematic | – | 10 of 12 |
+| Class currents | 13 to 74 µA | 7 to 12 % lower, all classes together |
+| Change of the margin after taking out the common part, rms | – | 1.09 µA |
+| Energy per classification, mean | 7.21 nJ | 7.20 nJ |
+| Answer after `go` | 2.56 µs | 2.63 µs |
+
+The two beats with another class are close calls: the schematic separates the two best classes by 0.42 and 0.58 µA, less than the wiring changes a margin. Most of the lower current is common to all classes and does not matter. What remains is a small shift between the classes: the wiring takes 12.3 % from N, 11.5 % from V, 9.8 % from F, 8.5 % from S and 6.8 % from Q.
+
+This shift was put into the classifier model with frozen weights: accuracy on DS1 95.72 % (95.62 without) and on DS2 95.32 % (95.14), and 0.7 % of the DS2 decisions change. S recall rises from 34.0 to 43.8 % and F recall from 18.6 to 26.0 %, N recall falls from 99.0 to 98.7 %. **This is modelled from 12 beats and is not claimed as an improvement**; it shows that the wiring does no harm. DS2 was only scored. The headline values of this document stay those of the schematic.
+
+**Rails.** With the resistance of the drawn supply rail in every group, 6 of 6 decisions stay the same (3 of them close); the largest change of a class current is 0.08 µA. With 50 Ω and 5 nH in the 1.8 V line outside the chip the 6 decisions also stay, but the currents move by up to 1.28 µA and use up to 0.56 µA of a margin. **Specification: at most 20 Ω in the supply path** (0.46 µA).
+
+**Not done:** pads with protection, assembly of the programming circuit (its cells are drawn, Section 13.4), metal density fill, common-centroid pairs, dummy cells at the array edge, a signoff check with a second tool and the foundry deck, extraction of resistance everywhere. **The layout is not ready for fabrication.**
+
+*Source: `LAY/README.md`, `LAY/assemble_core.py`, `LAY/assemble_cls.py`, `LAY/complete.py`, `LAY/antenna.py`; `FX/log10/pex_tt_221.txt`, `pex_tt_213.txt`, `rails.txt`, `rsup_50.txt`; `FX/results/delay.txt`, `delay_pex.txt`, `drawnscore.txt`; `FX/log10/clspex_0.txt` to `clspex_2.txt` (final drawing), `clspex12_*`, `clspex13_*` (faulty ones).*
 
 ### 28.5 Missing before any tape-out decision
 
-1. All blocks drawn, assembled, extracted with resistance and simulated.
-2. Corners with mismatch at the level of the complete front end.
-3. ReRAM test structures measured.
-4. Programming path.
-5. Pads, protection, trim, test modes.
+1. ReRAM test structures measured: forming, spread, read current.
+2. Programming circuit assembled and connected to the arrays.
+3. Pads with protection, test modes, density fill, signoff with the foundry deck.
+4. Trim procedure on the tester.
+5. A complete chip simulated from extraction in one run. Today the front end and the classifier are simulated as drawn separately.
 6. A test plan: how does one check 10 pA circuits on a wafer prober?
 
 A reasonable first silicon would **not** be the complete system but a test chip with amplifier, detector, extractor, one small ReRAM array and accessible nodes.

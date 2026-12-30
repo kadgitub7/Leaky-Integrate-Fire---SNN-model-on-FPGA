@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\rpeak_detector_v10\lead10.py", line 30, in <module>
+    try: corner.go(co,k,t0,T)
+         ~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\rpeak_detector_v10\..\Complete_imp\feature_extractor\corner.py", line 57, in go
+    tag=f'cor_{k}_{t0:.0f}_{co}{TG}'+os.environ.get('TAG',''); w=time.time(); d=runt(tag,n,T,timeout=5*3600); t=d[:,0]; C={q:d[:,j+1] for j,q in enumerate(SV)}; up=lambda x,l:t[1:][(x[1:]>l)&(x[:-1]<=l)&(t[1:]>.05)]; g_=up(C['v(go)'],v/2); tr=up(C['v(trig)'],v/2); st={q:np.array([np.interp(x+2e-5,t,C[q]) for x in g_]) for q in SV}; pw=[-np.trapezoid(C[q],t)/t[-1]*v*1e9 for q in ('i(vdd)','i(vd1)','i(vdf)','i(vdt)')]
+                                                                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\rpeak_detector_v10\lead10.py", line 15, in runt
+    import t_op; t_op.I0[co]=float(np.load(corner.F(co))['I']); d=t_op.go((ver,(co,VS,37)))[4]; Q=dict(zip(*[np.load(corner.F(co))[z].tolist() for z in ('n','v')])); F={}      # own operating point of this version; what the last beats left is kept as a difference
+                                                                  ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\rpeak_detector_v10\t_op.py", line 38, in go
+    d=run(f'op_{ver}_{co}_{T}',n,timeout=200); return ver,co,v,T,dict(zip(V[0]+V[1]+['i'],np.atleast_2d(d)[-1,1:]))
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\rpeak_detector_v10\..\Complete_imp\feature_extractor\fx.py", line 15, in run
+    def run(name,net,**k): return _run(name,re.sub(r'(?m)^(X\S* \S+ \S+) sky130_fd_pr__cap_mim_m3_1',r'\1 cap_mim',net).replace('\n',"\n"+CAP+"\n",1),**k)
+                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\..\classifier_v2\sp.py", line 44, in run
+    if not os.path.exists(o): raise RuntimeError(name+': '+(r.stdout[-600:]+r.stderr[-900:]))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: op_v10_tt_37: 
+Note: No compatibility mode selected!
+
+
+Circuit: * op
+
+t.rs)=0.0000 v(xdet.rsb)=0.8790 v(xdet.rst)=0.0000 v(xdet.s0)=0.8788 v(xdet.sa)=0.8790 v(xdet.same)=0.8790 v(xdet.sb)=0.8790 v(xdet.set)=0.0000 v(xdet.sl)=0.8790 v(xdet.slb)=0.0000 v(xdet.sm)=0.4277 v(xdet.smp)=0.8790 v(xdet.sn)=0.0000 v(xdet.spb)=0.0000 v(xdet.t1)=0.1940 v(xdet.t10)=0.1375 v(xdet.t11)=0.1352 v(xdet.t13)=0.2339 v(xdet.t13b)=0.1973 v(xdet.t14)=0.2194 v(xdet.t14b)=0.0386 v(xdet.t14c)=0.0201 v(xdet.t14d)=0.0085 v(xdet.t14x)=0.0000 v(xdet.t15)=0.1722 v(xdet.t16)=0.1720 v(xdet.t2)=0.1868 v(xdet.t3)=0.1872 v(xdet.t4)=0.1871 v(xdet.t5)=0.0423 v(xdet.t6)=0.1819 v(xdet.t6b)=0.0301 v(xdet.t6c)=0.0116 v(xdet.t7)=0.1554 v(xdet.t8)=0.1426 v(xdet.t8b)=0.0000 v(xdet.t9)=0.0730 v(xdet.to)=0.0000 v(xdet.w1)=0.8790 v(xdet.wb)=0.8790 v(xdet.wn)=0.4278
+ unknown device type - error 
+    Simulation interrupted due to error!
+
+Note: No ".plot", ".print", or ".fourier" lines; no simulations run
+

@@ -1,0 +1,7 @@
+* schematic of vbdio as drawn
+.subckt vbdio vb vss
+Xd0_0 vb vb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=20
+Xd1_0 vb vb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=20
+Xd2_0 vb vb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=20
+.ends
+.end

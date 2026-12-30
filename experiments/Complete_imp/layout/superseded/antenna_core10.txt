@@ -1,0 +1,75 @@
+
+Magic 8.3 revision 721 - Compiled on Sun Dec 27 11:38:55 EST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=10240]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130B ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130B Device Generator Menu ...
+Loading "ant.tcl" from command line.
+Cell core10 read from current working directory
+"core10" has a zero timestamp; it should be written out
+    to establish a correct timestamp.
+Processing timestamp mismatches.
+Cell vbdio read from current working directory
+"vbdio" has a zero timestamp; it should be written out
+    to establish a correct timestamp.
+Cell bias9 read from current working directory
+"bias9" has a zero timestamp; it should be written out
+    to establish a correct timestamp.
+Cell iref10 read from current working directory
+"iref10" has a zero timestamp; it should be written out
+    to establish a correct timestamp.
+Cell c_halver read from current working directory
+"c_halver" has a zero timestamp; it should be written out
+    to establish a correct timestamp.
+Cell fe2_10 read from current working directory
+"fe2_10" has a zero timestamp; it should be written out
+    to establish a correct timestamp.
+Cell fe9_10 read from current working directory
+"fe9_10" has a zero timestamp; it should be written out
+    to establish a correct timestamp.
+Cell rpeak_detector_v10 read from current working directory
+rpeak_detector_v10: 10000 rects
+"rpeak_detector_v10" has a zero timestamp; it should be written out
+    to establish a correct timestamp.
+Cell fxcore11 read from current working directory
+fxcore11: 10000 rects
+"fxcore11" has a zero timestamp; it should be written out
+    to establish a correct timestamp.
+Cell cls11 read from current working directory
+cls11: 10000 rects
+cls11: 20000 rects
+cls11: 30000 rects
+cls11: 40000 rects
+cls11: 50000 rects
+cls11: 60000 rects
+cls11: 70000 rects
+cls11: 80000 rects
+"cls11" has a zero timestamp; it should be written out
+    to establish a correct timestamp.
+Timestamp mismatches found in these cells: cls11, fxcore11, rpeak_detector_v10, fe9_10, fe2_10, c_halver, iref10, bias9, vbdio.
+Extracting cls11 into cls11.ext:
+cls11: 16 warnings
+Extracting fxcore11 into fxcore11.ext:
+Extracting rpeak_detector_v10 into rpeak_detector_v10.ext:
+Extracting fe9_10 into fe9_10.ext:
+Extracting fe2_10 into fe2_10.ext:
+Extracting c_halver into c_halver.ext:
+Extracting iref10 into iref10.ext:
+Extracting bias9 into bias9.ext:
+Extracting vbdio into vbdio.ext:
+Extracting core10 into core10.ext:
+Total of 16 warnings.
+Reading extract file.
+ANTENNA-DONE

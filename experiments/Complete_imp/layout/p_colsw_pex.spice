@@ -1,0 +1,131 @@
+* NGSPICE file created from p_colsw.ext - technology: sky130B
+
+.subckt p_colsw col wl sel prog cs vpp vwl vreg vss
+X0 ub selb xb vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X1 s sb vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X2 wl u vwl vwl sky130_fd_pr__pfet_g5v0d10v5 l=2 w=3 as=0.87 ps=6.58 ad=0.87 pd=6.58
+X3 u ub vss vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=0.75 as=0.2175 ps=2.08 ad=0.2175 pd=2.08
+X4 sb sel vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X5 sb sel xa vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X6 selb sel vss vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=0.75 as=0.2175 ps=2.08 ad=0.2175 pd=2.08
+X7 ub prog vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X8 cs s col vss sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=20 as=5.9 ps=40.59 ad=5.9 pd=40.59
+X9 xb prog vss vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X10 ub selb vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X11 wl u vss vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X12 cs sb col vpp sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=40 as=11.8 ps=80.59 ad=11.8 pd=80.59
+X13 col u vss vss sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=10 as=2.95 ps=20.59 ad=2.95 pd=20.59
+X14 s sb vss vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=0.75 as=0.2175 ps=2.08 ad=0.2175 pd=2.08
+X15 u ub vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X16 selb sel vreg vreg sky130_fd_pr__pfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X17 sb prog vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X18 xa prog vss vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+C0 sb u 1.15326f
+C1 sb selb 0.41842f
+C2 sb s 2.92733f
+C3 sb ub 0.07517f
+C4 sb xa 0.09422f
+C5 sb xb 0.03118f
+C6 sb vpp 1.60536f
+C7 sb vwl 0.12254f
+C8 sb col 2.33701f
+C9 sb cs 2.62935f
+C10 sb wl 0.09911f
+C11 sb sel 5.95994f
+C12 sb prog 2.65081f
+C13 u selb 2.63915f
+C14 u s 1.23508f
+C15 u ub 3.03262f
+C16 u xa 0.09508f
+C17 u xb 0.03488f
+C18 u vpp 0.75719f
+C19 u vwl 0.67397f
+C20 u vreg 0
+C21 u col 0.54798f
+C22 u cs 1.17313f
+C23 u wl 1.93482f
+C24 u sel 4.47396f
+C25 u prog 0.17074f
+C26 selb s 2.88309f
+C27 selb ub 7.18461f
+C28 selb xa 0.03568f
+C29 selb xb 0.32947f
+C30 selb vpp 0.9122f
+C31 selb vwl 0.05301f
+C32 selb vreg 0.77108f
+C33 selb col 0.04956f
+C34 selb cs 0.04239f
+C35 selb wl 0.12275f
+C36 selb sel 3.68236f
+C37 selb prog 2.45816f
+C38 s ub 0.06473f
+C39 s xa 0.04706f
+C40 s xb 0.04568f
+C41 s vpp 0.74666f
+C42 s vwl 0.05301f
+C43 s col 1.95677f
+C44 s cs 1.80066f
+C45 s wl 0.21139f
+C46 s sel 0.1597f
+C47 s prog 5.63843f
+C48 ub xa 0.03455f
+C49 ub xb 0.09381f
+C50 ub vpp 5.42986f
+C51 ub vwl 0.05302f
+C52 ub vreg 0.00131f
+C53 ub col 0.04928f
+C54 ub cs 0.03577f
+C55 ub wl 5.03805f
+C56 ub sel 0.1563f
+C57 ub prog 0.3743f
+C58 xa xb 0.55853f
+C59 xa col 0.22719f
+C60 xa cs 0
+C61 xa wl 0.03657f
+C62 xa sel 0.26922f
+C63 xa prog 0.31017f
+C64 xb col 0
+C65 xb cs 0
+C66 xb wl 0.03234f
+C67 xb sel 0.02856f
+C68 xb prog 0.2939f
+C69 vpp vwl 2.76746f
+C70 vpp vreg 1.1351f
+C71 vpp col 5.26965f
+C72 vpp cs 5.32273f
+C73 vpp wl 0.05063f
+C74 vpp sel 0.81735f
+C75 vpp prog 1.34166f
+C76 vwl col 0
+C77 vwl cs 0.0011f
+C78 vwl wl 0.78503f
+C79 vwl sel 0.0569f
+C80 vwl prog 0.05301f
+C81 vreg sel 0.61816f
+C82 col cs 8.60088f
+C83 col wl 0.10379f
+C84 col sel 0.05643f
+C85 col prog 0.05759f
+C86 cs wl 0.07501f
+C87 cs sel 0.18063f
+C88 cs prog 2.72852f
+C89 wl sel 1.28435f
+C90 wl prog 0.10519f
+C91 sel prog 3.61303f
+C92 prog vss 3.30307f
+C93 sel vss 3.20074f
+C94 wl vss 4.50484f
+C95 cs vss 2.40571f
+C96 col vss 5.87147f
+C97 vreg vss 28.5573f
+C98 vwl vss 27.0935f
+C99 vpp vss 0.12824p
+C100 xb vss 1.85337f
+C101 xa vss 1.64933f
+C102 ub vss 3.44887f
+C103 s vss 1.99882f
+C104 selb vss 3.21071f
+C105 u vss 3.55068f
+C106 sb vss 2.95841f
+.ends
+

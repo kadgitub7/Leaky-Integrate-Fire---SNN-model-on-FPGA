@@ -1,6 +1,6 @@
 """Netlist generator for the whole classifier, SKY130 devices only.
 Pins: f0..f7 (features, gates only), vref (0.30 V from the frontend, gate only), en (0 = powered off), stb (stores the decision), y0..y4 (one-hot result), vdda = 1.8 V."""
-import numpy as np
+import os,numpy as np
 from cells import *; from reram import *
 from net import RON,GMIN
 from data import RECT
@@ -39,7 +39,8 @@ def latch(): return '\n'.join(['.subckt latch d stb q vdda',m('1','sb','stb','vd
     m('7','x2','xb','vdda','vdda',PH,1,.15),m('8','x2','xb','0','0',N,.5,.5),m('9','x2','sb','x','0',N,1,.5),m('10','x2','stb','x','vdda',PH,1,.15),m('11','q','xb','vdda','vdda',PH,2,.15),m('12','q','xb','0','0',N,1,.5),'.ends latch'])
 def seq():   # one rising edge on 'go' (0.9 V logic is enough) -> en high for about 2.6 us with a store pulse just before the end; everything off otherwise
     inv=lambda n,a,q,wp=1,wn=.5,ln=.5:[m('P'+n,q,a,'vdda','vdda',PH,wp,.15),m('N'+n,q,a,'0','0',N,wn,ln)]
-    L=[m('Q1','gb','go','vdd09','vdd09',PH,1,.15),m('Q2','gb','go','0','0',N,.5,.5),m('Q3','g1','go','0','0',NL,8,.5),m('Q4','g0','gb','0','0',NL,8,.5),m('Q5','g1','g0','vdda','vdda',PH,.42,1),m('Q6','g0','g1','vdda','vdda',PH,.42,1)]+inv('2','g1','g2',2,1)+[c('E','g2','e',200),r('E','e','0',100e3)]                      # 0.9 -> 1.8 V level shifter, edge detector (~20 ns pulse)
+    gi='go' if os.environ.get('SEQ_OLD')=='1' else 'gc'; L=[] if gi=='go' else [m('Q0a','ga','go','vdd09','vdd09',PH,1,.15),m('Q0b','ga','go','0','0',N,.5,.5),m('Q0c','gc','ga','vdd09','vdd09',PH,1,.15),m('Q0d','gc','ga','0','0',N,.5,.5)]      # two inverters make the edge of go fast again: the drawn wire (about 0.48 pF) slows it to microseconds, and in the slow corner the edge detector then missed it (30 December, t_goload.py). SEQ_OLD=1: without them
+    L+=[m('Q1','gb',gi,'vdd09','vdd09',PH,1,.15),m('Q2','gb',gi,'0','0',N,.5,.5),m('Q3','g1',gi,'0','0',NL,8,.5),m('Q4','g0','gb','0','0',NL,8,.5),m('Q5','g1','g0','vdda','vdda',PH,.42,1),m('Q6','g0','g1','vdda','vdda',PH,.42,1)]+inv('2','g1','g2',2,1)+[c('E','g2','e',200),r('E','e','0',100e3)]                      # 0.9 -> 1.8 V level shifter, edge detector (~20 ns pulse)
     L+=[m('S','rb','e','0','0',N,4,.5)]+inv('3','rb','run',2,1)+inv('4','run','rb',.42,.42,2)+[m('R','run','k3','0','0',N,8,.5)]   # set/reset latch
     L+=inv('5','rb','en',8,4)+[r('D1','run','d1',400e3),r('D2','d1','d1b',400e3),c('D1','d1b','0',5300)]                          # RC delay (poly x MIM)
     L+=inv('6','d1b','a1',1,1)+inv('7','a1','a2')+[r('D3','a2','d2',100e3),c('D2','d2','0',1300)]+inv('8','d2','k1')+inv('9','k1','k2')   # store pulse = a2 high and k2 not yet high

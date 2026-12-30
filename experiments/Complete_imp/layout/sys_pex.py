@@ -25,8 +25,10 @@ def cls(n):
     return n.replace('\nXseq go',''.join(f'\nCxb{i} {a} {b} {v:.3f}f' for i,((a,b),v) in enumerate(g.items()))+'\nXseq go',1)
 def flat_(p,x):   # xf.xd1.xb.k -> xf.d1_b_k: all inner cells of a flat block
     q=x.split('.'); return x if q[0]!=p or len(q)<3 else p+'.'+'_'.join([a[1:] for a in q[1:-1]]+[q[-1]])
-def full(n):   # whole front end as drawn: both amplifiers, extractor, detector
-    n=front(n) if False else n
-    for f in ('fe9','fe2'): n=swap(n,f,lambda h:body(f,h))
-    n=re.sub(r'v\((x[^)]+)\)(?==)',lambda q:f'v({ren(q[1])})',n); n=swap(n,'fxcore',lambda h:body('fxcore',h)); n=swap(n,'rpeak_detector_v9',lambda h:body('rpeak_detector_v9',h))
+def full(n):   # whole front end as drawn: both amplifiers, extractor, detector. The v10 netlist takes the second drawing (assemble.py), the old one the first
+    new='rpeak_detector_v10' in n; K=dict(fe9='fe9_10',fe2='fe2_10',fxcore='fxcore11',rpeak_detector_v10='rpeak_detector_v10') if new else {a:a for a in('fe9','fe2','fxcore','rpeak_detector_v9')}
+    n=swap(n,'fe9',lambda h:body(K['fe9'],h)); n=swap(n,'fe2',lambda h:body(K['fe2'],h)); n=re.sub(r'v\((x[^)]+)\)(?==)',lambda q:f'v({ren(q[1])})',n)
+    for f in list(K)[2:]: n=swap(n,f,lambda h:body(K[f],h))
+    if new:      # wires of the connected core (assemble_core.py), estimate: 0.15 fF per um of routed length to ground
+        import json; L=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'core14_nets.json')))['info']; M=dict(ecg0='ecg1',o1='ecg2',rs0='rs1',**{a:a for a in ['trig','go','vcm','vb','d_vref','d_vg']+[f'f{i}' for i in range(8)]}); T='\n'.join(f'Ccore_{x} {x} 0 {L[y]["length"]*.15:.1f}f' for x,y in M.items()); assert n.count('\n.tran ')==1; n=n.replace('\n.tran ','\n'+T+'\n.tran ',1); print('core wiring:',T.replace('\n',' | '),flush=True)
     return re.sub(r'v\((x(?:f|det)\.[^)]+)\)',lambda q:f"v({flat_('xf',flat_('xdet',q[1]))})",n)

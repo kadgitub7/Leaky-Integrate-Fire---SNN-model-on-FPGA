@@ -1,0 +1,3 @@
+DS1 search, all candidates: partitions 2 accuracy 93.98 (simulated chips 93.27) recall S 2.0 V 70.5 F 0.0 | per partition [np.float64(93.35), np.float64(93.2)]
+DS1 search, known at the decision: partitions 2 accuracy 93.58 (simulated chips 93.26) recall S 0.3 V 70.7 F 0.0 | per partition [np.float64(92.9), np.float64(93.61)]
+circuit: partitions 2 accuracy 94.20 (simulated chips 93.93) recall S 4.9 V 74.0 F 0.0 | per partition [np.float64(93.66), np.float64(94.21)]

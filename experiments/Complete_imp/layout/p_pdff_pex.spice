@@ -1,0 +1,91 @@
+* NGSPICE file created from p_pdff.ext - technology: sky130B
+
+.subckt p_pdff d ck q vpp vss
+X0 a2 cb a vpp sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+X1 b cb e vpp sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+X2 cb ck vss vss sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+X3 b a vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=1.5 as=0.4425 ps=3.59 ad=0.4425 pd=3.59
+X4 cb ck vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=1.5 as=0.4425 ps=3.59 ad=0.4425 pd=3.59
+X5 e2 ci e vpp sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+X6 ci cb vss vss sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+X7 b a vss vss sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+X8 d cb a vss sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+X9 q e vss vss sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+X10 a2 b vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+X11 e2 q vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+X12 a2 b vss vss sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+X13 b ci e vss sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+X14 q e vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=1.5 as=0.4425 ps=3.59 ad=0.4425 pd=3.59
+X15 a2 ci a vss sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+X16 e2 cb e vss sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+X17 e2 q vss vss sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+X18 ci cb vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=1.5 as=0.4425 ps=3.59 ad=0.4425 pd=3.59
+X19 d ci a vpp sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=0.75 as=0.22125 ps=2.09 ad=0.22125 pd=2.09
+C0 cb a 0.70375f
+C1 cb e 0.61957f
+C2 cb ci 5.13215f
+C3 cb b 1.11258f
+C4 cb a2 0.34681f
+C5 cb e2 0.27118f
+C6 cb vpp 1.37817f
+C7 cb ck 1.82289f
+C8 cb q 0.15801f
+C9 cb d 0.28055f
+C10 a e 0.07783f
+C11 a ci 4.06212f
+C12 a b 3.11251f
+C13 a a2 1.52189f
+C14 a e2 0.03695f
+C15 a vpp 0.59851f
+C16 a ck 0.05169f
+C17 a q 0.30549f
+C18 a d 1.29335f
+C19 e ci 0.72182f
+C20 e b 2.29368f
+C21 e a2 1.83987f
+C22 e e2 2.08109f
+C23 e vpp 1.05417f
+C24 e ck 0.09721f
+C25 e q 4.63187f
+C26 e d 0.91736f
+C27 ci b 0.66375f
+C28 ci a2 0.37593f
+C29 ci e2 0.32626f
+C30 ci vpp 0.8754f
+C31 ci ck 0.84064f
+C32 ci q 0.10664f
+C33 ci d 0.37372f
+C34 b a2 3.53888f
+C35 b e2 0.03886f
+C36 b vpp 1.464f
+C37 b ck 0.06067f
+C38 b q 0.07784f
+C39 b d 1.04789f
+C40 a2 e2 1.48782f
+C41 a2 vpp 0.76024f
+C42 a2 ck 0.08393f
+C43 a2 q 0.29812f
+C44 a2 d 1.34399f
+C45 e2 vpp 2.54242f
+C46 e2 ck 0.07753f
+C47 e2 q 3.8199f
+C48 e2 d 0.04062f
+C49 vpp ck 0.34435f
+C50 vpp q 1.0146f
+C51 vpp d 0.4912f
+C52 ck q 0.06573f
+C53 ck d 0.60425f
+C54 q d 1.19944f
+C55 d vss 0.8143f
+C56 q vss 2.38948f
+C57 ck vss 1.09273f
+C58 vpp vss 7.33188f
+C59 e2 vss 3.52525f
+C60 a2 vss 1.42118f
+C61 b vss 2.3769f
+C62 ci vss 1.35885f
+C63 e vss 1.98392f
+C64 a vss 1.94168f
+C65 cb vss 2.54822f
+.ends
+

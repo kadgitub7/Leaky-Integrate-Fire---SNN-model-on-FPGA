@@ -1,0 +1,92 @@
+* NGSPICE file created from c_rect.ext - technology: sky130B
+
+.subckt c_rect col vcm out pb vdd vss
+X0 g vcm tl vdd sky130_fd_pr__pfet_01v8 l=1 w=32 as=9.28 ps=64.58 ad=9.28 pd=64.58
+X1 e1 e1 vss vss sky130_fd_pr__nfet_01v8 l=8 w=2 as=0.58 ps=4.58 ad=0.58 pd=4.58
+X2 q vcm tm vdd sky130_fd_pr__pfet_01v8 l=1 w=21 as=6.09 ps=42.58 ad=6.09 pd=42.58
+X3 q e1 vss vss sky130_fd_pr__nfet_01v8 l=8 w=2 as=0.58 ps=4.58 ad=0.58 pd=4.58
+X4 q vss sky130_fd_pr__cap_mim_m3_1 w=14.14 l=14.14
+X5 out g vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=10 as=2.95 ps=20.59 ad=2.95 pd=20.59
+X6 g z vss sky130_fd_pr__res_xhigh_po_0p69 l=1.24
+X7 z out sky130_fd_pr__cap_mim_m3_1 w=7.07 l=7.07
+X8 e1 col tm vdd sky130_fd_pr__pfet_01v8 l=1 w=32 as=9.28 ps=64.58 ad=9.28 pd=64.58
+X9 tl pb vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=4 as=1.16 ps=8.58 ad=1.16 pd=8.58
+X10 col q vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=4 as=1.18 ps=8.59 ad=1.18 pd=8.59
+X11 g d1 vss vss sky130_fd_pr__nfet_01v8 l=8 w=2 as=0.58 ps=4.58 ad=0.58 pd=4.58
+X12 d1 d1 vss vss sky130_fd_pr__nfet_01v8 l=8 w=2 as=0.58 ps=4.58 ad=0.58 pd=4.58
+X13 d1 col tl vdd sky130_fd_pr__pfet_01v8 l=1 w=32 as=9.28 ps=64.58 ad=9.28 pd=64.58
+X14 tm pb vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=4 as=1.16 ps=8.58 ad=1.16 pd=8.58
+X15 out col vss sky130_fd_pr__res_xhigh_po_0p69 l=17.11
+C0 tl d1 6.31705f
+C1 tl g 1.87011f
+C2 tl tm 0.22987f
+C3 tl e1 0.03401f
+C4 tl q 0.03411f
+C5 tl vdd 8.87381f
+C6 tl col 1.86243f
+C7 tl vcm 2.52901f
+C8 tl out 0.03129f
+C9 tl pb 0.57237f
+C10 d1 g 2.98542f
+C11 d1 tm 0.03016f
+C12 d1 e1 1.32309f
+C13 d1 q 0.10462f
+C14 d1 vdd 0.94498f
+C15 d1 col 3.05444f
+C16 d1 vcm 0.00902f
+C17 d1 out 1.1362f
+C18 d1 pb 0.00999f
+C19 g tm 4.52013f
+C20 g e1 1.14896f
+C21 g q 0.60757f
+C22 g z 0.42073f
+C23 g vdd 1.64137f
+C24 g col 2.8431f
+C25 g vcm 1.95773f
+C26 g out 3.35316f
+C27 g pb 0.01885f
+C28 tm e1 4.95034f
+C29 tm q 1.24319f
+C30 tm vdd 2.92272f
+C31 tm col 1.84276f
+C32 tm vcm 1.95569f
+C33 tm out 0.03253f
+C34 tm pb 0.95955f
+C35 e1 q 2.97915f
+C36 e1 z 0
+C37 e1 vdd 1.68533f
+C38 e1 col 1.88114f
+C39 e1 vcm 0.02235f
+C40 e1 out 0.36049f
+C41 e1 pb 0
+C42 q z 0.28885f
+C43 q vdd 2.97651f
+C44 q col 3.64356f
+C45 q vcm 1.38843f
+C46 q out 4.12844f
+C47 q pb 0
+C48 z col 0.04175f
+C49 z out 7.41136f
+C50 vdd col 0.21222f
+C51 vdd vcm 0.27592f
+C52 vdd out 3.51489f
+C53 vdd pb 1.34471f
+C54 col vcm 0.10086f
+C55 col out 0.72753f
+C56 col pb 0
+C57 vcm out 0.02859f
+C58 vcm pb 0.01399f
+C59 out pb 0.00676f
+C60 pb vss 0.72628f
+C61 out vss 5.14055f
+C62 vcm vss 0.6184f
+C63 col vss 4.29176f
+C64 vdd vss 60.2984f
+C65 z vss 5.27989f
+C66 q vss 28.704f
+C67 e1 vss 7.02929f
+C68 tm vss 0.13732f
+C69 g vss 2.75901f
+C70 d1 vss 5.40883f
+.ends
+

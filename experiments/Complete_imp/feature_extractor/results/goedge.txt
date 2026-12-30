@@ -1,0 +1,7 @@
+ss       edges 28, resolved 28 | 10-90 % rise of the resolved ones, us: median 0.066 largest 0.072 | all: largest interval 0.072, largest step 0.016
+ff       edges 11, resolved 1 | 10-90 % rise of the resolved ones, us: median 0.002 largest 0.002 | all: largest interval 3029.827, largest step 30.000
+ff_t45   edges 11, resolved 0 | 10-90 % rise of the resolved ones, us: median nan largest nan | all: largest interval 451760.125, largest step 30.000
+fs       edges 11, resolved 11 | 10-90 % rise of the resolved ones, us: median 0.007 largest 0.008 | all: largest interval 0.008, largest step 0.002
+sf       edges 11, resolved 11 | 10-90 % rise of the resolved ones, us: median 0.041 largest 0.043 | all: largest interval 0.043, largest step 0.009
+ss_t20   edges 11, resolved 11 | 10-90 % rise of the resolved ones, us: median 0.118 largest 0.127 | all: largest interval 0.127, largest step 0.028
+tt       edges 11, resolved 11 | 10-90 % rise of the resolved ones, us: median 0.015 largest 0.017 | all: largest interval 0.017, largest step 0.004

@@ -1,0 +1,21 @@
+v(e0) = 2.921645e-01
+v(vcm) = 2.921547e-01
+v(h0) = 4.302099e-01
+v(hx0) = 4.316221e-01
+i(vx) = 3.183327e-11
+i(vrm) = 1.079272e-11
+i(vk) = -2.95465e-11
+high-pass and follower, signal: 19.8 uV rms, 1 Hz 3.05 uV/rtHz, 100 Hz 0.515
+common level: 18.7 uV rms, 1 Hz 3.15 uV/rtHz, 100 Hz 0.462
+delay cell current, x1e8: 13.9 uV rms, 1 Hz 0.25 uV/rtHz, 100 Hz 0.140
+RR timer current, x1e8: 6.7 uV rms, 1 Hz 0.10 uV/rtHz, 100 Hz 0.067
+trip transistor and its unit current, x1e8: 33.4 uV rms, 1 Hz 0.61 uV/rtHz, 100 Hz 0.341
+delay d1 14 ms: charging noise 0.031 %, trip level 0.308 mV of 607 mV = 0.051 % -> jitter 0.008 ms
+delay d2 46 ms: charging noise 0.021 %, trip level 0.308 mV of 613 mV = 0.050 % -> jitter 0.025 ms
+delay d3 61 ms: charging noise 0.019 %, trip level 0.308 mV of 611 mV = 0.050 % -> jitter 0.033 ms
+RR timer 0.8 s: 0.012 % = 0.018 mV of 145 mV
+half ranges mV [ 91.7 136.5 122.   52.9  88.2 286.  291.3 279.2]
+0.15 mV rms on every feature: decisions flipped 0.015 % | accuracy 96.13 -> 96.14 96.13 96.14
+0.5 mV rms on every feature: decisions flipped 0.061 % | accuracy 96.13 -> 96.13 96.16 96.14
+1.0 mV rms on every feature: decisions flipped 0.139 % | accuracy 96.13 -> 96.17 96.12 96.16
+2.0 mV rms on every feature: decisions flipped 0.257 % | accuracy 96.13 -> 96.13 96.11 96.13

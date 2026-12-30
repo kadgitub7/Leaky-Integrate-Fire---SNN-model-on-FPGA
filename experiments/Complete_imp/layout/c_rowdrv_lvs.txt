@@ -1,0 +1,29 @@
+Class c_rowdrv:  Merged 2 devices.
+Class c_rowdrv:  Merged 2 devices.
+
+Subcircuit summary:
+Circuit 1: c_rowdrv                        |Circuit 2: c_rowdrv                        
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (3)                |sky130_fd_pr__nfet_01v8 (3)                
+sky130_fd_pr__pfet_01v8 (4)                |sky130_fd_pr__pfet_01v8 (4)                
+sky130_fd_pr__cap_mim_m3_1 (1)             |sky130_fd_pr__cap_mim_m3_1 (1)             
+sky130_fd_pr__res_xhigh_po_0p69 (1)        |sky130_fd_pr__res_xhigh_po_0p69 (1)        
+Number of devices: 9                       |Number of devices: 9                       
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: c_rowdrv                        |Circuit 2: c_rowdrv                        
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+inp                                        |inp                                        
+inn                                        |inn                                        
+pb                                         |pb                                         
+out                                        |out                                        
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes c_rowdrv and c_rowdrv are equivalent.
+Circuits match uniquely.

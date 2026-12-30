@@ -1,0 +1,16 @@
+fe9 none       gain at 10 Hz 112.1 | common mode 60 Hz 0.103 | rejection 60.7 dB
+fe9 gel        gain at 10 Hz 112.1 | common mode 60 Hz 0.103 | rejection 60.7 dB
+fe9 dry        gain at 10 Hz 112.1 | common mode 60 Hz 0.103 | rejection 60.7 dB
+fe9 iec        gain at 10 Hz 112.1 | common mode 60 Hz 0.171 | rejection 56.3 dB
+fe9 iec_cable  gain at 10 Hz 112.1 | common mode 60 Hz 1.761 | rejection 36.1 dB
+fe9 iec_dc     gain at 10 Hz 112.1 | common mode 60 Hz 0.171 | rejection 56.3 dB
+fe2 none       gain at 10 Hz 60.7 | common mode 60 Hz 0.007 | rejection 79.1 dB
+fe2 gel        gain at 10 Hz 60.7 | common mode 60 Hz 0.007 | rejection 79.1 dB
+fe2 dry        gain at 10 Hz 60.7 | common mode 60 Hz 0.007 | rejection 79.1 dB
+fe2 iec        gain at 10 Hz 60.7 | common mode 60 Hz 0.016 | rejection 71.8 dB
+fe2 iec_cable  gain at 10 Hz 60.7 | common mode 60 Hz 0.210 | rejection 49.2 dB
+fe2 iec_dc     gain at 10 Hz 60.7 | common mode 60 Hz 0.016 | rejection 71.8 dB
+fe9 sch: gain at 10 Hz 112.2 (amplifier 113.9), common mode 60 Hz gain 0.090, rejection 61.9 dB
+fe9 pex: gain at 10 Hz 112.9 (amplifier 114.6), common mode 60 Hz gain 0.103, rejection 60.8 dB
+fe2 sch: gain at 10 Hz 65.3 (amplifier 65.3), common mode 60 Hz gain 0.006, rejection 80.9 dB
+fe2 pex: gain at 10 Hz 63.8 (amplifier 63.8), common mode 60 Hz gain 0.007, rejection 78.9 dB

@@ -1,0 +1,17 @@
+WSL-DONE
+== cls11
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Circuits match correctly.
+lvs.log:Circuits match with 156 symmetries.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 4085                    |Number of devices: 4085                    
+lvs.txt:Number of nets: 2153                       |Number of nets: 2153                       
+== fxcore11
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 584                     |Number of devices: 584                     
+lvs.txt:Number of nets: 237                        |Number of nets: 237                        

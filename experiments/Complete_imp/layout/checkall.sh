@@ -1,0 +1,3 @@
+#!/bin/bash
+# check.sh for several blocks one after another, run inside WSL. usage: checkall.sh dir block ...
+H=$1; shift; for b in "$@"; do bash "$H/check.sh" "$b" "$H" > "$H/chk_$b.txt" 2>&1; done; echo WSL-DONE

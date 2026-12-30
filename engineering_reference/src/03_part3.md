@@ -85,6 +85,49 @@ Table: Greedy search result
 
 **Rejected candidates.** The interval *after* the beat was among the best in early lists, but a circuit that answers after 125 ms cannot know it. QRS area and slope maxima need integrators or differentiators that were judged too costly. No measured energy comparison exists for them.
 
+**Repeated without DS2 (29 December).** The choice of features and of the network size was repeated on DS1 patients only. Every number below is accuracy on DS1 patients that were held out from training (**modelled**).
+
+Table: Search for eight features on DS1 only (random forest, 38 candidates, ideal software features)
+| Set | Accuracy | S recall | V recall | F recall |
+|---|--:|--:|--:|--:|
+| Eight features found, all candidates allowed | 93.55 % | 32.1 % | 63.9 % | 0.0 % |
+| Eight features found, only those known when the beat is decided | 93.63 % | 0.8 % | 71.2 % | 0.0 % |
+| All 38 candidates | 92.91 % | 10.4 % | 56.9 % | 0.0 % |
+| The circuit's eight, with their circuit errors | 90.91 % | 14.0 % | 67.7 % | 0.9 % |
+
+The first set (`rr_ratio`, `compensatory_ratio`, `beat_instability_L1`, `rr_std_10`, `rr_std_20`, `corr_L0L1`, `pre_rr`, `rr_asymmetry`) uses the beat *after* the one to be classified, so this circuit cannot build it. The causal set is `rr_ratio`, `beat_instability_L1`, `qrs_width_L1`, `rel_width_L0`, `qrs_area_L0`, `max_slope_L1`, `peak_amp_L1`, `st_discordance_L0`. The comparison is not fair to the circuit: the candidates are exact software values, the circuit's features carry its errors. For a random forest the found sets are better. The deciding test is the real network:
+
+Table: The same sets in the final network (8–64–5, final training recipe), held-out DS1 patients, two partitions
+| Features | Accuracy, no chip errors | Mean of simulated chips | S / V / F recall |
+|---|--:|--:|--:|
+| Found on DS1, all candidates | 93.98 % | 93.27 % | 2.0 / 70.5 / 0.0 % |
+| Found on DS1, causal | 93.58 % | 93.26 % | 0.3 / 70.7 / 0.0 % |
+| **The circuit's eight, with circuit errors** | **94.20 %** | **93.93 %** | 4.9 / 74.0 / 0.0 % |
+
+**In the network the search finds nothing better than the circuit's eight features.** They were chosen in November with DS2 in view, but the choice holds on DS1 patients alone. No redesign is justified. Two partitions separate the sets by only 0.2 to 0.7 points, so this shows that the set is not worse; it does not prove that it is the best one.
+
+Table: Network size and removed features, final circuit features and training recipe, two partitions of DS1
+| Network | Accuracy, no chip errors | Mean of simulated chips | V recall |
+|---|--:|--:|--:|
+| 32 hidden neurons | 94.22 % | 94.09 % | 71.5 % |
+| **64 (built)** | 94.20 % | 93.93 % | 74.0 % |
+| 96 | 94.17 % | 93.86 % | 71.5 % |
+| 128 | 94.38 % | 94.08 % | 74.4 % |
+| 64, without F1 | 94.17 % | 93.99 % | 72.6 % |
+| 64, without F2 | 94.14 % | 93.78 % | 73.3 % |
+| 64, without F3 | 93.24 % | 93.00 % | 72.6 % |
+| 64, without F4 | 93.82 % | 93.31 % | 67.3 % |
+| 64, without F5 | 94.41 % | 94.30 % | 78.3 % |
+| 64, without F6 | 92.79 % | 92.66 % | 55.5 % |
+| 64, without F7 | 94.31 % | 94.05 % | 73.4 % |
+| 64, without F8 | 94.40 % | 94.00 % | 74.5 % |
+
+- **The network size does not matter between 32 and 128.** The two partitions differ by more than the sizes do. 32 neurons would halve the arrays; 64 were built and stay.
+- F6, F3 and F4 carry the accuracy. F1, F5, F7 and F8 can each be removed without a measurable loss on these patients. F1 is needed for S beats: without it S recall falls from 4.9 to 0.8 %.
+- S recall on held-out DS1 patients is only 4 to 6 %. The 34 % on DS2 come mostly from one record (Section 23.1).
+
+*Source: `FX/sel_ds1.py`, `FX/exp6.py`, `FX/exp8.py`; `RES/sel_ds1.txt`, `RES/sel_ds1_causal.txt`, `RES/exp6.txt`, `RES/exp8.txt`.*
+
 ### 8.5 Importance in the final network
 
 One feature at a time was shuffled between beats of DS2, so the network got wrong values of it. The table gives the change (**modelled**, final weights).
@@ -118,14 +161,14 @@ F1 and F2 share the same interval. F3, F4 and F8 share the R amplitude. The matr
 Table: Blocks of the front end
 | Block | Subcircuit, line | Instance | Transistors | Capacitor area | Task |
 |---|---|---|--:|---|---|
-| Lead 1 amplifier | `fe9`, `NET:27` | `Xfe1` | 68 | 0.067 mm² | Gain 113, 0.6 to 178 Hz, drives the detector |
-| Lead 2 amplifier | `fe2`, `NET:84` | `Xfe2` | 65 | 0.062 mm² | Gain about 95 |
-| Detector bias | `bias9`, `NET:174` | `Xdb` | 9 | 0.012 mm² | `vref`, `vg` for the detector |
-| R-peak detector | `rpeak_detector_v9`, `NET:215` | `Xdet` | 266 | 0.049 mm² | FIRE |
-| Extractor core | `fxcore`, `NET:416` | `Xfx` | 542 | 0.124 mm² | Features, timing |
-| Delay cell | `fdly`, `NET:396` | 8 inside `fxcore` | 12 | set by the delay | One time interval |
-| Reference | `iref9`, `NET:702` | `Xref` | 95 | 0.000 mm² | 95 pA |
-| Converter | `halver`, `NET:629` | `Xconv` | 63 | 0.100 mm² | 0.88 V |
+| Lead 1 amplifier | `fe9`, `NET:27` | `Xfe1` | 84 | 0.067 mm² | Gain 113, 0.6 to 178 Hz, drives the detector |
+| Lead 2 amplifier | `fe2`, `NET:99` | `Xfe2` | 81 | 0.062 mm² | Gain about 95 |
+| Detector bias | `bias9`, `NET:204` | `Xdb` | 9 | 0.012 mm² | `vref`, `vg` for the detector |
+| R-peak detector | `rpeak_detector_v10`, `NET:445` | `Xdet` | 376 | 0.049 mm² | FIRE |
+| Extractor core | `fxcore`, `NET:650` | `Xfx` | 542 | 0.124 mm² | Features, timing |
+| Delay cell | `fdly`, `NET:630` | 8 inside `fxcore` | 12 | set by the delay | One time interval |
+| Reference | `iref9`, `NET:936` | `Xref` | 95 | 0.000 mm² | 95 pA |
+| Converter | `halver`, `NET:863` | `Xconv` | 63 | 0.100 mm² | 0.88 V |
 
 *Counts and capacitor areas: `REF/data/netlist_inventory.json`, `REF/data/devices.csv` (**measured** by counting all levels of the netlist).*
 
@@ -151,7 +194,7 @@ Table: Old blocks and their successors
 
 ![Lead 1 amplifier. Capacitors set the gain; four PFETs act as very large resistors and set the lower corner](../figures/ckt_fe9.png)
 
-**What it is.** A capacitively coupled differential amplifier with a single output. It comes from the detector team and is used unchanged.
+**What it is.** A capacitively coupled differential amplifier with a single output. It comes from the detector team. On 29 December its load transistors and its quick restore were changed (Section 11.5); topology and gain are the same.
 
 **Why it is needed.** The ECG is about a millivolt on top of electrode voltages that can reach hundreds of millivolts and drift. The input capacitors block the constant part.
 
@@ -168,7 +211,7 @@ Table: Pins of `fe9`
 
 $$ G=\frac{C_{in}/C_f}{1+\left(C_{in}/C_f+1+C_p/C_f\right)/A} $$
 
-**Physical realisation.** The input pair XM1/XM2 is 60/10 µm in weak inversion. The current mirror load is XM3/XM4 (150/3 µm). The pseudo-resistors are two PFETs in series each, 0.42/10 µm, with gate and drain tied. They conduct less than a femtoampere near balance and behave like some teraohms. A slow loop watches the output (XLa to XGk). If it stays more than about 108 mV from its centre, the switches XSp, XSn and XSo discharge the feedback capacitor. Without this loop a large artefact would block the amplifier for minutes.
+**Physical realisation.** The input pair XM1/XM2 is 60/10 µm in weak inversion. The current mirror load XM3/XM4 consists of low-threshold PFETs, 5/30 µm, three in series and five in parallel (150/3 µm standard PFETs until 28 December). The pseudo-resistors are two PFETs in series each, 0.42/10 µm, with gate and drain tied. They conduct less than a femtoampere near balance and behave like some teraohms. A slow loop watches the output (XLa to XGk). If it stays more than about 112 mV from its centre (105 to 121 mV over the corners), the switches XSp, XSn and XSo discharge the feedback capacitor. Without this loop a large artefact would block the amplifier for minutes.
 
 **The follower.** XMF and XMG (200/0.5 µm) shift the output down by the gate-source voltage and drive the 24 pF load of the detector.
 
@@ -418,3 +461,59 @@ Table: Detector performance
 The timer counts from trigger to trigger. A missed beat doubles an interval; a false trigger splits it. The sequence blocks new triggers for 122 ms. In DS2 the shortest gap between two starts is 101 ms in the model, so a second beat can come before the last sequence ends; this affects single beats and is counted as the model computes it.
 
 The old design held its values for 300 ms and lost beats that followed each other closely. This hold no longer exists.
+
+### 11.5 The detector of the final netlist (v10, 29 December)
+
+**The problem.** In the slow corner at 830 mV the detector v9 fired 37 to 77 ms late on record 111 and would have lost 4 to 7 % of all beats.
+
+**The cause.** Every amplifier of v9 has standard PFET mirror loads. In the slow corner such a transistor needs about 575 mV between gate and source even at 15 pA. From an 830 mV supply only 66 mV are left for the input pair, and the comparator stops working when a small beat arrives. No trim can repair this: it is a lack of voltage, not a wrong current.
+
+Table: Changes from v9 to v10 (`DET10/build10.py`)
+| Part | v9 | v10 | Why |
+|---|---|---|---|
+| Loads of all detector amplifiers | Standard PFET | Low-threshold PFET, long, narrow, several in series | Needs less voltage; the length keeps gain and matching |
+| Tails of three fast amplifiers | – | Twice the current | The larger loads would slow the path |
+| Threshold follower | 6.93 µm fingers | 13 fingers of 6 µm | Threshold floor of 17 to 19 mV in every corner |
+| Main loads of both ECG amplifiers | 150/3 µm standard | 5/30 µm low-threshold, three in series, five parallel | Same open-loop gain in the typical corner (about 180), 176 instead of 95 in the slow one |
+| Quick restore after an electrode step | Upper half never triggers in the slow corner | Mirror image of the lower half and one inverter | Fault of v9, found on 29 December |
+| Small sampling switches of the extractor | Standard PFET 0.42/0.5 | Low-threshold PFET 0.42/1 | Conduct at 830 mV |
+
+Table: FIRE against the annotated R peak, ms, first FIRE of each beat, transistor level with real ECG (**measured**)
+| Record at time, s | v9 typical | v10 typical | v9 slow | v10 slow, 830 mV |
+|---|---|---|---|---|
+| 111 at 1174 | −0.5, −0.5 | −1.8, −0.6 | **76.6, 37.0** | **−2.1, −1.1** |
+| 106 at 600 | | −1.2, −0.8 | | −1.8, −1.7 |
+| 108 at 700 | −1.0 | −1.0 | | −1.8 |
+| 114 at 500 | miss, −8.0 | miss, −8.1 | | 49.2, −7.7 |
+| 118 at 901 | | −1.0, −1.1 | | −1.5, −1.5 |
+| 119 at 500 | | −1.2, −1.1 | | −1.5, −1.6 |
+| 201 at 1571 | | | | −4.3, −0.9 |
+| 203 at 600 | | 0.1, 0.3, −1.0, −4.8 | | 0.6, 0.3, −1.5, −6.0 |
+| 207 at 900 | | 0.2, 0.1 | | 1.2, 0.8 |
+| 208 at 1070 | −0.5, −2.0 | −0.8, −2.8 | | −1.0, −4.9 |
+| 215 at 700 | | −0.8, −1.0, −0.9, −1.0 | | −1.1, −1.1, −1.0, −1.2 |
+| 223 at 800 | | | | −1.2, −1.2, −1.2 |
+
+- **Slow corner: all 28 beats of 12 records found, 25 of them within 5 ms, no false FIRE.** The three others are the two very small beats of record 114 (49 ms late, 8 ms early) and one broad beat of 203 (6 ms early).
+- Fast corner (974 mV): records 108 and 208, −1.3 to 0.9 ms. Cross corners: record 108, −1.6 and −0.8 ms. Slow at 810 mV: record 208, −1.0 and −5.3 ms.
+- The first beat of 114 is missed in the typical corner by both versions. It is a small beat, not a corner effect.
+- Record 203 contains steps that start the quick restore. With the old restore circuit the typical run had one false FIRE; with the corrected one it has none.
+- These are twelve chosen DS1 records, not a statistic. The statistic comes from the behavioural model with mismatch:
+
+Table: Yield of the detector, 100 simulated chips after trim (**modelled**)
+| | v10 |
+|---|--:|
+| Sensitivity, mean / worst chip | 99.55 / 99.25 % |
+| Precision, mean / worst chip | 99.47 / 98.72 % |
+| Chips with sensitivity ≥ 99.4 % and precision ≥ 99 % | 84 of 100 |
+| Beats within 1 ms of the peak, mean / worst chip | 94.2 / 88.4 % |
+
+Table: Output level that starts the quick restore, distance from rest, up / down (**measured**)
+| | Typical | Slow | Fast |
+|---|--:|--:|--:|
+| v9 | 157.6 / −115.6 mV | **never** / −123.5 mV | 108.7 / −108.7 mV |
+| v10 | 111.6 / −113.9 mV | 117.9 / −120.6 mV | 105.3 / −107.2 mV |
+
+**Cost.** Amplifier and detector together take 7.7 to 7.8 nW typical (v9: 7.2), 7.8 to 7.9 nW slow and 11.8 to 12.1 nW fast. Low-threshold PFETs mismatch about 1.5 times more for the same area; the yield above includes this.
+
+**Left open.** 16 of 100 simulated chips miss one of the two limits. The trim code is set by hand in every corner. *Source: `DET10/README.md`, `DET10/log/`, `DET10/results/yield_v10.txt`, `DET10/results/restore_window.txt`.*

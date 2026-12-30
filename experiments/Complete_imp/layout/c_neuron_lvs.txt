@@ -1,0 +1,27 @@
+
+Subcircuit summary:
+Circuit 1: c_neuron                        |Circuit 2: c_neuron                        
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (2)                |sky130_fd_pr__nfet_01v8 (2)                
+sky130_fd_pr__cap_mim_m3_1 (1)             |sky130_fd_pr__cap_mim_m3_1 (1)             
+sky130_fd_pr__pfet_01v8 (4)                |sky130_fd_pr__pfet_01v8 (4)                
+sky130_fd_pr__res_xhigh_po_0p69 (2)        |sky130_fd_pr__res_xhigh_po_0p69 (2)        
+Number of devices: 9                       |Number of devices: 9                       
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: c_neuron                        |Circuit 2: c_neuron                        
+-------------------------------------------|-------------------------------------------
+vcm                                        |vcm                                        
+pb                                         |pb                                         
+out                                        |out                                        
+col                                        |col                                        
+vdd                                        |vdd                                        
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes c_neuron and c_neuron are equivalent.
+Circuits match uniquely.

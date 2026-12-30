@@ -1,0 +1,9 @@
+* NGSPICE file created from vbdio.ext - technology: sky130B
+
+.subckt vbdio vb vss
+X0 vb vb vss vss sky130_fd_pr__nfet_01v8 l=20 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X1 vb vb vss vss sky130_fd_pr__nfet_01v8 l=20 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X2 vb vb vss vss sky130_fd_pr__nfet_01v8 l=20 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+C0 vb vss 23.4815f
+.ends
+

@@ -1,0 +1,15 @@
+* schematic of c_rowdrv as drawn
+.subckt c_rowdrv inp inn out pb vdd vss
+Xa_0 d1 inp tl vdd sky130_fd_pr__pfet_01v8 w=50 l=1
+Xa_1 d1 inp tl vdd sky130_fd_pr__pfet_01v8 w=50 l=1
+Xb_0 g inn tl vdd sky130_fd_pr__pfet_01v8 w=50 l=1
+Xb_1 g inn tl vdd sky130_fd_pr__pfet_01v8 w=50 l=1
+Xp_0 out g vdd vdd sky130_fd_pr__pfet_01v8 w=12 l=0.5
+Xtl_0 tl pb vdd vdd sky130_fd_pr__pfet_01v8 w=8 l=1
+Xn_0 out g vss vss sky130_fd_pr__nfet_01v8 w=8 l=0.5
+Xla_0 d1 d1 vss vss sky130_fd_pr__nfet_01v8 w=4 l=8
+Xlb_0 g d1 vss vss sky130_fd_pr__nfet_01v8 w=4 l=8
+Xc_0 z out sky130_fd_pr__cap_mim_m3_1 w=12.25 l=12.25
+Xz_0 g z vss sky130_fd_pr__res_xhigh_po_0p69 l=0.895
+.ends
+.end

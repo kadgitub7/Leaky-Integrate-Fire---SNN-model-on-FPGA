@@ -1,0 +1,7 @@
+tt    wire 0.48 pF, input edge 100 ns | go 10-90 % 1944 ns, starts 1, strobes 1, en after go at half 0.28 us, pulse node 1.21 V
+ss    wire 0.48 pF, input edge 100 ns | go 10-90 % 8825 ns, starts 0, strobes 0, en after go at half nan us, pulse node 0.74 V
+ff    wire 0.48 pF, input edge 100 ns | go 10-90 % 310 ns, starts 1, strobes 1, en after go at half 0.03 us, pulse node 1.56 V
+sf    wire 0.48 pF, input edge 100 ns | go 10-90 % 6102 ns, starts 1, strobes 1, en after go at half 0.65 us, pulse node 1.37 V
+fs    wire 0.48 pF, input edge 100 ns | go 10-90 % 727 ns, starts 1, strobes 1, en after go at half 0.14 us, pulse node 1.35 V
+ss20  wire 0.48 pF, input edge 100 ns | go 10-90 % 16813 ns, starts 1, strobes 1, en after go at half 3.18 us, pulse node 1.09 V
+ff45  wire 0.48 pF, input edge 100 ns | go 10-90 % 264 ns, starts 1, strobes 1, en after go at half 0.02 us, pulse node 1.57 V

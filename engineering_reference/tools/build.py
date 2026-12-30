@@ -1,6 +1,7 @@
 """Markdown chapters -> Word -> PDF.   python build.py OUT.docx "Title" "Subtitle" src/a.md src/b.md ...  [--pdf]
 Dialect: # part, ## chapter, ### section, #### subsection; tables; - and 1. lists; ``` code; $inline$ and $$display$$ equations; ![caption](file){w=6.3}; > note.
 Figures, tables and equations are numbered per document in the order they appear."""
+import time
 import sys,re,os,subprocess; sys.stdout.reconfigure(encoding='utf-8'); H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 from docx import Document; from docx.shared import Pt,Inches,RGBColor,Emu; from docx.enum.text import WD_ALIGN_PARAGRAPH as AL,WD_BREAK; from docx.enum.text import WD_TAB_ALIGNMENT,WD_TAB_LEADER; from docx.enum.table import WD_TABLE_ALIGNMENT; from docx.oxml.ns import qn,nsdecls; from docx.oxml import parse_xml,OxmlElement
 from omml import tex2omml; from PIL import Image,ImageFont; FB,FM=ImageFont.truetype('calibrib.ttf',100),ImageFont.truetype('consola.ttf',88)
@@ -137,7 +138,11 @@ try {{ $d=$w.Documents.Open("{f}",$false,$false,$false); foreach($i in 20,21,22)
             except subprocess.TimeoutExpired:
                 w=open(pid).read().split() if os.path.exists(pid) else []; [subprocess.run(['taskkill','/F','/PID',x],capture_output=True) for x in w]; print(os.path.basename(f),'Word hung, stopped',w,'trying again',flush=True); continue
             if not r.stderr.strip():
-                for e in ('.docx','.pdf'): shutil.copy2(f[:-5]+e,f0[:-5]+e)
+                for e in ('.docx','.pdf'):
+                    for w_ in range(12):      # the target may be open for a moment (OneDrive, a viewer)
+                        try: shutil.copy2(f[:-5]+e,f0[:-5]+e); break
+                        except OSError as x: err=x; time.sleep(10)
+                    else: print(os.path.basename(f0)[:-5]+e,'is open elsewhere, old file stays:',err,flush=True)
                 break
         else: print(os.path.basename(f0),'NOT converted, the old PDF stays',flush=True)
 if __name__=='__main__' and sys.argv[1]=='pdf': pdf(*map(os.path.abspath,sys.argv[2:]))

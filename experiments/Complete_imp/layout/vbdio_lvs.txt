@@ -1,0 +1,22 @@
+Class vbdio:  Merged 2 devices.
+Class vbdio:  Merged 2 devices.
+
+Subcircuit summary:
+Circuit 1: vbdio                           |Circuit 2: vbdio                           
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (1)                |sky130_fd_pr__nfet_01v8 (1)                
+Number of devices: 1                       |Number of devices: 1                       
+Number of nets: 2                          |Number of nets: 2                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: vbdio                           |Circuit 2: vbdio                           
+-------------------------------------------|-------------------------------------------
+vb                                         |vb                                         
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes vbdio and vbdio are equivalent.
+Circuits match uniquely.

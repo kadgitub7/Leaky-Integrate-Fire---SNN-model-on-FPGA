@@ -1,0 +1,29 @@
+* NGSPICE file created from c_biasgen.ext - technology: sky130B
+
+.subckt c_biasgen pb nb vdd vss
+X0 pb vdd sky130_fd_pr__cap_mim_m3_1 w=22.36 l=22.36
+X1 su vss vdd vdd sky130_fd_pr__pfet_01v8 l=8 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X2 nb pb vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=8 as=2.32 ps=16.58 ad=2.32 pd=16.58
+X3 s vss vss sky130_fd_pr__res_xhigh_po_0p69 l=2.83
+X4 pb nb s vss sky130_fd_pr__nfet_01v8 l=2 w=64 as=18.56 ps=128.58 ad=18.56 pd=128.58
+X5 pb pb vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=8 as=2.32 ps=16.58 ad=2.32 pd=16.58
+X6 nb nb vss vss sky130_fd_pr__nfet_01v8 l=2 w=16 as=4.64 ps=32.58 ad=4.64 pd=32.58
+X7 su nb vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=8 as=2.36 ps=16.59 ad=2.36 pd=16.59
+X8 pb su vss vss sky130_fd_pr__nfet_01v8 l=2 w=2 as=0.58 ps=4.58 ad=0.58 pd=4.58
+C0 su s 0.37083f
+C1 su vdd 0.31974f
+C2 su pb 1.66651f
+C3 su nb 7.85749f
+C4 s vdd 0.01563f
+C5 s pb 2.2179f
+C6 s nb 4.97341f
+C7 vdd pb 57.4667f
+C8 vdd nb 1.90074f
+C9 pb nb 13.454f
+C10 nb vss 7.36894f
+C11 pb vss 14.1394f
+C12 vdd vss 34.7837f
+C13 s vss 10.6175f
+C14 su vss 7.69953f
+.ends
+

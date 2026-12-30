@@ -1,0 +1,50 @@
+WSL-DONE
+== c_neuron
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 9                       |Number of devices: 9                       
+lvs.txt:Number of nets: 10                         |Number of nets: 10                         
+== c_rowdrv
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 9                       |Number of devices: 9                       
+lvs.txt:Number of nets: 10                         |Number of nets: 10                         
+== c_buf8
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 9                       |Number of devices: 9                       
+lvs.txt:Number of nets: 10                         |Number of nets: 10                         
+== c_buf16
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 9                       |Number of devices: 9                       
+lvs.txt:Number of nets: 10                         |Number of nets: 10                         
+== c_rect
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 16                      |Number of devices: 16                      
+lvs.txt:Number of nets: 13                         |Number of nets: 13                         
+== c_biasgen
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 9                       |Number of devices: 9                       
+lvs.txt:Number of nets: 6                          |Number of nets: 6                          
+== c_seq
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 42                      |Number of devices: 42                      
+lvs.txt:Number of nets: 24                         |Number of nets: 24                         

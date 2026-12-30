@@ -1,0 +1,20 @@
+* schematic of c_rect as drawn
+.subckt c_rect col vcm out pb vdd vss
+Xa_0 d1 col tl vdd sky130_fd_pr__pfet_01v8 w=32 l=1
+Xb_0 g vcm tl vdd sky130_fd_pr__pfet_01v8 w=32 l=1
+Xa2_0 e1 col tm vdd sky130_fd_pr__pfet_01v8 w=32 l=1
+Xb2_0 q vcm tm vdd sky130_fd_pr__pfet_01v8 w=21 l=1
+Xp_0 out g vdd vdd sky130_fd_pr__pfet_01v8 w=10 l=0.5
+Xtl_0 tl pb vdd vdd sky130_fd_pr__pfet_01v8 w=4 l=1
+Xtm_0 tm pb vdd vdd sky130_fd_pr__pfet_01v8 w=4 l=1
+Xn_0 col q vss vss sky130_fd_pr__nfet_01v8 w=4 l=0.5
+Xla_0 d1 d1 vss vss sky130_fd_pr__nfet_01v8 w=2 l=8
+Xlb_0 g d1 vss vss sky130_fd_pr__nfet_01v8 w=2 l=8
+Xla2_0 e1 e1 vss vss sky130_fd_pr__nfet_01v8 w=2 l=8
+Xlb2_0 q e1 vss vss sky130_fd_pr__nfet_01v8 w=2 l=8
+Xq_0 q vss sky130_fd_pr__cap_mim_m3_1 w=14.14 l=14.14
+Xc_0 z out sky130_fd_pr__cap_mim_m3_1 w=7.07 l=7.07
+Xf_0 out col vss sky130_fd_pr__res_xhigh_po_0p69 l=17.11
+Xz_0 g z vss sky130_fd_pr__res_xhigh_po_0p69 l=1.24
+.ends
+.end

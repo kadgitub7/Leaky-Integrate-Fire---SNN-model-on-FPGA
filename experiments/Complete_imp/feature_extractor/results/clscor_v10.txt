@@ -1,0 +1,7 @@
+ss: 28 beats, answered 28, as annotated 25, same class as the model 28; current error 0.71 uA rms, without common part 0.25; energy 4.98 nJ (4.60 to 6.01); different: []
+tt: 11 beats, answered 11, as annotated 10, same class as the model 11; current error 0.52 uA rms, without common part 0.23; energy 6.92 nJ (6.64 to 7.64); different: []
+ff: 11 beats, answered 11, as annotated 10, same class as the model 10; current error 0.93 uA rms, without common part 0.27; energy 13.04 nJ (12.77 to 13.62); different: [(3, 2, 3, 0.17)]
+sf: 11 beats, answered 11, as annotated 9, same class as the model 11; current error 1.23 uA rms, without common part 1.02; energy 5.91 nJ (5.68 to 6.33); different: []
+fs: 11 beats, answered 11, as annotated 9, same class as the model 10; current error 1.66 uA rms, without common part 1.13; energy 7.95 nJ (7.56 to 8.83); different: [(1, 0, 1, 0.39)]
+ff_v10_t45: 11 beats, answered 11, as annotated 9, same class as the model 11; current error 1.32 uA rms, without common part 0.40; energy 13.43 nJ (13.17 to 13.97); different: []
+ss_v10_t20: 11 beats, answered 11, as annotated 9, same class as the model 11; current error 1.08 uA rms, without common part 0.66; energy 4.68 nJ (4.42 to 5.42); different: []

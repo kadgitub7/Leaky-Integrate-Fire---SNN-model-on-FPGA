@@ -1,0 +1,7 @@
+held-out DS1 patients; for each real spread: accuracy mean of 10 chips (worst) | recall S, V mean [range of V]
+trained with 5.03 uS, part 0: at 3.87 uS 93.82 (93.05) S 3 V 66 [51 to 75] ; at 6.0 uS 93.59 (92.30) S 4 V 62 [44 to 77] ; at 10.0 uS 91.78 (87.73) S 8 V 52 [29 to 79] ; 
+trained with 5.03 uS, part 1: at 3.87 uS 94.19 (93.36) S 9 V 74 [66 to 80] ; at 6.0 uS 93.67 (92.01) S 9 V 71 [53 to 83] ; at 10.0 uS 89.07 (82.04) S 12 V 60 [40 to 87] ; 
+trained with 10 uS, part 0: at 3.87 uS 93.89 (93.22) S 0 V 64 [47 to 71] ; at 6.0 uS 93.63 (92.63) S 0 V 60 [39 to 72] ; at 10.0 uS 92.95 (91.59) S 2 V 51 [24 to 73] ; 
+trained with 10 uS, part 1: at 3.87 uS 94.14 (93.70) S 0 V 75 [61 to 81] ; at 6.0 uS 93.93 (93.06) S 1 V 72 [52 to 82] ; at 10.0 uS 93.28 (91.79) S 2 V 65 [35 to 82] ; 
+trained with 13 uS, part 0: at 3.87 uS 93.64 (92.71) S 0 V 60 [41 to 69] ; at 6.0 uS 93.35 (92.29) S 0 V 56 [35 to 69] ; at 10.0 uS 92.77 (91.29) S 1 V 48 [21 to 66] ; 
+trained with 13 uS, part 1: at 3.87 uS 93.86 (93.16) S 0 V 72 [55 to 79] ; at 6.0 uS 93.61 (92.52) S 0 V 68 [46 to 78] ; at 10.0 uS 92.89 (91.25) S 0 V 61 [29 to 77] ; 

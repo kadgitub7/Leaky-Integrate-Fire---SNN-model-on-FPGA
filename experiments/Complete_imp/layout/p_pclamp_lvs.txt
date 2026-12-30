@@ -1,0 +1,21 @@
+
+Subcircuit summary:
+Circuit 1: p_pclamp                        |Circuit 2: p_pclamp                        
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_g5v0d10v5 (1)           |sky130_fd_pr__nfet_g5v0d10v5 (1)           
+Number of devices: 1                       |Number of devices: 1                       
+Number of nets: 3                          |Number of nets: 3                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: p_pclamp                        |Circuit 2: p_pclamp                        
+-------------------------------------------|-------------------------------------------
+vss                                        |vss                                        
+n                                          |n                                          
+prog                                       |prog                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes p_pclamp and p_pclamp are equivalent.
+Circuits match uniquely.

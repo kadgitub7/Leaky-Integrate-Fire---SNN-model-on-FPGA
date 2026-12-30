@@ -1,0 +1,51 @@
+Class rpeak_detector_v10:  Merged 146 devices.
+Class rpeak_detector_v10:  Merged 146 devices.
+
+Subcircuit summary:
+Circuit 1: rpeak_detector_v10              |Circuit 2: rpeak_detector_v10              
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__cap_mim_m3_1 (14)            |sky130_fd_pr__cap_mim_m3_1 (14)            
+sky130_fd_pr__pfet_01v8_lvt (140)          |sky130_fd_pr__pfet_01v8_lvt (140)          
+sky130_fd_pr__nfet_01v8 (158)              |sky130_fd_pr__nfet_01v8 (158)              
+sky130_fd_pr__pfet_01v8 (77)               |sky130_fd_pr__pfet_01v8 (77)               
+Number of devices: 389                     |Number of devices: 389                     
+Number of nets: 258                        |Number of nets: 258                        
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: rpeak_detector_v10              |Circuit 2: rpeak_detector_v10              
+-------------------------------------------|-------------------------------------------
+vg                                         |vg                                         
+clr                                        |clr                                        
+arm                                        |arm                                        
+vref                                       |vref                                       
+vb                                         |vb                                         
+e0                                         |e0                                         
+sp                                         |sp                                         
+refr                                       |refr                                       
+vth                                        |vth                                        
+ph                                         |ph                                         
+p                                          |p                                          
+rw                                         |rw                                         
+fire                                       |fire                                       
+gate                                       |gate                                       
+h                                          |h                                          
+w                                          |w                                          
+d                                          |d                                          
+az                                         |az                                         
+s                                          |s                                          
+n                                          |n                                          
+e                                          |e                                          
+ew                                         |ew                                         
+vdd                                        |vdd                                        
+win                                        |win                                        
+vss                                        |vss                                        
+q                                          |q                                          
+cz                                         |cz                                         
+ecg                                        |ecg                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes rpeak_detector_v10 and rpeak_detector_v10 are equivalent.
+Circuits match uniquely.

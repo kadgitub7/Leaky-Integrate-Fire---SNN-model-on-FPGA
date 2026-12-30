@@ -1,0 +1,13 @@
+* schematic of c_biasgen as drawn
+.subckt c_biasgen pb nb vdd vss
+Xp1_0 nb pb vdd vdd sky130_fd_pr__pfet_01v8 w=8 l=1
+Xp2_0 pb pb vdd vdd sky130_fd_pr__pfet_01v8 w=8 l=1
+Xu1_0 su vss vdd vdd sky130_fd_pr__pfet_01v8 w=0.42 l=8
+Xn2_0 pb nb s vss sky130_fd_pr__nfet_01v8 w=64 l=2
+Xn1_0 nb nb vss vss sky130_fd_pr__nfet_01v8 w=16 l=2
+Xu2_0 su nb vss vss sky130_fd_pr__nfet_01v8 w=8 l=0.5
+Xu3_0 pb su vss vss sky130_fd_pr__nfet_01v8 w=2 l=2
+Xb_0 pb vdd sky130_fd_pr__cap_mim_m3_1 w=22.36 l=22.36
+Xs_0 s vss vss sky130_fd_pr__res_xhigh_po_0p69 l=2.83
+.ends
+.end

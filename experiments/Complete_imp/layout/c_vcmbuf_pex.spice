@@ -1,0 +1,30 @@
+* NGSPICE file created from c_vcmbuf.ext - technology: sky130B
+
+.subckt c_vcmbuf ref out pb vdd vss
+X0 d1 d1 vss vss sky130_fd_pr__nfet_01v8 l=8 w=16 as=4.64 ps=32.58 ad=4.64 pd=32.58
+X1 out d1 vss vss sky130_fd_pr__nfet_01v8 l=8 w=16 as=4.64 ps=32.58 ad=4.64 pd=32.58
+X2 tl pb vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=16 as=4.64 ps=32.58 ad=4.64 pd=32.58
+X3 d1 ref tl vdd sky130_fd_pr__pfet_01v8 l=1 w=50 as=14.5 ps=100.58 ad=14.5 pd=100.58
+X4 out out tl vdd sky130_fd_pr__pfet_01v8 l=1 w=50 as=14.5 ps=100.58 ad=14.5 pd=100.58
+C0 tl d1 9.75383f
+C1 tl vdd 14.1382f
+C2 tl ref 3.0243f
+C3 tl out 5.7376f
+C4 tl pb 1.10588f
+C5 d1 vdd 1.49162f
+C6 d1 ref 2.84863f
+C7 d1 out 6.17752f
+C8 d1 pb 0.01428f
+C9 vdd ref 0.09714f
+C10 vdd out 6.56166f
+C11 vdd pb 1.1859f
+C12 ref out 0.03671f
+C13 ref pb 0.0061f
+C14 out pb 0.02496f
+C15 pb vss 0.3102f
+C16 out vss 5.40358f
+C17 ref vss 0.31244f
+C18 vdd vss 48.1228f
+C19 d1 vss 9.81615f
+.ends
+

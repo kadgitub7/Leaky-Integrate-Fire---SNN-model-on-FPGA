@@ -1,0 +1,36 @@
+core 1173 x 2815 um; grid 1196 2839
+f0: 94 um, 5.8 s
+f1: 92 um, 0.6 s
+f2: 91 um, 0.6 s
+f3: 90 um, 0.6 s
+f4: 94 um, 0.5 s
+f5: 85 um, 0.5 s
+f6: 84 um, 0.5 s
+f7: 85 um, 0.5 s
+vcm: 245 um, 0.6 s
+in1p: 377 um, 0.5 s
+in1n: 504 um, 0.5 s
+in2p: 376 um, 0.5 s
+in2n: 506 um, 0.5 s
+ecg1: 1869 um, 0.8 s
+ecg2: 717 um, 0.6 s
+vdda: 1339 um, 1.8 s
+vss: 640 um, 109.6 s
+d_vref: 856 um, 0.8 s
+d_vg: 1296 um, 1.2 s
+go: 279 um, 0.6 s
+en: 226 um, 0.6 s
+trig: 459 um, 0.8 s
+rs1: 1092 um, 0.9 s
+y0: 428 um, 0.7 s
+y1: 432 um, 0.7 s
+y2: 436 um, 0.7 s
+y3: 441 um, 0.7 s
+y4: 445 um, 0.7 s
+v09: 2181 um, 6.2 s
+vb: 2972 um, 2.4 s
+b0: 339 um, 0.7 s
+b1: 343 um, 0.6 s
+b2: 340 um, 0.6 s
+b3: 342 um, 0.6 s
+core12: 1173 x 2815 um = 3.30 mm2, 157 s

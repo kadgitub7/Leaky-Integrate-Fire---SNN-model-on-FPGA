@@ -1,0 +1,24 @@
+
+Subcircuit summary:
+Circuit 1: c_latch                         |Circuit 2: c_latch                         
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8_hvt (6)            |sky130_fd_pr__pfet_01v8_hvt (6)            
+sky130_fd_pr__nfet_01v8 (6)                |sky130_fd_pr__nfet_01v8 (6)                
+Number of devices: 12                      |Number of devices: 12                      
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: c_latch                         |Circuit 2: c_latch                         
+-------------------------------------------|-------------------------------------------
+d                                          |d                                          
+q                                          |q                                          
+vdda                                       |vdda                                       
+vss                                        |vss                                        
+stb                                        |stb                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes c_latch and c_latch are equivalent.
+Circuits match uniquely.

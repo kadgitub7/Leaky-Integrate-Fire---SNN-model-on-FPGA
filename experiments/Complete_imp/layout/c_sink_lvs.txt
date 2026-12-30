@@ -1,0 +1,28 @@
+Class c_sink:  Merged 12 devices.
+Class c_sink:  Merged 12 devices.
+
+Subcircuit summary:
+Circuit 1: c_sink                          |Circuit 2: c_sink                          
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (3)                |sky130_fd_pr__pfet_01v8 (3)                
+sky130_fd_pr__nfet_01v8 (4)                |sky130_fd_pr__nfet_01v8 (4)                
+sky130_fd_pr__cap_mim_m3_1 (1)             |sky130_fd_pr__cap_mim_m3_1 (1)             
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: c_sink                          |Circuit 2: c_sink                          
+-------------------------------------------|-------------------------------------------
+vss                                        |vss                                        
+col                                        |col                                        
+vdd                                        |vdd                                        
+vcm                                        |vcm                                        
+pb                                         |pb                                         
+out                                        |out                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes c_sink and c_sink are equivalent.
+Circuits match uniquely.

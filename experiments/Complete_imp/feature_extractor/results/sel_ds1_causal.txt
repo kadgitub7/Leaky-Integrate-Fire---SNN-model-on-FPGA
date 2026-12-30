@@ -1,0 +1,13 @@
+(51008, 39) [45854   944  3788   414     8]
+1. rr_ratio               accuracy 86.59 % (next best 75.33) 260 s
+2. beat_instability_L1    accuracy 91.93 % (next best 90.18) 541 s
+3. qrs_width_L1           accuracy 92.49 % (next best 92.42) 792 s
+4. rel_width_L0           accuracy 92.62 % (next best 92.59) 1112 s
+5. qrs_area_L0            accuracy 93.36 % (next best 93.32) 1424 s
+6. max_slope_L1           accuracy 93.84 % (next best 93.77) 1754 s
+7. peak_amp_L1            accuracy 94.02 % (next best 94.00) 2035 s
+8. st_discordance_L0      accuracy 94.27 % (next best 94.18) 2298 s
+fold sets 1 to 3, all beats, 200 trees
+  8 features found on DS1      accuracy 93.63, recall S 0.8 V 71.2 F 0.0 %
+  all 38 candidates            accuracy 92.91, recall S 10.4 V 56.9 F 0.0 %
+  8 features of the circuit    accuracy 90.91, recall S 14.0 V 67.7 F 0.9 %

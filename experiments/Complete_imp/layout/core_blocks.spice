@@ -1,0 +1,6 @@
+* small parts that stand at the top level of the system netlist: the three unit diodes of the bias line
+.subckt vbdio vb
+Xd0 vb vb 0 0 sky130_fd_pr__nfet_01v8 w=0.42u l=20u
+Xd1 vb vb 0 0 sky130_fd_pr__nfet_01v8 w=0.42u l=20u
+Xd2 vb vb 0 0 sky130_fd_pr__nfet_01v8 w=0.42u l=20u
+.ends

@@ -2,7 +2,7 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from sch import *
 def system():
     f,a=fig(7.2,4.55,(0,18),(0,11.4)); a.add_patch(plt.Rectangle((2.1,.9),14.1,9.9,fc='none',ec='#999',ls='--',lw=1)); txt(a,2.3,10.5,'ecg_system (one netlist, SKY130)',8,MUT,ha='left')
-    box(a,3,8.2,2.6,1.3,'Amplifier fe9\ngain 114'); box(a,3,5.6,2.6,1.3,'Amplifier fe2\ngain 95'); box(a,7,8.2,2.9,1.3,'R-peak detector\nrpeak_detector_v9',WARM,ORG); box(a,7,4.6,2.9,2.6,'Feature extractor\nfxcore\n8 switched-\ncapacitor features'); box(a,11.4,4.6,3.9,2.6,'Classifier\n8 input stages, 18 row lines\n8–64–5 ReRAM crossbars\nwinner-take-all, latches',GRF,GRN)
+    box(a,3,8.2,2.6,1.3,'Amplifier fe9\ngain 114'); box(a,3,5.6,2.6,1.3,'Amplifier fe2\ngain 95'); box(a,7,8.2,2.9,1.3,'R-peak detector\nrpeak_detector_v10',WARM,ORG); box(a,7,4.6,2.9,2.6,'Feature extractor\nfxcore\n8 switched-\ncapacitor features'); box(a,11.4,4.6,3.9,2.6,'Classifier\n8 input stages, 18 row lines\n8–64–5 ReRAM crossbars\nwinner-take-all, latches',GRF,GRN)
     box(a,3,1.6,3.2,1.4,'Converter halver\n1.8 V → 0.88 V',GRY,MUT); box(a,7,1.6,2.9,1.4,'Reference iref9\n+ bias9',GRY,MUT); box(a,11.4,1.6,3.9,1.4,'Sequencer seq + power gate\n(inside the classifier)',GRF,GRN)
     arr(a,(.6,8.85),(3,8.85)); txt(a,.55,9.2,'lead 1 (MLII)\n±few mV',7.5,ha='left',va='bottom'); arr(a,(.6,6.25),(3,6.25)); txt(a,.55,6.6,'lead 2 (V1)\n±few mV',7.5,ha='left',va='bottom')
     arr(a,(5.6,8.85),(7,8.85),s='ecg1',so=(0,.22)); arr(a,(6.2,8.85),(6.2,6.6),(7,6.6)); dot(a,6.2,8.85); arr(a,(5.6,6.0),(7,6.0),s='ecg2',so=(-.1,-.22)); arr(a,(8.45,8.2),(8.45,7.2),s='FIRE',so=(.5,.0))

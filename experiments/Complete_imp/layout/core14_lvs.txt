@@ -1,0 +1,352 @@
+
+Cell sky130_fd_pr_reram__reram_cell disconnected node: 1
+Cell sky130_fd_pr_reram__reram_cell disconnected node: 2
+
+Cell sky130_fd_pr_reram__reram_cell disconnected node: TE
+Cell sky130_fd_pr_reram__reram_cell disconnected node: BE
+Equate pins:  cell sky130_fd_pr_reram__reram_cell and/or sky130_fd_pr_reram__reram_cell has no elements.
+Class rpeak_detector_v10:  Merged 146 devices.
+Class rpeak_detector_v10:  Merged 146 devices.
+
+Subcircuit summary:
+Circuit 1: rpeak_detector_v10              |Circuit 2: rpeak_detector_v10              
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__cap_mim_m3_1 (14)            |sky130_fd_pr__cap_mim_m3_1 (14)            
+sky130_fd_pr__pfet_01v8_lvt (140)          |sky130_fd_pr__pfet_01v8_lvt (140)          
+sky130_fd_pr__nfet_01v8 (158)              |sky130_fd_pr__nfet_01v8 (158)              
+sky130_fd_pr__pfet_01v8 (77)               |sky130_fd_pr__pfet_01v8 (77)               
+Number of devices: 389                     |Number of devices: 389                     
+Number of nets: 258                        |Number of nets: 258                        
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: rpeak_detector_v10              |Circuit 2: rpeak_detector_v10              
+-------------------------------------------|-------------------------------------------
+vg                                         |vg                                         
+clr                                        |clr                                        
+arm                                        |arm                                        
+vref                                       |vref                                       
+vb                                         |vb                                         
+e0                                         |e0                                         
+sp                                         |sp                                         
+refr                                       |refr                                       
+vth                                        |vth                                        
+ph                                         |ph                                         
+p                                          |p                                          
+ef                                         |(no matching pin)                          
+rw                                         |rw                                         
+fire                                       |fire                                       
+gate                                       |gate                                       
+h                                          |h                                          
+w                                          |w                                          
+d                                          |d                                          
+az                                         |az                                         
+s                                          |s                                          
+n                                          |n                                          
+e                                          |e                                          
+ew                                         |ew                                         
+vdd                                        |vdd                                        
+win                                        |win                                        
+vss                                        |vss                                        
+q                                          |q                                          
+cz                                         |cz                                         
+ecg                                        |ecg                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for rpeak_detector_v10 and rpeak_detector_v10 altered to match.
+Class fe2_10:  Merged 148 devices.
+Class fe2_10:  Merged 148 devices.
+
+Subcircuit summary:
+Circuit 1: fe2_10                          |Circuit 2: fe2_10                          
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (22)               |sky130_fd_pr__pfet_01v8 (22)               
+sky130_fd_pr__cap_mim_m3_1 (10)            |sky130_fd_pr__cap_mim_m3_1 (10)            
+sky130_fd_pr__nfet_01v8 (35)               |sky130_fd_pr__nfet_01v8 (35)               
+sky130_fd_pr__pfet_01v8_lvt (24)           |sky130_fd_pr__pfet_01v8_lvt (24)           
+Number of devices: 91                      |Number of devices: 91                      
+Number of nets: 58                         |Number of nets: 58                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: fe2_10                          |Circuit 2: fe2_10                          
+-------------------------------------------|-------------------------------------------
+vr                                         |(no matching pin)                          
+rs                                         |rs                                         
+out                                        |out                                        
+inp                                        |inp                                        
+inn                                        |inn                                        
+vdd                                        |vdd                                        
+por                                        |por                                        
+vb                                         |vb                                         
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for fe2_10 and fe2_10 altered to match.
+Class fe9_10:  Merged 179 devices.
+Class fe9_10:  Merged 179 devices.
+
+Subcircuit summary:
+Circuit 1: fe9_10                          |Circuit 2: fe9_10                          
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (22)               |sky130_fd_pr__pfet_01v8 (22)               
+sky130_fd_pr__nfet_01v8 (37)               |sky130_fd_pr__nfet_01v8 (37)               
+sky130_fd_pr__cap_mim_m3_1 (10)            |sky130_fd_pr__cap_mim_m3_1 (10)            
+sky130_fd_pr__pfet_01v8_lvt (24)           |sky130_fd_pr__pfet_01v8_lvt (24)           
+Number of devices: 93                      |Number of devices: 93                      
+Number of nets: 59                         |Number of nets: 59                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: fe9_10                          |Circuit 2: fe9_10                          
+-------------------------------------------|-------------------------------------------
+inp                                        |inp                                        
+inn                                        |inn                                        
+vr                                         |(no matching pin)                          
+rs                                         |rs                                         
+vb                                         |vb                                         
+vdd                                        |vdd                                        
+ecg                                        |ecg                                        
+por                                        |por                                        
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for fe9_10 and fe9_10 altered to match.
+Class cls15:  Merged 554 devices.
+Class cls15:  Merged 46 devices.
+Class cls15:  Merged 554 devices.
+Class cls15:  Merged 46 devices.
+
+Subcircuit summary:
+Circuit 1: cls15                           |Circuit 2: cls15                           
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_g5v0d10v5 (1477)        |sky130_fd_pr__nfet_g5v0d10v5 (1477)        
+sky130_fd_pr__res_xhigh_po_0p69 (207)      |sky130_fd_pr__res_xhigh_po_0p69 (207)      
+sky130_fd_pr__pfet_01v8 (433)              |sky130_fd_pr__pfet_01v8 (433)              
+sky130_fd_pr_reram__reram_cell (1477)      |sky130_fd_pr_reram__reram_cell (1477)      
+sky130_fd_pr__pfet_01v8_hvt (50)           |sky130_fd_pr__pfet_01v8_hvt (50)           
+sky130_fd_pr__nfet_01v8_lvt (12)           |sky130_fd_pr__nfet_01v8_lvt (12)           
+sky130_fd_pr__cap_mim_m3_1 (104)           |sky130_fd_pr__cap_mim_m3_1 (104)           
+sky130_fd_pr__nfet_01v8 (319)              |sky130_fd_pr__nfet_01v8 (319)              
+sky130_fd_pr__pfet_01v8_lvt (10)           |sky130_fd_pr__pfet_01v8_lvt (10)           
+Number of devices: 4089                    |Number of devices: 4089                    
+Number of nets: 2155                       |Number of nets: 2155                       
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: cls15                           |Circuit 2: cls15                           
+-------------------------------------------|-------------------------------------------
+vref                                       |vref                                       
+en                                         |en                                         
+go                                         |go                                         
+vdd09                                      |vdd09                                      
+vss                                        |vss                                        
+vdda                                       |vdda                                       
+f1                                         |f1                                         
+f2                                         |f2                                         
+f0                                         |f0                                         
+f7                                         |f7                                         
+f3                                         |f3                                         
+f4                                         |f4                                         
+f5                                         |f5                                         
+f6                                         |f6                                         
+y0                                         |y0                                         
+y1                                         |y1                                         
+y2                                         |y2                                         
+y3                                         |y3                                         
+y4                                         |y4                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cls15 and cls15 are equivalent.
+Class c_halver:  Merged 167 devices.
+Class c_halver:  Merged 167 devices.
+
+Subcircuit summary:
+Circuit 1: c_halver                        |Circuit 2: c_halver                        
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (5)                |sky130_fd_pr__pfet_01v8 (5)                
+sky130_fd_pr__cap_mim_m3_1 (4)             |sky130_fd_pr__cap_mim_m3_1 (4)             
+sky130_fd_pr__nfet_01v8 (30)               |sky130_fd_pr__nfet_01v8 (30)               
+sky130_fd_pr__pfet_01v8_hvt (21)           |sky130_fd_pr__pfet_01v8_hvt (21)           
+sky130_fd_pr__nfet_05v0_nvt (1)            |sky130_fd_pr__nfet_05v0_nvt (1)            
+Number of devices: 61                      |Number of devices: 61                      
+Number of nets: 37                         |Number of nets: 37                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: c_halver                        |Circuit 2: c_halver                        
+-------------------------------------------|-------------------------------------------
+vc                                         |vc                                         
+vb                                         |vb                                         
+vin                                        |vin                                        
+out                                        |out                                        
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes c_halver and c_halver are equivalent.
+Class fxcore11:  Merged 256 devices.
+Class fxcore11:  Merged 256 devices.
+
+Subcircuit summary:
+Circuit 1: fxcore11                        |Circuit 2: fxcore11                        
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (213)              |sky130_fd_pr__pfet_01v8 (213)              
+sky130_fd_pr__nfet_01v8 (279)              |sky130_fd_pr__nfet_01v8 (279)              
+sky130_fd_pr__cap_mim_m3_1 (42)            |sky130_fd_pr__cap_mim_m3_1 (42)            
+sky130_fd_pr__pfet_01v8_lvt (39)           |sky130_fd_pr__pfet_01v8_lvt (39)           
+sky130_fd_pr__nfet_01v8_lvt (11)           |sky130_fd_pr__nfet_01v8_lvt (11)           
+Number of devices: 584                     |Number of devices: 584                     
+Number of nets: 237                        |Number of nets: 237                        
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: fxcore11                        |Circuit 2: fxcore11                        
+-------------------------------------------|-------------------------------------------
+ecg1                                       |ecg1                                       
+ecg0                                       |ecg0                                       
+e0                                         |(no matching pin)                          
+trig                                       |trig                                       
+go                                         |go                                         
+f3                                         |f3                                         
+f0                                         |f0                                         
+en                                         |en                                         
+f2                                         |f2                                         
+f5                                         |f5                                         
+f1                                         |f1                                         
+f6                                         |f6                                         
+vcm                                        |vcm                                        
+vb                                         |vb                                         
+f7                                         |f7                                         
+e1                                         |(no matching pin)                          
+vss                                        |vss                                        
+f4                                         |f4                                         
+vdd                                        |vdd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for fxcore11 and fxcore11 altered to match.
+Class bias9:  Merged 21 devices.
+Class bias9:  Merged 21 devices.
+
+Subcircuit summary:
+Circuit 1: bias9                           |Circuit 2: bias9                           
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (2)                |sky130_fd_pr__pfet_01v8 (2)                
+sky130_fd_pr__cap_mim_m3_1 (3)             |sky130_fd_pr__cap_mim_m3_1 (3)             
+sky130_fd_pr__nfet_01v8 (7)                |sky130_fd_pr__nfet_01v8 (7)                
+Number of devices: 12                      |Number of devices: 12                      
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: bias9                           |Circuit 2: bias9                           
+-------------------------------------------|-------------------------------------------
+vref                                       |vref                                       
+vss                                        |vss                                        
+vb                                         |vb                                         
+vdd                                        |vdd                                        
+vg                                         |vg                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes bias9 and bias9 are equivalent.
+Class iref10:  Merged 25 devices.
+Class iref10:  Merged 25 devices.
+
+Subcircuit summary:
+Circuit 1: iref10                          |Circuit 2: iref10                          
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (13)               |sky130_fd_pr__pfet_01v8 (13)               
+sky130_fd_pr__nfet_01v8 (57)               |sky130_fd_pr__nfet_01v8 (57)               
+Number of devices: 70                      |Number of devices: 70                      
+Number of nets: 67                         |Number of nets: 67                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: iref10                          |Circuit 2: iref10                          
+-------------------------------------------|-------------------------------------------
+b2                                         |b2                                         
+b0                                         |b0                                         
+b3                                         |b3                                         
+b1                                         |b1                                         
+out                                        |out                                        
+su                                         |su                                         
+vss                                        |vss                                        
+vdd                                        |vdd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes iref10 and iref10 are equivalent.
+Class vbdio:  Merged 2 devices.
+Class vbdio:  Merged 2 devices.
+
+Subcircuit summary:
+Circuit 1: vbdio                           |Circuit 2: vbdio                           
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (1)                |sky130_fd_pr__nfet_01v8 (1)                
+Number of devices: 1                       |Number of devices: 1                       
+Number of nets: 2                          |Number of nets: 2                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: vbdio                           |Circuit 2: vbdio                           
+-------------------------------------------|-------------------------------------------
+vb                                         |vb                                         
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes vbdio and vbdio are equivalent.
+
+Subcircuit summary:
+Circuit 1: core14                          |Circuit 2: core14                          
+-------------------------------------------|-------------------------------------------
+rpeak_detector_v10 (1)                     |rpeak_detector_v10 (1)                     
+fe2_10 (1)                                 |fe2_10 (1)                                 
+fe9_10 (1)                                 |fe9_10 (1)                                 
+cls15 (1)                                  |cls15 (1)                                  
+c_halver (1)                               |c_halver (1)                               
+fxcore11 (1)                               |fxcore11 (1)                               
+bias9 (1)                                  |bias9 (1)                                  
+iref10 (1)                                 |iref10 (1)                                 
+vbdio (1)                                  |vbdio (1)                                  
+Number of devices: 9                       |Number of devices: 9                       
+Number of nets: 63                         |Number of nets: 63                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: core14                          |Circuit 2: core14                          
+-------------------------------------------|-------------------------------------------
+vss                                        |vss                                        
+v09                                        |v09                                        
+y0                                         |y0                                         
+y1                                         |y1                                         
+y2                                         |y2                                         
+y3                                         |y3                                         
+y4                                         |y4                                         
+in1p                                       |in1p                                       
+in1n                                       |in1n                                       
+in2p                                       |in2p                                       
+in2n                                       |in2n                                       
+b0                                         |b0                                         
+b1                                         |b1                                         
+b2                                         |b2                                         
+b3                                         |b3                                         
+vdda                                       |vdda                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes core14 and core14 are equivalent.
+Circuits match uniquely.

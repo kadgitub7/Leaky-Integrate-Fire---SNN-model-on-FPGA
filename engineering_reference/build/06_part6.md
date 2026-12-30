@@ -129,16 +129,20 @@ Table: Accounting check
 
 ### 19.5 Corners
 
-Table: Energy in the corners
+Table: Energy in the corners, final blocks
 | | Slow, 1.71 V | Typical | Fast, 45 °C, 1.98 V |
 |---|--:|--:|--:|
-| Front end before the converter | 10.8 nW | 10.7 nW | 16.3 to 16.8 nW |
-| Converter efficiency | 80 % | 74.7 % | 57 % |
-| Power from the input (calculated) | 13.5 nW | 14.3 nW | about 29 nW |
-| Classification, corrected netlist | 4.6 to 5.8 nJ | 6.7 to 7.7 nJ | 12.8 to 13.8 nJ |
-| Beat of 0.80 s (calculated) | about 16 nJ | about 19 nJ | **about 36 nJ** |
+| Front end before the converter (measured) | 11.4 to 11.5 nW | 11.4 to 11.5 nW | 17.1 to 17.5 nW |
+| Converter, efficiency at the load of its run (measured) | 82.3 % at 11.3 nW | 74.7 % at 10.9 nW | 63.3 % at 23.2 nW |
+| Power from the 1.8 V input (calculated) | 13.9 nW | 15.2 nW | about 30.5 nW |
+| Classification (measured) | 4.6 to 5.8 nJ | 7.0 nJ mean | 13.1 nJ mean |
+| Beat of 0.80 s (calculated) | **about 16 nJ** | **about 19 nJ** | **about 37 nJ** |
 
-*The front end was trimmed in each corner. The slow figure is after trimming to the higher code. In the fast corner the system misses the 30 nJ goal and the 10 nJ goal of the classifier.*
+*The converter runs use the trimmed bias code of each corner. An earlier fast run used the untrimmed code: its clock ran at 2,155 instead of 1,945 Hz. In the fast corner the converter takes about 13 nW for itself, whatever the load; its efficiency at the real load of 17.3 nW is therefore only about 57 %.*
+
+**The fast corner misses the goal of 20 to 30 nJ.** The project owner accepted 13.1 nJ for the classification on condition that the total stays within 20 to 30 nJ. It does not: about 24 nJ come from the front end with its converter alone. This corner combines fast silicon, +10 % supply and 45 °C. The cheapest remedy would be a slower converter clock for fast chips (*proposed, not designed*).
+
+*Source: `FX/log10/conv10_ss4.txt`, `conv10_tt.txt`, `conv10_ff.txt`; front-end power from the corner windows.*
 
 ### 19.6 Limits of the energy claim
 

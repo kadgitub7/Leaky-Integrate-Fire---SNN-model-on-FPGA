@@ -1,0 +1,27 @@
+
+Subcircuit summary:
+Circuit 1: c_rect                          |Circuit 2: c_rect                          
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (7)                |sky130_fd_pr__pfet_01v8 (7)                
+sky130_fd_pr__nfet_01v8 (5)                |sky130_fd_pr__nfet_01v8 (5)                
+sky130_fd_pr__cap_mim_m3_1 (2)             |sky130_fd_pr__cap_mim_m3_1 (2)             
+sky130_fd_pr__res_xhigh_po_0p69 (2)        |sky130_fd_pr__res_xhigh_po_0p69 (2)        
+Number of devices: 16                      |Number of devices: 16                      
+Number of nets: 13                         |Number of nets: 13                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: c_rect                          |Circuit 2: c_rect                          
+-------------------------------------------|-------------------------------------------
+vss                                        |vss                                        
+vdd                                        |vdd                                        
+out                                        |out                                        
+vcm                                        |vcm                                        
+pb                                         |pb                                         
+col                                        |col                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes c_rect and c_rect are equivalent.
+Circuits match uniquely.

@@ -16,7 +16,7 @@ def sim(name,sub=None,cap=True,d=None):
         z=l.split(); p=dict(a.split('=') for a in z if '=' in a); t=[a for a in z if '=' not in a]
         if 'fet' in t[-1]:
             for q,x in (('ad',t[1]),('as',t[3])):      # contact areas beyond the 0.29 um of the runner: their junction as a fixed capacitance, zero-bias values (upper limit)
-                e=float(p[q])-.29*float(p['w']); assert e>-.01-.02*float(p['w']),l
+                e=float(p[q])-.29*float(p['w']); assert e>-.01-.02*float(p['w']) or 'g5v0' in l or t[1]==t[3],l      # shared contacts of the array: less junction than the runner assumes
                 if e>.01 and x!=t[4]: n=t[5][14]=='n'; kk=tuple(sorted((x,t[4]))); C[kk]=C.get(kk,0)+e*(1.36 if n else .74)+2*e/float(p['w'])*.1
             k=(*(t[1:5] if t[1]<=t[3] else [t[3],t[2],t[1],t[4]]),t[5],p['w'],p['l']); F.setdefault(k,[]).append(t[0])
         else: o.append(l)

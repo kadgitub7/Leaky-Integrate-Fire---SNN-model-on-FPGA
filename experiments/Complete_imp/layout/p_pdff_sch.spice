@@ -1,0 +1,24 @@
+* schematic of p_pdff as drawn
+.subckt p_pdff d ck q vpp vss
+Xpc_0 cb ck vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5 l=0.5
+Xpd_0 ci cb vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5 l=0.5
+Xp1_0 b a vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5 l=0.5
+Xp3_0 q e vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5 l=0.5
+Xpt1_0 d ci a vpp sky130_fd_pr__pfet_g5v0d10v5 w=0.75 l=0.5
+Xp2_0 a2 b vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=0.75 l=0.5
+Xpt2_0 a2 cb a vpp sky130_fd_pr__pfet_g5v0d10v5 w=0.75 l=0.5
+Xpt3_0 b cb e vpp sky130_fd_pr__pfet_g5v0d10v5 w=0.75 l=0.5
+Xp4_0 e2 q vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=0.75 l=0.5
+Xpt4_0 e2 ci e vpp sky130_fd_pr__pfet_g5v0d10v5 w=0.75 l=0.5
+Xnc_0 cb ck vss vss sky130_fd_pr__nfet_g5v0d10v5 w=0.75 l=0.5
+Xnd_0 ci cb vss vss sky130_fd_pr__nfet_g5v0d10v5 w=0.75 l=0.5
+Xnt1_0 d cb a vss sky130_fd_pr__nfet_g5v0d10v5 w=0.75 l=0.5
+Xn1_0 b a vss vss sky130_fd_pr__nfet_g5v0d10v5 w=0.75 l=0.5
+Xn2_0 a2 b vss vss sky130_fd_pr__nfet_g5v0d10v5 w=0.75 l=0.5
+Xnt2_0 a2 ci a vss sky130_fd_pr__nfet_g5v0d10v5 w=0.75 l=0.5
+Xnt3_0 b ci e vss sky130_fd_pr__nfet_g5v0d10v5 w=0.75 l=0.5
+Xn3_0 q e vss vss sky130_fd_pr__nfet_g5v0d10v5 w=0.75 l=0.5
+Xn4_0 e2 q vss vss sky130_fd_pr__nfet_g5v0d10v5 w=0.75 l=0.5
+Xnt4_0 e2 cb e vss sky130_fd_pr__nfet_g5v0d10v5 w=0.75 l=0.5
+.ends
+.end

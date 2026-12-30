@@ -1,0 +1,54 @@
+old  tt 0 0 end 10.000 ms, go 4.7686 ms, starts 1, strobes 1, 868 points, largest step around go 243 ns, pulse 1.21 V
+old  tt 0 0 end 10.000 ms, go 4.7686 ms, starts 1, strobes 1, 868 points, largest step around go 243 ns, pulse 1.21 V
+old  tt 0 0 end 10.000 ms, go 4.7686 ms, starts 1, strobes 1, 868 points, largest step around go 243 ns, pulse 1.21 V
+old  tt 0 1 end 10.001 ms, go 4.7690 ms, starts 1, strobes 1, 868 points, largest step around go 234 ns, pulse 1.21 V
+old  tt 100 0 end 10.000 ms, go 4.7669 ms, starts 1, strobes 1, 9725 points, largest step around go 50 ns, pulse 1.21 V
+old  tt 100 0 end 10.000 ms, go 4.7669 ms, starts 1, strobes 1, 9809 points, largest step around go 50 ns, pulse 1.21 V
+old  tt 100 0 end 10.000 ms, go 4.7669 ms, starts 1, strobes 1, 9809 points, largest step around go 50 ns, pulse 1.21 V
+old  tt 100 1 end 10.001 ms, go 4.7671 ms, starts 1, strobes 1, 9801 points, largest step around go 50 ns, pulse 1.21 V
+old  tt 150 0 end 10.000 ms, go 4.7669 ms, starts 1, strobes 1, 6756 points, largest step around go 72 ns, pulse 1.21 V
+old  tt 150 0 end 10.000 ms, go 4.7669 ms, starts 1, strobes 1, 6749 points, largest step around go 75 ns, pulse 1.21 V
+old  tt 150 0 end 10.000 ms, go 4.7669 ms, starts 1, strobes 1, 6719 points, largest step around go 71 ns, pulse 1.21 V
+old  tt 150 1 end 10.001 ms, go 4.7672 ms, starts 1, strobes 1, 6733 points, largest step around go 75 ns, pulse 1.21 V
+old  tt 250 0 end 10.000 ms, go 4.7669 ms, starts 1, strobes 1, 4381 points, largest step around go 122 ns, pulse 1.21 V
+old  tt 250 0 end 10.000 ms, go 4.7669 ms, starts 1, strobes 1, 4354 points, largest step around go 122 ns, pulse 1.21 V
+old  tt 250 0 end 10.000 ms, go 4.7669 ms, starts 1, strobes 1, 4352 points, largest step around go 125 ns, pulse 1.21 V
+old  tt 250 1 end 10.001 ms, go 4.7672 ms, starts 1, strobes 1, 4339 points, largest step around go 121 ns, pulse 1.21 V
+old  ss 0 0 end 10.000 ms, go 4.7120 ms, starts 0, strobes 0, 28 points, largest step around go nan ns, pulse 0.00 V
+old  ss 0 0 end 10.000 ms, go 4.7120 ms, starts 0, strobes 0, 28 points, largest step around go nan ns, pulse 0.00 V
+old  ss 0 0 end 10.000 ms, go 4.7120 ms, starts 0, strobes 0, 28 points, largest step around go nan ns, pulse 0.00 V
+old  ss 0 1 end 10.001 ms, go 4.7121 ms, starts 0, strobes 0, 28 points, largest step around go nan ns, pulse 0.00 V
+old  ss 100 0 end 10.000 ms, go 4.7183 ms, starts 0, strobes 0, 9239 points, largest step around go 50 ns, pulse 0.74 V
+old  ss 100 0 end 10.000 ms, go 4.7183 ms, starts 0, strobes 0, 9200 points, largest step around go 49 ns, pulse 0.74 V
+old  ss 100 0 end 10.000 ms, go 4.7183 ms, starts 0, strobes 0, 9202 points, largest step around go 50 ns, pulse 0.74 V
+old  ss 100 1 Using KLU as Direct Linear Solver
+
+old  ss 150 0 Using KLU as Direct Linear Solver
+
+old  ss 150 0 
+old  ss 150 0 
+old  ss 150 1 
+new  tt 0 0 end 10.000 ms, go 4.7686 ms, starts 1, strobes 1, 878 points, largest step around go 204 ns, pulse 1.54 V
+new  tt 0 0 end 10.000 ms, go 4.7686 ms, starts 1, strobes 1, 878 points, largest step around go 204 ns, pulse 1.54 V
+new  tt 0 0 end 10.000 ms, go 4.7686 ms, starts 1, strobes 1, 878 points, largest step around go 204 ns, pulse 1.54 V
+new  tt 0 1 end 10.001 ms, go 4.7689 ms, starts 1, strobes 1, 879 points, largest step around go 189 ns, pulse 1.54 V
+new  tt 100 0 end 10.000 ms, go 4.7668 ms, starts 1, strobes 1, 9757 points, largest step around go 50 ns, pulse 1.54 V
+new  tt 100 0 end 10.000 ms, go 4.7668 ms, starts 1, strobes 1, 9845 points, largest step around go 50 ns, pulse 1.54 V
+new  tt 100 0 end 10.000 ms, go 4.7668 ms, starts 1, strobes 1, 9845 points, largest step around go 50 ns, pulse 1.54 V
+new  tt 100 1 end 10.001 ms, go 4.7671 ms, starts 1, strobes 1, 9824 points, largest step around go 50 ns, pulse 1.54 V
+new  tt 150 0 end 10.000 ms, go 4.7668 ms, starts 1, strobes 1, 6751 points, largest step around go 74 ns, pulse 1.54 V
+new  tt 150 0 end 10.000 ms, go 4.7668 ms, starts 1, strobes 1, 6750 points, largest step around go 73 ns, pulse 1.54 V
+new  tt 150 0 end 10.000 ms, go 4.7668 ms, starts 1, strobes 1, 6772 points, largest step around go 73 ns, pulse 1.54 V
+new  tt 150 1 end 10.001 ms, go 4.7671 ms, starts 1, strobes 1, 6773 points, largest step around go 72 ns, pulse 1.54 V
+new  tt 250 0 end 10.000 ms, go 4.7668 ms, starts 1, strobes 1, 4376 points, largest step around go 120 ns, pulse 1.54 V
+new  tt 250 0 end 10.000 ms, go 4.7669 ms, starts 1, strobes 1, 4365 points, largest step around go 123 ns, pulse 1.54 V
+new  tt 250 0 end 10.000 ms, go 4.7668 ms, starts 1, strobes 1, 4375 points, largest step around go 122 ns, pulse 1.54 V
+new  tt 250 1 end 10.001 ms, go 4.7671 ms, starts 1, strobes 1, 4361 points, largest step around go 118 ns, pulse 1.54 V
+new  ss 0 0 end 10.000 ms, go 4.7120 ms, starts 0, strobes 0, 28 points, largest step around go nan ns, pulse 0.00 V
+new  ss 0 0 end 10.000 ms, go 4.7120 ms, starts 0, strobes 0, 28 points, largest step around go nan ns, pulse 0.00 V
+new  ss 0 0 end 10.000 ms, go 4.7120 ms, starts 0, strobes 0, 28 points, largest step around go nan ns, pulse 0.00 V
+new  ss 0 1 end 10.001 ms, go 4.7121 ms, starts 0, strobes 0, 28 points, largest step around go nan ns, pulse 0.00 V
+new  ss 100 0 Using KLU as Direct Linear Solver
+
+new  ss 100 0 Using KLU as Direct Linear Solver
+

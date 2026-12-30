@@ -61,14 +61,14 @@ Table: Paper plan
 
 ### 26.6 Weakest points of the evidence
 
-1. No silicon, no complete layout, no measured ReRAM.
+1. No silicon and no measured ReRAM. Forming cannot be simulated with the PDK model.
 2. S and F recall; large spread of S recall between chips.
-3. Feature set and network size chosen with DS2 in view.
-4. Slow corner with low supply unsolved.
-5. Four complete-system beats at one corner.
-6. Only one database.
+3. Only one database, looked at several times. The feature set was chosen with DS2 in view; a repeat on DS1 patients confirms it (Section 8.4).
+4. Corners, mismatch and wiring were tested one at a time, not together.
+5. Few beats on transistors for the complete system; the statistics rest on models.
+6. Fast corner: about 37 nJ per beat, above the goal.
 
-**Work that would help most before submission:** (a) test on a second database, never looked at; (b) repeat the feature choice on DS1 folds only; (c) mismatch and corners together; (d) measured ReRAM statistics of SKY130 in the model.
+**Work that would help most before submission:** (a) one single test on a second database, never looked at; (b) measured ReRAM statistics of SKY130 in the model; (c) corners and mismatch together.
 
 ### 26.7 Paper and reference
 
@@ -92,6 +92,50 @@ Table: Algorithms evaluated on DS1/DS2 or comparable splits
 | **This work** | 8 analog features, 8–64–5 | DS1/DS2 | 95.17 %; S: Se 51.7, P+ 72.5 %. V: Se 88.2, P+ 82.7 %. Retrained weights 95.14 %; S: 34.0, 76.6 %; V: 86.9, 89.0 % | Causal, circuit model |
 
 **An honest reading.** Overall accuracy is similar to or higher than these software methods, and V detection is better than in [3]. **S sensitivity is less than half of theirs**, with higher precision. Different operating points on the N–S border explain part of it. The comparison is not a win.
+
+### 25.2a Are the results on the rare classes sufficient? (29 December)
+
+The question was whether recall and precision of the rare classes are already better than most published results, so that no further work is needed. The answer differs by class.
+
+Table: Recall / precision / F1 per class, DS1/DS2, in percent (F1 calculated here from the two other numbers)
+| Work | Accuracy | S | V | F |
+|---|---|---|---|---|
+| de Chazal et al., 2004 [3] † | 81.9 | 75.9 / 38.5 / 51.1 | 77.7 / 81.9 / 79.7 | 89.4 / 8.0 / 14.7 |
+| Llamedo and Martínez, 2011 [5] † | 78.0 | 76.5 / 41.3 / 53.7 | 82.9 / 88.0 / 85.4 | 95.4 / 4.2 / 8.1 |
+| Ye et al., 2012 [24] † | 86.4 | 60.8 / 52.3 / 56.2 | 81.5 / 63.1 / 71.1 | 19.6 / 2.5 / 4.4 |
+| Zhang et al., 2014 [25] † | 86.7 | 79.1 / 36.0 / 49.5 | 85.5 / 92.8 / 89.0 | 93.8 / 13.7 / 23.9 |
+| Lin and Yang, 2014 [26] † | 93.0 | 81.0 / 31.0 / 44.8 | 86.0 / 73.0 / 79.0 | – |
+| Herry et al., 2017 [27] † | 82.7 | 81.1 / 31.9 / 45.8 | 77.5 / 79.0 / 78.3 | 83.2 / 6.9 / 12.8 |
+| Chen et al., 2017 [28] † | 93.1 | 29.5 / 38.4 / 33.4 | 70.8 / 85.1 / 77.3 | – |
+| Garcia et al., 2017 [29] † | 92.4 | 62.0 / 53.0 / 57.1 | 87.3 / 59.4 / 70.7 | – |
+| Tan et al., 2019 [30], one lead | 85.0 | 80.4 / 26.9 / 40.3 | 80.3 / 88.9 / 84.4 | 82.8 / 10.4 / 18.6 |
+| Mousavi et al., 2018 [31], see below | 99.5 | 88.9 / 92.6 / 90.7 | 99.9 / 99.5 / 99.7 | – |
+| **This work**, weights of 26 December | 95.2 | 51.7 / 72.5 / 60.4 | 88.2 / 82.7 / 85.4 | 17.5 / 38.2 / 24.0 |
+| **This work**, retrained weights (adopted) | 95.1 | 34.0 / 76.6 / 47.1 | 86.9 / 89.0 / 87.9 | 18.6 / 47.7 / 26.7 |
+
+Values with † were read from the comparison tables of [30] (de Chazal, Llamedo, Ye, Zhang, Herry, Chen) and [31] (Garcia, Lin and Yang), not from the originals. The accuracy given for [5] differs between secondary sources (78.0 % here, 93 % in the table above).
+
+Ranges below leave out [31], for the reason given in the last point.
+
+- **V: yes.** F1 87.9 % (retrained) and 85.4 % lie at the upper end of the listed values of 71 to 89 %.
+- **S: only partly.** Precision (77 %) is far above the listed methods of 27 to 53 %. **Recall (34 %) is lower than in all of them except Chen et al. (29.5 %).** F1 is 47.1 %, inside the listed range of 33 to 57 %; the weights of 26 December reach 60.4 %. With the listed precisions, the published methods give about one to three false S alarms for each correct one; this design gives one for about three correct ones. In addition, 459 of the 623 S beats found belong to record 232.
+- **F: not settled by F1.** F1 is 26.7 %, above the listed 4 to 24 %, but recall is 18.6 %. Methods with a recall above 80 % have a precision below 14 %.
+- **Mousavi et al. [31]** report nearly perfect values that no other listed work approaches. The paper states that oversampling was applied to DS1 only. It does not say how the sequences of test beats were formed. The result is listed, not used as a yardstick.
+
+**Conclusion.** The statement "better than most published work" is supported for V and for overall accuracy. For S and F the correct wording is: high precision, low recall, F1 inside (S) or slightly above (F) the published range. A paper must print recall and precision of S and F and must not claim superiority there.
+
+**Quick remedy tested (Measured on held-out DS1 patients, `exp5.py`).** Rare classes were given more weight in training, strength 0 to 0.5, two fold sets of four folds each.
+
+Table: Class weighting on held-out DS1 patients (nominal chip, fold set A / fold set B)
+| Strength | Accuracy, % | S recall, % | S precision, % | V recall, % | F recall, % | j-kappa, % |
+|---|---|---|---|---|---|---|
+| 0 (adopted) | 94.0 / 94.4 | 2.4 / 7.5 | 8.1 / 25.5 | 70.9 / 77.1 | 0.0 / 0.0 | 51.3 / 56.5 |
+| 0.1 | 93.9 / 94.1 | 2.8 / 9.2 | 7.8 / 22.3 | 72.6 / 78.0 | 0.0 / 1.0 | 51.4 / 55.6 |
+| 0.2 | 93.8 / 93.8 | 4.0 / 11.0 | 9.1 / 20.1 | 75.0 / 78.4 | 0.0 / 1.5 | 52.1 / 55.0 |
+| 0.35 | 93.5 / 93.0 | 9.3 / 14.5 | 11.9 / 16.1 | 77.3 / 79.4 | 0.0 / 2.5 | 53.2 / 53.4 |
+| 0.5 | 92.6 / 91.8 | 13.0 / 16.9 | 9.2 / 11.7 | 80.0 / 80.2 | 0.0 / 5.1 | 52.6 / 51.3 |
+
+S recall rises by about 10 points, but nine of ten S alarms are then wrong, accuracy falls by 1.4 to 2.6 points, and the joint measure does not improve consistently. **The adopted weights stay.** DS2 was not opened for this decision. The limit is the information in the eight features and the small number of S and F patients in DS1, not the weighting.
 
 ### 25.3 ECG chips and hardware studies
 
@@ -146,7 +190,8 @@ Each answer has four points: *why it matters – present evidence – honest ans
 - *Why:* Leakage makes results look better than they are.
 - *Evidence:* Final training read DS1 only (lock test). The audit is in Section 6.3.
 - *Honest answer:* Yes, in two early choices. The eight features and the size of the hidden layer were selected with DS2 accuracy in view. Weights, scaling, sample times and thresholds were not.
-- *To strengthen:* Repeat the selection on DS1 folds; score a second database once.
+- *Repeat on DS1 (29 December):* The network size makes no difference between 32 and 128. A feature search on DS1 alone picks other sets, but in the final network they are not better than the circuit's eight (93.98 and 93.58 against 94.20 % on held-out DS1 patients, Section 8.4).
+- *To strengthen:* Score a second database once.
 
 **Q2. Does it generalise to new patients?**
 - *Why:* That is the purpose of the device.
@@ -182,9 +227,9 @@ Each answer has four points: *why it matters – present evidence – honest ans
 
 **Q7. What happens if the R peak is found late?**
 - *Why:* All samples depend on it.
-- *Evidence:* −20 % delay costs 1.0 point; split peaks are part of DS2.
-- *Honest answer:* Errors of a few milliseconds are harmless on average. In the slow corner with low supply, errors of 35 to 78 ms occur, and accuracy falls to 87 to 90 %.
-- *To strengthen:* Fix the comparator, or tighten the supply.
+- *Evidence:* −20 % delay costs 1.0 point; a constant +2 ms costs nothing; split peaks are part of DS2.
+- *Honest answer:* Errors of a few milliseconds are harmless on average. The earlier detector was 35 to 78 ms late in the slow corner. Detector v10 finds 25 of 28 beats there within 5 ms; one very small beat of record 114 is still 49 ms late.
+- *To strengthen:* A statistic of detector and front end on transistors over more records.
 
 **Q8. How accurate is the analog computation?**
 - *Why:* Analog networks are often assumed ideal.
@@ -209,21 +254,21 @@ Each answer has four points: *why it matters – present evidence – honest ans
 **Q11. Which crossbar effects are missing?**
 - *Why:* Wire resistance and drift are known problems.
 - *Evidence:* Section 17.1.
-- *Honest answer:* Random telegraph noise, retention over time and temperature of the cells. Wire resistance (at most 5.5 mV, 2 of 3,000 decisions) and uneven drift are calculated and harmless; the wires between the blocks are not routed yet.
+- *Honest answer:* Random telegraph noise, retention over time and temperature of the cells. Wire resistance (at most 5.5 mV, 2 of 3,000 decisions), supply rails and uneven drift are calculated or simulated and harmless.
 - *To strengthen:* Measured retention and telegraph noise of SKY130 cells.
 
 **Q12. How are the cells programmed?**
 - *Why:* Without it there is no chip.
-- *Evidence:* Single-cell set and reset simulated.
-- *Honest answer:* The drivers and the verify loop do not exist.
-- *To strengthen:* Design them.
+- *Evidence:* Transistor-level switches and shift registers; write-and-verify of all 811 cells in three corners (Section 13.4).
+- *Honest answer:* Simulated only. Forming is not in the PDK model and the spread is assumed. The cells of the circuit are drawn but not assembled. The tester supplies the voltages and runs the verify loop.
+- *To strengthen:* Measure SKY130 test cells; assemble the drawing.
 
 ### 27.4 Robustness, energy, readiness
 
 **Q13. Is the design robust over PVT?**
 - *Why:* A nominal circuit is not a design.
-- *Evidence:* Three corner conditions, each trimmed: 95.2 % typical, 95.5 % fast, 87 to 90 % slow with its own detector.
-- *Honest answer:* No. It works at typical and fast after a correction, and loses beats in the slow corner at low supply. Cross corners and combined mismatch were not tested.
+- *Evidence:* Three corner conditions, each trimmed: 95.14 % typical, 95.00 % fast, 94.98 % slow, each with its own detector (modelled from transistor runs).
+- *Honest answer:* In these three conditions, after trimming, yes. Cross corners of the whole system, and corners together with mismatch, were not tested. The fast corner misses the energy goal (about 37 nJ per beat).
 - *To strengthen:* Corners × mismatch, −5 to +5 % supply, 20 to 45 °C.
 
 **Q14. What does 18.8 nJ include?**
@@ -240,9 +285,9 @@ Each answer has four points: *why it matters – present evidence – honest ans
 
 **Q16. Can it be fabricated now?**
 - *Why:* Claims of readiness are common.
-- *Evidence:* Blocks drawn and checked, no complete layout.
+- *Evidence:* All blocks drawn, connected and checked: design rules, netlist, antenna rule, wiring simulated.
 - *Honest answer:* No. Chapter 28 lists what is missing.
-- *To strengthen:* Complete layout with extraction.
+- *To strengthen:* Pads, programming assembly, signoff, ReRAM test structures.
 
 **Q17. Does the concept scale?**
 - *Why:* Larger networks, more leads.
@@ -303,3 +348,19 @@ Each answer has four points: *why it matters – present evidence – honest ans
 [22] E. Bloomer, I. Didin, C.-Y. Lin, and S. Shah, "Ising-ReRAM: A low power Ising machine ReRAM crossbar for NP problems," arXiv:2603.12415, 2026. [arxiv.org/abs/2603.12415](https://arxiv.org/abs/2603.12415) (preprint)
 
 [23] SkyWater PDK Authors, "SKY130 ReRAM process design kit library," documentation. [sky130-fd-pr-reram.readthedocs.io](https://sky130-fd-pr-reram.readthedocs.io)
+
+[24] C. Ye, B. V. K. Vijaya Kumar, and M. T. Coimbra, "Heartbeat classification using morphological and dynamic features of ECG signals," *IEEE Trans. Biomed. Eng.*, vol. 59, no. 10, pp. 2930–2941, 2012. (from the reference list of [30])
+
+[25] Z. Zhang, J. Dong, X. Luo, et al., "Heartbeat classification using disease-specific feature selection," *Comput. Biol. Med.*, vol. 46, pp. 79–89, 2014. (from [30])
+
+[26] C.-C. Lin and C.-M. Yang, "Heartbeat classification using normalized RR intervals and morphological features," *Math. Probl. Eng.*, vol. 2014, 2014. (from [31])
+
+[27] C. Herry, M. Frasch, A. Seely, and H. Wu, "Heart beat classification from single-lead ECG using the synchrosqueezing transform," *Physiol. Meas.*, vol. 38, no. 2, p. 171, 2017. (from [30])
+
+[28] S. Chen et al., "Heartbeat classification using projected and dynamic features of ECG signal," *Biomed. Signal Process. Control*, vol. 31, pp. 165–173, 2017. (from [30])
+
+[29] G. Garcia, G. Moreira, D. Menotti, and E. Luz, "Inter-patient ECG heartbeat classification with temporal VCG optimized by PSO," *Sci. Rep.*, vol. 7, 10543, 2017. (from [31])
+
+[30] C. Tan, L. Zhang, H.-T. Wu, and T. Qian, "A novel feature representation for single-channel heartbeat classification based on adaptive Fourier decomposition," arXiv:1906.07361, 2019. [arxiv.org/abs/1906.07361](https://arxiv.org/abs/1906.07361)
+
+[31] S. Mousavi, F. Afghah, and U. R. Acharya, "Inter- and intra-patient ECG heartbeat classification for arrhythmia detection: a sequence to sequence deep learning approach," arXiv:1812.07421, 2018. [arxiv.org/abs/1812.07421](https://arxiv.org/abs/1812.07421)

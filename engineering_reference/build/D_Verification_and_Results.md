@@ -339,6 +339,45 @@ These are calculations with assumed distributions. **They are not measurements o
 
 ### 22.7 Process corners
 
+**Result with the final blocks (29 December).** The new detector v10 removes the largest corner loss. DS2, all beats, retrained weights unchanged, **modelled** with the measured gain and shift of every feature, the refitted classifier of the corner, and the triggers of the corner's own detector:
+
+Table: DS2 in the corners, final blocks, %
+| Corner | Accuracy | N | S | V | F | With the old detector |
+|---|--:|--:|--:|--:|--:|--:|
+| Slow, 37 °C, 1.71 V | **94.98** | 99.39 | 25.1 | 85.9 | 0.0 | 87.80 to 90.70 |
+| Typical, 37 °C, 1.80 V | **95.14** | 98.97 | 34.0 | 86.9 | 18.6 | 95.14 |
+| Fast, 45 °C, 1.98 V | **95.00** | 97.49 | 57.5 | 89.2 | 39.2 | 95.53 |
+
+**What it rests on (measured in simulation).** The complete front end on transistors ran 25 windows in the slow, 9 or more in the typical and 9 or more in the fast corner. Every beat was found and none was false, apart from the second FIRE on the split QRS of record 111, which the design expects.
+
+Table: Front end with the final blocks, medians
+| | Slow | Typical | Fast |
+|---|--:|--:|--:|
+| Beats evaluated | 28 | 11 | 11 |
+| FIRE minus model | −1.3 ms | −0.7 ms | −2.0 ms |
+| Largest single difference | −7.4 ms (record 121) | – | −12.4 ms (record 121) |
+| `go` after FIRE | 124.8 ms | 121.5 ms | 117.4 ms |
+| Front-end power | 11.4 to 11.5 nW | 11.4 to 11.5 nW | 17.1 to 17.5 nW |
+| Gain of F8 / F6 / F7 against the model | 0.91 / 0.80 / 0.90 | 1.03 / 0.91 / 0.94 | 1.06 / 0.74 / 0.74 |
+
+**Classifier on transistors in the corners** (the held voltages of these windows, retrained weights, no window was used to fit a model):
+
+Table: Classifier on transistors against the model of its corner (**measured**)
+| | Slow | Typical | Fast |
+|---|--:|--:|--:|
+| Beats | 28 | 11 | 11 |
+| Answered | 28 | 11 | 11 |
+| Same class as the model | 28 | 11 | 10 |
+| Same class as the annotation | 25 | 10 | 10 |
+| Error of the class currents, without the part common to all classes, rms | 0.25 µA | 0.23 µA | 0.27 µA |
+| Energy per classification, mean | 4.98 nJ | 6.92 nJ | 13.04 nJ |
+
+The one difference is a tie between V and F with a margin of 0.17 µA. *Source: `FX/clscor.py`, `FX/clscorcmp.py`, `RES/clscor_v10.txt`.*
+
+The slow corner still finds no F beat. The three conditions use matched trim; cross corners (sf, fs) and mismatch at the same time were not tested. *Source: `RES/trig/cormodel_*_v10.txt`, `RES/corscore_ss_v10.txt`, `RES/corscore_ff_v10.txt`, `FX/corpairs.py`.*
+
+**The rest of this section is the history up to 28 December, with the earlier detector.**
+
 The front end was trimmed in each corner as a tester would do it: reference code 8 typical, 9 slow, 4 fast; 15, 13 and 24 mirror legs for the delays.
 
 Table: Corner conditions
@@ -399,7 +438,7 @@ The fast corner with the weights of 26 December is 0.9 points worse than the old
 
 *Sources: `FX/cornersmp.py`, `FX/probecls.py`, `FX/fitcls.py`, `FX/corscore.py`; `RES/refit_fit_ss.txt`, `RES/refit_fit_ff.txt`, `RES/corscore_ss.txt`, `RES/corscore_ff.txt`, `RES/probe_ssb5_*.npz`.*
 
-**Reading.** The fast corner was broken before the correction and works after it. The slow corner with its low supply loses 4 to 7 % of the beats in the detector. That is unsolved (Section 23.13). **The design cannot be called robust over process, voltage and temperature**: three conditions were tested, each with matched trim, without cross corners and without mismatch at the same time.
+**Reading.** The fast corner was broken before the correction and works after it. With the old detector the slow corner with its low supply lost 4 to 7 % of the beats; detector v10 solved this on 29 December (top of this section). **The design cannot be called robust over process, voltage and temperature**: three conditions were tested, each with matched trim, without cross corners and without mismatch at the same time.
 
 ### 22.8 Refitted classifier model
 
@@ -537,7 +576,7 @@ Sources: `FX/train2.py`, `FX/exp4.py`, `FX/sumexp4.py`, `FX/scorev2.py`, `FX/smp
 
 ### 22.10 Calibration of single chips (proposed)
 
-The ten chips of Section 22.6 differ partly because device errors add a constant current to each class. Five cells can correct this part: the output bias cells of layer 2, one per class. **Proposed procedure:** the tester applies a few known feature voltages, measures the five class currents, compares their means with the design values and reprograms these five cells, twice. No new block is needed in the array, but the chip needs test access to the feature nodes and class currents and, like every weight, the programming circuit that does not exist yet.
+The ten chips of Section 22.6 differ partly because device errors add a constant current to each class. Five cells can correct this part: the output bias cells of layer 2, one per class. **Proposed procedure:** the tester applies a few known feature voltages, measures the five class currents, compares their means with the design values and reprograms these five cells, twice. No new block is needed in the array, but the chip needs test access to the feature nodes and class currents and, like every weight, the programming circuit of Section 13.4.
 
 Table: Calibration in the model (refitted model, weights of 28 December, 6,000 DS1 beats, 20 chips, the same draws in every line)
 | ReRAM spread | Calibration | Accuracy, mean (SD) | Worst chip | S recall, range | V recall, range | Mean error of the class currents |
@@ -551,6 +590,30 @@ Table: Calibration in the model (refitted model, weights of 28 December, 6,000 D
 *Source: `FX/t_calib.py`, `RES/calib_v2_a.txt`, `RES/calib_v2_b.txt`. Training patients: read the differences.* With the assumed spread the calibration recovers about half of what the chip errors cost (without any chip error the model reaches 96.12 % on the same beats). The difference between 8 and 64 test inputs is not significant. With 10 µS it helps less, because one bias cell can move its class by 5.8 µA at most. For such a spread the network has to be trained with that spread as well.
 
 **Status:** a calculation, not part of the design and not contained in any DS2 result.
+
+### 22.11 Mismatch of the complete front end (29 December)
+
+Six chips were simulated on transistors: both amplifiers, detector and extractor, final blocks, typical corner. Each of the 710 transistors got its own threshold error from the PDK mismatch model. Every chip first settled in its own quiet state and then processed the same normal beat of record 221 (**measured** in simulation).
+
+Table: Six front ends with mismatch against the one without, same beat
+| Quantity | Result |
+|---|---|
+| Beat found | 6 of 6 |
+| FIRE, change | −0.1 to +0.1 ms |
+| `go` after FIRE | 120.2 to 125.9 ms (121.5 without mismatch), spread 1.6 % |
+| Front-end power | 11.1 to 11.8 nW |
+| Change of F1, F2, F3, F4, rms | 0.8, 0.9, 3.1, 1.0 mV |
+| Change of F5, F6, F7, F8, rms | 2.1, 1.3, **8.2**, 5.3 mV |
+
+F7 changes most, because its sample lies on a slope: the timer spread explains part of it. The errors left after that are 0.7 to 6.4 mV rms. **For F3, F7 and F8 they are 3 to 21 times larger than the ten-chip score had assumed** (3.1, 6.4 and 5.3 mV instead of 1.0, 0.3 and 1.5 mV). The score was therefore repeated with the measured values, same ten chips, same frozen weights:
+
+Table: Ten simulated chips, DS2, retrained weights (**modelled**)
+| Errors of the features | Accuracy, mean (worst) | S recall, mean and range | V recall, mean and range |
+|---|--:|--:|--:|
+| As assumed on 28 December | 94.48 % (93.69) | 28.9 %, 9 to 79 % | 86.2 %, 78 to 89 % |
+| **As measured on six chips** | **94.48 % (93.70)** | 29.1 %, 8 to 81 % | 86.2 %, 79 to 89 % |
+
+Nothing changes, because these three features span hundreds of millivolts. *Limits:* six chips give the spread only within about ±30 %, one beat cannot separate an offset from a gain error, and corners were not combined with mismatch. *Source: `FX/mmfe.py`, `FX/mmsum.py`, `RES/mmsum6.txt`, `RES/ds2_chips_v2_mm.txt`.*
 
 ## Chapter 19. Energy and power
 
@@ -619,16 +682,20 @@ Table: Accounting check
 
 ### 19.5 Corners
 
-Table: Energy in the corners
+Table: Energy in the corners, final blocks
 | | Slow, 1.71 V | Typical | Fast, 45 °C, 1.98 V |
 |---|--:|--:|--:|
-| Front end before the converter | 10.8 nW | 10.7 nW | 16.3 to 16.8 nW |
-| Converter efficiency | 80 % | 74.7 % | 57 % |
-| Power from the input (calculated) | 13.5 nW | 14.3 nW | about 29 nW |
-| Classification, corrected netlist | 4.6 to 5.8 nJ | 6.7 to 7.7 nJ | 12.8 to 13.8 nJ |
-| Beat of 0.80 s (calculated) | about 16 nJ | about 19 nJ | **about 36 nJ** |
+| Front end before the converter (measured) | 11.4 to 11.5 nW | 11.4 to 11.5 nW | 17.1 to 17.5 nW |
+| Converter, efficiency at the load of its run (measured) | 82.3 % at 11.3 nW | 74.7 % at 10.9 nW | 63.3 % at 23.2 nW |
+| Power from the 1.8 V input (calculated) | 13.9 nW | 15.2 nW | about 30.5 nW |
+| Classification (measured) | 4.6 to 5.8 nJ | 7.0 nJ mean | 13.1 nJ mean |
+| Beat of 0.80 s (calculated) | **about 16 nJ** | **about 19 nJ** | **about 37 nJ** |
 
-*The front end was trimmed in each corner. The slow figure is after trimming to the higher code. In the fast corner the system misses the 30 nJ goal and the 10 nJ goal of the classifier.*
+*The converter runs use the trimmed bias code of each corner. An earlier fast run used the untrimmed code: its clock ran at 2,155 instead of 1,945 Hz. In the fast corner the converter takes about 13 nW for itself, whatever the load; its efficiency at the real load of 17.3 nW is therefore only about 57 %.*
+
+**The fast corner misses the goal of 20 to 30 nJ.** The project owner accepted 13.1 nJ for the classification on condition that the total stays within 20 to 30 nJ. It does not: about 24 nJ come from the front end with its converter alone. This corner combines fast silicon, +10 % supply and 45 °C. The cheapest remedy would be a slower converter clock for fast chips (*proposed, not designed*).
+
+*Source: `FX/log10/conv10_ss4.txt`, `conv10_tt.txt`, `conv10_ff.txt`; front-end power from the corner windows.*
 
 ### 19.6 Limits of the energy claim
 
@@ -650,6 +717,7 @@ Table: Scripts in `FX/`
 | `chkcls.py` | refitted classifier model against transistor runs it has not seen |
 | `chkrun.py` | sanity of front-end runs |
 | `clscor.py` | the classifier in the corner of its front end |
+| `clscorcmp.py` | corner model of the classifier against the transistors, on the front-end windows with the final blocks (clscor.py, TAG=\_v10) |
 | `clsfast.py` | full transistor classifier (1477 ReRAM cells, sequencer, regulator-free supply) on many beats in one simulator process |
 | `clsmodel.py` | refitted model of the transistor classifier (netlist of 28 December, typical corner) |
 | `clsys.py` | classifier\_v2 with its input stage adapted to the switched-capacitor features (the crossbars, neurons, WTA and sequencer are … |
@@ -664,6 +732,7 @@ Table: Scripts in `FX/`
 | `corner.py` | the front end in the slow and fast corners, transistor level |
 | `cornercls.py` | classifier model with the two corner effects of the input stage |
 | `cornersmp.py` | the 16 DS1 calibration beats as the front end of a slow or fast corner would deliver them |
+| `corpairs.py` | gain, shift and scatter of the front end in each corner from the corner.py windows with the final blocks (circuit minus model … |
 | `corscore.py` | DS2 in the slow or fast corner with the refitted classifier model of that corner (clsmodel\_<co>.npz from DS1 beats) |
 | `curerr.py` | what the measured error of the class currents (transistors minus model, no annotation used) does to every DS2 beat, for the … |
 | `det.py` | the detector team's R-peak detector (snapshot of 25 December) in this folder's netlists |
@@ -675,7 +744,12 @@ Table: Scripts in `FX/`
 | `exp2.py` | feature-extractor variants, scored on held-out DS1 patients |
 | `exp3.py` | real R-peak triggers |
 | `exp4.py` | held-out DS1 patients (4 folds) |
+| `exp5.py` | does class weighting find more S and F beats? held-out DS1 patients only (4 folds x partitions), refitted circuit model, 6 … |
+| `exp6.py` | network size and need for every feature, judged on held-out DS1 patients only (4 folds x partitions |
+| `exp7.py` | issue O1 |
+| `exp8.py` | the same network and training on other feature sets |
 | `export.py` | writes the complete system as one netlist, spice/ecg\_system.spice |
+| `export_v10.py` | the complete system of 29 December |
 | `fe2.py` | second lead's amplifier |
 | `fitamp.py` | (no description in the file; helper or early test) |
 | `fitamp2.py` | fit of the amplifier model (stray input capacitance, feedback capacitor, bandwidth) to the transistor end-to-end runs, both leads |
@@ -696,9 +770,12 @@ Table: Scripts in `FX/`
 | `look_full.py` | (no description in the file; helper or early test) |
 | `look_sys.py` | detector signals of a system run around given times |
 | `mkfe.py` | builds results/smp\_FE.npz |
+| `mmfe.py` | own random threshold shift for every single transistor of a netlist, hierarchy and node names unchanged |
+| `mmsum.py` | front end with mismatch (corner.py, MM=1..) |
 | `mono.py` | THE COMPLETE SYSTEM IN ONE SIMULATION |
 | `net_stats.py` | scores without torch |
 | `perrec.py` | which patients gain or lose between two trigger choices (held-out DS1 predictions kept by exp3.py) |
+| `pexdiff.py` | drawn front end against the schematic one, same beats |
 | `pick.py` | random beats for transistor-level runs, a few per class N S V F, from different patients where possible (no look at any result) |
 | `pick22.py` | one random annotated beat from every record of a set (seed fixed beforehand, no look at any result), as a window for the … |
 | `pick_sys.py` | start time and length for a system run of the beat that begins near the annotated peak R |
@@ -715,6 +792,7 @@ Table: Scripts in `FX/`
 | `score_chips.py` | DS2 with the frozen weights on simulated chips |
 | `scorecls.py` | every beat of a patient set through the refitted classifier model, weights frozen as trained on 26 December |
 | `scorev2.py` | every beat of a patient set through the refitted classifier model |
+| `sel_ds1.py` | issue O5 |
 | `smpv2.py` | beats for the transistor check of the retrained weights, drawn before any is simulated |
 | `stageerr.py` | which stage of the classifier makes the class currents differ from the model |
 | `sum_sys.py` | table of all full-chain transistor beats with the real detector (runsys.sh, runcls\_sys.sh, cmp\_sys.py) -> results/sys\_table.txt |
@@ -722,14 +800,19 @@ Table: Scripts in `FX/`
 | `sumexp4.py` | held-out DS1 comparison of exp4.py, folds of a partition pooled |
 | `t_calib.py` | calibration per chip, simulated |
 | `t_chip.py` | FIRE of the transistor chain against the detector team's model time (without our constant T\_CHIP), per front-end run |
+| `t_clscmp.py` | where the drawn classifier differs from the schematic |
 | `t_clscorner.py` | why does the classifier answer differently in a corner? the same held feature voltages with one condition changed at a time |
+| `t_clspex.py` | the whole classifier as drawn (cls10 |
 | `t_code2.py` | current of the real bias reference for all 16 trim codes at a corner and at the supply the converter really delivers there … |
 | `t_conv.py` | power converter complete and unforced |
+| `t_delay.py` | what a constant delay of FIRE costs |
 | `t_detset.py` | settled voltages of every internal node of the R-peak detector and its bias cell with a quiet input (operating point), used as … |
 | `t_div.py` | start-up divider alone |
+| `t_drawnscore.py` | what the wiring of the drawn classifier costs over all beats |
 | `t_ends.py` | what the classifier model does with inputs outside the range of its 16 calibration beats |
 | `t_fe.py` | front-end amplifier of the frontend team (fe9) on real ECG, against the linear twin |
 | `t_fx.py` | feature extractor alone (transistors) on real ECG |
+| `t_icnodes.py` | do all start values of the complete bench (results/trig/dry.spice) belong to nodes of the exported netlist? |
 | `t_idle.py` | standby current of the complete classifier (go low), 1.8 V and 0.88 V applied at t = 0. |
 | `t_if.py` | what the classifier's wake-up does to the floating feature nodes (4-column classifier, real hold capacitors) |
 | `t_kick.py` | wake-up of the classifier's input stage alone (arrays, neurons and decision left out |
@@ -738,17 +821,23 @@ Table: Scripts in `FX/`
 | `t_lvt.py` | P-wave memory switch (fswb, 4/0.5) with the normal or the low-threshold NFET |
 | `t_mirror.py` | currents set by the shared mirror (DC), old small devices against the enlarged ones |
 | `t_miss.py` | triggers against annotated beats |
+| `t_mmts.py` | are the feature changes of the mismatch chips explained by their timer speed? The model evaluates the same beat (record 221) … |
 | `t_neuoff.py` | output shift of the transistor neuron for a small input offset, against the total conductance on its column |
 | `t_noise.py` | thermal and flicker noise of the classifier blocks (typical corner, 37 C, 1 Hz to 1 GHz), each with its real load |
+| `t_noise_fe.py` | noise of the extractor (issue O11), typical corner, 37 C |
 | `t_pr.py` | pseudo-resistor I-V (two back-to-back diode PFETs, L=10 W=0.42, as in fe9) and follower / OTA curves of the frontend amplifier |
 | `t_quick.py` | (no description in the file; helper or early test) |
 | `t_race.py` | token ring of the P-wave memory over 24 clocks of 2 ms, driven through the real clock gates |
+| `t_rails.py` | supply rails inside the drawn classifier (cls11) |
 | `t_refcode.py` | front-end bias voltage against the 16 trim codes of the team's bias reference (typical corner, converter output voltage) |
 | `t_refset.py` | settled internal voltages of the bias reference at the converter's output voltage, started from zero |
 | `t_ring.py` | P-wave memory clock and token ring of the extractor alone, at the corner's own supply and bias |
 | `t_ripple.py` | does the converter's ripple trigger the R-peak detector? the detector alone, driven by the supply, bias line and lead-1 … |
 | `t_robust2.py` | what the chip tolerates, with the refitted classifier model (repeat of classifier\_v2/t\_robust.py) |
+| `t_rsup.py` | how much resistance the 1.8 V line and the ground of the classifier may have (issue O13) |
 | `t_spread.py` | accuracy against the ReRAM spread, refitted classifier model, 6000 random DS1 beats, 20 chips per line with all other chip … |
+| `t_start.py` | front end (both amplifiers, detector, extractor) from zero volts |
+| `t_sw.py` | sampling switch of the extractor |
 | `t_tol.py` | (no description in the file; helper or early test) |
 | `t_trig.py` | FIRE edges of the joint transistor runs against the detector team's model times (both from the start of the record), ms |
 | `t_var.py` | (no description in the file; helper or early test) |
@@ -756,6 +845,7 @@ Table: Scripts in `FX/`
 | `t_wakecheck.py` | does the model with pin shift, moved reference and bias factor give the transistor classifier's answers, beat by beat? Uses … |
 | `t_wire.py` | fixed gain loss of the features by the wiring of the drawn extractor (../layout, coup.py) with the frozen weights, on DS1 only |
 | `t_wirer.py` | voltage drop in the wires of the two ReRAM arrays, from the drawn geometry (layout/genarr.py), and what it does to currents … |
+| `t_wtadbg.py` | inside the decision circuit of the drawn classifier |
 | `table.py` | table of the transistor-level end-to-end beats |
 | `tol.py` | how the final weights react to errors of the feature extractor (no retraining |
 | `train.py` | Final weights for the analog features |
@@ -797,7 +887,7 @@ Table: Scripts in `CL/`
 | `t_latch.py` | output latch |
 | `t_mc.py` | Monte Carlo on the behavioural twin |
 | `t_mccheck.py` | are the current errors the model draws (ReRAM spread excluded) as large as those in the transistor-level mismatch runs? |
-| `t_prog.py` | Can the cell be SET, RESET and tuned to a target through the high-voltage access transistor? Dynamic model, 1 us pulses. |
+| `t_prog.py` | Can the cell be SET, RESET and tuned to a target through the high-voltage access transistor? Dynamic model, 1 us pulses |
 | `t_rect.py` | rectified input channel (F4) |
 | `t_ref.py` | two-transistor reference |
 | `t_reram.py` | (no description in the file; helper or early test) |
@@ -814,14 +904,29 @@ Table: Scripts in `CL/`
 Table: Scripts in `LAY/`
 | Script | Purpose (from the first lines of the file, shortened) |
 |---|---|
+| `_qs.py` | fast connectivity check of a .mag drawing without Magic |
+| `antenna.py` | antenna rule on the drawing (Magic's own command reported nothing even for a layout made wrong on purpose) |
+| `assemble.py` | the feature extractor drawn as an assembly (second drawing) |
+| `assemble_cls.py` | the classifier drawn as an assembly |
+| `assemble_core.py` | the connected core of the chip |
+| `assemble_shift.py` | copy one drawing into another, mirrored or not (from assemble.py) |
+| `cmpwire.py` | wiring load of the feature capacitors and delay nodes |
+| `complete.py` | independent check of the drawings |
 | `coup.py` | wiring on the storage nodes of a block |
-| `floorplan.py` | floorplan of the chip from the drawn blocks (solid) and estimates for the blocks not drawn yet (hatched) |
+| `couple.py` | coupling from switching lines onto quiet analog nodes in an extracted block, largest first, and as millivolts on the quiet … |
+| `flatcheck.py` | quick connectivity check of the assembled core without Magic |
+| `floorplan.py` | picture of the drawn and connected core (assemble\_core.py) |
 | `genarr.py` | ReRAM crossbar with one 5 V access transistor per cell (w 3, l 0.5), from the cells of the netlist |
 | `genlay.py` | draws a block of spice/ecg\_system.spice as SKY130 layout (Magic .mag) and writes the schematic for LVS. How |
 | `pex.py` | extracted netlist of a block for ngspice |
+| `pinreach.py` | which way out has every pin of a block? The metal 3 line under the pin label is extended to the upper or lower edge of the block |
+| `quickshort.py` | fast connectivity check of a .mag drawing without Magic |
 | `shot.py` | (no description in the file; helper or early test) |
+| `sys_cls.py` | the whole classifier as drawn (cls10 |
 | `sys_pex.py` | puts the extracted blocks (devices as drawn + wiring capacitance) into a system netlist |
 | `t_cls.py` | classifier with extracted decision circuit and array wiring against the schematic, on DS1 beats that were already run as … |
+| `t_elec.py` | drawn amplifiers (extracted wiring) behind real electrodes |
+| `t_esd.py` | pad protection on the electrode inputs (issue O14) |
 | `t_pex.py` | blocks with their extracted wiring against the schematic |
 
 ## Appendix I. Commands

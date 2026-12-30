@@ -1,0 +1,72 @@
+.subckt pdff d ck q vpp
+XPc cb ck vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=0.5u
+XNc cb ck 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=0.5u
+XPd ci cb vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=0.5u
+XNd ci cb 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=0.5u
+XNT1 d cb a 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=0.5u
+XPT1 d ci a vpp sky130_fd_pr__pfet_g5v0d10v5 w=0.75u l=0.5u
+XP1 b a vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=0.5u
+XN1 b a 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=0.5u
+XP2 a2 b vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=0.75u l=0.5u
+XN2 a2 b 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=0.5u
+XNT2 a2 ci a 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=0.5u
+XPT2 a2 cb a vpp sky130_fd_pr__pfet_g5v0d10v5 w=0.75u l=0.5u
+XNT3 b ci e 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=0.5u
+XPT3 b cb e vpp sky130_fd_pr__pfet_g5v0d10v5 w=0.75u l=0.5u
+XP3 q e vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=0.5u
+XN3 q e 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=0.5u
+XP4 e2 q vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=0.75u l=0.5u
+XN4 e2 q 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=0.5u
+XNT4 e2 cb e 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=0.5u
+XPT4 e2 ci e vpp sky130_fd_pr__pfet_g5v0d10v5 w=0.75u l=0.5u
+.ends pdff
+.subckt rowsw drv row sel prog rs ru vpp vreg
+XP1a sb sel vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=2.0u
+XP2a sb prog vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=2.0u
+XN1a sb sel xa 0 sky130_fd_pr__nfet_g5v0d10v5 w=1.5u l=2.0u
+XN2a xa prog 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=1.5u l=2.0u
+XPa s sb vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=2.0u
+XNa s sb 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=2.0u
+XP1b ub selb vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=2.0u
+XP2b ub prog vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=2.0u
+XN1b ub selb xb 0 sky130_fd_pr__nfet_g5v0d10v5 w=1.5u l=2.0u
+XN2b xb prog 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=1.5u l=2.0u
+XPb u ub vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=2.0u
+XNb u ub 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=2.0u
+XPc selb sel vreg vreg sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=2.0u
+XNc selb sel 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=2.0u
+XPd pb prog vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=3.0u l=2.0u
+XNd pb prog 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=1.5u l=2.0u
+XNS rs s row 0 sky130_fd_pr__nfet_g5v0d10v5 w=20u l=0.5u
+XPS rs sb row vpp sky130_fd_pr__pfet_g5v0d10v5 w=40u l=0.5u
+XNU ru u row 0 sky130_fd_pr__nfet_g5v0d10v5 w=10u l=0.5u
+XPU ru ub row vpp sky130_fd_pr__pfet_g5v0d10v5 w=20u l=0.5u
+XI0 drv pb row 0 sky130_fd_pr__nfet_05v0_nvt w=10u l=0.9u
+XI1 drv pb row 0 sky130_fd_pr__nfet_05v0_nvt w=10u l=0.9u
+XI2 drv pb row 0 sky130_fd_pr__nfet_05v0_nvt w=10u l=0.9u
+XI3 drv pb row 0 sky130_fd_pr__nfet_05v0_nvt w=10u l=0.9u
+.ends rowsw
+.subckt colsw col wl sel prog cs vpp vwl vreg
+XP1a sb sel vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=2.0u
+XP2a sb prog vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=2.0u
+XN1a sb sel xa 0 sky130_fd_pr__nfet_g5v0d10v5 w=1.5u l=2.0u
+XN2a xa prog 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=1.5u l=2.0u
+XPa s sb vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=2.0u
+XNa s sb 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=2.0u
+XP1b ub selb vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=2.0u
+XP2b ub prog vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=2.0u
+XN1b ub selb xb 0 sky130_fd_pr__nfet_g5v0d10v5 w=1.5u l=2.0u
+XN2b xb prog 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=1.5u l=2.0u
+XPb u ub vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=2.0u
+XNb u ub 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=2.0u
+XPc selb sel vreg vreg sky130_fd_pr__pfet_g5v0d10v5 w=1.5u l=2.0u
+XNc selb sel 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=0.75u l=2.0u
+XNS cs s col 0 sky130_fd_pr__nfet_g5v0d10v5 w=20u l=0.5u
+XPS cs sb col vpp sky130_fd_pr__pfet_g5v0d10v5 w=40u l=0.5u
+XG col u 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=10u l=0.5u
+XPW wl u vwl vwl sky130_fd_pr__pfet_g5v0d10v5 w=3u l=2.0u
+XNW wl u 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=1.5u l=2.0u
+.ends colsw
+.subckt pclamp n prog
+XC n prog 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=2u l=0.5u
+.ends pclamp

@@ -1,0 +1,20 @@
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+      1 Total of 16 warnings.
+      1 WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=10240]
+      1 cls14: 16 warnings
+lvs.log:Circuits match correctly.
+lvs.log:Circuits match with 156 symmetries.
+lvs.log:Circuits match with 4 symmetries.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Cell pin lists are equivalent.
+lvs.txt:Cell pin lists for fe2_10 and fe2_10 altered to match.
+lvs.txt:Cell pin lists for fe9_10 and fe9_10 altered to match.
+lvs.txt:Cell pin lists for fxcore11 and fxcore11 altered to match.
+lvs.txt:Cell pin lists for rpeak_detector_v10 and rpeak_detector_v10 altered to match.
+lvs.txt:Circuits match correctly.
+lvs.txt:Circuits match uniquely.
+lvs.txt:Number of devices: 1                       |Number of devices: 1                       
+lvs.txt:Number of devices: 12                      |Number of devices: 12                      
+lvs.txt:Number of devices: 389                     |Number of devices: 389                     

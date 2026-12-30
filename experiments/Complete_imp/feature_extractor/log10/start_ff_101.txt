@@ -1,0 +1,13 @@
+sources left: ['Vdd vdd 0 pwl(0 0 1m 0 0.8 0.974 6.0 0.974)', 'Vd1 vd1 0 pwl(0 0 1m 0 0.8 0.974 6.0 0.974)', 'Vdf vdf 0 pwl(0 0 1m 0 0.8 0.974 6.0 0.974)', 'I0 0 vb pwl(0 0 0.32000000000000006 0 0.8 116.956932p 6.0 11', 'Vep0 ep0 0 pwl(0 0.2998075 0.000694444 0.2998082 0.00138889 ', 'Ven0 en0 0 pwl(0 0.3001925 0.000694444 0.3001918 0.00138889 ', 'Vep1 ep1 0 pwl(0 0.2999725 0.000694444 0.2999711 0.00138889 ', 'Ven1 en1 0 pwl(0 0.3000275 0.000694444 0.3000289 0.00138889 ', 'Vdt vdt 0 pwl(0 0 1m 0 0.8 0.974 6.0 0.974)']
+start_ff_101 stopped at 0.000835969005 with step 0.03m
+start_ff_101 stopped at 0.00192636179 with step 0.021m
+start_ff_101 stopped at 0.00199367014 with step 0.027m
+start_ff_101 stopped at 6.63851579e-13 with step 0.012m
+start_ff_101 stopped at 0.00193826228 with step 0.039m
+Traceback (most recent call last):
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\t_start.py", line 8, in <module>
+    w=time.time(); tag=f'start_{co}_{k}'; d=runt(tag,n,T,timeout=8*3600); t=d[:,0]; C={q:d[:,j+1] for j,q in enumerate(SV)}; ed=lambda x:t[1:][(x[1:]>v/2)&(x[:-1]<=v/2)]; f,g=ed(C['v(trig)']),ed(C['v(go)']); np.savez(f'{R_}/{tag}.npz',t=t.astype('f4'),r=r,lab=lab,idx=idx,rec=int(k),t0=t0,fires=f,go=g,**{q:C[q].astype('f4') for q in SV})
+                                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\fx.py", line 24, in runt
+    raise RuntimeError(name+' never finished')
+RuntimeError: start_ff_101 never finished

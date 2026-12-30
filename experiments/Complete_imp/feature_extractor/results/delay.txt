@@ -1,0 +1,6 @@
+FIRE +0.0 ms, DS1: accuracy 95.62 | recall N S V F 98.9 12.6 85.9 14.3 | precision 96.9 54.8 89.1 77.6
+FIRE +0.0 ms, DS2: accuracy 95.14 | recall N S V F 99.0 34.0 86.9 18.6 | precision 96.4 76.6 89.0 47.7
+FIRE -0.7 ms, DS1: accuracy 95.61 | recall N S V F 98.9 11.9 85.8 16.2 | precision 96.9 54.1 88.9 81.7
+FIRE -0.7 ms, DS2: accuracy 95.15 | recall N S V F 99.0 33.1 86.8 18.8 | precision 96.3 77.5 89.0 49.0
+FIRE +2.0 ms, DS1: accuracy 95.59 | recall N S V F 98.9 14.2 85.9 5.6 | precision 96.9 55.4 89.6 60.5
+FIRE +2.0 ms, DS2: accuracy 95.09 | recall N S V F 98.8 35.4 86.9 22.9 | precision 96.5 72.3 88.8 52.4

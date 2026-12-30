@@ -1,0 +1,10 @@
+ff_v10_t45 beats 11 | FIRE minus model, ms: median -2.30, 10-90 % -3.34 to -1.52, more than 30 ms: []
+   F1: gain 0.973 shift -1.8 mV, scatter 0.8 mV, circuit - model mean -1.7 rms 1.9
+   F4: gain 0.972 shift +18.9 mV, scatter 8.1 mV, circuit - model mean +19.3 rms 20.9
+   F2: gain 0.961 shift -2.8 mV, scatter 1.0 mV, circuit - model mean -2.5 rms 2.8
+   F5: gain 1.394 shift -9.9 mV, scatter 17.4 mV, circuit - model mean -9.4 rms 20.5
+   F6: gain 0.731 shift -4.6 mV, scatter 4.5 mV, circuit - model mean +3.3 rms 9.6
+   F3: gain 1.081 shift +11.4 mV, scatter 4.2 mV, circuit - model mean +11.5 rms 12.4
+   F7: gain 0.724 shift -13.4 mV, scatter 15.5 mV, circuit - model mean +10.9 rms 30.8
+   F8: gain 1.043 shift -7.5 mV, scatter 4.1 mV, circuit - model mean -1.1 rms 5.1
+   FIRE minus model per beat, ms: 105:0 -2.5 111:0 -2.3 121:0 -13.9 213:0 -3.3 213:0 -2.0 221:0 -2.1 221:0 -2.4 221:1 1.1 222:0 -2.1 222:1 -1.5 234:0 -2.5

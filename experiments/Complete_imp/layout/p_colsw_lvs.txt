@@ -1,0 +1,28 @@
+
+Subcircuit summary:
+Circuit 1: p_colsw                         |Circuit 2: p_colsw                         
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_g5v0d10v5 (10)          |sky130_fd_pr__nfet_g5v0d10v5 (10)          
+sky130_fd_pr__pfet_g5v0d10v5 (9)           |sky130_fd_pr__pfet_g5v0d10v5 (9)           
+Number of devices: 19                      |Number of devices: 19                      
+Number of nets: 16                         |Number of nets: 16                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: p_colsw                         |Circuit 2: p_colsw                         
+-------------------------------------------|-------------------------------------------
+vpp                                        |vpp                                        
+col                                        |col                                        
+vss                                        |vss                                        
+cs                                         |cs                                         
+wl                                         |wl                                         
+vwl                                        |vwl                                        
+vreg                                       |vreg                                       
+sel                                        |sel                                        
+prog                                       |prog                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes p_colsw and p_colsw are equivalent.
+Circuits match uniquely.

@@ -1,0 +1,53 @@
+* NGSPICE file created from c_latch.ext - technology: sky130B
+
+.subckt c_latch d stb q vdda vss
+X0 sb stb vdda vdda sky130_fd_pr__pfet_01v8_hvt l=0.15 w=1 as=0.47 ps=2.94 ad=0.47 pd=2.94
+X1 q xb vdda vdda sky130_fd_pr__pfet_01v8_hvt l=0.15 w=2 as=0.94 ps=4.94 ad=0.94 pd=4.94
+X2 d sb x vdda sky130_fd_pr__pfet_01v8_hvt l=0.15 w=2 as=0.94 ps=4.94 ad=0.94 pd=4.94
+X3 xb x vdda vdda sky130_fd_pr__pfet_01v8_hvt l=0.15 w=3 as=1.41 ps=6.94 ad=1.41 pd=6.94
+X4 q xb vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=1 as=0.295 ps=2.59 ad=0.295 pd=2.59
+X5 x2 xb vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=0.5 as=0.1475 ps=1.59 ad=0.1475 pd=1.59
+X6 x2 sb x vss sky130_fd_pr__nfet_01v8 l=0.5 w=1 as=0.295 ps=2.59 ad=0.295 pd=2.59
+X7 sb stb vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=0.5 as=0.1475 ps=1.59 ad=0.1475 pd=1.59
+X8 xb x vss vss sky130_fd_pr__nfet_01v8 l=1 w=0.42 as=0.1218 ps=1.42 ad=0.1218 pd=1.42
+X9 x2 xb vdda vdda sky130_fd_pr__pfet_01v8_hvt l=0.15 w=1 as=0.47 ps=2.94 ad=0.47 pd=2.94
+X10 d stb x vss sky130_fd_pr__nfet_01v8 l=0.5 w=2 as=0.59 ps=4.59 ad=0.59 pd=4.59
+X11 x2 stb x vdda sky130_fd_pr__pfet_01v8_hvt l=0.15 w=1 as=0.47 ps=2.94 ad=0.47 pd=2.94
+C0 x xb 1.64142f
+C1 x sb 0.66164f
+C2 x x2 3.18847f
+C3 x vdda 2.30682f
+C4 x d 0.81285f
+C5 x q 0.11669f
+C6 x stb 4.0131f
+C7 xb sb 3.88852f
+C8 xb x2 2.25176f
+C9 xb vdda 1.20722f
+C10 xb d 1.42023f
+C11 xb q 1.53936f
+C12 xb stb 0.24472f
+C13 sb x2 3.16783f
+C14 sb vdda 0.54069f
+C15 sb d 1.45804f
+C16 sb q 0.15526f
+C17 sb stb 1.44728f
+C18 x2 vdda 0.84802f
+C19 x2 d 0.10986f
+C20 x2 q 0.18553f
+C21 x2 stb 2.24221f
+C22 vdda d 0.49395f
+C23 vdda q 0.68275f
+C24 vdda stb 0.91469f
+C25 d q 1.91151f
+C26 d stb 0.87918f
+C27 q stb 0.94026f
+C28 stb vss 3.3411f
+C29 q vss 1.63111f
+C30 d vss 0.54697f
+C31 vdda vss 5.84159f
+C32 x2 vss 2.22367f
+C33 sb vss 1.33913f
+C34 xb vss 2.41173f
+C35 x vss 3.23243f
+.ends
+

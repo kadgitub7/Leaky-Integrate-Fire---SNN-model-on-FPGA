@@ -1,0 +1,36 @@
+WSL-DONE
+== c_halver
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 61                      |Number of devices: 61                      
+lvs.txt:Number of nets: 37                         |Number of nets: 37                         
+== p_pdff
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 20                      |Number of devices: 20                      
+lvs.txt:Number of nets: 12                         |Number of nets: 12                         
+== p_rowsw
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 21                      |Number of devices: 21                      
+lvs.txt:Number of nets: 17                         |Number of nets: 17                         
+== p_colsw
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 19                      |Number of devices: 19                      
+lvs.txt:Number of nets: 16                         |Number of nets: 16                         
+== p_pclamp
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 1                       |Number of devices: 1                       
+lvs.txt:Number of nets: 3                          |Number of nets: 3                          

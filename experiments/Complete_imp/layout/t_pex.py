@@ -2,16 +2,16 @@
 import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','feature_extractor'))
 from fx import *; from concurrent.futures import ThreadPoolExecutor; import pex,fxckt
 HERE_=os.path.dirname(os.path.abspath(__file__)); TMP=os.path.join(os.environ['TEMP'],'clf2')
-SYS=open(os.path.join(HERE_,'..','feature_extractor','spice','ecg_system.spice')).read()
+SYS=open(os.path.join(HERE_,'..','feature_extractor','spice','ecg_system_v10.spice' if os.environ.get('V10') else 'ecg_system.spice')).read(); NEW='_10' if os.environ.get('V10') else ''      # V10=1: amplifiers of 29 December
 CELL={1.436:'fdly_d1',4.785:'fdly_d2',6.317:'fdly_d3',2.22:'fdly_c1',.3:'fdly_u1',.15:'fdly_ds',.1:'fdly_c2'}      # the delay cells of the extractor by capacitor size
 def sub(n): return re.search(r'(?ms)^\.subckt %s .*?^\.ends'%n,SYS)[0]
 def ext(n,v):
-    return pex.sim(n) if v=='pex' else pex.sim(n,d=os.path.join(TMP,'lay_'+v))
+    return pex.sim(n+(NEW if n in('fe9','fe2') else ''),n) if v=='pex' else pex.sim(n,d=os.path.join(TMP,'lay_'+v))
 def fe(a,n='fe9'):
     v,mode=a; T=1.2; t=np.arange(0,T+.001,.001); on=np.clip((t-.1)/.05,0,1)
     dx=.5e-3*np.sin(2*np.pi*10*t)*on if mode=='dm' else 0*t; cm=10e-3*np.sin(2*np.pi*60*t)*on if mode=='cm' else 0*t
     cell=sub(n) if v=='sch' else ext(n,v); fx=lambda t:t if n=='fe9' else re.sub(r'v\(ecg0\)=\S+','',t).replace('xfe0.out','ecg0')
-    d=run(f'pexfe_{n}_{v}_{mode}',f"""* fe
+    d=run(f'pexfe{NEW}_{n}_{v}_{mode}',f"""* fe
 {lib('tt')}
 {SLOW}
 .temp 37

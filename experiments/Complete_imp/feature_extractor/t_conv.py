@@ -1,7 +1,7 @@
 """power converter complete and unforced: 1.8 V applied at t = 0, the halver starts itself, feeds the bias reference that sets its own clock, then takes the frontend load. usage: t_conv.py corner temp vin load_nA [T]"""
 import sys; from halver import *
-co,te,vi,il=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]); T=float(sys.argv[5]) if len(sys.argv)>5 else 1.2; CO=20
-d=run(f'conv_{co}_{te:g}_{vi:g}_{il:g}',f"""* converter
+co,te,vi,il=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]); T=float(sys.argv[5]) if len(sys.argv)>5 else 1.2; CO=20; CODE=os.environ.get('CODE','0001')      # trim code of the reference: 0001 typical, 1001 slow, 0010 fast (corner.py)
+d=run(f'conv{CODE}_{co}_{te:g}_{vi:g}_{il:g}',f"""* converter
 {lib2(co)}
 .option gmin=1e-16 reltol=1e-3 abstol=1e-13 vntol=1e-6 chgtol=1e-16 trtol=7 itl1=500 itl4=100 method=gear klu cshunt=1e-15
 .temp {te}
@@ -9,7 +9,7 @@ d=run(f'conv_{co}_{te:g}_{vi:g}_{il:g}',f"""* converter
 {conv.iref()}
 Vin vin 0 pwl(0 0 5m {vi})
 X1 vin out vb vin halver
-Xi vb su out out out 0 out 0 iref9
+Xi vb su {' '.join('0' if q=='1' else 'out' for q in CODE)} out 0 iref9
 {DIO}
 Cout out 0 {CO}n
 Vld out ol 0

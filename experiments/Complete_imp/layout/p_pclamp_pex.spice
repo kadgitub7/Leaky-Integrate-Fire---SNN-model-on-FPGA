@@ -1,0 +1,9 @@
+* NGSPICE file created from p_pclamp.ext - technology: sky130B
+
+.subckt p_pclamp n prog vss
+X0 n prog vss vss sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=2 as=0.59 ps=4.59 ad=0.59 pd=4.59
+C0 prog n 0.25885f
+C1 n vss 0.69163f
+C2 prog vss 0.55281f
+.ends
+

@@ -1,0 +1,60 @@
+magic
+tech sky130B
+magscale 1 2
+timestamp 0
+<< mvpsubdiff >>
+rect 0 -720 58 -320
+rect 456 -720 514 -320
+<< mvpsubdiffcont >>
+rect 12 -696 46 -344
+rect 468 -696 502 -344
+<< locali >>
+rect 12 -712 46 -328
+rect 160 -722 194 -318
+rect 320 -722 354 -318
+rect 240 -832 274 -762
+rect 468 -712 502 -328
+<< viali >>
+rect 12 -696 46 -344
+rect 160 -706 194 -334
+rect 320 -706 354 -334
+rect 240 -814 274 -780
+rect 468 -696 502 -344
+<< mvnfet >>
+rect 207 -720 307 -320
+<< mvndiff >>
+rect 148 -720 207 -320
+rect 307 -720 366 -320
+<< mvndiffc >>
+rect 160 -706 194 -334
+rect 320 -706 354 -334
+<< poly >>
+rect 207 -320 307 -292
+rect 207 -770 307 -720
+rect 207 -832 307 -768
+<< polycont >>
+rect 240 -814 274 -780
+<< metal2 >>
+rect -21 -962 535 -898
+rect 207 -1062 307 -998
+rect 287 -1162 387 -1098
+<< metal1 >>
+rect 3 -962 55 -332
+rect 151 -962 203 -322
+rect 459 -962 511 -332
+rect 231 -1062 283 -768
+rect 311 -1162 363 -322
+<< via1 >>
+rect 3 -956 55 -904
+rect 151 -956 203 -904
+rect 459 -956 511 -904
+rect 231 -1056 283 -1004
+rect 311 -1156 363 -1104
+<< labels >>
+rlabel metal2 333 -1134 341 -1126 0 n
+port 1 nsew
+rlabel metal2 253 -1034 261 -1026 0 prog
+port 2 nsew
+rlabel metal2 25 -934 33 -926 0 vss
+port 3 nsew
+<< end >>

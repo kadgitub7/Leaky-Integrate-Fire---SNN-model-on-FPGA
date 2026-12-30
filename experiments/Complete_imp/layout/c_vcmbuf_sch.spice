@@ -1,0 +1,9 @@
+* schematic of c_vcmbuf as drawn
+.subckt c_vcmbuf ref out pb vdd vss
+Xa_0 d1 ref tl vdd sky130_fd_pr__pfet_01v8 w=50 l=1
+Xb_0 out out tl vdd sky130_fd_pr__pfet_01v8 w=50 l=1
+Xtl_0 tl pb vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1
+Xla_0 d1 d1 vss vss sky130_fd_pr__nfet_01v8 w=16 l=8
+Xlb_0 out d1 vss vss sky130_fd_pr__nfet_01v8 w=16 l=8
+.ends
+.end

@@ -1,6 +1,6 @@
 #!/bin/bash
 # design rules (full Magic deck), extraction and LVS of one block, run inside WSL. usage: check.sh name [dir]
-N=$1; H=${2:-$(pwd)}; P=$HOME/pdk/sky130/sky130B/libs.tech; W=$HOME/lay/$N; rm -rf $W; mkdir -p $W; cp $H/$N.mag $H/${N}_sch.spice $W; cd $W; export PDK_ROOT=$HOME/pdk/sky130 PDK=sky130B PDKPATH=$HOME/pdk/sky130/sky130B
+N=$1; H=${2:-$(pwd)}; P=$HOME/pdk/sky130/sky130B/libs.tech; W=$HOME/lay/$N; rm -rf $W; mkdir -p $W; cp $H/$N.mag $H/${N}_sch.spice $W; for u in $(awk '$1=="use"{print $2}' $H/$N.mag | sort -u); do cp $H/$u.mag $W; done; cd $W; export PDK_ROOT=$HOME/pdk/sky130 PDK=sky130B PDKPATH=$HOME/pdk/sky130/sky130B
 cat > run.tcl <<X
 load $N
 select top cell

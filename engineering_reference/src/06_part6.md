@@ -43,8 +43,26 @@ Table: Start-up behaviour
 | Reference alone | 0.25 to 1.7 s | Measured (`DET/`) |
 | Converter from 0 to 879 mV, typical | about 1 s; slow corner 1.2 s at 37 °C, 3 s at 20 °C | Measured (`RES/conv_*.txt`) |
 | Detector settled | ignored for the first 3 s | Rule used in all scores |
-| Complete netlist from 0 V | **never simulated** | Missing |
-| Energy of start-up | **not included in any energy figure** | Missing |
+| Front end from 0 V, full supply at once: all later beats found | from the beat at 1.66 s, in slow, typical and fast | Measured (`FX/log10/start_*_101_hard.txt`) |
+| Energy of the front end from the internal supply in the first 5 s | 55 nJ slow, 58 nJ typical, 122 nJ fast | Measured |
+| Converter and front end starting together | **never simulated** | Missing |
+
+**Front end from 0 V (29 December).** Every node of the front end started at 0 V and the internal supply was present from the first moment. The input was record 101 for 5 s, with R peaks at 0.595, 1.661, 2.709, 3.730 and 4.698 s. The model of the run holds detector, amplifiers and feature extractor, without classifier and converter.
+
+Table: Front end from 0 V
+| | Slow | Typical | Fast |
+|---|--:|--:|--:|
+| FIRE pulses without a beat before 1 s | 7 | 5 | 3 |
+| First beat, 0.595 s | missed | trigger 9.6 ms late | missed |
+| Beats 2 to 5 found | 4 of 4 | 4 of 4 | 4 of 4 |
+| FIRE minus R peak, beats 2 to 5 | −1.0 to −1.2 ms | −0.8 to −1.0 ms | −1.4 to −1.5 ms |
+| F1 at beats 2 to 5, away from its rest value | 103, 161, 161, 150 mV | 100, 143, 139, 127 mV | 157, 128, 115, 100 mV |
+
+**Reading.** The front end needs no reset. In the first second it fires by itself every 0.2 to 0.3 s, because the detector starts with an empty signal estimate. The trigger near the first beat in the typical corner and the one 51 ms after it in the slow corner are part of this pattern, not proof of a detection. From the second beat on the timing is that of the settled circuit. The detector is therefore ready within 1.7 s; the 3 s ignored in all scores are on the safe side.
+
+**The averages need longer.** F1 compares the last beat interval with its running average. This average starts wrong and corrects itself by roughly 7 to 13 % per beat. From 100 to 160 mV down to 5 mV this takes about 20 to 50 beats (**calculated** from the last beats of each run, not simulated). The first 40 s of answers after power-up should be ignored.
+
+*Limits:* one record; full supply at once, the hardest edge. A slow ramp of the supply did not converge numerically in the fast corner. *Source: `FX/log10/start_tt_101_hard.txt`, `start_ss_101_hard.txt`, `start_ff_101_hard.txt`.*
 
 ### 18.4 Real time and simulation time
 
@@ -60,7 +78,7 @@ Table: What is real behaviour and what is simulation method
 
 ### 18.5 Startup of the simulation
 
-The four complete runs used stored start values: the front end from its own earlier run at the same time, the classifier from a settled sleeping state. This is legitimate only because the start values are themselves results of simulations. It does not show that the circuit *reaches* this state from power-up.
+The four complete runs used stored start values: the front end from its own earlier run at the same time, the classifier from a settled sleeping state. This is legitimate only because the start values are themselves results of simulations. It does not show that the circuit *reaches* this state from power-up. For the front end this is shown separately in Section 18.3.
 
 ## Chapter 19. Energy and power
 
@@ -115,7 +133,7 @@ Table: Accounting check
 | Idle time between beats | Yes | Through $P_0\cdot RR$, with the real interval of every beat |
 | Beat rate | Yes | Real rhythm of DS2, mean RR 0.7993 s = 75 beats per minute |
 | False triggers | Negligible | 126 of 49,558, about 0.3 % more classifications (not added) |
-| First 3 s and power-up | **No** | |
+| First 3 s and power-up | **No** | Front end about 55 to 122 nJ in the first 5 s from the internal supply; converter start not included |
 | Programming of the ReRAM | **No** | |
 | Any receiver of the class lines, radio, display | **No** | |
 | Electrode drive, input protection | **No** | Not designed |
@@ -129,17 +147,23 @@ Table: Accounting check
 
 ### 19.5 Corners
 
-Table: Energy in the corners
-| | Slow, 1.71 V | Typical | Fast, 45 °C, 1.98 V |
+Table: Energy in the corners, final blocks
+| | Slow, 1.71 V | Typical | Fast, 1.98 V (front end and classifier at 37 °C, converter at 45 °C) |
 |---|--:|--:|--:|
-| Front end before the converter | 10.8 nW | 10.7 nW | 16.3 to 16.8 nW |
-| Converter efficiency | 80 % | 74.7 % | 57 % |
-| Power from the input (calculated) | 13.5 nW | 14.3 nW | about 29 nW |
-| Classification, corrected netlist | 4.6 to 5.8 nJ | 6.7 to 7.7 nJ | 12.8 to 13.8 nJ |
-| Beat of 0.80 s (calculated) | about 16 nJ | about 19 nJ | **about 36 nJ** |
+| Front end before the converter (measured) | 11.4 to 11.5 nW | 11.4 to 11.5 nW | 17.1 to 17.5 nW |
+| Converter, efficiency at the load of its run (measured) | 82.3 % at 11.3 nW | 74.7 % at 10.9 nW | 63.3 % at 23.2 nW |
+| Power from the 1.8 V input (calculated) | 13.9 nW | 15.2 nW | about 30.5 nW |
+| Classification (measured) | 4.6 to 5.8 nJ | 7.0 nJ mean | 13.1 nJ mean |
+| Beat of 0.80 s (calculated) | **about 16 nJ** | **about 19 nJ** | **about 37 nJ** |
 
-*The front end was trimmed in each corner. The slow figure is after trimming to the higher code. In the fast corner the system misses the 30 nJ goal and the 10 nJ goal of the classifier.*
+*The converter runs use the trimmed bias code of each corner. An earlier fast run used the untrimmed code: its clock ran at 2,155 instead of 1,945 Hz. In the fast corner the converter takes about 13 nW for itself, whatever the load; its efficiency at the real load of 17.3 nW is therefore only about 57 %.*
+
+**The fast corner misses the goal of 20 to 30 nJ.** The project owner accepted 13.1 nJ for the classification on condition that the total stays within 20 to 30 nJ. It does not: about 24 nJ come from the front end with its converter alone. This corner combines fast silicon and +10 % supply; the converter was simulated at 45 °C, the other blocks at 37 °C. The cheapest remedy would be a slower converter clock for fast chips (*proposed, not designed*).
+
+With every block at 45 °C the front end takes 19.2 to 19.7 nW and a classification 13.4 nJ (**measured**). With the 13 nW of the converter this gives about 40 nJ per beat of 0.80 s (**calculated**). Slow silicon at 20 °C needs about 14 nJ.
+
+*Source: `FX/log10/conv10_ss4.txt`, `conv10_tt.txt`, `conv10_ff.txt`; front-end power from the corner windows.*
 
 ### 19.6 Limits of the energy claim
 
-No layout extraction of the whole system, no silicon, no leakage statistics. Leakage at 45 °C in the fast corner is modelled by the PDK only. A paper should write: *"simulated energy of 18.8 nJ per beat at the typical corner, from the 1.8 V input, including bias, converter and idle power, excluding start-up"*.
+No layout extraction of the whole system, no silicon, no leakage statistics. Leakage at higher temperature is modelled by the PDK only. A paper should write: *"simulated energy of 18.8 nJ per beat at the typical corner, from the 1.8 V input, including bias, converter and idle power, excluding start-up"*.

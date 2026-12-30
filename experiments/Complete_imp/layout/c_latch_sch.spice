@@ -1,0 +1,16 @@
+* schematic of c_latch as drawn
+.subckt c_latch d stb q vdda vss
+X5_0 xb x vdda vdda sky130_fd_pr__pfet_01v8_hvt w=3 l=0.15
+X4_0 d sb x vdda sky130_fd_pr__pfet_01v8_hvt w=2 l=0.15
+X11_0 q xb vdda vdda sky130_fd_pr__pfet_01v8_hvt w=2 l=0.15
+X1_0 sb stb vdda vdda sky130_fd_pr__pfet_01v8_hvt w=1 l=0.15
+X7_0 x2 xb vdda vdda sky130_fd_pr__pfet_01v8_hvt w=1 l=0.15
+X10_0 x2 stb x vdda sky130_fd_pr__pfet_01v8_hvt w=1 l=0.15
+X3_0 d stb x vss sky130_fd_pr__nfet_01v8 w=2 l=0.5
+X9_0 x2 sb x vss sky130_fd_pr__nfet_01v8 w=1 l=0.5
+X12_0 q xb vss vss sky130_fd_pr__nfet_01v8 w=1 l=0.5
+X2_0 sb stb vss vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+X8_0 x2 xb vss vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+X6_0 xb x vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=1
+.ends
+.end

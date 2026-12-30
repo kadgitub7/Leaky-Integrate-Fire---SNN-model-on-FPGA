@@ -1,0 +1,59 @@
+* NGSPICE file created from c_sink.ext - technology: sky130B
+
+.subckt c_sink col vcm out pb vdd vss
+X0 g vcm tl vdd sky130_fd_pr__pfet_01v8 l=1 w=50 as=14.5 ps=100.58 ad=14.5 pd=100.58
+X1 col g vss vss sky130_fd_pr__nfet_01v8 l=1 w=10 as=2.9 ps=20.58 ad=2.9 pd=20.58
+X2 d1 col tl vdd sky130_fd_pr__pfet_01v8 l=1 w=50 as=14.5 ps=100.58 ad=14.5 pd=100.58
+X3 col g vss vss sky130_fd_pr__nfet_01v8 l=1 w=10 as=2.9 ps=20.58 ad=2.9 pd=20.58
+X4 col g vss vss sky130_fd_pr__nfet_01v8 l=1 w=10 as=2.9 ps=20.58 ad=2.9 pd=20.58
+X5 out g vss vss sky130_fd_pr__nfet_01v8 l=1 w=10 as=2.9 ps=20.58 ad=2.9 pd=20.58
+X6 g d1 vss vss sky130_fd_pr__nfet_01v8 l=8 w=8 as=2.32 ps=16.58 ad=2.32 pd=16.58
+X7 d1 d1 vss vss sky130_fd_pr__nfet_01v8 l=8 w=8 as=2.32 ps=16.58 ad=2.32 pd=16.58
+X8 out g vss vss sky130_fd_pr__nfet_01v8 l=1 w=10 as=2.9 ps=20.58 ad=2.9 pd=20.58
+X9 g vss sky130_fd_pr__cap_mim_m3_1 w=14.14 l=14.14
+X10 d1 col tl vdd sky130_fd_pr__pfet_01v8 l=1 w=50 as=14.5 ps=100.58 ad=14.5 pd=100.58
+X11 out g vss vss sky130_fd_pr__nfet_01v8 l=1 w=10 as=2.9 ps=20.58 ad=2.9 pd=20.58
+X12 d1 col tl vdd sky130_fd_pr__pfet_01v8 l=1 w=50 as=14.5 ps=100.58 ad=14.5 pd=100.58
+X13 out g vss vss sky130_fd_pr__nfet_01v8 l=1 w=10 as=2.9 ps=20.58 ad=2.9 pd=20.58
+X14 d1 col tl vdd sky130_fd_pr__pfet_01v8 l=1 w=50 as=14.5 ps=100.58 ad=14.5 pd=100.58
+X15 g vcm tl vdd sky130_fd_pr__pfet_01v8 l=1 w=50 as=14.5 ps=100.58 ad=14.5 pd=100.58
+X16 tl pb vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=8 as=2.32 ps=16.58 ad=2.32 pd=16.58
+X17 col g vss vss sky130_fd_pr__nfet_01v8 l=1 w=10 as=2.9 ps=20.58 ad=2.9 pd=20.58
+X18 g vcm tl vdd sky130_fd_pr__pfet_01v8 l=1 w=50 as=14.5 ps=100.58 ad=14.5 pd=100.58
+X19 g vcm tl vdd sky130_fd_pr__pfet_01v8 l=1 w=50 as=14.5 ps=100.58 ad=14.5 pd=100.58
+C0 tl d1 25.373f
+C1 tl g 39.2037f
+C2 tl vdd 29.3858f
+C3 tl col 11.3554f
+C4 tl vcm 13.0344f
+C5 tl pb 0.70561f
+C6 tl out 0.0017f
+C7 d1 g 6.31723f
+C8 d1 vdd 16.7803f
+C9 d1 col 16.5583f
+C10 d1 vcm 0.05342f
+C11 d1 pb 0.01307f
+C12 d1 out 1.2367f
+C13 g vdd 7.26304f
+C14 g col 4.90286f
+C15 g vcm 11.604f
+C16 g pb 0
+C17 g out 2.78625f
+C18 vdd col 0.44002f
+C19 vdd vcm 0.38099f
+C20 vdd pb 0.78321f
+C21 vdd out 0
+C22 col vcm 0.23733f
+C23 col pb 0.01807f
+C24 col out 0.12856f
+C25 vcm pb 0.0061f
+C26 vcm out 0.00473f
+C27 out vss 9.1521f
+C28 pb vss 0.32559f
+C29 vcm vss 1.35879f
+C30 col vss 10.4392f
+C31 vdd vss 0.11885p
+C32 g vss 36.5782f
+C33 d1 vss 7.67801f
+.ends
+

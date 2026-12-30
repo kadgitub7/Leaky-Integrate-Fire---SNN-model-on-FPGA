@@ -1,29 +1,29 @@
 {
- "file": "experiments/Complete_imp/feature_extractor/spice/ecg_system.spice",
- "sha256": "445c0bc4a6420f5791e3b916480c588e97096332b5d36ded851e12145c8b62bf",
- "lines": 2999,
+ "file": "experiments/Complete_imp/feature_extractor/spice/ecg_system_v11.spice",
+ "sha256": "16719d4c3aa606b829ec87a2358363c40a792a5e945d404e87932de00f2a5704",
+ "lines": 3237,
  "top": "ecg_system",
  "total": {
-  "nfet_01v8": 942,
-  "nfet_01v8|units": 1149,
+  "nfet_01v8": 946,
+  "nfet_01v8|units": 1155,
   "ReRAM cell": 1477,
-  "pfet_01v8_hvt": 69,
-  "pfet_01v8_hvt|units": 88,
+  "pfet_01v8_hvt": 71,
+  "pfet_01v8_hvt|units": 90,
   "cap_mim_m3_1": 188,
   "cap_mim_m3_1|units": 188,
   "cap_area_um2": 430796.9003,
-  "pfet_01v8": 883,
-  "pfet_01v8|units": 1202,
+  "pfet_01v8": 796,
+  "pfet_01v8|units": 911,
   "nfet_05v0_nvt": 4,
   "nfet_05v0_nvt|units": 4,
+  "pfet_01v8_lvt": 237,
+  "pfet_01v8_lvt|units": 285,
   "nfet_01v8_lvt": 23,
   "nfet_01v8_lvt|units": 23,
   "res_xhigh_po_0p69": 346,
   "res_xhigh_po_0p69|units": 346,
   "nfet_g5v0d10v5": 1477,
-  "nfet_g5v0d10v5|units": 1477,
-  "pfet_01v8_lvt": 10,
-  "pfet_01v8_lvt|units": 10
+  "nfet_g5v0d10v5|units": 1477
  },
  "subckts": {
   "smt": {
@@ -113,7 +113,7 @@
    ],
    "devices": 2,
    "instances": {},
-   "used": 17,
+   "used": 19,
    "flat": {
     "pfet_01v8": 1,
     "pfet_01v8|units": 1,
@@ -137,24 +137,26 @@
    ],
    "lines": [
     27,
-    83
+    98
    ],
-   "devices": 49,
+   "devices": 63,
    "instances": {
     "smt": 3,
+    "inv": 2,
     "nor2": 1,
-    "nand2": 1,
-    "inv": 1
+    "nand2": 1
    },
    "used": 1,
    "flat": {
-    "nfet_01v8": 37,
-    "nfet_01v8|units": 90,
-    "pfet_01v8": 31,
-    "pfet_01v8|units": 77,
+    "nfet_01v8": 38,
+    "nfet_01v8|units": 91,
+    "pfet_01v8": 22,
+    "pfet_01v8|units": 22,
     "cap_mim_m3_1": 9,
     "cap_mim_m3_1|units": 9,
     "cap_area_um2": 66940.0,
+    "pfet_01v8_lvt": 24,
+    "pfet_01v8_lvt|units": 48,
     "ReRAM cell": 0
    },
    "plain_rc": 0,
@@ -172,25 +174,27 @@
     "vss"
    ],
    "lines": [
-    84,
-    137
+    99,
+    167
    ],
-   "devices": 46,
+   "devices": 60,
    "instances": {
     "smt": 3,
+    "inv": 2,
     "nor2": 1,
-    "nand2": 1,
-    "inv": 1
+    "nand2": 1
    },
    "used": 1,
    "flat": {
-    "nfet_01v8": 34,
-    "nfet_01v8|units": 57,
-    "pfet_01v8": 31,
-    "pfet_01v8|units": 77,
+    "nfet_01v8": 35,
+    "nfet_01v8|units": 58,
+    "pfet_01v8": 22,
+    "pfet_01v8|units": 22,
     "cap_mim_m3_1": 9,
     "cap_mim_m3_1|units": 9,
     "cap_area_um2": 61966.0,
+    "pfet_01v8_lvt": 24,
+    "pfet_01v8_lvt|units": 48,
     "ReRAM cell": 0
    },
    "plain_rc": 0,
@@ -206,12 +210,12 @@
     "vss"
    ],
    "lines": [
-    139,
-    144
+    169,
+    174
    ],
    "devices": 4,
    "instances": {},
-   "used": 2,
+   "used": 0,
    "flat": {
     "nfet_01v8": 2,
     "nfet_01v8|units": 4,
@@ -232,12 +236,12 @@
     "vss"
    ],
    "lines": [
-    145,
-    150
+    175,
+    180
    ],
    "devices": 4,
    "instances": {},
-   "used": 3,
+   "used": 0,
    "flat": {
     "nfet_01v8": 2,
     "nfet_01v8|units": 2,
@@ -258,12 +262,12 @@
     "vss"
    ],
    "lines": [
-    151,
-    156
+    181,
+    186
    ],
    "devices": 4,
    "instances": {},
-   "used": 1,
+   "used": 0,
    "flat": {
     "nfet_01v8": 2,
     "nfet_01v8|units": 5,
@@ -284,12 +288,12 @@
     "vss"
    ],
    "lines": [
-    157,
-    162
+    187,
+    192
    ],
    "devices": 4,
    "instances": {},
-   "used": 1,
+   "used": 0,
    "flat": {
     "nfet_01v8": 2,
     "nfet_01v8|units": 2,
@@ -310,12 +314,12 @@
     "vss"
    ],
    "lines": [
-    163,
-    168
+    193,
+    198
    ],
    "devices": 4,
    "instances": {},
-   "used": 1,
+   "used": 0,
    "flat": {
     "nfet_01v8": 2,
     "nfet_01v8|units": 4,
@@ -335,8 +339,8 @@
     "vss"
    ],
    "lines": [
-    169,
-    173
+    199,
+    203
    ],
    "devices": 3,
    "instances": {},
@@ -360,8 +364,8 @@
     "vss"
    ],
    "lines": [
-    174,
-    187
+    204,
+    217
    ],
    "devices": 12,
    "instances": {},
@@ -389,12 +393,12 @@
     "vss"
    ],
    "lines": [
-    188,
-    193
+    218,
+    223
    ],
    "devices": 4,
    "instances": {},
-   "used": 1,
+   "used": 0,
    "flat": {
     "nfet_01v8": 2,
     "nfet_01v8|units": 10,
@@ -415,12 +419,12 @@
     "vss"
    ],
    "lines": [
-    194,
-    199
+    224,
+    229
    ],
    "devices": 4,
    "instances": {},
-   "used": 2,
+   "used": 0,
    "flat": {
     "nfet_01v8": 2,
     "nfet_01v8|units": 8,
@@ -441,12 +445,12 @@
     "vss"
    ],
    "lines": [
-    200,
-    205
+    230,
+    235
    ],
    "devices": 4,
    "instances": {},
-   "used": 4,
+   "used": 0,
    "flat": {
     "nfet_01v8": 2,
     "nfet_01v8|units": 4,
@@ -466,8 +470,8 @@
     "vss"
    ],
    "lines": [
-    206,
-    210
+    236,
+    240
    ],
    "devices": 3,
    "instances": {},
@@ -492,8 +496,8 @@
     "vss"
    ],
    "lines": [
-    211,
-    214
+    241,
+    244
    ],
    "devices": 2,
    "instances": {},
@@ -508,7 +512,397 @@
    "plain_rc": 0,
    "behavioural": []
   },
-  "rpeak_detector_v9": {
+  "ota5g_1": {
+   "pins": [
+    "inp",
+    "inn",
+    "out",
+    "tail",
+    "vdd",
+    "vss"
+   ],
+   "lines": [
+    245,
+    258
+   ],
+   "devices": 12,
+   "instances": {},
+   "used": 1,
+   "flat": {
+    "nfet_01v8": 2,
+    "nfet_01v8|units": 4,
+    "pfet_01v8_lvt": 10,
+    "pfet_01v8_lvt|units": 10,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "ota5g_2": {
+   "pins": [
+    "inp",
+    "inn",
+    "out",
+    "tail",
+    "vdd",
+    "vss"
+   ],
+   "lines": [
+    259,
+    270
+   ],
+   "devices": 10,
+   "instances": {},
+   "used": 1,
+   "flat": {
+    "nfet_01v8": 2,
+    "nfet_01v8|units": 4,
+    "pfet_01v8_lvt": 8,
+    "pfet_01v8_lvt|units": 8,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "ota5g_3": {
+   "pins": [
+    "inp",
+    "inn",
+    "out",
+    "tail",
+    "vdd",
+    "vss"
+   ],
+   "lines": [
+    271,
+    282
+   ],
+   "devices": 10,
+   "instances": {},
+   "used": 1,
+   "flat": {
+    "nfet_01v8": 2,
+    "nfet_01v8|units": 4,
+    "pfet_01v8_lvt": 8,
+    "pfet_01v8_lvt|units": 8,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "ota5g_4": {
+   "pins": [
+    "inp",
+    "inn",
+    "out",
+    "tail",
+    "vdd",
+    "vss"
+   ],
+   "lines": [
+    283,
+    294
+   ],
+   "devices": 10,
+   "instances": {},
+   "used": 1,
+   "flat": {
+    "nfet_01v8": 2,
+    "nfet_01v8|units": 4,
+    "pfet_01v8_lvt": 8,
+    "pfet_01v8_lvt|units": 8,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "ota5_5": {
+   "pins": [
+    "inp",
+    "inn",
+    "out",
+    "tail",
+    "vdd",
+    "vss"
+   ],
+   "lines": [
+    295,
+    300
+   ],
+   "devices": 4,
+   "instances": {},
+   "used": 1,
+   "flat": {
+    "nfet_01v8": 2,
+    "nfet_01v8|units": 4,
+    "pfet_01v8_lvt": 2,
+    "pfet_01v8_lvt|units": 2,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "ota5_6": {
+   "pins": [
+    "inp",
+    "inn",
+    "out",
+    "tail",
+    "vdd",
+    "vss"
+   ],
+   "lines": [
+    301,
+    316
+   ],
+   "devices": 14,
+   "instances": {},
+   "used": 1,
+   "flat": {
+    "nfet_01v8": 2,
+    "nfet_01v8|units": 4,
+    "pfet_01v8_lvt": 12,
+    "pfet_01v8_lvt|units": 12,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "ota5v_7": {
+   "pins": [
+    "inp",
+    "inn",
+    "out",
+    "tail",
+    "vdd",
+    "vss"
+   ],
+   "lines": [
+    317,
+    340
+   ],
+   "devices": 22,
+   "instances": {},
+   "used": 1,
+   "flat": {
+    "nfet_01v8": 2,
+    "nfet_01v8|units": 8,
+    "pfet_01v8_lvt": 20,
+    "pfet_01v8_lvt|units": 20,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "ota5v_8": {
+   "pins": [
+    "inp",
+    "inn",
+    "out",
+    "tail",
+    "vdd",
+    "vss"
+   ],
+   "lines": [
+    341,
+    364
+   ],
+   "devices": 22,
+   "instances": {},
+   "used": 1,
+   "flat": {
+    "nfet_01v8": 2,
+    "nfet_01v8|units": 8,
+    "pfet_01v8_lvt": 20,
+    "pfet_01v8_lvt|units": 20,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "ota5c_9": {
+   "pins": [
+    "inp",
+    "inn",
+    "out",
+    "tail",
+    "vdd",
+    "vss"
+   ],
+   "lines": [
+    365,
+    372
+   ],
+   "devices": 6,
+   "instances": {},
+   "used": 1,
+   "flat": {
+    "nfet_01v8": 2,
+    "nfet_01v8|units": 10,
+    "pfet_01v8_lvt": 4,
+    "pfet_01v8_lvt|units": 4,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "otal_10": {
+   "pins": [
+    "inp",
+    "inn",
+    "out",
+    "tail",
+    "vdd",
+    "vss"
+   ],
+   "lines": [
+    373,
+    378
+   ],
+   "devices": 4,
+   "instances": {},
+   "used": 1,
+   "flat": {
+    "nfet_01v8": 2,
+    "nfet_01v8|units": 4,
+    "pfet_01v8_lvt": 2,
+    "pfet_01v8_lvt|units": 2,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "otaz_11": {
+   "pins": [
+    "inp",
+    "inn",
+    "out",
+    "tail",
+    "vdd",
+    "vss"
+   ],
+   "lines": [
+    379,
+    384
+   ],
+   "devices": 4,
+   "instances": {},
+   "used": 1,
+   "flat": {
+    "nfet_01v8": 2,
+    "nfet_01v8|units": 2,
+    "pfet_01v8_lvt": 2,
+    "pfet_01v8_lvt|units": 2,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "ota5m_13": {
+   "pins": [
+    "inp",
+    "inn",
+    "out",
+    "tail",
+    "vdd",
+    "vss"
+   ],
+   "lines": [
+    385,
+    392
+   ],
+   "devices": 6,
+   "instances": {},
+   "used": 1,
+   "flat": {
+    "nfet_01v8": 2,
+    "nfet_01v8|units": 5,
+    "pfet_01v8_lvt": 4,
+    "pfet_01v8_lvt|units": 4,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "ota5h_14": {
+   "pins": [
+    "inp",
+    "inn",
+    "out",
+    "tail",
+    "vdd",
+    "vss"
+   ],
+   "lines": [
+    393,
+    416
+   ],
+   "devices": 22,
+   "instances": {},
+   "used": 1,
+   "flat": {
+    "nfet_01v8": 2,
+    "nfet_01v8|units": 2,
+    "pfet_01v8_lvt": 20,
+    "pfet_01v8_lvt|units": 20,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "ota5h_15": {
+   "pins": [
+    "inp",
+    "inn",
+    "out",
+    "tail",
+    "vdd",
+    "vss"
+   ],
+   "lines": [
+    417,
+    430
+   ],
+   "devices": 12,
+   "instances": {},
+   "used": 1,
+   "flat": {
+    "nfet_01v8": 2,
+    "nfet_01v8|units": 2,
+    "pfet_01v8_lvt": 10,
+    "pfet_01v8_lvt|units": 10,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "ota5h_16": {
+   "pins": [
+    "inp",
+    "inn",
+    "out",
+    "tail",
+    "vdd",
+    "vss"
+   ],
+   "lines": [
+    431,
+    444
+   ],
+   "devices": 12,
+   "instances": {},
+   "used": 1,
+   "flat": {
+    "nfet_01v8": 2,
+    "nfet_01v8|units": 2,
+    "pfet_01v8_lvt": 10,
+    "pfet_01v8_lvt|units": 10,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "rpeak_detector_v10": {
    "pins": [
     "ecg",
     "fire",
@@ -540,26 +934,33 @@
     "clr"
    ],
    "lines": [
-    215,
-    344
+    445,
+    574
    ],
    "devices": 67,
    "instances": {
-    "ota5g": 4,
-    "ota5": 2,
-    "ota5v": 2,
-    "ota5c": 1,
+    "ota5g_1": 1,
+    "ota5g_2": 1,
+    "ota5g_3": 1,
+    "ota5g_4": 1,
+    "ota5_5": 1,
+    "ota5_6": 1,
+    "ota5v_7": 1,
+    "ota5v_8": 1,
+    "ota5c_9": 1,
     "sinv": 6,
     "smt": 7,
     "inv": 15,
-    "otal": 1,
-    "otaz": 1,
+    "otal_10": 1,
+    "otaz_11": 1,
     "sinvz": 1,
     "nand2": 9,
     "nor2": 4,
     "tgate": 4,
-    "ota5h": 3,
-    "ota5m": 1
+    "ota5h_14": 1,
+    "ota5h_15": 1,
+    "ota5h_16": 1,
+    "ota5m_13": 1
    },
    "used": 1,
    "flat": {
@@ -567,10 +968,12 @@
     "cap_mim_m3_1|units": 14,
     "cap_area_um2": 49333.329999999994,
     "nfet_01v8": 159,
-    "nfet_01v8|units": 221,
-    "pfet_01v8": 107,
-    "pfet_01v8|units": 219,
-    "ReRAM cell": 0
+    "nfet_01v8|units": 223,
+    "pfet_01v8": 77,
+    "pfet_01v8|units": 77,
+    "ReRAM cell": 0,
+    "pfet_01v8_lvt": 140,
+    "pfet_01v8_lvt|units": 140
    },
    "plain_rc": 0,
    "behavioural": []
@@ -582,8 +985,8 @@
     "vdd"
    ],
    "lines": [
-    346,
-    349
+    576,
+    579
    ],
    "devices": 2,
    "instances": {},
@@ -606,8 +1009,8 @@
     "vdd"
    ],
    "lines": [
-    350,
-    355
+    580,
+    585
    ],
    "devices": 4,
    "instances": {},
@@ -630,8 +1033,8 @@
     "vdd"
    ],
    "lines": [
-    356,
-    361
+    586,
+    591
    ],
    "devices": 4,
    "instances": {},
@@ -653,8 +1056,8 @@
     "vdd"
    ],
    "lines": [
-    362,
-    369
+    592,
+    599
    ],
    "devices": 6,
    "instances": {},
@@ -678,12 +1081,37 @@
     "vdd"
    ],
    "lines": [
-    371,
-    374
+    601,
+    604
    ],
    "devices": 2,
    "instances": {},
-   "used": 79,
+   "used": 39,
+   "flat": {
+    "nfet_01v8": 1,
+    "nfet_01v8|units": 1,
+    "pfet_01v8_lvt": 1,
+    "pfet_01v8_lvt|units": 1,
+    "ReRAM cell": 0
+   },
+   "plain_rc": 0,
+   "behavioural": []
+  },
+  "fsws": {
+   "pins": [
+    "a",
+    "y",
+    "s",
+    "sb",
+    "vdd"
+   ],
+   "lines": [
+    605,
+    608
+   ],
+   "devices": 2,
+   "instances": {},
+   "used": 40,
    "flat": {
     "nfet_01v8": 1,
     "nfet_01v8|units": 1,
@@ -703,8 +1131,8 @@
     "vdd"
    ],
    "lines": [
-    376,
-    379
+    610,
+    613
    ],
    "devices": 2,
    "instances": {},
@@ -728,8 +1156,8 @@
     "vdd"
    ],
    "lines": [
-    381,
-    384
+    615,
+    618
    ],
    "devices": 2,
    "instances": {},
@@ -754,8 +1182,8 @@
     "vdd"
    ],
    "lines": [
-    386,
-    390
+    620,
+    624
    ],
    "devices": 1,
    "instances": {
@@ -766,8 +1194,8 @@
     "nfet_01v8": 3,
     "nfet_01v8|units": 3,
     "ReRAM cell": 0,
-    "pfet_01v8": 2,
-    "pfet_01v8|units": 2
+    "pfet_01v8_lvt": 2,
+    "pfet_01v8_lvt|units": 2
    },
    "plain_rc": 0,
    "behavioural": []
@@ -779,8 +1207,8 @@
     "vcm"
    ],
    "lines": [
-    392,
-    394
+    626,
+    628
    ],
    "devices": 1,
    "instances": {},
@@ -802,8 +1230,8 @@
     "vdd"
    ],
    "lines": [
-    396,
-    404
+    630,
+    638
    ],
    "devices": 5,
    "instances": {
@@ -833,12 +1261,12 @@
     "vdd"
    ],
    "lines": [
-    406,
-    415
+    640,
+    649
    ],
    "devices": 0,
    "instances": {
-    "fsw": 4,
+    "fsws": 4,
     "fi": 4
    },
    "used": 10,
@@ -872,8 +1300,8 @@
     "en"
    ],
    "lines": [
-    416,
-    627
+    650,
+    861
    ],
    "devices": 76,
    "instances": {
@@ -892,12 +1320,14 @@
    "flat": {
     "nfet_01v8": 279,
     "nfet_01v8|units": 315,
-    "pfet_01v8": 252,
-    "pfet_01v8|units": 286,
+    "pfet_01v8": 213,
+    "pfet_01v8|units": 247,
     "cap_mim_m3_1": 42,
     "cap_mim_m3_1|units": 42,
     "cap_area_um2": 124205.19950000002,
     "ReRAM cell": 0,
+    "pfet_01v8_lvt": 39,
+    "pfet_01v8_lvt|units": 39,
     "nfet_01v8_lvt": 11,
     "nfet_01v8_lvt|units": 11
    },
@@ -912,8 +1342,8 @@
     "vc"
    ],
    "lines": [
-    629,
-    701
+    863,
+    935
    ],
    "devices": 70,
    "instances": {},
@@ -947,8 +1377,8 @@
     "vss"
    ],
    "lines": [
-    702,
-    798
+    936,
+    1032
    ],
    "devices": 95,
    "instances": {},
@@ -969,8 +1399,8 @@
     "be"
    ],
    "lines": [
-    800,
-    802
+    1034,
+    1036
    ],
    "devices": 0,
    "instances": {},
@@ -992,8 +1422,8 @@
     "vdd"
    ],
    "lines": [
-    803,
-    813
+    1037,
+    1047
    ],
    "devices": 9,
    "instances": {},
@@ -1022,8 +1452,8 @@
     "vdd"
    ],
    "lines": [
-    814,
-    824
+    1048,
+    1058
    ],
    "devices": 9,
    "instances": {},
@@ -1052,8 +1482,8 @@
     "vdd"
    ],
    "lines": [
-    825,
-    835
+    1059,
+    1069
    ],
    "devices": 9,
    "instances": {},
@@ -1082,8 +1512,8 @@
     "vdd"
    ],
    "lines": [
-    836,
-    846
+    1070,
+    1080
    ],
    "devices": 9,
    "instances": {},
@@ -1112,8 +1542,8 @@
     "vdd"
    ],
    "lines": [
-    847,
-    864
+    1081,
+    1098
    ],
    "devices": 16,
    "instances": {},
@@ -1142,8 +1572,8 @@
     "vdd"
    ],
    "lines": [
-    865,
-    874
+    1099,
+    1108
    ],
    "devices": 8,
    "instances": {},
@@ -1169,8 +1599,8 @@
     "vdd"
    ],
    "lines": [
-    875,
-    881
+    1109,
+    1115
    ],
    "devices": 5,
    "instances": {},
@@ -1192,8 +1622,8 @@
     "vdd"
    ],
    "lines": [
-    882,
-    892
+    1116,
+    1126
    ],
    "devices": 9,
    "instances": {},
@@ -1230,8 +1660,8 @@
     "vdd"
    ],
    "lines": [
-    893,
-    980
+    1127,
+    1214
    ],
    "devices": 86,
    "instances": {},
@@ -1258,8 +1688,8 @@
     "vdda"
    ],
    "lines": [
-    981,
-    994
+    1215,
+    1228
    ],
    "devices": 12,
    "instances": {},
@@ -1283,17 +1713,17 @@
     "vdda"
    ],
    "lines": [
-    995,
-    1039
+    1229,
+    1277
    ],
-   "devices": 43,
+   "devices": 47,
    "instances": {},
    "used": 1,
    "flat": {
-    "pfet_01v8_hvt": 16,
-    "pfet_01v8_hvt|units": 16,
-    "nfet_01v8": 16,
-    "nfet_01v8|units": 16,
+    "pfet_01v8_hvt": 18,
+    "pfet_01v8_hvt|units": 18,
+    "nfet_01v8": 18,
+    "nfet_01v8|units": 18,
     "nfet_01v8_lvt": 2,
     "nfet_01v8_lvt|units": 2,
     "cap_mim_m3_1": 4,
@@ -1313,8 +1743,8 @@
     "g"
    ],
    "lines": [
-    1040,
-    1043
+    1278,
+    1281
    ],
    "devices": 1,
    "instances": {
@@ -1351,8 +1781,8 @@
     "vdda"
    ],
    "lines": [
-    1044,
-    2984
+    1282,
+    3222
    ],
    "devices": 201,
    "instances": {
@@ -1371,10 +1801,10 @@
    },
    "used": 1,
    "flat": {
-    "pfet_01v8_hvt": 48,
-    "pfet_01v8_hvt|units": 67,
-    "nfet_01v8": 317,
-    "nfet_01v8|units": 347,
+    "pfet_01v8_hvt": 50,
+    "pfet_01v8_hvt|units": 69,
+    "nfet_01v8": 319,
+    "nfet_01v8|units": 349,
     "cap_mim_m3_1": 104,
     "cap_mim_m3_1|units": 104,
     "cap_area_um2": 16350.442399999964,
@@ -1407,8 +1837,8 @@
     "vdda"
    ],
    "lines": [
-    2985,
-    2998
+    3223,
+    3236
    ],
    "devices": 3,
    "instances": {
@@ -1417,32 +1847,32 @@
     "fe9": 1,
     "fe2": 1,
     "bias9": 1,
-    "rpeak_detector_v9": 1,
+    "rpeak_detector_v10": 1,
     "fxcore": 1,
     "classifier": 1
    },
    "used": 0,
    "flat": {
-    "nfet_01v8": 942,
-    "nfet_01v8|units": 1149,
+    "nfet_01v8": 946,
+    "nfet_01v8|units": 1155,
     "ReRAM cell": 1477,
-    "pfet_01v8_hvt": 69,
-    "pfet_01v8_hvt|units": 88,
+    "pfet_01v8_hvt": 71,
+    "pfet_01v8_hvt|units": 90,
     "cap_mim_m3_1": 188,
     "cap_mim_m3_1|units": 188,
     "cap_area_um2": 430796.9003,
-    "pfet_01v8": 883,
-    "pfet_01v8|units": 1202,
+    "pfet_01v8": 796,
+    "pfet_01v8|units": 911,
     "nfet_05v0_nvt": 4,
     "nfet_05v0_nvt|units": 4,
+    "pfet_01v8_lvt": 237,
+    "pfet_01v8_lvt|units": 285,
     "nfet_01v8_lvt": 23,
     "nfet_01v8_lvt|units": 23,
     "res_xhigh_po_0p69": 346,
     "res_xhigh_po_0p69|units": 346,
     "nfet_g5v0d10v5": 1477,
-    "nfet_g5v0d10v5|units": 1477,
-    "pfet_01v8_lvt": 10,
-    "pfet_01v8_lvt|units": 10
+    "nfet_g5v0d10v5|units": 1477
    },
    "plain_rc": 0,
    "behavioural": []

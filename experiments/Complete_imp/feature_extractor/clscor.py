@@ -1,9 +1,9 @@
 """the classifier in the corner of its front end: held voltages of the corner.py runs through the transistor classifier at the same corner and supplies. Doubtful beats are repeated with fine steps as in recheck.py. usage: clscor.py corner   -> results/clscor_<corner>.npz (finished beats are kept)"""
 from clsfast import *; from recheck import dec_; import glob
-VS=dict(tt=(.879,1.8),ss=(.830,1.71),ff=(.974,1.98))
+VS=dict(tt=(.879,1.8),ss=(.830,1.71),ff=(.974,1.98),sf=(.871,1.8),fs=(.885,1.8))
 if __name__=='__main__':
     co=sys.argv[1]; v9,va=VS[co]; f=f'{R_}/clscor_{co}'+os.environ.get('TAG','')+'.npz'; old=dict(np.load(f)) if os.path.exists(f) else None; have=set(old['key'].tolist()) if old else set(); V,lab,key=[],[],[]
-    for q in sorted(glob.glob(f'{R_}/cor_*_{co}.npz')):
+    for q in sorted(glob.glob(f'{R_}/cor_*_{co}{os.environ.get('FE','')}.npz')):
         z=np.load(q); n=len(z['go'])
         if n!=len(z['lab']): print(os.path.basename(q),'captures',n,'beats',len(z['lab'])); 
         for b in range(n):

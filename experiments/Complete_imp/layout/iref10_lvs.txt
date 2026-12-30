@@ -1,0 +1,30 @@
+Class iref10:  Merged 25 devices.
+Class iref10:  Merged 25 devices.
+
+Subcircuit summary:
+Circuit 1: iref10                          |Circuit 2: iref10                          
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (13)               |sky130_fd_pr__pfet_01v8 (13)               
+sky130_fd_pr__nfet_01v8 (57)               |sky130_fd_pr__nfet_01v8 (57)               
+Number of devices: 70                      |Number of devices: 70                      
+Number of nets: 67                         |Number of nets: 67                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: iref10                          |Circuit 2: iref10                          
+-------------------------------------------|-------------------------------------------
+b2                                         |b2                                         
+b0                                         |b0                                         
+b3                                         |b3                                         
+b1                                         |b1                                         
+out                                        |out                                        
+su                                         |su                                         
+vss                                        |vss                                        
+vdd                                        |vdd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes iref10 and iref10 are equivalent.
+Circuits match uniquely.

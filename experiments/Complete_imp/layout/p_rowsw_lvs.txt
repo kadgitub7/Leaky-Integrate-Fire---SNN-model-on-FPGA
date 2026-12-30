@@ -1,0 +1,31 @@
+Class p_rowsw:  Merged 3 devices.
+Class p_rowsw:  Merged 3 devices.
+
+Subcircuit summary:
+Circuit 1: p_rowsw                         |Circuit 2: p_rowsw                         
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_g5v0d10v5 (10)          |sky130_fd_pr__nfet_g5v0d10v5 (10)          
+sky130_fd_pr__pfet_g5v0d10v5 (10)          |sky130_fd_pr__pfet_g5v0d10v5 (10)          
+sky130_fd_pr__nfet_05v0_nvt (1)            |sky130_fd_pr__nfet_05v0_nvt (1)            
+Number of devices: 21                      |Number of devices: 21                      
+Number of nets: 17                         |Number of nets: 17                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: p_rowsw                         |Circuit 2: p_rowsw                         
+-------------------------------------------|-------------------------------------------
+drv                                        |drv                                        
+row                                        |row                                        
+vpp                                        |vpp                                        
+vss                                        |vss                                        
+rs                                         |rs                                         
+ru                                         |ru                                         
+vreg                                       |vreg                                       
+sel                                        |sel                                        
+prog                                       |prog                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes p_rowsw and p_rowsw are equivalent.
+Circuits match uniquely.

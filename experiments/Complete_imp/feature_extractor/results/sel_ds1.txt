@@ -1,0 +1,13 @@
+(51008, 39) [45854   944  3788   414     8]
+1. rr_ratio               accuracy 86.59 % (next best 84.84) 425 s
+2. compensatory_ratio     accuracy 91.96 % (next best 91.93) 920 s
+3. beat_instability_L1    accuracy 93.61 % (next best 92.65) 2049 s
+4. rr_std_10              accuracy 93.60 % (next best 93.53) 3767 s
+5. rr_std_20              accuracy 93.71 % (next best 93.63) 5173 s
+6. corr_L0L1              accuracy 93.84 % (next best 93.78) 5654 s
+7. pre_rr                 accuracy 94.37 % (next best 94.07) 6217 s
+8. rr_asymmetry           accuracy 94.65 % (next best 94.57) 6677 s
+fold sets 1 to 3, all beats, 200 trees
+  8 features found on DS1      accuracy 93.55, recall S 32.1 V 63.9 F 0.0 %
+  all 38 candidates            accuracy 92.91, recall S 10.4 V 56.9 F 0.0 %
+  8 features of the circuit    accuracy 90.91, recall S 14.0 V 67.7 F 0.9 %

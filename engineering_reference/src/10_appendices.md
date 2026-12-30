@@ -2,11 +2,11 @@
 
 ## Appendix A. Netlist inventory
 
-File `NET`, 2,998 lines, SHA-256 `445c0bc4a642…`. Counts include all lower levels. "Uses" is the number of times the subcircuit appears in the complete system.
+File `NET`, 3,237 lines, SHA-256 `16719d4c3aa6…`. Counts include all lower levels. "Uses" is the number of times the subcircuit appears in the complete system.
 
 {{A:INV}}
 
-**Totals of the system:** 3,408 transistors, of which 1,477 are access transistors of the arrays; 188 MIM capacitors with 0.431 mm²; 346 poly resistors; 1,477 ReRAM cells. No ideal source is left inside; the only external elements are the 1.8 V supply, the two leads and the 20 nF capacitor.
+**Totals of the system:** 3,554 transistors, of which 1,477 are access transistors of the arrays; 188 MIM capacitors with 0.431 mm²; 346 poly resistors; 1,477 ReRAM cells. No ideal source is left inside; the only external elements are the 1.8 V supply, the two leads and the 20 nF capacitor.
 
 ## Appendix B. Transistor dimensions of the main blocks
 

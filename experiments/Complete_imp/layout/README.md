@@ -1,12 +1,78 @@
-# Layout, first pass
+# Layout
 
-Drawn from the final netlist `../feature_extractor/spice/ecg_system.spice` by script (`genlay.py`, `genarr.py`), so every change of the netlist can be redrawn in minutes. Tools: Magic 8.3.721 (built from source), netgen 1.5.133, KLayout 0.28.16, all in WSL Ubuntu with the SKY130B rule files.
+Drawn from the netlist `../feature_extractor/spice/ecg_system_v11.spice` by script (`genlay.py`, `assemble.py`, `genarr.py`), so every change of the netlist can be redrawn in minutes. Tools: Magic 8.3.721 (built from source), netgen 1.5.133, KLayout 0.28.16, all in WSL Ubuntu with the SKY130B rule files.
 
-**This is a block-level first pass, not a finished chip.** The blocks are not connected to each other, there are no pads, and two parts are not drawn (below).
+**State of 30 December: every block of the system netlist is drawn, and the blocks are connected to one core that passes the rule check and the netlist comparison. This is still not a finished chip:** pads with their protection, the assembly of the programming circuit, metal density and a signoff check with a second tool are missing.
 
 ![floorplan](floorplan.png)
 
-## Design rules and netlist comparison
+## The connected core (`assemble_core.py`)
+
+`core14`: 1173 x 2798 um = 3.28 mm2, 0 rule errors, netlist match unique. With pads and programming circuit about 1.43 x 3.06 mm = 4.4 mm2 (estimate).
+
+The blocks stay cells. 35 nets are routed on metal 3 and 4 by a maze router that sees every shape of the blocks. Sensitive lines come first and keep 0.8 um more distance. The eight feature lines between extractor and classifier are 84 to 162 um long. `flatcheck.py` and `_qs.py` check all 100 block pins for opens and shorts without Magic.
+
+Capacitance of the start line `go`, 0.48 pF: 248 fF in the classifier, 194 fF in the extractor, 39 fF between them.
+
+Five checks, because the netlist comparison alone was not enough (see the fault below):
+
+1. Magic, full rule set.
+2. netgen: drawing against the schematic that the drawing script writes.
+3. `complete.py`: that schematic against the system netlist, with its own reader. 0 differences for all blocks, except the balance capacitors of the amplifiers and the reduced delay capacitors, both on purpose. The core is compared as a whole too (`complete.py core14`): 2,038 transistor groups, 185 capacitors, all 1,477 cells with row and column.
+4. `antenna.py`: metal area on every gate while the metal is etched. Magic's own command reported nothing even for a layout that was made wrong on purpose, so this check was written new and tested on that layout.
+5. Simulation of the drawing with its wiring (`../feature_extractor/t_clspex.py`, `t_clscmp.py`, `corner.py` with `PEX=2`).
+
+## Second drawing (29 December)
+
+| Block | Size, um | Area, mm2 | Rule errors | Netlist match |
+|---|---|---|---|---|
+| `cls15` classifier with both arrays | 758 x 1444 | 1.094 | 0 | unique, 4,089 devices, 2,155 nets |
+| `fxcore11` feature extractor | 488 x 1307 | 0.637 | 0 | unique, 584 devices, 237 nets |
+| `rpeak_detector_v10` | 613 x 732 | 0.449 | 0 | unique, 389 devices, 258 nets |
+| `fe9_10` amplifier lead 1 | 328 x 535 | 0.175 | 0 | unique |
+| `fe2_10` amplifier lead 2 | 321 x 506 | 0.162 | 0 | unique |
+| `c_halver` converter | 193 x 754 | 0.146 | 0 | unique |
+| `iref10` bias reference | 272 x 199 | 0.054 | 0 | unique |
+| `bias9`, `vbdio` | 182 x 143, 46 x 7 | 0.026 | 0 | unique |
+
+Drawn blocks together: 2.74 mm2.
+
+**Faults found in the drawings and corrected**
+
+- **Held features beside the enable line (`cls11`).** Four groups had a feature line next to `enb`, which swings by 1.8 V at the wake-up. 18 fF of coupling on the 1 to 2 pF hold capacitors moved the features by up to 19 mV and the reference by 10 mV; 1 of 4 beats was decided differently (the strobe fault below was present too). In `cls12` every held node has empty and grounded tracks on both sides, in the groups and in the channel (`SHLD` in `genlay.py`, `HELD` in `assemble_cls.py`): 1.4 to 3.2 fF, and at most 4 mV.
+- **Strobe beside the bias line of the decision circuit (`cls12`).** 109 fF between `stb` and `nb`. The right class was found, but the strobe edge moved the bias and the latch stored V: 2 of 8 beats wrong, one with a margin of 2.5 uA (`../feature_extractor/t_wtadbg.py`). In `cls13` strobe and start line run on the other side of the channel between grounded lines (`EDGE` in `assemble_cls.py`). `couple.py` lists the remaining couplings from switching to quiet lines.
+- **Latch of N beside the mirror gate of V's current input (`cls13`).** 11 fF. When N won, its latch raised V's current from 42 to 53 uA while the strobe was open, and V was stored: again 2 of 8 beats. In `cls14` the latches are a block of their own (`lat`) and the ten class lines run between grounded lines (`OUTL`). Result: 12 of 12 beats store the class with the largest current; 10 of 12 the same class as the schematic, the other two have margins of 0.42 and 0.58 uA there.
+- **The classifier did not start in the slow corner (`cls14`, `core13`).** Not a drawing error, but found because of the drawing: the line `go` from the extractor to the classifier has about 0.48 pF, and the small inverter that drives it needs 0.3 us (fast) to 17 us (slow, 20 C) for the edge. The start pulse of the sequencer needs a fast edge: in the slow corner it reached 0.74 V and nothing started. Two inverters at the input of the sequencer (four transistors, netlist v11) make the edge fast again. `cls15` and `core14` contain them; the size did not change. 12 of 12 beats give the same class as `cls14` (`../feature_extractor/t_clspex.py`, now with the real driver of `go`).
+- **17 gates with too much metal (antenna rule).** `antenna.py core14 fix` puts a small n+ diffusion with its own substrate contact under each of these wires. All are logic nets. **Run it again after the blocks have been redrawn**, the drawing scripts do not contain the diffusions. Four cases are left, the trim pins; their pads need diodes anyway.
+- **A missing buffer in the classifier (`cls10`).** Two parts of the netlist had the same name (`Xvcm`, a buffer and a capacitor). The drawing script kept only one, in the drawing *and* in the schematic it is compared with. The comparison passed, the drawn classifier did not work. Found by simulating the drawing. Names are now made unique, and `complete.py` compares with the system netlist independently.
+- **Groups with ground only through the substrate.** Every group now has a metal connection to ground.
+- **Supply rails too thin** (1.6 um over 1.4 mm). Now 5 um on metal 3 and 4 on both sides of the channel: 12 to 27 ohm to each group. With these resistances in the simulation (`../feature_extractor/t_rails.py`) 6 of 6 decisions stay the same, largest current change 0.08 uA.
+
+**How the extractor was redrawn (`assemble.py`).** It is no longer drawn in one piece. 22 functional groups are drawn compactly and stand in two columns, joined by one wiring channel. Each delay cell is its own group. The feature capacitors stand at the edge that faces the classifier. In the channel every sensitive line runs between grounded lines, with more distance than the rules ask for.
+
+Table: wiring on the sensitive nodes, share of the capacitor on the node (`cmpwire.py`)
+
+| Node | First drawing | Now |
+|---|---|---|
+| Feature lines f0 to f7 | 3.6 to 23 % | 1.7 to 5.0 % |
+| Lower plates b1, b2, b3, b5 | 16 to 27 % | 1.8 to 2.1 % |
+| Beat memories m0, m1 | 22 to 26 % | 7.8 to 9.1 % |
+| Delay cell nodes | 270 to 657 fF | 39 to 89 fF, already contained in the drawn size of their capacitors |
+
+**Amplifiers with their wiring (`t_pex.py`)**
+
+| | Schematic | Drawn, with wiring |
+|---|---|---|
+| `fe9`: gain at 10 Hz, rejection at 60 Hz | 112.1, 61.9 dB | 112.7, 60.8 dB |
+| `fe2`: gain at 10 Hz, rejection at 60 Hz | 65.2, 80.7 dB | 63.7, 78.8 dB |
+
+The first version of the new amplifier drawing had only 50.7 dB rejection, because the wiring loaded the two inputs differently (440 against 345 fF). A small capacitor to ground on the lighter side (`BAL` in `genlay.py`) makes them equal within 4 fF.
+
+---
+
+The rest of this page describes the first drawing of 27 December (`NET=ecg_system.spice`), kept as a record.
+
+## First drawing: design rules and netlist comparison
 
 Every drawn block has 0 design rule errors (Magic, full rule set) and its extracted netlist matches the schematic uniquely (netgen). The checks themselves were tested with layouts broken on purpose: a spacing error and a swapped connection were both found.
 
@@ -38,7 +104,7 @@ Not drawn: the classifier's drivers and neurons (resistors) and the converter (n
 | Front end with both amplifiers and all delay cells extracted | | 3 beats (S F V): triggers within 1 ms of the run without wiring, same power | fine |
 | **`fxcore` drawn in one piece** | | **not usable as it is, see below** | needs a second drawing |
 
-### The feature extractor needs a second drawing
+### Why the feature extractor needed a second drawing
 
 It passes the rule check and the netlist comparison, but its wires are long and its capacitors are small:
 
@@ -48,10 +114,10 @@ It passes the rule check and the netlist comparison, but its wires are long and 
 
 The detector drawn in one piece has the same kind of wiring (up to half of its smallest 1 pF capacitors). It was not simulated with its wiring.
 
-## Next steps for the layout
+## Next steps of the first drawing (record)
 
-1. Assemble the extractor from the finished delay cells, with short wires to the feature capacitors; extract and simulate again.
-2. Same for the detector, together with the detector team.
+1. Done 29 December: extractor assembled from compact groups.
+2. The detector is still drawn in one piece, with up to half of its smallest capacitors in wiring.
 3. Resistors and native transistors in the generator; draw the classifier's analog part and the converter.
 4. Matching: common-centroid pairs in the amplifiers and mirrors, dummy cells at the array edge. Not done in this pass.
 5. Connect the blocks, pads with ESD protection, metal density, antenna rules, whole-chip check.
@@ -60,7 +126,14 @@ The detector drawn in one piece has the same kind of wiring (up to half of its s
 
 | File | Use |
 |---|---|
+| `assemble_core.py`, `flatcheck.py`, `_qs.py` | the connected core; pin check without Magic |
+| `assemble_cls.py`, `sys_cls.py` | classifier as an assembly; the drawn classifier in the simulator, with line resistance |
+| `complete.py` | independent comparison of the drawn schematics with the system netlist |
+| `pinreach.py`, `core_blocks.spice` | reader for the layout files; the three unit diodes of the bias line |
+| `t_elec.py`, `t_esd.py` | electrode models in front of the drawn amplifiers; pad diodes |
 | `genlay.py`, `genarr.py`, `capfix.json` | layout generators; capacitor corrections for the wiring |
+| `assemble.py`, `cmpwire.py`, `quickshort.py` | extractor as an assembly; wiring per node; fast check for shorts without Magic |
+| `drc_when_free.sh`, `checkall.sh` | rule and netlist check of several blocks as soon as memory is free |
 | `lay.sh`, `check.sh` | draw and check in one go: `lay.sh "fe9 300" "xbar1"`; results `chk_*.txt` |
 | `pex.py`, `sys_pex.py`, `coup.py` | extracted netlist for the simulator; put into the whole front end; wiring per node and its worst neighbours |
 | `t_pex.py`, `t_cls.py` | amplifiers and delay cells; classifier, with and without wiring |
@@ -68,3 +141,5 @@ The detector drawn in one piece has the same kind of wiring (up to half of its s
 | `*.gds`, `*.mag`, `*_lvs.txt` | layouts and comparison reports |
 
 Magic counts the capacitance between metal 4 and metal 3 under a MIM capacitor twice (84 aF/um2 on top of the capacitor model); `pex.py` takes it out.
+
+Earlier drawings are in `superseded/`; final ones are `cls15`, `fxcore11`, `rpeak_detector_v10`, `fe9_10`, `fe2_10`, `core14`.

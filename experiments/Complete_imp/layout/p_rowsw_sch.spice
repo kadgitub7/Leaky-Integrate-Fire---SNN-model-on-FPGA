@@ -1,0 +1,28 @@
+* schematic of p_rowsw as drawn
+.subckt p_rowsw drv row sel prog rs ru vpp vreg vss
+Xps_0 rs sb row vpp sky130_fd_pr__pfet_g5v0d10v5 w=40 l=0.5
+Xpu_0 ru ub row vpp sky130_fd_pr__pfet_g5v0d10v5 w=20 l=0.5
+Xpd_0 pb prog vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=3 l=2
+Xp1a_0 sb sel vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5 l=2
+Xp2a_0 sb prog vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5 l=2
+Xpa_0 s sb vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5 l=2
+Xp1b_0 ub selb vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5 l=2
+Xp2b_0 ub prog vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5 l=2
+Xpb_0 u ub vpp vpp sky130_fd_pr__pfet_g5v0d10v5 w=1.5 l=2
+Xpc_0 selb sel vreg vreg sky130_fd_pr__pfet_g5v0d10v5 w=1.5 l=2
+Xns_0 rs s row vss sky130_fd_pr__nfet_g5v0d10v5 w=20 l=0.5
+Xnu_0 ru u row vss sky130_fd_pr__nfet_g5v0d10v5 w=10 l=0.5
+Xn1a_0 sb sel xa vss sky130_fd_pr__nfet_g5v0d10v5 w=1.5 l=2
+Xn2a_0 xa prog vss vss sky130_fd_pr__nfet_g5v0d10v5 w=1.5 l=2
+Xn1b_0 ub selb xb vss sky130_fd_pr__nfet_g5v0d10v5 w=1.5 l=2
+Xn2b_0 xb prog vss vss sky130_fd_pr__nfet_g5v0d10v5 w=1.5 l=2
+Xnd_0 pb prog vss vss sky130_fd_pr__nfet_g5v0d10v5 w=1.5 l=2
+Xna_0 s sb vss vss sky130_fd_pr__nfet_g5v0d10v5 w=0.75 l=2
+Xnb_0 u ub vss vss sky130_fd_pr__nfet_g5v0d10v5 w=0.75 l=2
+Xnc_0 selb sel vss vss sky130_fd_pr__nfet_g5v0d10v5 w=0.75 l=2
+Xi0_0 drv pb row vss sky130_fd_pr__nfet_05v0_nvt w=10 l=0.9
+Xi1_0 drv pb row vss sky130_fd_pr__nfet_05v0_nvt w=10 l=0.9
+Xi2_0 drv pb row vss sky130_fd_pr__nfet_05v0_nvt w=10 l=0.9
+Xi3_0 drv pb row vss sky130_fd_pr__nfet_05v0_nvt w=10 l=0.9
+.ends
+.end

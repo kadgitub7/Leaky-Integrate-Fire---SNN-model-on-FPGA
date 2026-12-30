@@ -2,10 +2,11 @@
 | fe9 | $G=(C_{in}/C_f)/(1+(C_{in}/C_f+1+C_p/C_f)/A)$ | `FX/t_fe.py`, `FX/fitamp2.py`, `LAY/t_pex.py fe` | 9.3 |
 | fe2 | same | `FX/fe2.py`, `LAY/t_pex.py fe2` | 9.4 |
 | bias9 | Diode string in weak inversion | Detector runs | 11.1 |
-| rpeak_detector_v9 | Gate $e>v_{th}$, then change of slope sign | `DET/16_all_records.py`, `FX/t_trig.py`, `FX/t_ripple.py` | 11 |
+| rpeak_detector_v10 | Gate $e>v_{th}$, then change of slope sign | `DET/16_all_records.py` (v9 behaviour), `DET10/`, `FX/t_trig.py`, `FX/t_ripple.py` | 11 |
 | fdly | $t=C v_b/I$ | `FX/t_fx.py`, `LAY/t_pex.py dly` | 9.9 |
 | fdff | Two latches, rising edge | `FX/t_ring.py`, `FX/t_race.py` | 9.10 |
 | fsw | Resistance of a CMOS switch | `FX/t_leak.py` | 9.8 |
+| fsws | As `fsw`; low-threshold PFET 0.42/1 µm, so that the switch still conducts at 830 mV | `FX/t_sw.py`, corner windows | 9, 11.5 |
 | fswl | Low-threshold NFET | `FX/t_lvt.py` | 9.10 |
 | ftsw | Switch with charge compensation | `FX/t_fx.py` | 9.6 |
 | fxcore | $\Delta v=(v_{new}-v_{old})C/(C+C_{par})$ | `FX/t_fx.py`, `FX/cmp_mc.py`, `FX/e2e.py`, `FX/cmp_sys.py` | 9.5–9.10 |

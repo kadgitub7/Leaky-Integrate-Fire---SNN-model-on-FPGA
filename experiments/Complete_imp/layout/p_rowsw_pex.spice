@@ -1,0 +1,150 @@
+* NGSPICE file created from p_rowsw.ext - technology: sky130B
+
+.subckt p_rowsw drv row sel prog rs ru vpp vreg vss
+X0 ub selb xb vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X1 pb prog vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=2 w=3 as=0.87 ps=6.58 ad=0.87 pd=6.58
+X2 selb sel vreg vreg sky130_fd_pr__pfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X3 u ub vss vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=0.75 as=0.2175 ps=2.08 ad=0.2175 pd=2.08
+X4 ub selb vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X5 sb sel xa vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X6 selb sel vss vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=0.75 as=0.2175 ps=2.08 ad=0.2175 pd=2.08
+X7 rs s row vss sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=20 as=5.9 ps=40.59 ad=5.9 pd=40.59
+X8 u ub vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X9 xb prog vss vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X10 drv pb row vss sky130_fd_pr__nfet_05v0_nvt l=0.9 w=10 as=2.9 ps=20.58 ad=2.9 pd=20.58
+X11 sb sel vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X12 pb prog vss vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X13 drv pb row vss sky130_fd_pr__nfet_05v0_nvt l=0.9 w=10 as=2.9 ps=20.58 ad=2.9 pd=20.58
+X14 rs sb row vpp sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=40 as=11.8 ps=80.59 ad=11.8 pd=80.59
+X15 ru u row vss sky130_fd_pr__nfet_g5v0d10v5 l=0.5 w=10 as=2.95 ps=20.59 ad=2.95 pd=20.59
+X16 s sb vss vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=0.75 as=0.2175 ps=2.08 ad=0.2175 pd=2.08
+X17 ru ub row vpp sky130_fd_pr__pfet_g5v0d10v5 l=0.5 w=20 as=5.9 ps=40.59 ad=5.9 pd=40.59
+X18 drv pb row vss sky130_fd_pr__nfet_05v0_nvt l=0.9 w=10 as=2.9 ps=20.58 ad=2.9 pd=20.58
+X19 ub prog vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X20 s sb vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X21 drv pb row vss sky130_fd_pr__nfet_05v0_nvt l=0.9 w=10 as=2.9 ps=20.58 ad=2.9 pd=20.58
+X22 xa prog vss vss sky130_fd_pr__nfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+X23 sb prog vpp vpp sky130_fd_pr__pfet_g5v0d10v5 l=2 w=1.5 as=0.435 ps=3.58 ad=0.435 pd=3.58
+C0 sb ub 0.90727f
+C1 sb pb 0.19263f
+C2 sb selb 0.26326f
+C3 sb s 2.93396f
+C4 sb u 0.05104f
+C5 sb xa 0.09638f
+C6 sb xb 0.03127f
+C7 sb vpp 1.61188f
+C8 sb row 2.42f
+C9 sb rs 2.47508f
+C10 sb ru 0.34019f
+C11 sb prog 2.95602f
+C12 sb sel 5.92351f
+C13 sb drv 0
+C14 ub pb 2.3339f
+C15 ub selb 3.62453f
+C16 ub s 0.26416f
+C17 ub u 3.06427f
+C18 ub xa 0.04056f
+C19 ub xb 0.10986f
+C20 ub vpp 1.79573f
+C21 ub vreg 0.00131f
+C22 ub row 0.93139f
+C23 ub rs 0.51935f
+C24 ub ru 1.68536f
+C25 ub prog 1.44701f
+C26 ub sel 0.33395f
+C27 ub drv 0
+C28 pb selb 0.11228f
+C29 pb s 0.1093f
+C30 pb u 0.02418f
+C31 pb xa 0.66627f
+C32 pb xb 0.39933f
+C33 pb vpp 0.79348f
+C34 pb row 8.78358f
+C35 pb rs 0.05f
+C36 pb ru 0.05826f
+C37 pb prog 2.4535f
+C38 pb sel 1.15801f
+C39 pb drv 3.39664f
+C40 selb s 2.13048f
+C41 selb u 5.45406f
+C42 selb xa 0.03947f
+C43 selb xb 0.36989f
+C44 selb vpp 0.92382f
+C45 selb vreg 0.81664f
+C46 selb row 0.04311f
+C47 selb rs 0.04238f
+C48 selb ru 0.05031f
+C49 selb prog 2.4071f
+C50 selb sel 4.23348f
+C51 selb drv 0
+C52 s u 1.11966f
+C53 s xa 0.03895f
+C54 s xb 0.04163f
+C55 s vpp 0.78854f
+C56 s row 1.82037f
+C57 s rs 1.7748f
+C58 s ru 2.49825f
+C59 s prog 0.09599f
+C60 s sel 2.28094f
+C61 s drv 0
+C62 u xa 0.04048f
+C63 u xb 0.04163f
+C64 u vpp 3.56168f
+C65 u vreg 0
+C66 u row 0.57018f
+C67 u rs 0.55879f
+C68 u ru 1.36031f
+C69 u prog 0.07252f
+C70 u sel 1.22556f
+C71 u drv 0
+C72 xa xb 0.58867f
+C73 xa row 0.00377f
+C74 xa rs 0
+C75 xa ru 0.37787f
+C76 xa prog 0.35675f
+C77 xa sel 0.31532f
+C78 xa drv 0.00851f
+C79 xb row 0
+C80 xb rs 0
+C81 xb ru 0
+C82 xb prog 0.44336f
+C83 xb sel 0.03644f
+C84 vpp vreg 1.14142f
+C85 vpp row 5.85039f
+C86 vpp rs 2.23141f
+C87 vpp ru 2.0207f
+C88 vpp prog 1.96521f
+C89 vpp sel 0.87555f
+C90 vreg sel 0.64896f
+C91 row rs 9.22281f
+C92 row ru 2.88976f
+C93 row prog 2.97146f
+C94 row sel 0.0371f
+C95 row drv 5.90646f
+C96 rs ru 3.21603f
+C97 rs prog 2.7479f
+C98 rs sel 0.0433f
+C99 ru prog 1.20904f
+C100 ru sel 0.85625f
+C101 ru drv 0
+C102 prog sel 0.89274f
+C103 prog drv 0
+C104 sel drv 0
+C105 drv vss 2.16473f
+C106 sel vss 3.28832f
+C107 prog vss 4.27142f
+C108 ru vss 1.45476f
+C109 rs vss 1.47718f
+C110 row vss 8.49091f
+C111 vreg vss 28.5197f
+C112 vpp vss 0.1394p
+C113 xb vss 1.27348f
+C114 xa vss 0.93725f
+C115 u vss 1.77758f
+C116 s vss 2.55413f
+C117 selb vss 2.98293f
+C118 pb vss 7.06352f
+C119 ub vss 3.98524f
+C120 sb vss 2.54391f
+.ends
+

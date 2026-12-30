@@ -1,0 +1,29 @@
+This operation returned because the timeout period expired. 
+Error code: Wsl/Service/CreateInstance/CreateVm/0x800705b4
+This operation returned because the timeout period expired. 
+Error code: Wsl/Service/CreateInstance/CreateVm/0x800705b4
+This operation returned because the timeout period expired. 
+Error code: Wsl/Service/CreateInstance/CreateVm/0x800705b4
+This operation returned because the timeout period expired. 
+Error code: Wsl/Service/CreateInstance/CreateVm/0x800705b4
+This operation returned because the timeout period expired. 
+Error code: Wsl/Service/CreateInstance/CreateVm/0x800705b4
+This operation returned because the timeout period expired. 
+Error code: Wsl/Service/CreateInstance/CreateVm/0x800705b4
+WSL-DONE
+== cls10
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Circuits match correctly.
+lvs.log:Circuits match with 156 symmetries.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 4085                    |Number of devices: 4085                    
+lvs.txt:Number of nets: 2153                       |Number of nets: 2153                       
+== c_seq
+DRC style is now "drc(full)"
+DRC-ERRORS 0
+      1 No errors found.
+lvs.log:Result: Circuits match uniquely.
+lvs.txt:Number of devices: 42                      |Number of devices: 42                      
+lvs.txt:Number of nets: 24                         |Number of nets: 24                         

@@ -1,0 +1,56 @@
+
+Cell sky130_fd_pr_reram__reram_cell disconnected node: 1
+Cell sky130_fd_pr_reram__reram_cell disconnected node: 2
+
+Cell sky130_fd_pr_reram__reram_cell disconnected node: TE
+Cell sky130_fd_pr_reram__reram_cell disconnected node: BE
+Equate pins:  cell sky130_fd_pr_reram__reram_cell and/or sky130_fd_pr_reram__reram_cell has no elements.
+Class cls15:  Merged 554 devices.
+Class cls15:  Merged 46 devices.
+Class cls15:  Merged 554 devices.
+Class cls15:  Merged 46 devices.
+
+Subcircuit summary:
+Circuit 1: cls15                           |Circuit 2: cls15                           
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_g5v0d10v5 (1477)        |sky130_fd_pr__nfet_g5v0d10v5 (1477)        
+sky130_fd_pr__res_xhigh_po_0p69 (207)      |sky130_fd_pr__res_xhigh_po_0p69 (207)      
+sky130_fd_pr__pfet_01v8 (433)              |sky130_fd_pr__pfet_01v8 (433)              
+sky130_fd_pr_reram__reram_cell (1477)      |sky130_fd_pr_reram__reram_cell (1477)      
+sky130_fd_pr__pfet_01v8_hvt (50)           |sky130_fd_pr__pfet_01v8_hvt (50)           
+sky130_fd_pr__nfet_01v8_lvt (12)           |sky130_fd_pr__nfet_01v8_lvt (12)           
+sky130_fd_pr__cap_mim_m3_1 (104)           |sky130_fd_pr__cap_mim_m3_1 (104)           
+sky130_fd_pr__nfet_01v8 (319)              |sky130_fd_pr__nfet_01v8 (319)              
+sky130_fd_pr__pfet_01v8_lvt (10)           |sky130_fd_pr__pfet_01v8_lvt (10)           
+Number of devices: 4089                    |Number of devices: 4089                    
+Number of nets: 2155                       |Number of nets: 2155                       
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: cls15                           |Circuit 2: cls15                           
+-------------------------------------------|-------------------------------------------
+vref                                       |vref                                       
+en                                         |en                                         
+go                                         |go                                         
+vdd09                                      |vdd09                                      
+vss                                        |vss                                        
+vdda                                       |vdda                                       
+f1                                         |f1                                         
+f2                                         |f2                                         
+f0                                         |f0                                         
+f7                                         |f7                                         
+f3                                         |f3                                         
+f4                                         |f4                                         
+f5                                         |f5                                         
+f6                                         |f6                                         
+y0                                         |y0                                         
+y1                                         |y1                                         
+y2                                         |y2                                         
+y3                                         |y3                                         
+y4                                         |y4                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cls15 and cls15 are equivalent.
+Circuits match uniquely.

@@ -1,0 +1,232 @@
+* schematic of c_halver as drawn
+.subckt c_halver vin out vb vc vss
+Xpb1_0 f1 xb1 vc vc sky130_fd_pr__pfet_01v8_hvt w=1 l=0.5
+Xpc1_0 fb1 f1 vc vc sky130_fd_pr__pfet_01v8_hvt w=1 l=0.5
+Xpb2_0 f2 xb2 vc vc sky130_fd_pr__pfet_01v8_hvt w=1 l=0.5
+Xpc2_0 fb2 f2 vc vc sky130_fd_pr__pfet_01v8_hvt w=1 l=0.5
+Xs1_0 top fb1 vin vin sky130_fd_pr__pfet_01v8_hvt w=1 l=0.35
+Xpu1_0 y1 ck vc vc sky130_fd_pr__pfet_01v8_hvt w=0.84 l=0.5
+Xpw1_0 x1 d2 y1 vc sky130_fd_pr__pfet_01v8_hvt w=0.84 l=0.5
+Xpu2_0 y2 ckb vc vc sky130_fd_pr__pfet_01v8_hvt w=0.84 l=0.5
+Xpw2_0 x2 d1 y2 vc sky130_fd_pr__pfet_01v8_hvt w=0.84 l=0.5
+Xk1_0 k2 k2 k1 k1 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk1_1 k2 k2 k1 k1 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk1_2 k2 k2 k1 k1 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk1_3 k2 k2 k1 k1 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk2_0 k3 k3 k2 k2 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk2_1 k3 k3 k2 k2 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk2_2 k3 k3 k2 k2 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk2_3 k3 k3 k2 k2 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk3_0 k4 k4 k3 k3 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk3_1 k4 k4 k3 k3 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk3_2 k4 k4 k3 k3 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk3_3 k4 k4 k3 k3 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk4_0 vss vss k4 k4 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk4_1 vss vss k4 k4 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk4_2 vss vss k4 k4 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk4_3 vss vss k4 k4 sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xp1_0 r1 r3 vc vc sky130_fd_pr__pfet_01v8_hvt w=0.42 l=0.5
+Xp2_0 r2 r1 vc vc sky130_fd_pr__pfet_01v8_hvt w=0.42 l=0.5
+Xp3_0 r3 r2 vc vc sky130_fd_pr__pfet_01v8_hvt w=0.42 l=0.5
+Xp4_0 b1 r3 vc vc sky130_fd_pr__pfet_01v8_hvt w=0.42 l=0.5
+Xp5_0 b2 b1 vc vc sky130_fd_pr__pfet_01v8_hvt w=0.42 l=0.5
+Xp6_0 b3 b2 vc vc sky130_fd_pr__pfet_01v8_hvt w=0.42 l=0.5
+Xp8_0 ckb ck vc vc sky130_fd_pr__pfet_01v8_hvt w=0.42 l=0.5
+Xpa1_0 xb1 x1 vc vc sky130_fd_pr__pfet_01v8_hvt w=0.42 l=0.5
+Xpd1_0 d1 fb1 vc vc sky130_fd_pr__pfet_01v8_hvt w=0.42 l=0.5
+Xpa2_0 xb2 x2 vc vc sky130_fd_pr__pfet_01v8_hvt w=0.42 l=0.5
+Xpd2_0 d2 fb2 vc vc sky130_fd_pr__pfet_01v8_hvt w=0.42 l=0.5
+Xp7_0 ck b3 vc vc sky130_fd_pr__pfet_01v8_hvt w=0.42 l=8
+Xk0_0 k1 k1 vin vin sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk0_1 k1 k1 vin vin sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk0_2 k1 k1 vin vin sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xk0_3 k1 k1 vin vin sky130_fd_pr__pfet_01v8 w=0.42 l=4
+Xt60_0 t6 vb vss vss sky130_fd_pr__nfet_01v8 w=5 l=4
+Xt61_0 t6 vb vss vss sky130_fd_pr__nfet_01v8 w=5 l=4
+Xt62_0 t6 vb vss vss sky130_fd_pr__nfet_01v8 w=5 l=4
+Xt63_0 t6 vb vss vss sky130_fd_pr__nfet_01v8 w=5 l=4
+Xt50_0 t5 vb vss vss sky130_fd_pr__nfet_01v8 w=2 l=4
+Xs2_0 bot f1 out vss sky130_fd_pr__nfet_01v8 w=1 l=0.5
+Xs3_0 top f2 out vss sky130_fd_pr__nfet_01v8 w=1 l=0.5
+Xs4_0 bot f2 vss vss sky130_fd_pr__nfet_01v8 w=1 l=0.5
+Xt40_0 t4 vb vss vss sky130_fd_pr__nfet_01v8 w=0.84 l=40
+Xnb1_0 f1 xb1 vss vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xnc1_0 fb1 f1 vss vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xnb2_0 f2 xb2 vss vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xnc2_0 fb2 f2 vss vss sky130_fd_pr__nfet_01v8 w=0.5 l=0.5
+Xn1_0 r1 r3 t1 vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xn2_0 r2 r1 t2 vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xn3_0 r3 r2 t3 vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xn4_0 b1 r3 t4 vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xn5_0 b2 b1 t5 vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xn6_0 b3 b2 t6 vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xn8_0 ckb ck vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xnu1_0 x1 ck vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xnw1_0 x1 d2 vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xnu2_0 x2 ckb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xnw2_0 x2 d1 vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xna1_0 xb1 x1 vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xnd1_0 d1 fb1 vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xna2_0 xb2 x2 vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xnd2_0 d2 fb2 vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.5
+Xn7_0 ck b3 vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=8
+Xk10_0 k2 vb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=20
+Xk10_1 k2 vb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=20
+Xk10_2 k2 vb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=20
+Xk10_3 k2 vb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=20
+Xt10_0 t1 vb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=40
+Xt20_0 t2 vb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=40
+Xt30_0 t3 vb vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=40
+Xk90_0 vin k2 out vss sky130_fd_pr__nfet_05v0_nvt w=1 l=8
+Xk91_0 vin k2 out vss sky130_fd_pr__nfet_05v0_nvt w=1 l=8
+Xk92_0 vin k2 out vss sky130_fd_pr__nfet_05v0_nvt w=1 l=8
+Xk93_0 vin k2 out vss sky130_fd_pr__nfet_05v0_nvt w=1 l=8
+Xf0_0 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_1 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_2 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_3 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_4 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_5 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_6 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_7 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_8 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_9 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_10 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_11 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_12 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_13 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_14 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_15 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_16 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_17 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_18 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_19 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_20 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_21 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_22 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_23 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_24 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_25 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_26 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_27 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_28 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_29 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_30 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_31 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_32 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_33 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_34 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf0_35 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_0 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_1 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_2 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_3 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_4 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_5 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_6 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_7 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_8 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_9 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_10 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_11 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_12 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_13 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_14 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_15 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_16 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_17 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_18 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_19 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_20 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_21 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_22 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_23 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_24 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_25 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_26 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_27 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_28 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_29 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_30 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_31 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_32 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_33 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_34 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf1_35 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_0 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_1 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_2 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_3 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_4 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_5 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_6 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_7 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_8 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_9 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_10 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_11 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_12 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_13 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_14 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_15 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_16 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_17 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_18 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_19 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_20 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_21 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_22 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_23 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_24 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_25 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_26 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_27 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_28 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_29 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_30 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_31 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_32 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_33 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_34 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf2_35 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_0 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_1 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_2 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_3 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_4 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_5 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_6 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_7 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_8 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_9 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_10 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_11 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_12 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_13 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_14 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_15 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_16 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_17 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_18 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_19 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_20 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_21 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_22 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_23 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_24 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_25 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_26 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_27 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_28 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_29 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_30 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_31 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_32 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_33 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_34 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xf3_35 top bot sky130_fd_pr__cap_mim_m3_1 w=26.195 l=26.195
+Xr1_0 r1 vss sky130_fd_pr__cap_mim_m3_1 w=1.8 l=1.8
+Xr2_0 r2 vss sky130_fd_pr__cap_mim_m3_1 w=1.8 l=1.8
+Xr3_0 r3 vss sky130_fd_pr__cap_mim_m3_1 w=1.8 l=1.8
+.ends
+.end

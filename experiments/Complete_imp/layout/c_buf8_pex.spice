@@ -1,0 +1,54 @@
+* NGSPICE file created from c_buf8.ext - technology: sky130B
+
+.subckt c_buf8 inp inn out pb vdd vss
+X0 g z vss sky130_fd_pr__res_xhigh_po_0p69 l=1.585
+X1 tl pb vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=6 as=1.74 ps=12.58 ad=1.74 pd=12.58
+X2 out g vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=2.5 as=0.7375 ps=5.59 ad=0.7375 pd=5.59
+X3 g inn tl vdd sky130_fd_pr__pfet_01v8 l=1 w=8 as=2.32 ps=16.58 ad=2.32 pd=16.58
+X4 z out sky130_fd_pr__cap_mim_m3_1 w=10 l=10
+X5 g d1 vss vss sky130_fd_pr__nfet_01v8 l=8 w=3 as=0.87 ps=6.58 ad=0.87 pd=6.58
+X6 d1 d1 vss vss sky130_fd_pr__nfet_01v8 l=8 w=3 as=0.87 ps=6.58 ad=0.87 pd=6.58
+X7 out g vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=12 as=3.54 ps=24.59 ad=3.54 pd=24.59
+X8 d1 inp tl vdd sky130_fd_pr__pfet_01v8 l=1 w=8 as=2.32 ps=16.58 ad=2.32 pd=16.58
+C0 g tl 0.51262f
+C1 g d1 2.25462f
+C2 g z 0.42413f
+C3 g vdd 2.0175f
+C4 g out 5.4134f
+C5 g inp 0.06037f
+C6 g inn 0.5574f
+C7 g pb 0.00667f
+C8 tl d1 1.79794f
+C9 tl vdd 2.70708f
+C10 tl out 1.21692f
+C11 tl inp 0.75741f
+C12 tl inn 0.69608f
+C13 tl pb 0.58027f
+C14 d1 z 0.00807f
+C15 d1 vdd 0.69527f
+C16 d1 out 1.34524f
+C17 d1 inp 0.61104f
+C18 d1 inn 0.0167f
+C19 d1 pb 0.01586f
+C20 z out 10.757f
+C21 vdd out 1.73498f
+C22 vdd inp 0.13924f
+C23 vdd inn 0.20056f
+C24 vdd pb 0.67435f
+C25 out inp 0.00703f
+C26 out inn 0.00117f
+C27 out pb 0
+C28 inp inn 0.03281f
+C29 inp pb 0
+C30 inn pb 0.05409f
+C31 pb vss 0.34276f
+C32 inn vss 0.28017f
+C33 inp vss 0.25005f
+C34 out vss 7.21226f
+C35 vdd vss 14.0062f
+C36 z vss 3.71817f
+C37 d1 vss 5.32198f
+C38 tl vss 0.1212f
+C39 g vss 3.55229f
+.ends
+

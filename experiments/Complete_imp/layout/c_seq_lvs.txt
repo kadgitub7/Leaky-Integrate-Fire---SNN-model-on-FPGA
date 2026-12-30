@@ -1,0 +1,30 @@
+Class c_seq:  Merged 3 devices.
+Class c_seq:  Merged 3 devices.
+
+Subcircuit summary:
+Circuit 1: c_seq                           |Circuit 2: c_seq                           
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8_hvt (16)           |sky130_fd_pr__pfet_01v8_hvt (16)           
+sky130_fd_pr__nfet_01v8 (16)               |sky130_fd_pr__nfet_01v8 (16)               
+sky130_fd_pr__res_xhigh_po_0p69 (4)        |sky130_fd_pr__res_xhigh_po_0p69 (4)        
+sky130_fd_pr__cap_mim_m3_1 (4)             |sky130_fd_pr__cap_mim_m3_1 (4)             
+sky130_fd_pr__nfet_01v8_lvt (2)            |sky130_fd_pr__nfet_01v8_lvt (2)            
+Number of devices: 42                      |Number of devices: 42                      
+Number of nets: 24                         |Number of nets: 24                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: c_seq                           |Circuit 2: c_seq                           
+-------------------------------------------|-------------------------------------------
+en                                         |en                                         
+stb                                        |stb                                        
+vdd09                                      |vdd09                                      
+vss                                        |vss                                        
+go                                         |go                                         
+vdda                                       |vdda                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes c_seq and c_seq are equivalent.
+Circuits match uniquely.

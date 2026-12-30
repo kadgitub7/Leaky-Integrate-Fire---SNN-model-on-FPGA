@@ -1,0 +1,5 @@
+ohm per group {'cond0': 23.7, 'cond1': 27.3, 'cond2': 25.7, 'cond3': 25.1, 'cond4': 24.5, 'cond5': 26.4, 'cond6': 24.4, 'cond7': 25.1, 'bias8': 21.6, 'pwr': 11.9, 'neu0': 25.6, 'neu1': 26.2, 'neu2': 26.8, 'neu3': 27.3, 'out': 20.5}
+cells per group {'pwr': 2, 'cond0': 3, 'cond1': 4, 'cond2': 3, 'cond3': 3, 'cond4': 3, 'cond5': 3, 'cond6': 3, 'cond7': 3, 'bias8': 2, 'neu0': 16, 'neu1': 16, 'neu2': 16, 'neu3': 16, 'out': 6}
+1 x: same class 6 of 6 | largest current change 0.08 uA, of the margin 0.04 uA (margins [ 0.42  0.42  0.58  6.78 11.69 21.64]) | energy 6.93 against 7.03 nJ | answer 2.565 us
+cells per group {'pwr': 2, 'cond0': 3, 'cond1': 4, 'cond2': 3, 'cond3': 3, 'cond4': 3, 'cond5': 3, 'cond6': 3, 'cond7': 3, 'bias8': 2, 'neu0': 16, 'neu1': 16, 'neu2': 16, 'neu3': 16, 'out': 6}
+3 x: same class 6 of 6 | largest current change 0.18 uA, of the margin 0.13 uA (margins [ 0.42  0.42  0.58  6.78 11.69 21.64]) | energy 6.75 against 7.03 nJ | answer 2.565 us
