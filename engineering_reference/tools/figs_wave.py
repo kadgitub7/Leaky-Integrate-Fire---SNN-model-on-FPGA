@@ -1,6 +1,6 @@
-"""Waveforms of the complete-netlist runs (results/rec/mono_*_tt_final.npz). python figs_wave.py"""
+"""Waveforms of the complete-netlist runs (results/rec/mono_*_tt_v12.npz). python figs_wave.py"""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from figs_data import *
-def load(n): z=np.load(os.path.join(R,'rec',f'mono_{n}_tt_final.npz')); d=z['d']; k={str(q)[2:-1].replace('x1.','') :i+1 for i,q in enumerate(z['q'])}; return d[:,0]*1e3,{a:d[:,i] for a,i in k.items()}
+def load(n): z=np.load(os.path.join(R,'rec',f'mono_{n}_tt_v12.npz')); d=z['d']; k={str(q)[2:-1].replace('x1.','') :i+1 for i,q in enumerate(z['q'])}; return d[:,0]*1e3,{a:d[:,i] for a,i in k.items()}
 def edge(t,v,h=.45): i=np.where((v[1:]>h)&(v[:-1]<=h))[0]; return t[i+1]
 RUN=dict(N='221_624',S='232_145',V='228_1424',F='213_1429')
 def panel(a,name): a.text(-.005,.5,name,transform=a.transAxes,ha='right',va='center',fontsize=8); a.set_yticks([]); a.tick_params(length=0,labelsize=7.5); a.spines['left'].set_visible(False); a.spines['bottom'].set_color('#ddd')
@@ -28,12 +28,12 @@ def answer():
     for k,c,n in (('f7',S1,'F8'),('f5',S2,'F3'),('f6',S3,'F7')): a.plot(x[m],(v[k][m]-v['vcm'][m])*1e3,color=c,lw=1.5); a.text(4.05,(v[k][m][-1]-v['vcm'][m][-1])*1e3,n,fontsize=7.5,va='center')
     panel(a,'features\nfrom vcm'); a=A[4]
     for i,c in zip(range(5),'NSVFQ'): a.plot(x[m],v[f'y{i}'][m],color=S2 if c=='V' else G,lw=1.6 if c=='V' else 1.1)
-    panel(a,'class lines'); a.set_ylim(-.1,2); a.text(2.62,.75,'V rises 2.55 µs after go',fontsize=7.5,color=MUT); A[-1].set_xlabel('time after go, µs   (record 228, complete netlist)'); save(f,'wave_answer')
+    panel(a,'class lines'); a.set_ylim(-.1,2); y2=x[1:][(v['y2'][1:]>.9)&(v['y2'][:-1]<=.9)&(abs(x[1:])<5)][-1]; a.text(y2+.07,.75,f'V rises {y2:.2f} µs after go',fontsize=7.5,color=MUT); A[-1].set_xlabel('time after go, µs   (record 228, complete netlist)'); save(f,'wave_answer')
 def four():
     f,A=plt.subplots(2,4,figsize=(6.9,3.3),gridspec_kw=dict(height_ratios=[1,1.1]))
-    fit={'N':([-14.8,-1.7,-14.5,-9.7,-23.5,-4.4,-38.2,145.],[-12.5,3.1,-10,3.4,-15.4,-3.5,-29.8,149.1]),'S':([-41.6,6.5,-112.3,-12,-1.7,12.7,16.1,70.6],[-34.5,.3,-107.8,-2.1,5,-2.2,17.8,67.6]),'V':([-51.4,41.9,-74,-12.3,-78.7,137.2,-214.6,255.8],[-49.4,40.8,-71.1,6.3,-80.7,120.4,-237,244.5]),'F':([-12.4,-.8,-11,18.5,-87.8,45.1,-243.7,292.2],[-3.1,-16.2,-5.8,20.2,-105.2,17.2,-311.9,274.7])}
+    J=__import__('json').load(open(os.path.join(R,'mono_v12.json'))); fit={c:(J[f'mono_{RUN[c]}_tt_v12']['X'],J[f'mono_{RUN[c]}_tt_v12']['M']) for c in 'NSVF'}
     for j,c in enumerate('NSVF'):
-        t,v=load(RUN[c]); f0=edge(t,v['trig'])[0]; x=t-f0; m=(x>-50)&(x<135); a=A[0,j]; a.plot(x[m],v['ecg1'][m]*1e3,color=S1,lw=1.3); a.axvline(0,color=S2,lw=.8,ls=':'); a.set_title(f"{RUN[c].split('_')[0]}: {c} → {dict(N='N',S='S',V='V',F='V')[c]}",loc='left',fontsize=9,fontweight='bold'); a.set_ylim(30,680); a.tick_params(length=0,labelsize=6.5); a.set_xlabel('ms after FIRE',fontsize=7); [a.spines[s].set_color('#ccc') for s in a.spines]
+        t,v=load(RUN[c]); f0=edge(t,v['trig'])[0]; x=t-f0; m=(x>-50)&(x<135); a=A[0,j]; a.plot(x[m],v['ecg1'][m]*1e3,color=S1,lw=1.3); a.axvline(0,color=S2,lw=.8,ls=':'); a.set_title(f"{RUN[c].split('_')[0]}: {c} → {J[f'mono_{RUN[c]}_tt_v12']['answer']}",loc='left',fontsize=9,fontweight='bold'); a.set_ylim(30,680); a.tick_params(length=0,labelsize=6.5); a.set_xlabel('ms after FIRE',fontsize=7); [a.spines[s].set_color('#ccc') for s in a.spines]
         a=A[1,j]; o=[CIRC.index(k) for k in FN]; s=np.array(fit[c][0])[o]; w=np.array(fit[c][1])[o]; a.barh(np.arange(8)-.19,s,.36,color=S1); a.barh(np.arange(8)+.19,w,.36,color=G); a.set_yticks(range(8),FN if j==0 else ['']*8,fontsize=7); a.set_ylim(7.6,-.6); a.set_xlim(-330,330); a.axvline(0,color='#999',lw=.7); a.tick_params(length=0,labelsize=6.5); a.set_xlabel('mV from vcm',fontsize=7); [a.spines[s].set_color('#ccc') for s in a.spines]
     A[0,0].set_ylabel('lead 1, mV',fontsize=7.5); f.legend([plt.Rectangle((0,0),1,1,color=S1),plt.Rectangle((0,0),1,1,color=G)],['complete netlist','circuit model'],ncol=2,frameon=False,loc='lower center',fontsize=7.5); f.tight_layout(rect=(0,.05,1,1)); save(f,'wave_four_beats')
 def rrpart():

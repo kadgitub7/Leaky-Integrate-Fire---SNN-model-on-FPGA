@@ -1,0 +1,15 @@
+One-time test on a second database, St. Petersburg INCART 12-lead (PhysioNet incartdb 1.0.0, 75 records of 30 min from 32 Holter recordings). Written on 30 December 2026 before any of its signals or labels was opened (only the public description page was read).
+
+Rules
+ 1. Nothing is trained, tuned, scaled or chosen with this database. Weights weights_v2, classifier model clsmodel.npz, amplifier, detector and extractor models exactly as in the DS2 score of 28 December (95.14 %).
+ 2. Leads: II goes to lead 1, V1 to lead 2, the pair that corresponds to MLII and V1 of the training recordings. No gain is adapted, the millivolts of the header are used.
+ 3. Sampling: 257 Hz is converted to 360 Hz with a polyphase filter; from there on the same code as for MIT-BIH. The price of the lower rate is measured beforehand on DS1 (converted to 257 Hz and back).
+ 4. Triggers: the detector model that made the DS2 triggers (first FIRE, 11 uV rms electrode noise, first 3 s ignored).
+ 5. Labels: the mapping of the project (N L R e j = N; A a J S = S; V E = V; F = F; / f Q = Q). Two symbols do not occur in MIT-BIH: B (bundle branch block beat) counts as N; n (supraventricular escape beat) counts as N like the other escape beats e and j. The result with n = S is given next to it.
+ 6. All 75 records, no exclusion. A beat without trigger counts as wrong. False triggers are reported separately.
+ 7. Main result: accuracy over all beats of the nominal chip. Also: recall and precision per class, detection, result per record, ten simulated chips with the same triggers.
+ 8. It is scored once. A programming error found later may be corrected only if it can be shown without looking at the accuracy, and both numbers are then reported. Nothing in the design is changed because of the result.
+Check of the program before the test: the same script must give 95.62 % on DS1 with the MIT signals.
+Wed Dec 30 12:48:59 EST 2026
+
+Outcome (30 December 2026, scored once): checks before the test: DS1 95.62 % repeated exactly, DS1 through 257 Hz 95.64 %. INCART: 175,330 beats, accuracy 93.02 %, tables in incart_tables.txt. No change of the design. The variant n = S concerns 32 beats, at most 0.02 points. Diagnosis afterwards (incart_diag.py): I03, I04 and I05, one patient with acute infarction, have 0.32 mV QRS in lead II; 5,238 of the 6,151 missed beats are theirs. Without them 96.19 % (reported next to the main result, never instead of it). Per patient (incart_pat.py): 95 % interval 85.9 to 97.1 %; S recall 59 % is mostly patient 15.

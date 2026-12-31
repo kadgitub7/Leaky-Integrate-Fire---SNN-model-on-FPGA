@@ -1,2 +1,24 @@
 elements outside the netlist: ['Ven x1.en 0 0', 'Cout x1.v09 0 20n', 'Fq vq 0 Vin 1', 'Cq vq 0 1u', 'Vep0 ep0 0 pwl(0 0.2998075 0.000694444 0.2998082 0.00138889 0.2998088 ', 'Ven0 en0 0 pwl(0 0.3001925 0.000694444 0.3001918 0.00138889 0.3001912 ', 'Vep1 ep1 0 pwl(0 0.2999725 0.000694444 0.2999711 0.00138889 0.2999699 ', 'Ven1 en1 0 pwl(0 0.3000275 0.000694444 0.3000289 0.00138889 0.3000301 '] | .ic lines left: 0
 None ['.tran 1m 3.0 0 1m uic']
+Traceback (most recent call last):
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\t_startall.py", line 14, in <module>
+    q=re.search(r'(?m)^wrdata @OUT@ (.*)$',n)[1].split(); _,r,lab,_=front_net(k,(round(t0*FU)+1e-4)/FU,T,'tt',vdd=VS); w=time.time(); d=runt(f'startall_{k}',n,T,timeout=20*3600); t=d[:,0]; C={a:d[:,j+1] for j,a in enumerate(q)}; np.savez(f'results/startall_{k}.npz',d=d.astype('f4'),t=t,q=q,r=r,lab=lab)
+                                                                                                                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\fx.py", line 20, in runt
+    try: d=run(name,n,**k)
+           ~~~^^^^^^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\fx.py", line 15, in run
+    def run(name,net,**k): return _run(name,re.sub(r'(?m)^(X\S* \S+ \S+) sky130_fd_pr__cap_mim_m3_1',r'\1 cap_mim',net).replace('\n',"\n"+CAP+"\n",1),**k)
+                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\..\classifier_v2\sp.py", line 42, in run
+    open(f+'.spice','w').write(net.replace('@OUT@',o) if 'num_threads' in net else net.replace('@OUT@',o).replace('.control\n','.control\nset num_threads=1\n',1)); r=subprocess.run([NG,'-b',f+'.spice'],capture_output=True,text=True,timeout=timeout,cwd=RUN)
+                                                                                                                                                                      ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1222, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kadhi\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1646, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['C:/Spice64/bin/ngspice_con.exe', '-b', 'C:/Users/kadhi/AppData/Local/Temp/clf2/startall_101.spice']' timed out after 72000 seconds

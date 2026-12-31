@@ -8,9 +8,9 @@ Drawn from the netlist `../feature_extractor/spice/ecg_system_v11.spice` by scri
 
 ## The connected core (`assemble_core.py`)
 
-`core14`: 1173 x 2798 um = 3.28 mm2, 0 rule errors, netlist match unique. With pads and programming circuit about 1.43 x 3.06 mm = 4.4 mm2 (estimate).
+`core15`: 1173 x 2797 um = 3.28 mm2, 0 rule errors, netlist match unique. With pads and programming circuit about 1.43 x 3.06 mm = 4.4 mm2 (estimate).
 
-The blocks stay cells. 35 nets are routed on metal 3 and 4 by a maze router that sees every shape of the blocks. Sensitive lines come first and keep 0.8 um more distance. The eight feature lines between extractor and classifier are 84 to 162 um long. `flatcheck.py` and `_qs.py` check all 100 block pins for opens and shorts without Magic.
+The blocks stay cells. 39 nets are routed on metal 3 and 4 by a maze router that sees every shape of the blocks. Sensitive lines come first and keep 0.8 um more distance. The eight feature lines between extractor and classifier are 84 to 162 um long. `flatcheck.py` and `_qs.py` check all 100 block pins for opens and shorts without Magic.
 
 Capacitance of the start line `go`, 0.48 pF: 248 fF in the classifier, 194 fF in the extractor, 39 fF between them.
 
@@ -18,7 +18,7 @@ Five checks, because the netlist comparison alone was not enough (see the fault 
 
 1. Magic, full rule set.
 2. netgen: drawing against the schematic that the drawing script writes.
-3. `complete.py`: that schematic against the system netlist, with its own reader. 0 differences for all blocks, except the balance capacitors of the amplifiers and the reduced delay capacitors, both on purpose. The core is compared as a whole too (`complete.py core14`): 2,038 transistor groups, 185 capacitors, all 1,477 cells with row and column.
+3. `complete.py`: that schematic against the system netlist, with its own reader. 0 differences for all blocks, except the balance capacitors of the amplifiers and the reduced delay capacitors, both on purpose. The core is compared as a whole too (`complete.py`): 2,050 transistor groups, 185 capacitors, all 1,477 cells with row and column.
 4. `antenna.py`: metal area on every gate while the metal is etched. Magic's own command reported nothing even for a layout that was made wrong on purpose, so this check was written new and tested on that layout.
 5. Simulation of the drawing with its wiring (`../feature_extractor/t_clspex.py`, `t_clscmp.py`, `corner.py` with `PEX=2`).
 
@@ -27,7 +27,7 @@ Five checks, because the netlist comparison alone was not enough (see the fault 
 | Block | Size, um | Area, mm2 | Rule errors | Netlist match |
 |---|---|---|---|---|
 | `cls15` classifier with both arrays | 758 x 1444 | 1.094 | 0 | unique, 4,089 devices, 2,155 nets |
-| `fxcore11` feature extractor | 488 x 1307 | 0.637 | 0 | unique, 584 devices, 237 nets |
+| `fxcore12` feature extractor | 491 x 1306 | 0.641 | 0 | unique, 592 devices, 245 nets |
 | `rpeak_detector_v10` | 613 x 732 | 0.449 | 0 | unique, 389 devices, 258 nets |
 | `fe9_10` amplifier lead 1 | 328 x 535 | 0.175 | 0 | unique |
 | `fe2_10` amplifier lead 2 | 321 x 506 | 0.162 | 0 | unique |
@@ -42,8 +42,9 @@ Drawn blocks together: 2.74 mm2.
 - **Held features beside the enable line (`cls11`).** Four groups had a feature line next to `enb`, which swings by 1.8 V at the wake-up. 18 fF of coupling on the 1 to 2 pF hold capacitors moved the features by up to 19 mV and the reference by 10 mV; 1 of 4 beats was decided differently (the strobe fault below was present too). In `cls12` every held node has empty and grounded tracks on both sides, in the groups and in the channel (`SHLD` in `genlay.py`, `HELD` in `assemble_cls.py`): 1.4 to 3.2 fF, and at most 4 mV.
 - **Strobe beside the bias line of the decision circuit (`cls12`).** 109 fF between `stb` and `nb`. The right class was found, but the strobe edge moved the bias and the latch stored V: 2 of 8 beats wrong, one with a margin of 2.5 uA (`../feature_extractor/t_wtadbg.py`). In `cls13` strobe and start line run on the other side of the channel between grounded lines (`EDGE` in `assemble_cls.py`). `couple.py` lists the remaining couplings from switching to quiet lines.
 - **Latch of N beside the mirror gate of V's current input (`cls13`).** 11 fF. When N won, its latch raised V's current from 42 to 53 uA while the strobe was open, and V was stored: again 2 of 8 beats. In `cls14` the latches are a block of their own (`lat`) and the ten class lines run between grounded lines (`OUTL`). Result: 12 of 12 beats store the class with the largest current; 10 of 12 the same class as the schematic, the other two have margins of 0.42 and 0.58 uA there.
-- **The classifier did not start in the slow corner (`cls14`, `core13`).** Not a drawing error, but found because of the drawing: the line `go` from the extractor to the classifier has about 0.48 pF, and the small inverter that drives it needs 0.3 us (fast) to 17 us (slow, 20 C) for the edge. The start pulse of the sequencer needs a fast edge: in the slow corner it reached 0.74 V and nothing started. Two inverters at the input of the sequencer (four transistors, netlist v11) make the edge fast again. `cls15` and `core14` contain them; the size did not change. 12 of 12 beats give the same class as `cls14` (`../feature_extractor/t_clspex.py`, now with the real driver of `go`).
-- **17 gates with too much metal (antenna rule).** `antenna.py core14 fix` puts a small n+ diffusion with its own substrate contact under each of these wires. All are logic nets. **Run it again after the blocks have been redrawn**, the drawing scripts do not contain the diffusions. Four cases are left, the trim pins; their pads need diodes anyway.
+- **The classifier did not start in the slow corner (`cls14`, `core13`).** Not a drawing error, but found because of the drawing: the line `go` from the extractor to the classifier has about 0.48 pF, and the small inverter that drives it needs 0.3 us (fast) to 17 us (slow, 20 C) for the edge. The start pulse of the sequencer needs a fast edge: in the slow corner it reached 0.74 V and nothing started. Two inverters at the input of the sequencer (four transistors, netlist v11) make the edge fast again. `cls15` contains them (cores from `core14` on); the size did not change. 12 of 12 beats give the same class as `cls14` (`../feature_extractor/t_clspex.py`, now with the real driver of `go`).
+- **No switches for the delay trim (`fxcore11`, `core14`).** The corner tests assume 13 to 24 legs of the mirror that sets the delays; the netlist and the drawing had 15 fixed ones. Found by simulating the drawn front end in the slow corner: `go` after 141.5 ms instead of 124.8 ms. `fxcore12` has 13 fixed legs and groups of 1, 2, 4 and 8, each with a switch and a pin `dt0` to `dt3` (0 V = on, netlist v12). Drawn front end, slow corner, 13 legs: 125.2 ms.
+- **17 gates with too much metal (antenna rule).** `antenna.py core15 fix` puts a small n+ diffusion with its own substrate contact under each of these wires. All are logic nets. **Run it again after the blocks have been redrawn**, the drawing scripts do not contain the diffusions. Four cases are left, the pins of the current trim; their pads need diodes anyway.
 - **A missing buffer in the classifier (`cls10`).** Two parts of the netlist had the same name (`Xvcm`, a buffer and a capacitor). The drawing script kept only one, in the drawing *and* in the schematic it is compared with. The comparison passed, the drawn classifier did not work. Found by simulating the drawing. Names are now made unique, and `complete.py` compares with the system netlist independently.
 - **Groups with ground only through the substrate.** Every group now has a metal connection to ground.
 - **Supply rails too thin** (1.6 um over 1.4 mm). Now 5 um on metal 3 and 4 on both sides of the channel: 12 to 27 ohm to each group. With these resistances in the simulation (`../feature_extractor/t_rails.py`) 6 of 6 decisions stay the same, largest current change 0.08 uA.
@@ -142,4 +143,4 @@ The detector drawn in one piece has the same kind of wiring (up to half of its s
 
 Magic counts the capacitance between metal 4 and metal 3 under a MIM capacitor twice (84 aF/um2 on top of the capacitor model); `pex.py` takes it out.
 
-Earlier drawings are in `superseded/`; final ones are `cls15`, `fxcore11`, `rpeak_detector_v10`, `fe9_10`, `fe2_10`, `core14`.
+Earlier drawings are in `superseded/`; final ones are `cls15`, `fxcore12`, `rpeak_detector_v10`, `fe9_10`, `fe2_10`, `core15`.

@@ -44,9 +44,9 @@ Without a transistor every cell is always connected. Programming one cell would 
 Table: Cell parameters
 | Item | Value | Source |
 |---|---|---|
-| Access transistor | `nfet_g5v0d10v5`, 5 V device, 3/0.5 µm | `NET:1278` |
+| Access transistor | `nfet_g5v0d10v5`, 5 V device, 3/0.5 µm | `NET:1287` |
 | On-resistance | 1.62 kΩ (**measured**, `CL/t_reram.py`) | `CL/net.py` |
-| ReRAM equation | $I=6.14\cdot10^{-5}\,e^{-(5-T_f)/0.2751}\,\sinh(V/0.43)$ | `NET:1034` |
+| ReRAM equation | $I=6.14\cdot10^{-5}\,e^{-(5-T_f)/0.2751}\,\sinh(V/0.43)$ | `NET:1043` |
 | State variable | $T_f$ in nm, one constant per cell | netlist parameter |
 | Conductance range used | 1 to 40 µS formed, 0.1 µS unformed | `CL/net.py` |
 
@@ -186,7 +186,7 @@ Weights are not quantised. The smallest formed value is 1 µS, the largest 40 µ
 
 ### 16.1 Input stage
 
-Each feature drives gates only. A row driver (`rowdrv`, `NET:1037`) is an inverting amplifier: pair 100/1 µm, tail 8/1, class-AB-like output 12/0.5 (P) and 8/0.5 (N). It compares the feature with the level that a resistor string derives from the reference. Two of them make $+v$ and $-v$. All resistors are high-resistance poly in units of 50 kΩ.
+Each feature drives gates only. A row driver (`rowdrv`, `NET:1046`) is an inverting amplifier: pair 100/1 µm, tail 8/1, class-AB-like output 12/0.5 (P) and 8/0.5 (N). It compares the feature with the level that a resistor string derives from the reference. Two of them make $+v$ and $-v$. All resistors are high-resistance poly in units of 50 kΩ.
 
 **A special problem** is that the feature capacitors hold only 1 to 8 pF. When the input transistors of a powered-down amplifier wake up, their channels take charge. The first version moved the features by 35 to 75 mV. Smaller input pairs and dummy PFETs that move in the opposite direction reduced the effect to the values of Section 7.4.
 
@@ -194,23 +194,23 @@ Each feature drives gates only. A row driver (`rowdrv`, `NET:1037`) is an invert
 
 ![Neuron: amplifier with 40 kΩ feedback and a one-sided output](../figures/ckt_neuron.png)
 
-`neuron` (`NET:1070`) keeps the column at $V_{CM}$ and turns its current into a voltage. The output PFET can only pull up. When the column current has the wrong sign, the output stays at $V_{CM}$. So the ReLU costs no extra device. The pair is 32/1 µm, the feedback resistor 40 kΩ, the compensation 100 fF. 64 copies exist.
+`neuron` (`NET:1079`) keeps the column at $V_{CM}$ and turns its current into a voltage. The output PFET can only pull up. When the column current has the wrong sign, the output stays at $V_{CM}$. So the ReLU costs no extra device. The pair is 32/1 µm, the feedback resistor 40 kΩ, the compensation 100 fF. 64 copies exist.
 
 ### 16.3 Output stage and decision
 
 ![Decision circuit for one class](../figures/ckt_wta.png)
 
-`sink` (`NET:1099`) holds each output column at $V_{CM}$ and copies its current 2:1. `wta` compares the five copies. It follows the winner-take-all principle of Lazzaro et al. [14]: all branches share one node and one tail current. The class with the largest current takes the tail; the others lose it. Inverters and a priority chain V–S–F–Q–N turn this into exactly one high line. The priority decides when the two largest currents are closer than about 0.14 µA (**measured** on the schematic): both count as winners then.
+`sink` (`NET:1108`) holds each output column at $V_{CM}$ and copies its current 2:1. `wta` compares the five copies. It follows the winner-take-all principle of Lazzaro et al. [14]: all branches share one node and one tail current. The class with the largest current takes the tail; the others lose it. Inverters and a priority chain V–S–F–Q–N turn this into exactly one high line. The priority decides when the two largest currents are closer than about 0.14 µA (**measured** on the schematic): both count as winners then.
 
 ### 16.4 Reference and bias of the classifier
 
-- `biasgen` (`NET:1116`): constant-gm bias with a poly resistor.
+- `biasgen` (`NET:1125`): constant-gm bias with a poly resistor.
 - `vcmbuf`: holds $V_{CM}$ = 0.302 V against the return current of the arrays.
 - **Hold capacitor (28 December):** `Xsvr`, `Xcvr` (4.7 pF) and `Xduv` keep the reference `vcm` of the front end as charge during the classification. Reference and features now see the same kind of kick at wake-up. Section 23.13.
 
 ### 16.5 Sequence
 
-Table: Sequencer (`seq`, `NET:1229`)
+Table: Sequencer (`seq`, `NET:1238`)
 | Step | Time after `go` | Action |
 |---|---|---|
 | 1 | 0 | Set enable, power gate (PFET 1000/0.15 µm) opens |

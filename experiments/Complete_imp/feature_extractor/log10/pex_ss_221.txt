@@ -1,3 +1,4 @@
-core wiring: Ccore_ecg0 ecg0 0 280.3f | Ccore_o1 o1 0 107.5f | Ccore_rs0 rs0 0 164.4f | Ccore_trig trig 0 68.8f | Ccore_go go 0 39.4f | Ccore_vcm vcm 0 36.8f | Ccore_vb vb 0 443.6f | Ccore_d_vref d_vref 0 124.2f | Ccore_d_vg d_vg 0 191.7f | Ccore_f0 f0 0 14.1f | Ccore_f1 f1 0 13.8f | Ccore_f2 f2 0 13.7f | Ccore_f3 f3 0 13.5f | Ccore_f4 f4 0 14.1f | Ccore_f5 f5 0 12.8f | Ccore_f6 f6 0 12.6f | Ccore_f7 f7 0 12.8f
-cor_221_542_ss_v10_pex 1152 s wall | beats N at [0.3609], FIRE [0.362], go after FIRE [np.float64(141.54)] ms | nW [5.04 2.51 1.22 2.88] sum 11.65
- features mV [[-22.0, 8.9, -24.7, -2.3, -12.7, 7.4, -6.9, 170.5]]
+delay trim: 13 legs, pins dt0..3 = vdf vdf vdf vdf
+core wiring: Ccore_ecg0 ecg0 0 263.1f | Ccore_o1 o1 0 107.2f | Ccore_rs0 rs0 0 164.4f | Ccore_trig trig 0 68.1f | Ccore_go go 0 38.7f | Ccore_vcm vcm 0 28.9f | Ccore_vb vb 0 443.6f | Ccore_d_vref d_vref 0 124.2f | Ccore_d_vg d_vg 0 191.7f | Ccore_f0 f0 0 14.5f | Ccore_f1 f1 0 14.4f | Ccore_f2 f2 0 14.1f | Ccore_f3 f3 0 13.9f | Ccore_f4 f4 0 14.7f | Ccore_f5 f5 0 13.2f | Ccore_f6 f6 0 13.0f | Ccore_f7 f7 0 13.2f
+cor_221_542_ss_v10_pex12 1226 s wall | beats N at [0.3609], FIRE [0.362], go after FIRE [np.float64(125.2)] ms | nW [5.04 2.51 1.27 2.88] sum 11.70
+ features mV [[-14.6, 11.5, -17.8, -1.5, -13.7, 9.7, -23.4, 168.7]]

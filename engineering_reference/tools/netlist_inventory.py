@@ -1,6 +1,6 @@
 """Inventory of the final netlist: every subcircuit with pins, line range, device list, element counts flattened to the top. Writes data/netlist_inventory.json and data/devices.csv. usage: netlist_inventory.py [netlist]"""
 import re,json,sys,collections,csv,hashlib,math
-F=sys.argv[1] if len(sys.argv)>1 else 'experiments/Complete_imp/feature_extractor/spice/ecg_system_v11.spice'
+F=sys.argv[1] if len(sys.argv)>1 else 'experiments/Complete_imp/feature_extractor/spice/ecg_system_v12.spice'
 raw=open(F,encoding='utf8').read(); L=raw.split('\n'); S={}; cur=None
 for n,l in enumerate(L,1):
     if l.startswith('.subckt'): t=l.split(); cur=t[1]; S[cur]=dict(pins=[a for a in t[2:] if '=' not in a],par=[a for a in t[2:] if '=' in a],l0=n,dev=[],inst=[],rc=[],beh=[],com=[])

@@ -1,0 +1,18 @@
+main result, nominal chip: 175330 beats, accuracy 93.02, j-kappa 79.3
+   N 153192 beats, recall 94.57, precision 98.19, F1 96.3
+   S 1957 beats, recall 59.22, precision 62.61, F1 60.9
+   V 19956 beats, recall 85.29, precision 88.57, F1 86.9
+   F 219 beats, recall 15.07, precision 5.88, F1 8.5
+   Q 6 beats, recall 0.00, precision nan, F1 nan
+missed 6151 (3.51 %) false triggers 1545 (0.90 % of the triggers)
+confusion, rows annotated NSVFQ, columns NSVFQ+missed
+ [[144872    429   1934    149      0   5808]
+ [   552   1159    213      0      0     33]
+ [  2004    262  17020    379      0    291]
+ [   120      1     49     33      0     16]
+ [     2      0      1      0      0      3]]
+per record: median 97.79, below 90 %: 8, below 80 %: 4; worst: [('I05', 3.1, 'N1476 V245 F9 '), ('I03', 9.7, 'N2288 S2 V125 '), ('I04', 17.0, 'N2208 S16 V121 F17 '), ('I62', 67.5, 'N1449 S9 V795 F12 '), ('I31', 82.0, 'N1840 V1361 Q1 '), ('I54', 88.1, 'N2334 S1 V22 '), ('I01', 89.0, 'N2408 V343 '), ('I29', 90.0, 'N1832 V782 Q1 '), ('I42', 90.1, 'N1542 V1551 F9 '), ('I20', 91.0, 'N2356 S179 V110 F1 ')]
+95 % interval by drawing records: 89.1 to 96.1
+beats with symbol n: 32 ['I09:8', 'I11:24']
+ten chips, accuracy and recall N S V F: mean [92.55 94.32 50.43 83.95 13.79] worst accuracy 91.08 single [92.26 92.59 92.76 93.09 93.11 91.39 93.06 91.08 93.29 92.83]
+sum of the class currents, uA: mean 142.5; classification energy 7.10 nJ (formula of energy_v10.py)

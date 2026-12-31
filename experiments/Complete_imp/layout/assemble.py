@@ -1,14 +1,14 @@
 """the feature extractor drawn as an assembly (second drawing): functional groups are drawn compactly by genlay.build, stand in two columns, and are joined by one wiring channel between them (metal 3 vertical, metal 2 from the groups). Groups that own a feature capacitor stand at the lower edge, where the classifier is.
 Left column mirrored, so that all pins look at the channel. Feature lines have grounded neighbours in the channel.
-usage: assemble.py [name] -> <name>.mag, <name>_sch.spice, <name>_nets.json (default fxcore10)"""
+usage: assemble.py [name] -> <name>.mag, <name>_sch.spice, <name>_nets.json (default fxcore12)"""
 import sys,json,re,math; A=sys.argv[1:]; sys.argv=['x']
 import genlay as g; from genlay import U,Mag
-NAME=A[0] if A else 'fxcore10'
+NAME=A[0] if A else 'fxcore12'
 def netlist():      # extractor with the new sampling switch (low-threshold PFET 0.42/1); the token ring keeps the old one
     return g.load()      # the v10 netlist already has it
 R10=range(10)
 GROUPS={      # name: (instances, row width, column)
- 'bias':('b1 b2 b3 bv0 bv1 bv2 bv3 bv4 bv br bs bc',165,'L'),'lead0':('h0 ha0 hb0 hc0 hd0 he0 hf0 hg0 f0 g0',150,'L'),'lead1':('h1 ha1 hb1 hc1 hd1 he1 hf1 hg1 f1 g1',150,'L'),
+ 'bias':('b1 b2 bl0 bl1 bl2 bl3 bw0 bw1 bw2 bw3 b3 bv0 bv1 bv2 bv3 bv4 bv br bs bc',165,'L'),'lead0':('h0 ha0 hb0 hc0 hd0 he0 hf0 hg0 f0 g0',150,'L'),'lead1':('h1 ha1 hb1 hc1 hd1 he1 hf1 hg1 f1 g1',150,'L'),
  'ctl':(' '.join([f'k{i}' for i in range(1,10)]+['ka','kb']+[f'q{i}' for i in range(1,9)]+['cq6']+[f'p{i}' for i in range(1,6)]+[f'u{i}' for i in range(2,6)]),110,'R'),
  **{f'd_{k}':(k,60,'R') for k in ('ds','d1','d2','d3','d4','u1','c1','c2')},
  'rlog':(' '.join(['c3','c4','c5','rz']+[f'r{i}' for i in R10]+[f'rz{i}' for i in range(9)]+[f'rn{i}' for i in R10]+[f'ri{i}' for i in R10]),150,'R'),

@@ -116,7 +116,7 @@ Table: Record lists
 
 ![Composition of every record. N in grey; the text gives the number of S, V and F beats. DS2's S beats sit almost entirely in record 232](../figures/record_distribution.png)
 
-**Patient overlap.** No record is in both sets. But records 201 (DS1) and 202 (DS2) are the same person. This belongs to the standard split. Without record 202 the accuracy is 95.06 % instead of 95.17 %, so the overlap does not carry the result.
+**Patient overlap.** No record is in both sets. But records 201 (DS1) and 202 (DS2) are the same person. This belongs to the standard split. Without record 202 the accuracy is 95.04 % instead of 95.14 %, so the overlap does not carry the result.
 
 ### 6.2 What is fitted on what
 
@@ -148,7 +148,7 @@ Table: DS2 leakage audit
 | Detector rule | One design rule (attack rate) was prompted by record 113 | Without record 113: 94.99 % | Disclosed |
 | Repeated scoring | DS2 was scored five times by successive final designs | Small; no choice was made between them by score | Disclosed |
 
-**Conclusion.** Training, calibration, sample times and thresholds of the final system use DS1 only. Feature selection and network size do not meet the strict standard. A paper must say so. The clean remedy is a test on data nobody has looked at, for example the MIT-BIH Supraventricular Arrhythmia Database or the St. Petersburg INCART database, as Llamedo and Martínez did for generalisation [5]. This is **proposed** work.
+**Conclusion.** Training, calibration, sample times and thresholds of the final system use DS1 only. Feature selection and network size do not meet the strict standard. A paper must say so. The clean remedy is a test on data nobody has looked at, as Llamedo and Martínez did for generalisation [5]. It was done on 30 December with the St. Petersburg INCART database: rules written first, frozen design, one score, 93.02 % (Section 22.13).
 
 ### 6.4 Development data
 

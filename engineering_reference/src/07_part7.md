@@ -66,7 +66,7 @@ Table: Full-system transistor verification
 | Front end, one window per DS2 record | Trigger, features | `FX/e2e.py`, `FX/pick22.py` | tt, 879 mV ideal | 23 beats | one trigger each | – |
 | Front end, chosen S, V, F beats | same | `FX/e2e.py` | tt | 26 beats, 2 of them DS1 | see 22.2 | chosen, not random |
 | 1.8 V to `go` | Converter, reference | `FX/full.py` | 2 records, 1 s | 4 beats | 14.6 nW, 1.5 mV ripple | no classifier |
-| **Complete netlist** | Everything together | `FX/mono.py` | tt, 37 °C, 1.8 V, 0.19 s | 4 beats | 4/4 as model, 3/4 as annotated | one beat each |
+| **Complete netlist** | Everything together | `FX/mono.py` | tt (4 beats), ss and ff (1 beat each), 37 °C, 0.15 s | 4 typical beats | 4/4 as model, 3/4 as annotated | one beat each |
 
 Table: Real-detector, noise, energy, corner and Monte Carlo verification
 | Group | Test | Script | Cases | Result |
@@ -86,32 +86,33 @@ Table: Real-detector, noise, energy, corner and Monte Carlo verification
 
 ## Chapter 21. Full DS2 results
 
+This chapter describes the **final weights** (retrained on DS1 on 28 December, Section 22.9) with the refitted classifier model (Section 22.8). DS2 was scored once with them; the tables evaluate the stored answers (`FX/report_v2.py`, `RES/report_v2.json`). The weights of 26 December are compared in Section 21.2.
+
 ### 21.1 Overall
 
 Table: DS2 result of the nominal chip (modelled)
 | Quantity | Value |
 |---|--:|
 | Records / beats scored | 22 / 49,579 |
-| Accuracy | **95.17 %** |
-| Interval from drawing patients again (95 %) | 91.1 to 97.9 % |
-| Mean / median over records | 95.08 / 98.15 % |
-| Cohen's kappa | 0.735 |
-| Mean F1 of N, S, V, F | 0.654 |
+| Accuracy | **95.14 %** |
+| Interval from drawing patients again (95 %) | 90.9 to 97.9 % |
+| Mean / median over records | 95.04 / 98.11 % |
+| Cohen's kappa | 0.732 |
+| j-kappa | 73.2 % |
+| Mean F1 of N, S, V, F | 0.648 |
 | Answer "always N" for comparison | 89.02 % |
 
 **Why the interval is so wide.** Beats of one patient are not independent. The relevant sample size is 22 patients, not 49,579 beats. The interval was obtained by drawing 22 records with replacement many times.
 
 ### 21.2 Classes
 
-*Classifier model of 27 December. Section 22.8 gives the values with the refitted model.*
-
 Table: Results per class, %
 | Class | Beats | Correct | Recall | Precision | Specificity | F1 |
 |---|--:|--:|--:|--:|--:|--:|
-| N | 44,137 | 43,655 | 98.91 | 96.46 | 70.60 | 97.67 |
-| S | 1,834 | 667 | **36.37** | 74.69 | 99.53 | 48.92 |
-| V | 3,213 | 2,789 | 86.80 | 89.02 | 99.26 | 87.90 |
-| F | 388 | 73 | **18.81** | 48.34 | 99.84 | 27.09 |
+| N | 44,137 | 43,684 | 98.97 | 96.37 | 69.74 | 97.65 |
+| S | 1,834 | 623 | **33.97** | 76.63 | 99.60 | 47.07 |
+| V | 3,213 | 2,791 | 86.87 | 88.97 | 99.25 | 87.91 |
+| F | 388 | 72 | **18.56** | 47.68 | 99.84 | 26.72 |
 | Q | 7 | 0 | 0 | – | – | – |
 
 Definitions: recall = found beats of the class / all beats of the class (also called sensitivity). Precision = correct answers of the class / all answers of the class (positive predictivity). Specificity = beats of other classes not called this class. F1 is the harmonic mean of recall and precision.
@@ -123,13 +124,20 @@ Definitions: recall = found beats of the class / all beats of the class (also ca
 Table: Confusion matrix in beats
 | Annotated ↓ / answer → | N | S | V | F | Q | none |
 |---|--:|--:|--:|--:|--:|--:|
-| N | 43,655 | 206 | 167 | 39 | 0 | 70 |
-| S | 1,098 | 667 | 50 | 1 | 0 | 18 |
-| V | 314 | 20 | 2,789 | 38 | 0 | 52 |
-| F | 183 | 0 | 126 | 73 | 0 | 6 |
+| N | 43,684 | 175 | 171 | 37 | 0 | 70 |
+| S | 1,137 | 623 | 55 | 1 | 0 | 18 |
+| V | 314 | 15 | 2,791 | 41 | 0 | 52 |
+| F | 191 | 0 | 119 | 72 | 0 | 6 |
 | Q | 5 | 0 | 1 | 0 | 0 | 1 |
 
-**What the errors are.** 2,395 beats are wrong. 1,098 of them, almost half, are S beats called N. The V class is found well. If V beats are the clinical target, 9.8 % are called N, 1.6 % are missed by the trigger, and the rest go to S or F.
+**What the errors are.** 2,409 beats are wrong. 1,137 of them, almost half, are S beats called N. The V class is found well. If V beats are the clinical target, 9.8 % are called N, 1.6 % are missed by the trigger, and the rest go to S or F.
+
+Table: The same beats with earlier weights and models (history), %
+| Weights, classifier model | Accuracy | N recall | S recall | V recall | F recall |
+|---|--:|--:|--:|--:|--:|
+| 26 December, first model | 95.17 | 98.91 | 36.37 | 86.80 | 18.81 |
+| 26 December, refitted model | 95.17 | 98.18 | 51.69 | 88.24 | 17.53 |
+| **Final weights, refitted model** | **95.14** | 98.97 | 33.97 | 86.87 | 18.56 |
 
 ### 21.3 Records
 
@@ -140,7 +148,7 @@ Table: Results per DS2 record (recall in %, – where the class does not occur)
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 {{PERREC}}
 
-**Five records explain most errors.** 232 (888 errors), 213 (355), 233 (255), 222 (158) and 200 (120) make 1,776 of 2,395. Without record 232 the accuracy is 96.85 %.
+**Five records explain most errors.** 232 (922 errors), 213 (358), 233 (245), 222 (151) and 200 (122) make 1,798 of 2,409. Without record 232 the accuracy is 96.89 %.
 
 ### 21.4 Missed and false triggers
 
@@ -153,7 +161,7 @@ The answer comes 125.1 ms (median) after the annotated R peak; 98 % of the answe
 ### 21.5 What the result means
 
 - For **V beats** the system is useful: 87 % found, 89 % of the alarms right.
-- For **S beats** it is not reliable: two of three are missed in this table, about half with the refitted model (Section 22.8), and the difference is mostly one patient. A patient with frequent atrial premature beats would be reported mostly as normal.
+- For **S beats** it is not reliable: two of three are missed. A patient with frequent atrial premature beats would be reported mostly as normal.
 - For **F beats** it is not usable. F1 is 27 %.
 - Accuracy is dominated by N. It must never be quoted without the class table.
 
@@ -166,12 +174,12 @@ Without class weighting this was to be expected (Section 6.5). It is a decision 
 Table: What the four numbers prove
 | Number | What was done | It shows | It cannot show |
 |---|---|---|---|
-| **95.17 %** | Nominal circuit model, all 49,579 DS2 beats | Performance over all patients and rhythms if the chip is nominal and the model right | Errors the model does not contain; spread between chips |
-| **95.17 %** (94.67 to 95.67); netlist of 27 December 95.26 %; retrained weights 95.19 % (95.00 to 95.37) | 286 random beats with the classifier on transistors, extrapolated with weights | The classifier model is not optimistic; its few differences go both ways | Front-end errors: the input voltages came from the model. The interval contains sampling error only |
-| **93.93 %** (92.98 to 94.80); retrained weights 94.48 % (93.69 to 95.21) | Ten simulated chips with random errors, all beats | Expected loss through mismatch and ReRAM spread, about 1.2 points, 0.7 with the retrained weights | Corners; effects without an assumed distribution. No fabricated chips |
+| **95.14 %** | Nominal circuit model, all 49,579 DS2 beats | Performance over all patients and rhythms if the chip is nominal and the model right | Errors the model does not contain; spread between chips |
+| **95.19 %** (95.00 to 95.37) | 286 random beats with the classifier on transistors, extrapolated with weights | The classifier model is not optimistic; its few differences go both ways | Front-end errors: the input voltages came from the model. The interval contains sampling error only |
+| **94.48 %** (93.70 to 95.20) | Ten simulated chips with random errors, all beats | Expected loss through mismatch and ReRAM spread, about 0.7 points | Corners; effects without an assumed distribution. No fabricated chips |
 | **3 of 4** | Complete netlist, four selected beats, one per class | All blocks work together; the answer equals the model's in all four | Any accuracy. The 95 % interval of 3 of 4 is 19 to 99 % |
 
-These numbers answer different questions. They must not be averaged or ranked. An abstract must take all its numbers from one set of weights: 95.17 %, 93.93 % and the recalls of Section 22.8 for the weights of 26 December, or 95.14 % (transistor sample 95.19 %), 94.48 % and the recalls of Section 22.9 for the retrained ones. Mixing the higher chip accuracy of one with the higher S recall of the other would be wrong.
+These numbers answer different questions. They must not be averaged or ranked. All four rows use the final weights. With the weights of 26 December the first three were 95.17, 95.17 and 93.93 %; numbers of the two sets must not be mixed.
 
 ## Chapter 22. Transistor-level validation
 
@@ -222,25 +230,33 @@ with the weights of the records. Disagreements among close decisions go both way
 
 Five runs ended with doubtful output lines and were repeated with small time steps; the rule for the repetition did not look at the annotation. Two changed. In beat 47144 the latch had stored N, and the solver then crossed the 0.6 ns falling edge of the strobe in a single step of 5.5 ns and landed in the wrong latch state. See Section 23.9.
 
-### 22.5 Complete system: four beats
+### 22.5 Complete system: single beats
 
-Table: Complete-netlist runs (measured)
-| Record | Annotated | Model | Circuit | FIRE after model | Classification | Idle power | Feature error, worst |
-|---|---|---|---|--:|--:|--:|--:|
-| 221 | N | N | **N** | 1.0 ms | 6.77 nJ | 14.72 nW | 13 mV |
-| 232 | S | S | **S** | 1.6 ms | 7.13 nJ | 14.68 nW | 15 mV |
-| 228 | V | V | **V** | 2.9 ms | 7.60 nJ | 14.70 nW | 23 mV |
-| 213 | F | V | **V** | 5.4 ms | 7.61 nJ | 14.77 nW | 68 mV against the model's own trigger time, 30 mV at the same time |
+Everything from the electrodes to the class lines in one simulation, with the final netlist v12 and the final weights. One beat of each class in the typical corner; the V beat again in the slow and in the fast corner.
 
-**Why the F beat was called V.** A fusion beat is a mixture of a normal and a ventricular beat. Its features lie between both classes. This one has F7 = −244 mV, F8 = 292 mV and F6 = −88 mV, far from the F beats of the training patients (F7 mean −106 mV) and inside the range of V beats. The model gives V with a margin of 12.1 µA, a clear and wrong decision. The error is therefore in the *training*, not in the circuit: model and transistors agree.
+Table: Complete-netlist runs, netlist v12 (measured)
+| Corner | Record | Annotated | Model | Circuit | FIRE minus model | `go` after FIRE | Classification | Idle power | Internal supply | Feature error, rms / worst |
+|---|---|---|---|---|--:|--:|--:|--:|--:|--:|
+| Typical | 221 | N | N | **N** | −0.7 ms | 121.3 ms | 6.73 nJ | 15.56 nW | 876.7 to 878.7 mV | 7 / 13 mV (F7) |
+| Typical | 232 | S | S | **S** | −1.0 ms | 121.3 ms | 7.12 nJ | 15.51 nW | 876.8 to 878.7 mV | 6 / 9 mV (F7) |
+| Typical | 228 | V | V | **V** | −0.6 ms | 121.3 ms | 7.64 nJ | 15.42 nW | 877.0 to 878.6 mV | 7 / 12 mV (F5) |
+| Typical | 213 | F | V | **V** | −1.7 ms | 121.3 ms | 7.63 nJ | 15.61 nW | 876.8 to 878.8 mV | 8 / 17 mV (F5) |
+| Slow, 1.71 V | 228 | V | V | **V** | −2.3 ms | 125.4 ms | 5.65 nJ | 13.90 nW | 826.8 to 828.6 mV | 8 / 14 mV (F8) |
+{{MONO_FF}}
 
-**Limits of four beats.** They were chosen, one per class, with different record and random position. They show that the interfaces, the supply, the sequencing and the decision work together. They say nothing statistical. They do not cover several beats in a row, start-up, corners or mismatch.
+The answer comes 2.55 µs after `go` (slow: 2.86 µs) and the classifier is awake for 2.66 µs (slow: 2.99 µs). The feature error compares with the typical circuit model, also for the slow run. In the slow corner the complete run agrees with the front end simulated alone in the same corner to 6 mV rms, 9 mV worst.
 
-**Repeat with the corrected netlist.** {{RERUN_MONO}}
+*Sources: `FX/runmonoall.sh`, `FX/anamono.py`, `RES/mono_v12.json`, `FX/log10/anamono_v12.txt`, `RES/rec/mono_*_v12.npz`.*
+
+**Why the F beat was called V.** A fusion beat is a mixture of a normal and a ventricular beat. Its features lie between both classes. This one has F7 = −308 mV, F8 = 269 mV and F6 = −95 mV, far from the F beats of the training patients (F7 mean −106 mV) and inside the range of V beats. The model gives V with a margin of 9.5 µA, a clear and wrong decision. The error is therefore in the *training*, not in the circuit: model and transistors agree.
+
+**Limits of these beats.** They were chosen, one per class, with different record and random position. They show that the interfaces, the supply, the sequencing and the decision work together. They say nothing statistical. The corners are covered with one beat each. Several beats in a row, start-up and mismatch are not covered.
+
+**Earlier runs.** The same four beats were simulated on 27, 28 and 29 December with earlier netlists, 12 runs in total. Every answer was the same as above. These runs used the solver option `bypass=1`, which adds false noise (Section 23.15). Their FIRE came 0.8 to 5.4 ms earlier than the model and their features were up to 31 mV off. Without the option the differences fell to 0.6 to 1.7 ms and 17 mV in the typical corner. The numbers of the earlier runs are superseded.
 
 ### 22.6 Ten simulated chips
 
-*This section shows the calculation of 27 December with the old classifier model. With the refitted model the mean is 93.93 % (Section 22.8), with the retrained weights 94.48 % (Section 22.9).*
+*Final weights, refitted classifier model, and feature errors measured on six transistor-level chips (Section 22.11). Earlier calculations of the same ten chips gave a mean of 94.42 % (first model), 93.93 % (refitted model, Section 22.8) and 94.48 % (retrained weights with the older error estimate, Section 22.9).*
 
 Each chip gets its own random errors, drawn from normal distributions, and then processes all DS2 beats.
 
@@ -250,7 +266,7 @@ Table: Errors drawn for every chip
 | Conductance of every formed cell | 3.87 µS | NeuRRAM [8] |
 | Neuron offset | 2.0 mV | area of the pair, PDK mismatch |
 | Row driver offset | 2.0 mV (×2 noise gain) | same |
-| Conditioning offset at the feature | 2.8 mV | same |
+| Own error of the features F1, F4, F2, F5, F6, F3, F7, F8 | 0.75, 1.5, 0.8, 2.5, 1.5, 3.1, 6.4, 5.3 mV | six chips on transistors, Section 22.11 |
 | Output stage offset | 0.85 mV | same |
 | Copy of the class current | 3 % | 16 mismatch runs gave 2.6 % |
 | Trigger times | own simulated detector per chip | `FX/trigchips.py` |
@@ -260,19 +276,19 @@ Table: Errors drawn for every chip
 Table: The ten chips, %
 | Chip | Accuracy | N | S | V | F |
 |---|--:|--:|--:|--:|--:|
-| 1 | 93.89 | 98.60 | 8.72 | 84.78 | 38.14 |
-| 2 | 94.90 | 98.22 | 37.24 | 88.48 | 44.59 |
-| 3 | 93.63 | 97.48 | 31.52 | 86.21 | 12.63 |
-| 4 | 94.01 | 98.83 | 8.12 | 88.39 | 0.52 |
-| 5 | 94.38 | 99.12 | 10.63 | 88.64 | 0.00 |
-| 6 | 94.66 | 98.02 | 53.71 | 77.84 | 46.91 |
-| 7 | 95.02 | 98.58 | 39.97 | 87.30 | 15.98 |
-| 8 | 94.63 | 96.24 | 79.39 | 88.20 | 37.63 |
-| 9 | 94.63 | 99.29 | 16.74 | 86.62 | 0.52 |
-| 10 | 94.48 | 99.03 | 17.99 | 86.71 | 4.90 |
-| **Mean (SD)** | **94.42 (0.42)** | 98.34 (0.87) | 30.4 (21.9) | 86.3 (3.1) | 20.2 (18.5) |
+| 1 | 93.70 | 98.45 | 7.58 | 83.97 | 42.78 |
+| 2 | 95.20 | 98.72 | 34.35 | 88.14 | 42.78 |
+| 3 | 93.70 | 97.94 | 22.68 | 86.43 | 9.02 |
+| 4 | 94.11 | 98.92 | 8.89 | 88.30 | 0.26 |
+| 5 | 94.42 | 99.17 | 10.80 | 88.58 | 0.00 |
+| 6 | 94.57 | 98.02 | 49.13 | 78.84 | 47.94 |
+| 7 | 94.98 | 98.88 | 33.91 | 86.34 | 14.18 |
+| 8 | 94.76 | 96.37 | 80.64 | 88.05 | 35.31 |
+| 9 | 94.79 | 99.31 | 20.34 | 86.71 | 0.77 |
+| 10 | 94.60 | 98.99 | 22.41 | 86.93 | 1.55 |
+| **Mean (SD)** | **94.48 (0.51)** | 98.48 (0.87) | 29.1 (22.3) | 86.2 (2.9) | 19.5 (20.3) |
 
-**The important line is the spread of S recall: 8 to 79 %.** Overall accuracy varies by 1.4 points, but the ability to find S beats is a lottery between chips. S and N lie so close together that small offsets move the border across record 232's 1,379 S beats. A product would need calibration per chip.
+**The important line is the spread of S recall: 8 to 81 %.** Overall accuracy varies by 1.5 points, but the ability to find S beats is a lottery between chips. S and N lie so close together that small offsets move the border across record 232's 1,379 S beats. A product would need calibration per chip.
 
 These are calculations with assumed distributions. **They are not measurements of ten fabricated chips.**
 
@@ -313,7 +329,7 @@ Table: Classifier on transistors against the model of its corner (**measured**)
 
 The one difference is a tie between V and F with a margin of 0.17 µA. *Source: `FX/clscor.py`, `FX/clscorcmp.py`, `RES/clscor_v10.txt`.*
 
-**Repeated with the real start line (30 December).** The runs above used an ideal edge at the start input. They were repeated for all corners and both temperature cases with the final netlist, `go` coming from its own driver through 0.62 pF: 94 of 94 beats answered, 94 of 94 with the same class as above, 92 of 94 with the class of the model. The mean energies agree within 0.03 nJ. The class currents agree within 0.03 µA rms, in the fast corner within 0.6 µA, there nearly the same for all classes. The netlist of 29 December did not start at all in the slow corner under these conditions (Section 23.17). *Source: `FX/runclsgo.sh`, `RES/clscor_v11.txt`.*
+**Repeated with the real start line (30 December).** The runs above used an ideal edge at the start input. They were repeated for all corners and both temperature cases with the final netlist, `go` coming from its own driver through 0.62 pF (the drawn line has 0.48 pF, so this is the harder case): 94 of 94 beats answered, 94 of 94 with the same class as above, 92 of 94 with the class of the model. The mean energies agree within 0.03 nJ. The class currents agree within 0.03 µA rms, in the fast corner within 0.6 µA, there nearly the same for all classes. The netlist of 29 December did not start at all in the slow corner under these conditions (Section 23.17). *Source: `FX/runclsgo.sh`, `RES/clscor_v11.txt`.*
 
 **Mixed corners** (NFET slow and PFET fast, `sf`; NFET fast and PFET slow, `fs`; 37 °C, 1.80 V). They were tested on 29 December for the first time: converter, bias reference and trim first, then the nine windows of the typical corner on the complete front end, then the classifier on transistors with the held voltages.
 
@@ -352,7 +368,7 @@ Table: Temperature, trim fixed at 37 °C
 
 *Limits:* 11 beats per case; the internal supply was held at its 37 °C value; the classifier model is that of 37 °C, which the transistors confirm on these beats. *Source: `FX/runtemp.sh`, `RES/trig/cormodel_ff_v10_t45.txt`, `cormodel_ss_v10_t20.txt`, `RES/tempscore_ff.txt`, `tempscore_ss.txt`, `RES/clscor_v10.txt`.*
 
-The slow corner still finds no F beat. The five corners use matched trim; corners and mismatch at the same time were not tested. *Source: `RES/trig/cormodel_*_v10.txt`, `RES/corscore_ss_v10.txt`, `RES/corscore_ff_v10.txt`, `FX/corpairs.py`.*
+The slow corner still finds no F beat. The five corners use matched trim; corners and mismatch together follow in Section 22.12. *Source: `RES/trig/cormodel_*_v10.txt`, `RES/corscore_ss_v10.txt`, `RES/corscore_ff_v10.txt`, `FX/corpairs.py`.*
 
 **The rest of this section is the history up to 28 December, with the earlier detector.**
 
@@ -537,6 +553,87 @@ Table: Ten simulated chips, DS2, retrained weights (**modelled**)
 
 Nothing changes, because these three features span hundreds of millivolts. *Limits:* six chips give the spread only within about ±30 %, one beat cannot separate an offset from a gain error, and corners were not combined with mismatch. *Source: `FX/mmfe.py`, `FX/mmsum.py`, `RES/mmsum6.txt`, `RES/ds2_chips_v2_mm.txt`.*
 
+### 22.12 Corners and mismatch together (30 December)
+
+**Front end on transistors (measured).** The chips 1 to 4 of Section 22.11, with the same threshold errors, were simulated again in the slow and in the fast corner with the trim of the corner; same normal beat of record 221.
+
+Table: Four front ends with mismatch inside the corners, change against the same corner without mismatch
+| | Typical | Slow | Fast |
+|---|--:|--:|--:|
+| Beat found once | 4 of 4 | 4 of 4 | {{MMFF_N}} |
+| FIRE, change | −0.07 to +0.02 ms | −0.06 to +0.02 ms | −0.06 to +0.02 ms |
+| `go` after FIRE | 120.2 to 123.9 ms | 123.7 to 127.3 ms | {{MMFF_GO}} |
+| Front-end power | 11.3 to 11.8 nW | 11.3 to 11.8 nW | {{MMFF_P}} |
+| F1, F2, F4, rms | 0.7, 0.8, 0.8 mV | 0.6, 0.7, 0.6 mV | {{MMFF_A}} |
+| F5, F6, rms | 2.4, 1.4 mV | 1.9, 1.3 mV | {{MMFF_B}} |
+| F3, F7, F8, rms | 0.6, 4.0, 1.8 mV | 2.8, 4.7, 1.9 mV | {{MMFF_C}} |
+
+In the slow corner only F3 grows, to 2.8 mV. In the fast corner chip 3 has F3 and F8 20 mV too low: a step of the P-wave sampler fell 0.57 ms before FIRE (Section 23.16). Without this chip the fast corner looks like the others.
+
+**System (modelled).** The ten chips of Section 22.11 (own detector, feature errors, ReRAM spread of 3.87 µS, neuron and mirror errors) were put into the corners: gain and shift of the features and the classifier model are those of the corner. Weights frozen, DS2 only scored. The typical column repeats Section 22.11 exactly.
+
+Table: Ten simulated chips in each corner, DS2, %
+| | Slow | Typical | Fast |
+|---|--:|--:|--:|
+| Accuracy without mismatch | 94.98 | 95.14 | 95.00 |
+| Accuracy, mean of ten chips | 94.33 | 94.48 | **93.50** |
+| Worst chip | 93.69 | 93.70 | **90.39** |
+| S recall, mean and range | 20, 1 to 69 | 29, 8 to 81 | 42, 7 to 86 |
+| V recall, mean and range | 83, 65 to 88 | 86, 79 to 89 | 88, 78 to 93 |
+| Mean of ten chips after calibration (*proposed*, below) | {{CAL_SS}} | 94.62 | 94.26 |
+| Worst chip after calibration | {{CALW_SS}} | 93.48 | 93.30 |
+
+**Reading.** In the slow corner the losses of corner and mismatch simply add. **In the fast corner two of ten chips fall to about 90.5 %**, because they call too many N beats S or F. The likely reason is the lower loop gain of the neurons (140 instead of 375): the same device errors move the class currents further. This was not tested separately. This is the weakest point of the design over process and mismatch. Five of the ten fast chips lie below 94 %.
+
+**Remedy (proposed).** The calibration of Section 22.10 was applied in the model: 64 known feature voltages from DS1 beats, and the mean of each class current moved to its design value, by at most 5.8 µA. The output bias cell is idealised as a constant current. The calibration needs access to the feature nodes and class currents and is **not part of the design**. In the slow and typical corner the mean rises by only 0.14 points and the worst chip does not improve. In the fast corner it removes the two bad chips and brings the mean above 94 %; four of ten chips stay slightly below 94 %. S recall falls on average (42 to 26 %), because the uncalibrated fast chips call too many beats S.
+
+*Limits:* four chips and one beat on transistors; the spread of the devices is the same in every corner; the F and S numbers of single chips scatter widely. *Source: `FX/runmmcor.sh`, `FX/mmcor.py`, `RES/mmcor.txt`; `FX/chipscor.py`, `RES/chipscor_ss.txt`, `chipscor_ff.txt`, `chipscal_ss.txt`, `chipscal_tt.txt`, `chipscal_ff.txt`.*
+
+### 22.13 Second database, scored once (30 December)
+
+All results so far come from the MIT-BIH database, whose test part had been looked at several times. The frozen design was therefore tested once on a database that had never been opened in this project: the St. Petersburg INCART database [39], 75 recordings of 30 minutes from 32 patients. The rules were written down before the first signal was read (`RES/incart_plan.txt`).
+
+**Method (modelled).** Same weights, amplifier, detector, extractor and classifier model as for the DS2 score. Lead II and V1 take the place of MLII and V1. No gain was adapted, no recording left out, a beat without trigger counts as wrong. The signals were converted from 257 to 360 Hz. Two checks came first: the same program repeats 95.62 % on DS1 exactly, and DS1 converted to 257 Hz and back gives 95.64 %, so the lower sampling rate costs nothing.
+
+Table: INCART against DS2, nominal chip, retrained weights
+| | INCART | DS2 |
+|---|--:|--:|
+| Beats | 175,330 | 49,579 |
+| **Accuracy** | **93.02 %** | 95.14 % |
+| 95 % interval, patients drawn at random | 85.9 to 97.1 % (32 patients) | 90.9 to 97.9 % (22 records) |
+| Median | 97.1 % of the patients | 98.1 % of the records |
+| N, recall / precision | 94.6 / 98.2 % | 99.0 / 96.4 % |
+| S, recall / precision | 59.2 / 62.6 % | 34.0 / 76.6 % |
+| V, recall / precision | 85.3 / 88.6 % | 86.9 / 89.0 % |
+| F, recall / precision (219 beats) | 15.1 / 5.9 % | 18.6 / 47.7 % |
+| Beats without trigger | 3.51 % | 0.30 % |
+| Triggers without beat | 0.90 % | 0.25 % |
+| Ten simulated chips, mean (worst) | 92.55 (91.08) % | 94.48 (93.70) % |
+
+![Left: accuracy per recording, both databases. Right: missed beats against the size of the QRS complex in INCART](../figures/incart.png)
+
+**One patient causes most of the loss.** Recordings I03, I04 and I05 belong to one patient with an acute infarction. The QRS complex in lead II is only 0.32 mV from peak to peak, against a median of 1.56 mV over all recordings. The detector misses 5,238 of 6,507 beats there. **Without this patient the accuracy is 96.19 %** and 0.54 % of the beats are missed. This number explains the result; it does not replace it.
+
+**Reading.**
+
+- On average the classifier transfers to other patients and another recorder: V recall and precision are close to DS2. In 26 patients with at least 20 V beats the median V recall is 92 %; in four of them it is below 50 %.
+- **The S recall of 59 % is one patient.** Patient 15 has 1,125 of the 1,957 S beats, and 91 % of them are found. In all other patients together only 16.3 % are found, and in four of the six patients with at least 20 S beats fewer than half. S detection is not better than on DS2.
+- **Single patients can still fail.** In recording I62, 676 of 795 V beats are called N (accuracy 67.5 %). In I31, 299 of 1,361 V beats are called N. In I54, 206 of 2,334 N beats are called V. Outside the patient with the small QRS, 5 of 72 recordings stay below 90 %.
+- **The detector has a lower limit of signal size.** With a QRS of 0.71 mV and more in lead II, at most 4.2 % of the beats of a recording are missed; with 0.32 mV, 77 to 85 % are missed. Between them there is no recording. A sensor needs a check of the amplitude when it is attached, a second position, or a higher gain (**proposed**).
+
+Table: Published tests on INCART without INCART labels in training
+| Work | Beat positions | Accuracy | Mean F1 of N, S, V | S, recall / precision | V, recall / precision |
+|---|---|--:|--:|--:|--:|
+| AGENet, 2026 [40], trained on DS1, software | annotated | not given | 81.2 % (five seeds) | 83.5 / 38.5 % | 91.3 / 93.7 % |
+| The same with an automatic R-peak detector (Hamilton) | detected | not given | 77.6 % (five seeds) | 83.1 / 33.5 % | 89.0 / 87.5 % |
+| Imtiaz and Khan, 2023 [41], no adaptation, software | not checked | 70.4 % | – | 0.3 / 1.0 % | 2.7 / 97.1 % |
+| The same, adapted to INCART signals without labels | not checked | 84.6 % | 71.7 % (from their table) | 47.7 / 40.7 % | 73.0 / 87.7 % |
+| **This work**, circuit model | **found by the detector** | 93.0 % | 81.4 % | 59.2 / 62.6 % | 85.3 / 88.6 % |
+
+The values of [40] were read in Tables 3 and 6 of the paper on 31 December. Its interval over patients on INCART is 65.4 to 89.6 % with annotated beats. The conditions differ: [40] leaves out F and Q beats and the first and last 5 s of a recording; [41] trains on all of MIT-BIH, and rare beats were duplicated, apparently also in the test set. Our mean F1 leaves out F and counts missed beats as errors; without F and Q beats it is also 81.4 %. The mean F1 of this work depends on patient 15 (see above). The table supports *"comparable with recent software"*, not "better".
+
+*Limits:* the labels of this database were set by an algorithm and corrected by hand, their positions were not; the ten chips use the triggers of the nominal detector. *Source: `FX/incart.py`, `incart_eval.py`, `incart_diag.py`, `incart_pat.py`; `RES/incart_plan.txt`, `incart_result.txt`, `incart_tables.txt`, `incart_records.txt`, `incart_patients.txt`.*
+
 ## Chapter 23. Failure analysis
 
 **Categories.** Each failure is assigned to one of six kinds: *concept* (the idea does not work), *architecture* (limit of the chosen structure), *circuit defect*, *numerical artefact*, *dataset*, *training or generalisation*.
@@ -561,6 +658,7 @@ Table: Failures and their category
 | 23.15 | Numerical traps | Numerical artefact | Solved |
 | 23.16 | P-wave sampler disturbs the R amplitude | Circuit weakness | Accepted, cost measured |
 | 23.17 | Classifier does not start in the slow corner | Circuit defect at an interface | Solved on 30 December |
+| 23.18 | Delay trim assumed but not in the netlist | Missing circuit | Solved on 30 December |
 
 ### 23.1 Record 232 and S recall
 
@@ -683,7 +781,7 @@ Table: Failures and their category
 7. **Implementation defect.**
 8. **Investigated.** Larger switches, boosted clocks, devices on the 1.8 V enable.
 9. **Decision.** Two small NFETs driven by the enable. The remaining shift is known and trained in.
-10. **Rest.** In the complete runs features differ by 5 to 18 mV rms from the model (30 mV worst), more than in separate runs (1 to 8 mV). No class changed. The reason is only partly known: supply ripple, real bias and trigger differences act together.
+10. **Rest.** In the complete runs features differed by 5 to 18 mV rms from the model (30 mV worst). A large part was false noise of the solver option `bypass=1` (Section 23.15). With netlist v12 and without this option they differ by 6 to 8 mV rms (17 mV worst, **measured**), similar to the separate runs (1 to 8 mV). No class changed in either case. The rest has not been divided into its causes: supply ripple, real bias and trigger differences act together.
 
 ### 23.11 The November classifier
 
@@ -721,7 +819,7 @@ The netlist `top_level_classifier_circuit.spice` was reported with 94.70 % accur
 
 ### 23.14 Bias trimming
 
-All times and currents follow one reference current that varies from 66 to 123 pA between corners (**measured**). Without trim the refractory time is 344 ms in the slow and 140 ms in the fast corner. Four trim bits and the number of mirror legs correct this. The delay cells tolerate ±10 % without trim; the detector does not. What is missing: a way to *measure* the current on a tester (100 pA is hard to measure directly; a delay is easier), memory for the bits, and a procedure. The best slow code is 9 at 830 mV; the detector team's table says 6, found at 0.9 V.
+All times and currents follow one reference current that varies from 66 to 123 pA between corners (**measured**). Without trim the refractory time is 344 ms in the slow and 140 ms in the fast corner. Four trim bits for the current and four for the number of mirror legs behind the delays correct this (the second group became a real circuit only on 30 December, Section 23.18). The delay cells tolerate ±10 % without trim; the detector does not. What is missing: a way to *measure* the current on a tester (100 pA is hard to measure directly; a delay is easier), memory for the bits, and a procedure. The best slow code is 9 at 830 mV; the detector team's table says 6, found at 0.9 V.
 
 ### 23.15 Numerical traps
 
@@ -736,6 +834,10 @@ Table: Simulation artefacts found, and how to avoid them
 | Node without start value | Jump at time zero | Start values for all nodes |
 | 6 pF load on the lead 2 amplifier in a bench | Gain 65 instead of 96 | Bench load as in the system |
 | Solver steps over the edge of `go` (step 379 ns, start pulse 15 ns) | Classifier does not start in a complete run, although the circuit would | Fine time grid around the edge (`MARK` in `FX/mono.py`) |
+| Option `bypass=1` of ngspice (reuses the old device values when voltages change little); used only in the complete-netlist runs until 30 December | False noise of up to 14 mV peak to peak on the amplifier outputs, FIRE 1.6 to 4.9 ms too early, features up to 31 mV off | Never use it. Without it, loose and strict tolerances agree to 0.01 mV (`FX/t_psr.py`) |
+| Voltage sources at the electrode inputs (34 pF each) in the complete netlist, very small steps | "Timestep too small … ven1#branch", run aborted at 2 to 57 ms; rounding of the capacitor charge exceeds the current tolerance of the source | ECG as a current into 1 kΩ (`norton()` in `FX/mono.py`); same waveforms within 1 mV, the error of the input is some nV |
+| Ideal 1.8 V source in the same netlist, fast corner | "Timestep too small … vin#branch" at 0.3595 s; the script then began again from zero several times without notice and used 32 GB | Input as current into 1 Ω; the script checks the time reached, saves every 10 ms and stops after an abort |
+| Steps of 50 ns at the start line of the classifier, fast corner | The start pulse is stepped over, no answer | Steps of at most 8 ns around `go` |
 | Ideal source in place of a small driver | Slow edge of the start line not seen | Simulate every line between blocks with real driver, wire and receiver |
 
 ### 23.16 The P-wave sampler disturbs the R amplitude
@@ -764,11 +866,37 @@ Table: Simulation artefacts found, and how to avoid them
 7. **Circuit defect at an interface.** Each side was right on its own.
 8. **Why no earlier test found it.** The classifier was tested with an ideal start edge, the front end without a classifier, and the complete runs were made in the typical corner only, where it starts.
 9. **Correction.** Two inverters (PFET 1/0.15, NFET 0.5/0.5 µm) at the input of the sequencer. The edge behind them is fast in every corner. With 0.48 pF and with twice this load the new input starts in 14 of 14 cases (five corners, fast at 45 °C, slow at 20 °C), with a pulse of at least 1.20 V. Old and new input were also compared from 0.1 to 1.87 pF: the new one starts in 28 of 28 cases.
-10. **Check with the whole classifier (**measured**).** Real driver, 0.62 pF, held features of the corner windows: 94 of 94 beats answered in the seven cases, every one with the same class as with the ideal edge before. The old version as a control in the slow corner: 0 of 28 answered. The drawing was made again (`cls15`, `core14`) and gives the same class as the earlier drawing in 12 of 12 beats.
+10. **Check with the whole classifier (**measured**).** Real driver, 0.62 pF (drawn line: 0.48 pF), held features of the corner windows: 94 of 94 beats answered in the seven cases, every one with the same class as with the ideal edge before. The old version as a control in the slow corner: 0 of 28 answered. The drawing was made again (`cls15`, `core14`) and gives the same class as the earlier drawing in 12 of 12 beats.
+11. **Threshold errors (**measured**).** 25 chips each with random threshold errors in every transistor of the start input, in the slow corner, in the slow corner at 20 °C and in the typical corner, real driver and line: 75 of 75 start exactly once. The smallest start pulse was 1.28, 1.08 and 1.53 V.
 
 **Lesson.** A test of a block with an ideal source at its input says nothing about the line that will drive it.
 
-*Source: `FX/t_seqedge.py`, `FX/t_goedge.py`, `FX/t_goload.py`, `FX/runclsgo.sh`; `RES/seqedge.txt`, `goedge.txt`, `goload_old48.txt`, `goload_new48.txt`, `goload_new.txt`, `clscor_v11.txt`.*
+*Source: `FX/t_seqmm.py`, `RES/seqmm.txt`; `FX/t_seqedge.py`, `FX/t_goedge.py`, `FX/t_goload.py`, `FX/runclsgo.sh`; `RES/seqedge.txt`, `goedge.txt`, `goload_old48.txt`, `goload_new48.txt`, `goload_new.txt`, `clscor_v11.txt`.*
+
+### 23.18 The delay trim that existed only in the test benches
+
+1. **What happened.** All corner results use a number of mirror legs that fits the corner: 13 slow, 15 typical and `fs`, 18 `sf`, 24 fast. The system netlist and the drawing had a fixed transistor with 15 legs, no switch and no pin.
+2. **Revealed by** the first simulation of the *drawn* front end in the slow corner. `go` came 141.5 ms after FIRE instead of 124.8 ms, because the drawing cannot change its legs.
+3. **Circuit:** `Xb2` in the extractor, the PFET diode whose gate voltage sets the current of all delay cells.
+4. **Not a wrong result but a missing part.** The corner results describe a trimmed chip. Without the switches no chip could have been trimmed.
+5. **Correction.** 13 fixed legs, plus groups of 1, 2, 4 and 8 legs, each connected by one PFET (0.42/1 µm) with its own pin `dt0` to `dt3`; 0 V = on. Codes 0 to 15 give 13 to 28 legs.
+6. **Check of the switches (**measured**).** All 16 codes in seven cases (five corners, slow at 20 °C, fast at 45 °C). The delay current differs from that of the same number of fixed legs by 0 % in the slow corner, +0.1 % typical, 0 % `fs`, +0.4 % fast and +1.1 % `sf` at the codes in use, and by at most 2.5 % at any code.
+7. **Check of the drawing (**measured**).** The extractor and the core were drawn again (`fxcore12`, `core15`): 0 design rule errors, netlist unique, second comparison without differences. The drawn front end in the slow corner with 13 legs: `go` after 125.2 ms, against 124.8 ms in the schematic.
+
+Table: Trim settings (codes found in simulation at 37 °C)
+| Corner | Reference code | Delay code | Legs |
+|---|--:|--:|--:|
+| Typical | 8 | 2 | 15 |
+| Slow | 9 | 0 | 13 |
+| Fast | 4 | 11 | 24 |
+| `sf` | 4 | 5 | 18 |
+| `fs` | 10 | 2 | 15 |
+
+**Still open.** The eight bits have a simulated memory (ReRAM pair with latch, Section 13.4), but it is not connected to the pins, and the procedure on a tester is only proposed: measure the time from FIRE to `go`, which needs no measurement of picoamperes.
+
+**Lesson.** Every parameter that a test bench changes per corner must exist as a pin of the chip.
+
+*Source: `FX/t_legs.py`, `RES/legs.txt`; `FX/log10/pex_ss_221.txt`; `LAY/README.md`.*
 
 ## Chapter 24. Lessons learned
 

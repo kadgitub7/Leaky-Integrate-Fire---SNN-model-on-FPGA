@@ -1,0 +1,8 @@
+213_1429 ecg1: complete run minus quiet: rms 2.65 mV, pp 11.72
+    both         rms 0.48 mV, pp 2.18, largest slope 5.0 V/s, correlation with the complete run 0.40
+    supply only  rms 0.02 mV, pp 0.12, largest slope 0.2 V/s, correlation with the complete run -0.02
+    bias only    rms 0.48 mV, pp 2.15, largest slope 5.0 V/s, correlation with the complete run 0.40
+213_1429 ecg2: complete run minus quiet: rms 1.74 mV, pp 7.20
+    both         rms 0.06 mV, pp 0.27, largest slope 1.5 V/s, correlation with the complete run 0.47
+    supply only  rms 0.00 mV, pp 0.02, largest slope 0.0 V/s, correlation with the complete run 0.65
+    bias only    rms 0.07 mV, pp 0.28, largest slope 1.6 V/s, correlation with the complete run 0.42

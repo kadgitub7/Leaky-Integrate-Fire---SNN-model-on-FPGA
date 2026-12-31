@@ -29,12 +29,12 @@ def table(L):
     return T
 D,dup=expand(open(g.SRC).read()); print('double instance names in the netlist:',{k:v for k,v in dup.items()})
 if __name__=='__main__':
-    for f,c in (('fe9_10','fe9'),('fe2_10','fe2'),('rpeak_detector_v10','rpeak_detector_v10'),('fxcore11','fxcore'),('fxcore11','fxcore'),('iref9','iref9'),('iref10','iref9'),('bias9','bias9'),('c_halver','halver'),('wta','wta'),('cls10','classifier'),('cls11','classifier'),('cls12','classifier'),('cls13','classifier'),('cls15','classifier'),('core14','ecg_system')):
+    for f,c in (('fe9_10','fe9'),('fe2_10','fe2'),('rpeak_detector_v10','rpeak_detector_v10'),('fxcore12','fxcore'),('iref9','iref9'),('iref10','iref9'),('bias9','bias9'),('c_halver','halver'),('wta','wta'),('cls15','classifier'),('core15','ecg_system')):
         try: s=open(f'{g.HERE}/{f}_sch.spice').read()
         except FileNotFoundError: print(f,'missing'); continue
         E,_=expand(s); E.pop('sky130_fd_pr_reram__reram_cell',None); MA={p:p for p in D[c][0]}; MB={p:p for p in E[f][0]}
         if c=='ecg_system':      # the whole core: names of the three renamed blocks and of the nets that leave no block; trim pins as set in the system netlist
-            E[f][2][:]=[re.sub(r'^X(fe9|iref|bias) ',lambda q:{'fe9':'Xfe1 ','iref':'Xref ','bias':'Xdb '}[q[1]],l) for l in E[f][2]]; MB.update(b0='v09',b1='v09',b2='v09',b3='vss'); MA.update({'d_'+x:'nc_det_'+x for x in 'refr win h p n e e0 ph vth s gate sp arm w ew q rw cz d az'.split()},por1='nc_fe9_por',por2='nc_fe2_por',rs2='nc_fe2_rs',su='nc_iref_su')
+            E[f][2][:]=[re.sub(r'^X(fe9|iref|bias) ',lambda q:{'fe9':'Xfe1 ','iref':'Xref ','bias':'Xdb '}[q[1]],l) for l in E[f][2]]; MB.update(b0='v09',b1='v09',b2='v09',b3='vss',dt0='v09',dt1='vss',dt2='v09',dt3='v09'); MA.update({'d_'+x:'nc_det_'+x for x in 'refr win h p n e e0 ph vth s gate sp arm w ew q rw cz d az'.split()},por1='nc_fe9_por',por2='nc_fe2_por',rs2='nc_fe2_rs',su='nc_iref_su')
         A=table(walk(D,c,D[c][1],MA,[])); B=table(walk(E,f,{},MB,[]))
         if 'vss' not in str(A)[:0]: pass
         na=collections.Counter(k[0] if isinstance(k,tuple) else k for k in A); bad=[]; cd=[]

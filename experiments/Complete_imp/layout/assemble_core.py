@@ -1,19 +1,19 @@
 """the connected core of the chip: all eight drawn blocks and the bias diodes placed and wired. Blocks stay cells; the wires run on metal 3 and 4, found by a maze router on a 1 um grid that sees every shape of the blocks. Sensitive lines are routed first and keep extra distance.
 Not in it: pads and their protection, programming circuit.
-usage: assemble_core.py  -> core10.mag, core10_sch.spice, core10_nets.json"""
+usage: assemble_core.py  -> <NAME>.mag, <NAME>_sch.spice, <NAME>_nets.json"""
 import sys,re,json,collections,time,numpy as np,numba as nb; from pinreach import load
-H=__import__('os').path.dirname(__import__('os').path.abspath(__file__)); U=200; NAME='core14'
+H=__import__('os').path.dirname(__import__('os').path.abspath(__file__)); U=200; NAME='core15'
 # block, instance, lower left corner of its box, um
 GAP=60.; FXY=1431.+GAP
-PLACE=dict(cls=('cls15',0,0),fx=('fxcore11',0,FXY),det=('rpeak_detector_v10',508,FXY),fe9=('fe9_10',508,FXY+733+22),fe2=('fe2_10',508+328+16,FXY+733+22),conv=('c_halver',770,0),iref=('iref10',770,1240),bias=('bias9',770,1060),vbd=('vbdio',1025,1068))
+PLACE=dict(cls=('cls15',0,0),fx=('fxcore12',0,FXY),det=('rpeak_detector_v10',508,FXY),fe9=('fe9_10',508,FXY+733+22),fe2=('fe2_10',508+328+16,FXY+733+22),conv=('c_halver',770,0),iref=('iref10',770,1240),bias=('bias9',770,1060),vbd=('vbdio',1025,1068))
 SIG={'f%d'%i:[('fx',f'f{i}'),('cls',f'f{i}')] for i in range(8)}
 SIG.update(vcm=[('fx','vcm'),('cls','vref')],ecg1=[('fe9','ecg'),('fx','ecg0'),('det','ecg')],ecg2=[('fe2','out'),('fx','ecg1')],d_vref=[('bias','vref'),('det','vref')],d_vg=[('bias','vg'),('det','vg')],vb=[('iref','out'),('vbd','vb'),('bias','vb'),('conv','vb'),('det','vb'),('fe9','vb'),('fe2','vb'),('fx','vb')],
  trig=[('det','fire'),('fx','trig')],rs1=[('fe9','rs'),('det','clr')],go=[('fx','go'),('cls','go')],en=[('fx','en'),('cls','en')],
- in1p=[('fe9','inp')],in1n=[('fe9','inn')],in2p=[('fe2','inp')],in2n=[('fe2','inn')],**{f'y{i}':[('cls',f'y{i}')] for i in range(5)},**{f'b{i}':[('iref',f'b{i}')] for i in range(4)},
+ in1p=[('fe9','inp')],in1n=[('fe9','inn')],in2p=[('fe2','inp')],in2n=[('fe2','inn')],**{f'y{i}':[('cls',f'y{i}')] for i in range(5)},**{f'b{i}':[('iref',f'b{i}')] for i in range(4)},**{f'dt{i}':[('fx',f'dt{i}')] for i in range(4)},
  v09=[('conv','out'),('iref','vdd'),('bias','vdd'),('det','vdd'),('fx','vdd'),('fe9','vdd'),('fe2','vdd'),('cls','vdd09')],vss=[(b,'vss') for b in('cls','conv','iref','bias','vbd','det','fx','fe9','fe2')],vdda=[('cls','vdda'),('conv','vin'),('conv','vc')])
-CRIT=['f%d'%i for i in range(8)]+['vcm','ecg1','ecg2','d_vref','d_vg','vb','in1p','in1n','in2p','in2n']; W={'v09':1.2,'vss':3.2,'vdda':3.2}; ORDER=['f%d'%i for i in range(8)]+['vcm','in1p','in1n','in2p','in2n','ecg1','ecg2','vdda','vss','d_vref','d_vg','go','en','trig','rs1','y0','y1','y2','y3','y4','v09','vb','b0','b1','b2','b3']
+CRIT=['f%d'%i for i in range(8)]+['vcm','ecg1','ecg2','d_vref','d_vg','vb','in1p','in1n','in2p','in2n']; W={'v09':1.2,'vss':3.2,'vdda':3.2}; ORDER=['f%d'%i for i in range(8)]+['vcm','in1p','in1n','in2p','in2n','ecg1','ecg2','vdda','vss','d_vref','d_vg','go','en','trig','rs1','y0','y1','y2','y3','y4','v09','vb','b0','b1','b2','b3','dt0','dt1','dt2','dt3']
 EDGE={}      # port -> edge of the core
-EDGE.update({a:'T' for a in('in1p','in1n','in2p','in2n')},**{f'y{i}':'L' for i in range(5)},**{f'b{i}':'R' for i in range(4)},vdda='R',vss='R',v09='R')
+EDGE.update({a:'T' for a in('in1p','in1n','in2p','in2n')},**{f'y{i}':'L' for i in range(5)},**{f'b{i}':'R' for i in range(4)},**{f'dt{i}':'L' for i in range(4)},vdda='R',vss='R',v09='R')
 def comp(R,lab,pin,np_):      # shapes of metal 1 to 3 that hang together with the pin label
     y,a,b,c,d,_=next(l for l in lab[:np_] if l[5]==pin); ML=('metal1','metal2','metal3'); A={k:np.array(R[k]) for k in ML}; T={'via1':np.array(R['via1']),'via2':np.array(R['via2'])}; NB=dict(metal1=[('via1','metal2')],metal2=[('via1','metal1'),('via2','metal3')],metal3=[('via2','metal2')])
     hit=lambda Z,q:np.flatnonzero((Z[:,0]<=q[2])&(Z[:,2]>=q[0])&(Z[:,1]<=q[3])&(Z[:,3]>=q[1])); seen=set(); st=[(y,i) for i in hit(A[y],(a,b,c,d))]

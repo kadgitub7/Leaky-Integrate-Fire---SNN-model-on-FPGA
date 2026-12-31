@@ -1,6 +1,6 @@
 | Item | Final value | File or location | Identifier |
-| Architecture | Two amplifiers, detector, extractor, 8-64-5 classifier, decision, converter, reference | FX/spice/ecg_system_v11.spice, subcircuit ecg_system | lines 3223–3236 |
-| Process | SKY130 BSIM4; ReRAM from the PDK's Verilog-A equation | sky130.lib.spice; NET 1034 | – |
+| Architecture | Two amplifiers, detector, extractor, 8-64-5 classifier, decision, converter, reference | FX/spice/ecg_system_v12.spice, subcircuit ecg_system | lines 3232–3245 |
+| Process | SKY130 BSIM4; ReRAM from the PDK's Verilog-A equation | sky130.lib.spice; NET 1043 | – |
 | Supply | 1.8 V external, 879 mV internal | RES/conv_tt.txt | – |
 | Operating conditions | tt, 37 °C; ss 37 °C 1.71 V; ff 37 °C 1.98 V (converter 45 °C) | FX/corner.py | – |
 | Input | Lead 1 MLII, lead 2 second channel, differential | validation/generate_circuit_feature_cache.py | – |
@@ -9,7 +9,7 @@
 | Training configuration | DS1, 50,618 beats, 16 epochs, Adam 0.003, batch 512, seed 42 | FX/train.py | – |
 | Test configuration | DS2, 49,579 beats, 11 µV noise, first FIRE | FX/report_all.py | – |
 | Netlist of the headline results | 27 December | FX/spice/ecg_system_2026-12-27.spice | SHA-256 35332a625b2a… |
-| Current netlist | 30 December, detector v10, two inverters at the start input of the classifier | FX/spice/ecg_system_v11.spice | SHA-256 16719d4c3aa6… |
+| Current netlist | 30 December, detector v10, two inverters at the start input of the classifier, switches for the delay trim | FX/spice/ecg_system_v12.spice | SHA-256 8c6ed275456f… |
 | Netlist of 29 December | Detector v10 | FX/spice/ecg_system_v10.spice | SHA-256 0759833ad61c… |
 | Netlist of 28 December | Detector v9 | FX/spice/ecg_system.spice | SHA-256 445c0bc4a642… |
 | Model weights | 26 December; all DS2 transistor runs | RES/weights.npz | SHA-256 bc3c52d1… |
@@ -20,4 +20,4 @@
 | Earlier detector copy | v9, 25 December | FX/spice/rpeak_chip_v9_snapshot_2026-12-25.spice | SHA-256 efe5961a… |
 | Simulation environment | ngspice 43, Windows 11, Python 3.13, PyTorch | FX/fx.py | – |
 | Repository | commit e1cf78f plus uncommitted work of 28 December | git | e1cf78f317ec94ff… |
-| Final results | 95.17 % DS2 | RES/ds2_full_report.txt | – |
+| Final results | 95.14 % DS2, 93.02 % INCART | RES/scorev2_DS2.txt, RES/incart_tables.txt | – |

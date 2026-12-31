@@ -119,7 +119,7 @@ Table: F3, voltage relative to vcm by class, DS2 (DS1 mean in the last column), 
 
 ## F4: change of the R amplitude, lead 2
 
-**Circuit.** Same as F3 on lead 2 (`Xl11`–`Xl18`, `Xen1`). The classifier's input stage takes the magnitude (`rect`, `NET:1081`), because a change in either direction is suspicious.
+**Circuit.** Same as F3 on lead 2 (`Xl11`–`Xl18`, `Xen1`). The classifier's input stage takes the magnitude (`rect`, `NET:1090`), because a change in either direction is suspicious.
 
 $$ x_4=2\min\left(\frac{4|F_4|}{h_4},4\right)-4 $$
 

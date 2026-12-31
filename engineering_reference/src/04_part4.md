@@ -95,7 +95,7 @@ $$ F_3=s_i-m,\qquad m\leftarrow \tfrac34 s_i+\tfrac14 m $$
 
 ## F4: change of the R amplitude, lead 2
 
-**Circuit.** Same as F3 on lead 2 (`Xl11`–`Xl18`, `Xen1`). The classifier's input stage takes the magnitude (`rect`, `NET:1081`), because a change in either direction is suspicious.
+**Circuit.** Same as F3 on lead 2 (`Xl11`–`Xl18`, `Xen1`). The classifier's input stage takes the magnitude (`rect`, `NET:1090`), because a change in either direction is suspicious.
 
 $$ x_4=2\min\left(\frac{4|F_4|}{h_4},4\right)-4 $$
 
@@ -170,7 +170,7 @@ The top plate is released at +14 ms, while the bottom plate follows the signal. 
 
 **Correlation with the reference:** 0.965.
 
-**Failures and limits.** The first sample lies on the falling edge of the R wave: 5 ms of trigger error changed F7 by 68 mV in the complete run of record 213. F beats of DS1 have a mean of −106 mV, those of DS2 −234 mV. The network learned the first and meets the second (Section 23.2).
+**Failures and limits.** The first sample lies on the falling edge of the R wave: a FIRE pulse 5 ms early changed F7 by 68 mV in a complete run of record 213 (27 December; the early pulse itself was a simulation artefact, Section 23.15). F beats of DS1 have a mean of −106 mV, those of DS2 −234 mV. The network learned the first and meets the second (Section 23.2).
 
 **To the classifier.** Pin `f6` → channel 6. Centre −132 mV, half range 291 mV.
 

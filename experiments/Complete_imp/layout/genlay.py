@@ -2,7 +2,7 @@
 How: the block is flattened; transistors stand in rows (length horizontal), matched devices interleaved A B B A; under every row lies a wiring channel (metal 1 down from the terminals, metal 2 tracks), nets of several rows are joined by vertical metal 3 trunks on the left. NFETs with their own body get a deep n-well. Capacitors above 30 x 30 um (limit of one MIM device) become arrays on one common plate, sized so that the capacitance stays the same.
 usage: genlay.py subckt [row width um] [param=value ...]  -> layout/<name>.mag, <name>_sch.spice, <name>_nets.json"""
 import re,sys,math,json,os
-HERE=os.path.dirname(os.path.abspath(__file__)); SRC=os.path.join(HERE,'..','feature_extractor','spice',os.environ.get('NET','ecg_system_v11.spice'))      # NET=ecg_system.spice: first drawing
+HERE=os.path.dirname(os.path.abspath(__file__)); SRC=os.path.join(HERE,'..','feature_extractor','spice',os.environ.get('NET','ecg_system_v12.spice'))      # NET=ecg_system.spice: first drawing
 FOLD=0; PACK=None      # PACK: nets that leave their row (assemble_cls.py): the other nets of a row share wiring tracks
 U=200      # 200 units per um (5 nm)
 FET={'nfet_01v8':('nfet','n'),'nfet_01v8_lvt':('nfetlvt','n'),'pfet_01v8':('pfet','p'),'pfet_01v8_lvt':('pfetlvt','p'),'pfet_01v8_hvt':('pfethvt','p'),'nfet_g5v0d10v5':('mvnfet','n'),'pfet_g5v0d10v5':('mvpfet','p'),'nfet_05v0_nvt':('mvnnfet','n')}

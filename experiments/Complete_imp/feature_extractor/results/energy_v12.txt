@@ -1,0 +1,3 @@
+fit on 48 DS1 beats: 5.752 + 0.00947*sum(I); rest 0.110 nJ | check on 284 DS2 beats: measured 7.00 (weighted), line 7.08, rms error 0.13 nJ, largest measured 9.68
+P0 [15.61 15.56 15.42 15.51] mean 15.53 nW | RR mean 0.7993 s | classification all beats 7.06 nJ, largest 10.48
+per beat: mean 19.47 median 18.65 1-99 % 13.5 to 33.3 largest 100.4 nJ | above 20 nJ 35.3 %, above 30 nJ 2.05 % | idle part 12.41 nJ | 965 uJ in 11.00 h = 24.36 nW

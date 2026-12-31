@@ -4,7 +4,7 @@
 | Detector bias | `bias9`, NET 204–217, instance Xdb | Inside detector runs | Final, transistor level; drawn |
 | R-peak detector | `rpeak_detector_v10`, instance Xdet | 28 of 28 beats of 12 records in the slow corner; 100 simulated chips; more than 60 front-end windows in five corners | Final; 16 of 100 simulated chips miss one of two limits; drawn |
 | High-pass and followers | in `fxcore` | Fit to transistor runs, 0.06–1.5 mV rms; noise 19.8 µV | Final, transistor level; drawn |
-| Delay timers | `fdly`, Xd1–Xd4 | Corners, mismatch chips (2 % spread), drawing simulated | Final; needs trim in corners; drawn |
+| Delay timers | `fdly`, Xd1–Xd4 | Corners, mismatch chips (2 % spread), drawing simulated | Final; trim by four switched groups of mirror legs, pins `dt0`–`dt3`; drawn |
 | RR timer, F1, F2 | in `fxcore`: Xt1–Xt9, Xte | 49 beats transistors; all beats model | Final |
 | R amplitude features F3, F4, F8 | in `fxcore`: Xl01–Xl18, Xen0, Xen1 | 49 beats transistors; all beats model | Final |
 | P-wave memory F5 | in `fxcore`: Xc1–Xc5, Xr0–Xr9, Xw/Xv/Xx, X55–X58 | 49 beats; token ring test; switch test | Final; read switches changed 28 December |
@@ -14,12 +14,12 @@
 | Classifier input stage | `buf8`, `buf16`, `rowdrv`, `rect` | Wake-up tests; 286 beats | Final; reference hold added 28 December |
 | Crossbar layer 1 | 9 × 64 pairs = 1,152 cells `cell` | 286 beats; layout | Access transistor real, ReRAM behavioural |
 | Crossbar layer 2 | 65 × 5 = 325 cells | same | same |
-| ReRAM device | `rram`, NET 1034: PDK read equation | Against PDK equation 0.011 %; set, reset, read disturb of one cell | Behavioural; not measured |
+| ReRAM device | `rram`, NET 1043: PDK read equation | Against PDK equation 0.011 %; set, reset, read disturb of one cell | Behavioural; not measured |
 | Neurons | `neuron`, 64 instances | 286 beats, corners, 8 mismatch chips (earlier weights) | Final, transistor level; drawn |
 | Output stage and decision | `sink` × 5, `wta`, `latch` × 5 | Corners, 16 mismatch chips, extraction of `wta` | Final, transistor level |
-| Sequencer | `seq`, NET 1229–1277 | Five corners, 20 and 45 °C, with the real driver and wire of the start line (94 of 94 beats) | Final; start input corrected 30 December; drawn |
+| Sequencer | `seq`, NET 1238–1286 | Five corners, 20 and 45 °C, with the real driver and wire of the start line (94 of 94 beats) | Final; start input corrected 30 December; drawn |
 | Weights | `weights_v2.npz`, SHA 22902d58 (adopted 28 December); before: `weights.npz`, SHA bc3c52d1 | Trained on DS1 only, seed 42 | Final, frozen |
 | ReRAM programming | `programming/ckt.py`, `prog.py` | 811 of 811 cells in three corners, 12 of 12 beats after writing, assumed spread | Designed, simulated; cells drawn, not assembled |
 | Trim storage | ReRAM pairs with latch, `programming/` | 160 of 160 bits with mismatch, three corners | Designed, simulated |
 | Test modes, pads | Pad diodes simulated only | none | Not designed |
-| Top-level layout | `core14`: all blocks wired, 1173 × 2798 µm, without pads and programming circuit | Design rules 0 errors, netlist unique, second comparison with the system netlist, antenna rule | Core drawn; not ready for fabrication |
+| Top-level layout | `core15`: all blocks wired, 1173 × 2797 µm, without pads and programming circuit | Design rules 0 errors, netlist unique, second comparison with the system netlist, antenna rule | Core drawn; not ready for fabrication |

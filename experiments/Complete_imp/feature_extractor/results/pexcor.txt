@@ -1,0 +1,5 @@
+tt 221_542: FIRE +2.26 ms (0.3602 -> 0.3625, label [0.3609]), number of FIRE 1/1, go after FIRE 121.48 -> 121.84 ms, power 11.43 -> 12.62 nW | F1 -3.6 F4 -0.1 F2 -2.9 F5 -3.3 F6 +1.4 F3 -8.9 F7 +16.4 F8 -8.1 | rms 7.5 mV
+tt 213_1429: FIRE +3.06 ms (0.3290 -> 0.3320, label [0.3297]), number of FIRE 1/1, go after FIRE 121.51 -> 121.95 ms, power 11.37 -> 12.13 nW | F1 -3.4 F4 +4.0 F2 -2.9 F5 -6.6 F6 +1.8 F3 -3.5 F7 +28.0 F8 -1.6 | rms 10.5 mV
+ss 221_542: FIRE +2.13 ms (0.3599 -> 0.3620, label [0.3609]), number of FIRE 1/1, go after FIRE 124.76 -> 125.20 ms, power 11.44 -> 11.70 nW | F1 -1.7 F4 +0.3 F2 -1.1 F5 -0.4 F6 +1.2 F3 -5.5 F7 +16.5 F8 -5.3 | rms 6.5 mV
+ss 213_1429: FIRE +2.46 ms (0.3272 -> 0.3296, label [0.3297]), number of FIRE 1/1, go after FIRE 124.79 -> 125.37 ms, power 11.48 -> 11.81 nW | F1 -2.5 F4 +2.2 F2 -2.0 F5 -21.0 F6 +1.6 F3 -46.6 F7 +27.8 F8 -47.6 | rms 26.6 mV
+ff 213_1429: FIRE +2.81 ms (0.3267 -> 0.3296, label [0.3297]), number of FIRE 1/1, go after FIRE 117.36 -> 117.26 ms, power 17.26 -> 21.19 nW | F1 -0.6 F4 +4.4 F2 -0.0 F5 -8.6 F6 +2.0 F3 -6.5 F7 +5.0 F8 -6.2 | rms 5.0 mV

@@ -1,12 +1,12 @@
 """picture of the drawn and connected core (assemble_core.py): blocks solid, the routed wires in colour, and what is still an estimate: the assembly of the programming circuit and the pad ring. Writes floorplan.png and prints the area table"""
 import json,os,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; from matplotlib.collections import PatchCollection; from pinreach import load
-H=os.path.dirname(os.path.abspath(__file__)); C=json.load(open(f'{H}/core14_nets.json')); PAD=130; P=80; ink,mu,bl='#191919','#666666','#257de0'
+H=os.path.dirname(os.path.abspath(__file__)); C=json.load(open(f'{H}/core15_nets.json')); PAD=130; P=80; ink,mu,bl='#191919','#666666','#257de0'
 NM=dict(cls='Classifier\n(both ReRAM arrays, drivers,\nneurons, decision, sequence)',fx='Feature\nextractor',det='R-peak detector',fe9='Amplifier lead 1',fe2='Amplifier lead 2',conv='Converter\n1.8 to\n0.88 V',iref='Bias reference',bias='Bias cell',vbd='')
 W,Hh=C['w']+2*PAD,C['h']+2*PAD; fig,ax=plt.subplots(figsize=(6.6,6.6*Hh/W*.98)); ax.add_patch(plt.Rectangle((0,0),W,Hh,fc='white',ec=ink,lw=1.2)); ax.add_patch(plt.Rectangle((PAD,PAD),C['w'],C['h'],fc='none',ec=mu,lw=.8,ls='--')); s=0; tab=[]
 for k,(n,dx,dy) in C['place'].items():
     R,_,_=load(f'{H}/{n}'); q=[z for ly,v in R.items() for z in v]; a,b,c,d=min(z[0] for z in q)/200+dx,min(z[1] for z in q)/200+dy,max(z[2] for z in q)/200+dx,max(z[3] for z in q)/200+dy; w,h=c-a,d-b; s+=w*h; tab.append((n,w,h))
     ax.add_patch(plt.Rectangle((PAD+a,PAD+b),w,h,fc='#cfe2f8',ec=bl,lw=1.1)); ax.text(PAD+(a+c)/2,PAD+(b+d)/2,NM[k]+(f'\n{w:.0f} x {h:.0f} µm' if NM[k] else ''),ha='center',va='center',fontsize=8 if w>250 else 6.3,color=ink,zorder=5)
-R,_,_=load(f'{H}/core14')
+R,_,_=load(f'{H}/core15')
 for ly,col in(('metal3','#c2571a'),('metal4','#5b3fa0')): ax.add_collection(PatchCollection([plt.Rectangle((PAD+z[0]/200,PAD+z[1]/200),(z[2]-z[0])/200,(z[3]-z[1])/200) for z in R[ly]],fc=col,ec=col,lw=.5,zorder=4))
 px,py,pw,ph=962,20,195,655; ax.add_patch(plt.Rectangle((PAD+px,PAD+py),pw,ph,fc='#f4f4f4',ec=mu,lw=1,hatch='//')); ax.text(PAD+px+pw/2,PAD+py+ph/2,'Programming\ncircuit\n(cells drawn,\nassembly\nestimated)',ha='center',va='center',fontsize=6.5,color=ink,zorder=5,bbox=dict(fc='white',ec='none',pad=2))
 def pads(names,f):

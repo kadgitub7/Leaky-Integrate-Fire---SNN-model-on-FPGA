@@ -1,0 +1,5 @@
+32 patients, accuracy 93.02, 95 % interval by drawing patients 85.9 to 97.1, median patient 97.08
+S recall per patient with 20 or more such beats: 6 patients, median 21.3, below 50 %: 4 largest groups [(15, 1125, 90.9), (10, 407, 17.7), (30, 160, 2.5), (3, 113, 5.3), (31, 40, 25.0)]
+V recall per patient with 20 or more such beats: 26 patients, median 92.1, below 50 %: 4 largest groups [(14, 2955, 74.1), (19, 2669, 92.3), (23, 2043, 100.0), (20, 1594, 98.8), (16, 1356, 92.6)]
+patients below 90 %: [(2, 10.6), (14, 89.5), (27, 86.8)]
+S recall without patient 15: 136 of 832 = 16.3 %

@@ -26,9 +26,9 @@ Table: Goals and what was reached
 | Goal | Source | Result | Reached? |
 |---|---|---|---|
 | Only analog SKY130 circuits in the signal path | project owner | Yes, with two clocks for sequencing (1.6) and a behavioural ReRAM equation | Yes, with these two remarks |
-| 94 to 95 % on DS2 with the analog circuit | project owner | 95.17 % nominal; 95.14 % nominal with the retrained weights; ten chips 93.93 % before and 94.48 % after the retraining (modelled) | Yes for the nominal chip and the mean chip with the retrained weights; single chips go down to 93.69 % |
-| Whole system 20 to 30 nJ per beat | project owner | 18.8 nJ mean; 1.8 % of beats exceed 30 nJ. Slow corner about 16, **fast corner about 37 nJ** | Typical and slow: yes. Fast: no |
-| Classifier below 10 nJ per beat | project owner | 7.0 nJ typical, **13.1 nJ mean in the fast corner** (accepted by the owner while the total stays in 20 to 30 nJ, which it does not in that corner) | Typical only |
+| 94 to 95 % on DS2 with the analog circuit | project owner | 95.14 % nominal; ten chips 94.48 % on average (modelled) | Yes for the nominal chip and the mean chip; single chips go down to 93.70 %, in the fast corner to 90.39 % |
+| Whole system 20 to 30 nJ per beat | project owner | 19.5 nJ mean; 2.1 % of beats exceed 30 nJ. Slow corner about 16, **fast corner about 37 nJ** (with drawn wiring about 20 typical and 40 fast) | Typical and slow: yes. Fast: no |
+| Classifier below 10 nJ per beat | project owner | 7.0 nJ typical, **13.1 nJ mean in the fast corner** (accepted by the owner on 30 December together with the total of 37 to 40 nJ in that corner) | Typical only |
 | Inputs only 1.8 V and the ECG | project owner | Yes; one 20 nF capacitor off chip; trim pins set by hand | Yes, with these two remarks |
 | V recall 90 % | early goal, later relaxed to 80 % | 86.8 % | Relaxed goal reached |
 
@@ -52,7 +52,7 @@ A correct one-line description is therefore: *a clock-sequenced, fully analog si
 
 ![The complete system as built in the netlist. Blue: analog front end. Orange: trigger. Green: classifier. Grey: supply and bias](../figures/system_block.png)
 
-Table: Instances of the top level (`NET:3223`)
+Table: Instances of the top level (`NET:3232`)
 | Instance | Subcircuit | Task | Supply |
 |---|---|---|---|
 | `Xconv` | `halver` | Makes 0.88 V from 1.8 V | 1.8 V |
@@ -81,7 +81,7 @@ Table: Signals between the blocks
 | Converter → front end | `v09` | Supply | 877.8 to 879.8 mV | Continuous |
 | Reference → all | `vb` | Bias gate voltage | 297 mV | Continuous |
 
-*Sources: `RES/mono_final.txt` for timing and supply, `DET/RPEAK_DETECTOR_HANDOFF.md` section 6.3 for amplifier levels, Table of features in Chapter 8 for ranges.*
+*Sources: `FX/log10/anamono_v12.txt` for timing and supply, `DET/RPEAK_DETECTOR_HANDOFF.md` section 6.3 for amplifier levels, Table of features in Chapter 8 for ranges.*
 
 **The most delicate connection is the feature interface.** A feature is a few femtocoulombs on a floating plate. Whatever touches it changes it. This decides the input stage of the classifier (Section 16.1) and caused two of the more serious problems of the project (Sections 23.10 and 23.13).
 
@@ -97,7 +97,7 @@ Table: Signals between the blocks
 
 ### 2.4 Why it is fast and slow at the same time
 
-The front end works for 120 ms with 10.7 nW. The classifier works for 2.7 µs with about 2.6 mW. Both cost a similar energy: 14.75 nW × 0.8 s ≈ 11.8 nJ against 7.0 nJ (**calculated**). Running the classifier for a microsecond is the reason a 64-neuron network fits the energy goal at all: held on permanently it would use a hundred thousand times more power than the rest.
+The front end works for 120 ms with 11.4 nW. The classifier works for 2.7 µs with about 2.6 mW. Both cost a similar energy: 15.53 nW × 0.8 s ≈ 12.4 nJ against 7.1 nJ (**calculated**). Running the classifier for a microsecond is the reason a 64-neuron network fits the energy goal at all: held on permanently it would use a hundred thousand times more power than the rest.
 
 ## Chapter 3. Design philosophy and trade-offs
 

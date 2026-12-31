@@ -1,3 +1,8 @@
-ff bias line settles at 288.7 mV | corner.py 288.7
-standby state: 2581 nodes
 ff standby ready
+Traceback (most recent call last):
+  File "C:\Users\kadhi\OneDrive\Desktop\amux\verilogLearning\Leaky-Integrate-Fire---SNN-model-on-FPGA\experiments\Complete_imp\feature_extractor\monocor.py", line 21, in <module>
+    w=time.time(); tag=f'monocorA_{k}_{t0:.0f}_{co}'; a=re.sub(r'(?s)\.control.*?\.endc',f'.control\nset num_threads=1\nset wr_singlescale\nstop when time > {SN}\nrun\nwrnodev {sf}\ndelete all\nresume\nwrdata @OUT@ v(x1.trig) v(x1.go) v(x1.v09) v(x1.vb) v(vq)\nquit\n.endc',re.sub(r'(?m)^\.tran .*',f'.tran 1m {T} 0 1m uic',n)); 'DRYA' in os.environ and (open(TMP+'A_dry.spice','w').write(a),sys.exit()); d=SP(tag,fixcap(a).replace('\n','\n'+CAP+'\n',1),data=True,timeout=60000); t=d[:,0]; up=lambda x:t[1:][(x[1:]>v9/2)&(x[:-1]<=v9/2)&(t[1:]>.05)]; F,G=up(d[:,1]),up(d[:,2]); s_=(t>.1)&(t<T); print(tag,f'{time.time()-w:.0f} s | FIRE {F.round(5)} go {G.round(6)} | internal supply {d[s_,3].min()*1e3:.1f} to {d[s_,3].max()*1e3:.1f} mV, bias {d[-1,4]*1e3:.1f} mV, {-0+abs(np.interp(T-.01,t,d[:,5])-np.interp(.1,t,d[:,5]))*1e-6*vin*1e9/(T-.11):.2f} nW',flush=True); np.save(ga,G)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ~~~~~~~~~~~^^
+  File "C:\Users\kadhi\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\_methods.py", line 47, in _amin
+    return umr_minimum(a, axis, None, out, keepdims, initial, where)
+ValueError: zero-size array to reduction operation minimum which has no identity

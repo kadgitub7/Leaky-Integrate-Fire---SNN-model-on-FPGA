@@ -167,8 +167,8 @@ Table: Blocks of the front end
 | R-peak detector | `rpeak_detector_v10`, `NET:445` | `Xdet` | 376 | 0.049 mm² | FIRE |
 | Extractor core | `fxcore`, `NET:650` | `Xfx` | 542 | 0.124 mm² | Features, timing |
 | Delay cell | `fdly`, `NET:630` | 8 inside `fxcore` | 12 | set by the delay | One time interval |
-| Reference | `iref9`, `NET:936` | `Xref` | 95 | 0.000 mm² | 95 pA |
-| Converter | `halver`, `NET:863` | `Xconv` | 63 | 0.100 mm² | 0.88 V |
+| Reference | `iref9`, `NET:945` | `Xref` | 95 | 0.000 mm² | 95 pA |
+| Converter | `halver`, `NET:872` | `Xconv` | 63 | 0.100 mm² | 0.88 V |
 
 *Counts and capacitor areas: `REF/data/netlist_inventory.json`, `REF/data/devices.csv` (**measured** by counting all levels of the netlist).*
 

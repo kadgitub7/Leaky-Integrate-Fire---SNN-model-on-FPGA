@@ -1,4 +1,4 @@
-"""Schematics drawn from spice/ecg_system_v11.spice (instance names and sizes as in the netlist). python figs_ckt.py [name ...]"""
+"""Schematics drawn from spice/ecg_system_v12.spice (instance names and sizes as in the netlist). python figs_ckt.py [name ...]"""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from sch import *
 def fe9():
     f,a=fig(7.2,4.7,(-.8,17.4),(0,11.2)); line(a,(0,6.6),(.55,6.6)); cap(a,1,6.6,'XCn  130×130'); line(a,(1.45,6.6),(7.0,6.6),(7.0,5.3)); line(a,(0,3.2),(.55,3.2)); cap(a,1,3.2,'XCp  130×130'); line(a,(1.45,3.2),(3.4,3.2),(3.4,5.3),(4.2,5.3)); txt(a,-.1,6.6,'inn',8.5,BLUE,ha='right'); txt(a,-.1,3.2,'inp',8.5,BLUE,ha='right'); txt(a,2.6,6.8,'im',8,BLUE); txt(a,2.6,3.4,'ip',8,BLUE)
