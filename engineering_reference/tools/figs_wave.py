@@ -43,5 +43,18 @@ def rrpart():
         for k,c,l in ks: a.plot(x[m],v[k][m]*1e3,color=c,lw=1.6); a.text(15.2,v[k][m][-1]*1e3,f'{l}\n{v[k][m][-1]*1e3:.0f} mV',fontsize=7,va='center')
         panel(a,n)
     A[-1].set_xlabel('time after FIRE, ms   (record 232, early atrial beat, complete netlist)'); save(f,'wave_interval')
+def startup():
+    z=np.load(os.path.join(R,'startall_101_nt4.npz')); t=z['t'].astype(float); v={str(q)[2:-1].replace('x1.',''):z['d'][:,i+1] for i,q in enumerate(z['q'])}; s=np.linspace(0,3,12001); s[0]=1e-4; F=edge(t,v['trig'],.44); g=edge(t,v['go'],.44)
+    f,A=plt.subplots(5,1,figsize=(6.8,5.4),sharex=True,gridspec_kw=dict(height_ratios=[1.1,1.1,1.5,.5,.5],hspace=.2)); y=np.interp(s,t,v['v09'])*1e3
+    a=A[0]; a.plot(s,y,color=S1,lw=1.5); panel(a,'internal\nsupply'); a.set_ylim(820,895); a.text(3.02,y[-1],f'{y[-1]:.0f} mV',fontsize=7.5,va='center'); j=np.argmin(np.where(s>.5,y,1e9)); a.annotate(f'reset switches: {y[j]:.0f} mV',(s[j],y[j]),(s[j]+.12,832),fontsize=7.5,color=MUT,arrowprops=dict(arrowstyle='-',color='#999',lw=.7)); a.text(.06,832,'0.80 V after 4 ms (axis cut at 820 mV)',fontsize=7.5,color=MUT)
+    a=A[1]
+    for k,c,n,d in (('vb',S1,'bias vb',60),('vcm',S2,'vcm',-40)): w=np.interp(s,t,v[k])*1e3; a.plot(s,w,color=c,lw=1.5); a.text(3.02,w[-1]+d-10,f'{n} {w[-1]:.0f} mV',fontsize=7.5,va='center',color=c)
+    panel(a,'bias and\ncommon mode'); a=A[2]; w=np.interp(s,t,v['ecg1'])*1e3; a.plot(s,w,color=S1,lw=1.2); panel(a,'amplifier\noutput ecg1'); a.text(3.02,w[-1],f'{w[-1]:.0f} mV',fontsize=7.5,va='center')
+    a.text(1.1,w[(s>.95)&(s<1.4)].max()+45,'held in reset until 1.45 s',ha='center',fontsize=7.5,color=MUT)
+    for i,r in enumerate(z['r']): a.axvline(r,color=S2,lw=.8,ls=':'); a.text(r,1.03,'R peak, '+('missed' if i==0 else f'{(F[np.argmin(abs(F-r))]-r)*1e3:.1f} ms'.replace('-','−')),transform=a.get_xaxis_transform(),ha='center',fontsize=7.5,color=MUT)
+    for a,q,n in ((A[3],F,'FIRE'),(A[4],g,'go')):
+        for x in q: ok=x>1.6; a.plot([x,x],[0,1],color=S1 if ok else G,lw=2)
+        a.set_ylim(0,1.15); panel(a,n)
+    A[4].set_xlabel('time after switching on the 1.8 V input, s   (record 101, typical corner; grey pulses: no beat)',fontsize=8); A[4].set_xlim(0,3); save(f,'wave_startup')
 if __name__=='__main__':
-    for g in (rpeak,timing,answer,four,rrpart): g()
+    for g in ([globals()[k] for k in sys.argv[1:]] or (rpeak,timing,answer,four,rrpart,startup)): g()

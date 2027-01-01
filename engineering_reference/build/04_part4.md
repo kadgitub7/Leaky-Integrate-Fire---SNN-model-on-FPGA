@@ -6,7 +6,7 @@
 - *Transistors against model* uses all 49 beats whose front end was simulated with transistors (Section 22.2), with the same FIRE time in both (**measured**, `RES/trig/cmp_sys_*.npz`).
 - *Correlation with the Python reference* is a rank correlation over all DS1 beats that had a trigger (`RES/trig/rho_new.txt`).
 
-![Feature voltages in a complete-netlist run: ramp, hold and difference nodes, record 228](../figures/wave_interval.png)
+![Feature voltages in a complete-netlist run: ramp, hold and difference nodes, record 232](../figures/wave_interval.png)
 
 Table: Transistors against model, 49 beats, mV
 | | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 |
@@ -226,7 +226,7 @@ Table: F7, voltage relative to vcm by class, DS2 (DS1 mean in the last column), 
 
 **Correlation with the reference:** 0.965.
 
-**Failures and limits.** The first sample lies on the falling edge of the R wave: 5 ms of trigger error changed F7 by 68 mV in the complete run of record 213. F beats of DS1 have a mean of −106 mV, those of DS2 −234 mV. The network learned the first and meets the second (Section 23.2).
+**Failures and limits.** The first sample lies on the falling edge of the R wave: a FIRE pulse 5 ms early changed F7 by 68 mV in a complete run of record 213 (27 December; the early pulse itself was a simulation artefact, Section 23.15). F beats of DS1 have a mean of −106 mV, those of DS2 −234 mV. The network learned the first and meets the second (Section 23.2).
 
 **To the classifier.** Pin `f6` → channel 6. Centre −132 mV, half range 291 mV.
 

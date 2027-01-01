@@ -59,6 +59,6 @@ A switched-capacitor converter makes 879 mV from 1.8 V at 74.7 % efficiency. One
 ## 8. Limits of this architecture
 
 - Two of three S beats and four of five F beats are missed with the adopted (retrained) weights.
-- In the fast corner (1.98 V) a beat costs about 37 nJ, with drawn wiring about 40 nJ, more than the goal of 30 nJ.
+- In the fast corner (1.98 V) a beat costs about 38 to 39 nJ, with drawn wiring about 41 to 42 nJ, more than the goal of 30 nJ.
 - The ReRAM is the PDK's equation. The programming circuit is simulated, its cells are drawn, but it is not assembled; forming is not modelled.
 - The core is drawn and wired, but pads, the programming circuit and signoff are missing. The design is not ready for fabrication.

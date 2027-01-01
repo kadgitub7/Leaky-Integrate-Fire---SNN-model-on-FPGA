@@ -2,7 +2,7 @@
 
 ## How to read it
 
-This is the engineering reference of a fully integrated analog heartbeat classifier. The circuit takes 1.8 V and two ECG leads, and returns one of five beat classes for every heartbeat. The document describes what was built and tested up to **30 December 2026**. It does not describe plans as if they were results.
+This is the engineering reference of a fully integrated analog heartbeat classifier. The circuit takes 1.8 V and two ECG leads, and returns one of five beat classes for every heartbeat. The document describes what was built and tested up to **31 December 2026**. It does not describe plans as if they were results.
 
 **There is no chip.** Every number comes from simulation or calculation. When this document says "measured", it means read from a simulation output, never from silicon.
 
@@ -63,9 +63,9 @@ Table: Headline results of the final design (netlist and weights of 29 December)
 | Corners slow / fast / sf / fs, 37 °C | 94.98 / 95.00 / 95.02 / 95.16 % | Modelled | Section 22.7 |
 | Slow silicon at 20 °C / fast silicon at 45 °C, trim of 37 °C | 94.75 / 94.01 % | Modelled | Section 22.7 |
 | Front end as drawn / classifier as drawn | 95.28 / 95.32 % | Modelled from few windows; no improvement claimed | Section 28.4 |
-| Complete final netlist in one run, typical corner | 4 beats (N, S, V, F): 3 match the annotation, all 4 match the model | Measured | `RES/mono_v12.json`, Section 22.5 |
+| Complete final netlist in one run | Typical: 4 beats (N, S, V, F), 3 match the annotation, all 4 match the model. Slow and fast: one V beat each, both right | Measured | `RES/mono_v12.json`, Section 22.5 |
 | Energy per beat from 1.8 V, typical, all DS2 beats | 19.47 nJ mean, 18.65 median, 24.4 nW | Calculated from measured power | Section 19.2 |
-| Energy per beat of 0.80 s: slow / typical / fast corner | about 16 / 19 / 37 nJ; with the wiring of the drawing about 16 / 20 / 40 nJ | Calculated from measured power | Section 19.5 |
+| Energy per beat of 0.80 s: slow / typical / fast corner | about 16 / 19 / 38 to 39 nJ; with the wiring of the drawing about 16 / 20 / 41 to 42 nJ | Calculated from measured power | Section 19.5 |
 | Classification alone, typical / fast corner | 7.1 / 13.0 nJ | Measured | Sections 22.9, 22.7 |
 | Answer after the annotated R peak | 125.1 ms median | Modelled | `RES/ds2_full_report.txt` |
 | Core as drawn, without pads | 1173 × 2797 µm, 3.28 mm² | Measured on the drawing | Section 28.4 |
@@ -111,7 +111,7 @@ Table: Final design configuration
 | Weights, input ranges | `weights.npz` `bc3c52d1…`, `iface.npz` `4418cf30…` | `RES/` |
 | Retrained weights, 28 December | `weights_v2.npz` `22902d58…`, same input ranges. {{RETRAIN_STATE}} | `RES/`, Section 22.9 |
 | Simulator | ngspice 43, BSIM4, settings in Appendix K | `FX/fx.py` |
-| Repository state | commit `083385f`, plus uncommitted work of 30 December | git |
+| Repository state | commit `f21c40a`, plus uncommitted work of 30 and 31 December | git |
 
 ### Four netlist versions
 

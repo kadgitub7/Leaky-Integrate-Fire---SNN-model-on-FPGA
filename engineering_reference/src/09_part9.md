@@ -16,7 +16,7 @@ Table: Remaining work, highest risk first
 | 5 | Pads, protection, density, signoff | Pad diodes simulated; rest missing | No tape-out without them | Standard work with the foundry deck |
 | 6 | Trim | Four pins for the current, four for the delays, both drawn; codes found per corner; storage in ReRAM simulated | The way to find the code on a tester is only proposed | Measurement method, connection of the memory to the pins |
 | 7 | Mismatch and corners together | Four front ends per corner on transistors, ten chips per corner in the model (Section 22.12) | Fast corner: mean 93.5 %, two of ten chips near 90.5 % | Calibration of five bias cells per chip as a circuit; higher loop gain of the neurons in the fast corner |
-| 8 | Fast corner | 13.1 nJ per classification, about 37 nJ per beat | Goal of 30 nJ missed at 1.98 V, about 40 nJ with drawn wiring | Slower converter clock, faster edges in the delay cells and a tighter supply together (Section 19.5) |
+| 8 | Fast corner | 13.1 nJ per classification, about 38 to 39 nJ per beat | Goal of 30 nJ missed at 1.98 V, about 41 to 42 nJ with drawn wiring | Slower converter clock, faster edges in the delay cells and a tighter supply together (Section 19.5) |
 | 9 | Electrode interface | Third electrode for the body potential not designed | Common level undefined without it | Bias electrode; short wires or a shield |
 | 10 | Long-term stability | – | Drift of ReRAM, bias stress | Retention data; recalibration plan |
 
@@ -33,7 +33,7 @@ Table: Topic status
 | Power distribution | Rails drawn and simulated; 20 Ω allowed outside the chip |
 | Programming circuitry | Designed, simulated, cells drawn, not assembled |
 | Device characterisation | Not started (needs silicon) |
-| Startup robustness | Converter and reference alone; front end from 0 V in three corners (Section 18.3); not both together |
+| Startup robustness | Front end from 0 V in three corners; converter and front end together from 0 V in the typical corner, classifier not included (Section 18.3) |
 | Temperature | Front end and classifier on transistors at 20 °C (slow) and 45 °C (fast) with the trim of 37 °C; detector 25 to 45 °C, converter 20 to 45 °C |
 | Supply variation | ±5 % together with corners |
 | Noise | Input, amplifiers, extractor, timers, classifier and decision circuit simulated |

@@ -66,7 +66,7 @@ Table: Full-system transistor verification
 | Front end, one window per DS2 record | Trigger, features | `FX/e2e.py`, `FX/pick22.py` | tt, 879 mV ideal | 23 beats | one trigger each | – |
 | Front end, chosen S, V, F beats | same | `FX/e2e.py` | tt | 26 beats, 2 of them DS1 | see 22.2 | chosen, not random |
 | 1.8 V to `go` | Converter, reference | `FX/full.py` | 2 records, 1 s | 4 beats | 14.6 nW, 1.5 mV ripple | no classifier |
-| **Complete netlist** | Everything together | `FX/mono.py` | tt (4 beats), ss and ff (1 beat each), 37 °C, 0.15 s | 4 typical beats | 4/4 as model, 3/4 as annotated | one beat each |
+| **Complete netlist** | Everything together | `FX/mono.py` | tt (4 beats), ss and ff (1 beat each), 37 °C, 0.15 s | 6 beats | 6/6 as model, 5/6 as annotated | one beat each |
 
 Table: Real-detector, noise, energy, corner and Monte Carlo verification
 | Group | Test | Script | Cases | Result |
@@ -242,15 +242,20 @@ Table: Complete-netlist runs, netlist v12 (measured)
 | Typical | 228 | V | V | **V** | −0.6 ms | 121.3 ms | 7.64 nJ | 15.42 nW | 877.0 to 878.6 mV | 7 / 12 mV (F5) |
 | Typical | 213 | F | V | **V** | −1.7 ms | 121.3 ms | 7.63 nJ | 15.61 nW | 876.8 to 878.8 mV | 8 / 17 mV (F5) |
 | Slow, 1.71 V | 228 | V | V | **V** | −2.3 ms | 125.4 ms | 5.65 nJ | 13.90 nW | 826.8 to 828.6 mV | 8 / 14 mV (F8) |
-{{MONO_FF}}
+| Fast, 1.98 V | 228 | V | V | **V** | −1.8 ms | 117.2 ms | 13.41 nJ | 32.5 nW | 970.9 to 973.1 mV | 22 / 30 mV (F5), see below |
+| Fast, repeated with finer tolerance | 228 | V | V | **V** | −2.3 ms | 117.2 ms | 13.49 nJ | 31.0 nW | 970.9 to 973.2 mV | 22 / 30 mV (F5) |
 
-The answer comes 2.55 µs after `go` (slow: 2.86 µs) and the classifier is awake for 2.66 µs (slow: 2.99 µs). The feature error compares with the typical circuit model, also for the slow run. In the slow corner the complete run agrees with the front end simulated alone in the same corner to 6 mV rms, 9 mV worst.
+The answer comes 2.55 µs after `go` (slow: 2.86 µs, fast: 2.33 µs) and the classifier is awake for 2.66 µs (slow: 2.99 µs, fast: 2.43 µs). The feature error compares with the typical circuit model, also for the slow run. In the slow corner the complete run agrees with the front end simulated alone in the same corner to 6 mV rms, 9 mV worst.
 
-*Sources: `FX/runmonoall.sh`, `FX/anamono.py`, `RES/mono_v12.json`, `FX/log10/anamono_v12.txt`, `RES/rec/mono_*_v12.npz`.*
+**The fast beat.** Its features look 22 mV off, but most of this is not an error. Until `go` the held features agree with the front end simulated alone in the same corner to 7 mV rms, 12 mV worst. At the wake-up every channel shifts, most of them by 18 to 55 mV (F3 by 9 mV, F8 not at all). In the same moment the classifier's own stored reference shifts by −26 mV (**measured** on the classifier alone), so most of the shift cancels at the input. The table compares with the reference outside, which does not move. This shift is part of the corner model of Section 22.7.
+
+**Two runs of the same beat.** The first attempt stopped for a numerical reason (Section 23.15). It was repeated in two ways: with the 1.8 V input written as a current source, and with the old source and finer tolerance. Class, energy of the classification and features agree. The trigger differs by 0.5 ms and the idle power by 5 % (32.5 and 31.0 nW); the same corner without classifier gave 31.6 nW. This is the numerical uncertainty of the fast-corner values. Both are stated, and none is preferred.
+
+*Sources: `FX/runmonoall.sh`, `FX/anamono.py`, `RES/mono_v12.json`, `FX/log10/anamono_v12.txt`, `anamono_v12b.txt`, `RES/rec/mono_*_v12.npz`, `mono_228_1424_ff_v12b.npz`.*
 
 **Why the F beat was called V.** A fusion beat is a mixture of a normal and a ventricular beat. Its features lie between both classes. This one has F7 = −308 mV, F8 = 269 mV and F6 = −95 mV, far from the F beats of the training patients (F7 mean −106 mV) and inside the range of V beats. The model gives V with a margin of 9.5 µA, a clear and wrong decision. The error is therefore in the *training*, not in the circuit: model and transistors agree.
 
-**Limits of these beats.** They were chosen, one per class, with different record and random position. They show that the interfaces, the supply, the sequencing and the decision work together. They say nothing statistical. The corners are covered with one beat each. Several beats in a row, start-up and mismatch are not covered.
+**Limits of these beats.** They were chosen, one per class, with different record and random position. They show that the interfaces, the supply, the sequencing and the decision work together. They say nothing statistical. The corners are covered with one beat each. Several beats in a row and mismatch are not covered. Start-up was run without the classifier (Section 18.3).
 
 **Earlier runs.** The same four beats were simulated on 27, 28 and 29 December with earlier netlists, 12 runs in total. Every answer was the same as above. These runs used the solver option `bypass=1`, which adds false noise (Section 23.15). Their FIRE came 0.8 to 5.4 ms earlier than the model and their features were up to 31 mV off. Without the option the differences fell to 0.6 to 1.7 ms and 17 mV in the typical corner. The numbers of the earlier runs are superseded.
 
@@ -652,7 +657,7 @@ Table: Failures and their category
 | 23.9 | Close decisions; latch and time steps | Architecture; numerical artefact | Accepted; solved |
 | 23.10 | Feature differences in the full system | Circuit defect | Solved, small rest |
 | 23.11 | November classifier | Circuit defect | Replaced |
-| 23.12 | Start-up | Circuit defect | Solved; converter and front end started separately, not together |
+| 23.12 | Start-up | Circuit defect | Solved; converter and front end also started together (typical corner) |
 | 23.13 | Slow and fast corners | Circuit defect, architecture | Solved for the five tested corners |
 | 23.14 | Bias trim | Architecture | Open |
 | 23.15 | Numerical traps | Numerical artefact | Solved |
@@ -796,7 +801,7 @@ The netlist `top_level_classifier_circuit.spice` was reported with 94.70 % accur
 5. to 6. **Reason.** The start-up transistor delivered less voltage than the reference needs.
 7. **Implementation defect.**
 8. to 9. **Solved:** a start-up follower at three fifths of the input, switched off by the reference once it runs. Starts within 1 to 3 s at 1.71 V and above.
-10. **Rest.** At 1.62 V and 32 °C no start within 2 s. The front end was later started from 0 V as a whole (Section 18.3). False triggers occur in the first 3 s.
+10. **Rest.** At 1.62 V and 32 °C no start within 2 s. The front end was later started from 0 V as a whole, and on 31 December together with the converter (Section 18.3). False triggers occur in the first 3 s.
 
 **In simulation** wrong initial conditions caused several false alarms: false FIREs at time zero, drifting nodes, and wrong averages at batch borders. All runs now start from settled states.
 

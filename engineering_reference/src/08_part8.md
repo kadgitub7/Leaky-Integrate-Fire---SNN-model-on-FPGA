@@ -170,7 +170,7 @@ Table: Statements in the draft that contradict the final design
 
 ### 26.2 Title options
 
-1. *A 19.3-nJ/Beat ADC-Free Analog Heartbeat Classifier with Charge-Domain Features and a ReRAM Crossbar: A Transistor-Level Study in SKY130*
+1. *A 19.5-nJ/Beat ADC-Free Analog Heartbeat Classifier with Charge-Domain Features and a ReRAM Crossbar: A Transistor-Level Study in SKY130*
 2. *From Electrode to Class Without Conversion: Design and Simulation of an Analog ECG Classifier in an Open 130-nm Process*
 3. *Charge-Domain Feature Extraction for Analog In-Memory Arrhythmia Classification*
 
@@ -211,7 +211,7 @@ Table: Paper plan
 3. DS2 was looked at several times. The frozen design was therefore scored once on a second database: 93.02 % (Section 22.13); a patient with a very small QRS is missed almost completely. The feature set was chosen with DS2 in view; a repeat on DS1 patients confirms it (Section 8.4).
 4. Fast corner with mismatch: 93.5 % on average, two of ten simulated chips near 90.5 % (Section 22.12). Wiring was tested in the corners, but not together with mismatch.
 5. Few beats on transistors for the complete system; the statistics rest on models.
-6. Fast corner: about 37 nJ per beat, about 40 nJ with drawn wiring, above the goal.
+6. Fast corner: about 38 to 39 nJ per beat, about 41 to 42 nJ with drawn wiring, above the goal.
 
 **Work that would help most before submission:** (a) an amplitude check or automatic gain for small signals; (b) measured ReRAM statistics of SKY130 in the model; (c) the calibration of single chips as a circuit, above all for the fast corner.
 
@@ -308,20 +308,20 @@ Each answer has four points: *why it matters – present evidence – honest ans
 **Q13. Is the design robust over PVT?**
 - *Why:* A nominal circuit is not a design.
 - *Evidence:* Five process corners, each trimmed: 94.98 to 95.16 %. With the trim of 37 °C: 94.75 % at 20 °C (slow), 94.01 % at 45 °C (fast). All modelled from transistor runs.
-- *Honest answer:* Over process, after trimming, yes. Heat costs 1 to 2 points in the fast corner, because the delays follow the temperature. Corners together with mismatch: 94.3 % on average in the slow corner, 93.5 % in the fast one, where two of ten chips fall to about 90.5 %. The fast corner misses the energy goal (about 37 nJ per beat).
+- *Honest answer:* Over process, after trimming, yes. Heat costs 1 to 2 points in the fast corner, because the delays follow the temperature. Corners together with mismatch: 94.3 % on average in the slow corner, 93.5 % in the fast one, where two of ten chips fall to about 90.5 %. The fast corner misses the energy goal (about 38 to 39 nJ per beat).
 - *To strengthen:* Calibration of single chips; a reference with less temperature dependence.
 
 **Q14. What does 19.5 nJ include?**
 - *Why:* Boundaries differ between papers.
 - *Evidence:* Table in Section 19.3.
-- *Honest answer:* Everything from the 1.8 V input for the real beat intervals; not start-up (front end 55 to 122 nJ in the first 5 s), programming, radio.
+- *Honest answer:* Everything from the 1.8 V input for the real beat intervals; not start-up (71 nJ once, in the first 3 s), programming, radio.
 - *To strengthen:* Extracted layout; silicon.
 
-**Q15. Four beats of the complete system: is that enough?**
+**Q15. Six beats of the complete system: is that enough?**
 - *Why:* It is the only test with all blocks.
-- *Evidence:* 4 of 4 as the model.
+- *Evidence:* 6 of 6 as the model: four in the typical, one in the slow, one in the fast corner.
 - *Honest answer:* Enough to show that the parts work together, far too few for a rate. The statistics rest on the layered evidence.
-- *To strengthen:* A run of several beats of the whole netlist, also from power-up.
+- *To strengthen:* A run of several beats of the whole netlist, from power-up and with the classifier.
 
 **Q16. Can it be fabricated now?**
 - *Why:* Claims of readiness are common.

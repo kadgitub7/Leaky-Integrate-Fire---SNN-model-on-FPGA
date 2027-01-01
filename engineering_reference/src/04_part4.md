@@ -6,7 +6,7 @@
 - *Transistors against model* uses all 49 beats whose front end was simulated with transistors (Section 22.2), with the same FIRE time in both (**measured**, `RES/trig/cmp_sys_*.npz`).
 - *Correlation with the Python reference* is a rank correlation over all DS1 beats that had a trigger (`RES/trig/rho_new.txt`).
 
-![Feature voltages in a complete-netlist run: ramp, hold and difference nodes, record 228](../figures/wave_interval.png)
+![Feature voltages in a complete-netlist run: ramp, hold and difference nodes, record 232](../figures/wave_interval.png)
 
 Table: Transistors against model, 49 beats, mV
 | | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 |

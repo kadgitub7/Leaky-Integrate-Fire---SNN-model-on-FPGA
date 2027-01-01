@@ -203,7 +203,7 @@ Table: Pins of `fe9`
 |---|---|
 | `inp`, `inn` | Electrode pair |
 | `ecg` | Output through the follower, rest level about 250 mV |
-| `por` | Rises about one second after power-up |
+| `por` | Power-on reset: slow ramp, switches 1 to 1.5 s after power-up; short extra current then (Section 18.3) |
 | `rs` | High while the amplifier resets itself |
 | `vb`, `vdd`, `vss` | Bias line, 0.88 V, ground |
 

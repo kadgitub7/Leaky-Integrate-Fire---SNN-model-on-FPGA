@@ -1,0 +1,6 @@
+ss 1e-3 supply 0.830: switches at 448 mV | current nA at input mV {300: 0.06, 350: 0.21, 377: 0.41, 400: 0.73, 450: 0.0, 500: 0.0, 550: 0.0} peak 2.2
+ss 1e-5 supply 0.830: switches at 448 mV | current nA at input mV {300: 0.06, 350: 0.21, 377: 0.41, 400: 0.73, 450: 0.0, 500: 0.0, 550: 0.0} peak 2.2
+tt 1e-3 supply 0.879: switches at 487 mV | current nA at input mV {300: 0.19, 350: 0.64, 377: 1.23, 400: 2.13, 450: 6.87, 500: 0.0, 550: 0.0} peak 15.7
+tt 1e-5 supply 0.879: switches at 487 mV | current nA at input mV {300: 0.19, 350: 0.64, 377: 1.23, 400: 2.13, 450: 6.87, 500: 0.0, 550: 0.0} peak 15.7
+ff 1e-3 supply 0.974: switches at 568 mV | current nA at input mV {300: 0.56, 350: 1.91, 377: 3.67, 400: 6.35, 450: 20.3, 500: 61.93, 550: 179.65} peak 256.3
+ff 1e-5 supply 0.974: switches at 568 mV | current nA at input mV {300: 0.56, 350: 1.91, 377: 3.67, 400: 6.35, 450: 20.3, 500: 61.93, 550: 179.65} peak 256.3

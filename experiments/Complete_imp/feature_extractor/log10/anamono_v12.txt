@@ -15,6 +15,13 @@ mono_221_624_tt_v12: 345 to 492.0 ms, 38890 points | FIRE [0.36007] (model 0.360
    features of the model,      mV [-12.5   3.1 -10.    3.4 -15.4  -3.5 -29.8 149.1] | model answer N margin 18.5 uA 
    front end alone, same corner, mV [-13.3   7.3 -11.4   2.  -14.7   5.9 -38.  150.6] | FIRE 0.36011, this run -0.04 ms | difference rms 3.8, largest 5.3 mV
 
+mono_228_1424_ff_v12: 285 to 433.0 ms, 48830 points | FIRE [0.29823] (model 0.3000) | go [0.41545], 117.22 ms after FIRE
+   annotated V | answer V (just before the classifier goes to sleep V) | lines at the end [0.   0.   1.98 0.   0.  ] | changes of the lines, us after go: [(np.float64(2.33), 'V')]
+   classifier awake 2.43 us after go, internal supply at the end 143 mV, enable 0.0 mV
+   from 1.98 V: 32.54 nW before the answer, classification 13.41 nJ, 33.57 nW after | internal supply 970.9 to 973.1 mV, lowest at the answer 972.8 mV
+   features at the decision, mV [ -76.6   23.2  -96.2  -23.7  -95.8  100.9 -261.1  245.2]
+   features of the model,      mV [ -49.4   40.8  -71.1    6.3  -80.7  120.4 -237.   244.5] | model answer V margin 15.7 uA (typical corner)
+
 mono_228_1424_ss_v12: 285 to 433.0 ms, 36502 points | FIRE [0.29767] (model 0.3000) | go [0.4231], 125.43 ms after FIRE
    annotated V | answer V (just before the classifier goes to sleep V) | lines at the end [0.   0.   1.71 0.   0.  ] | changes of the lines, us after go: [(np.float64(2.86), 'V')]
    classifier awake 2.99 us after go, internal supply at the end 408 mV, enable 0.0 mV
